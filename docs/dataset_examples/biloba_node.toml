@@ -1,0 +1,20 @@
+[[dataset.node]]
+name = "Node styles"
+
+sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
+
+# The first column can be "node id", "tip node label", or patterns: 
+# 1) leaf_label1|leaf_label9: find the most recent commen ancester node
+# 2) CONTAINS==GCA: find all the tip nodes with labels containing "GCA"
+# 3) NOT_CONTAINS==GCA: find all the tip nodes with labels not containing "GCA"
+# shape: Circle, Triangle, Star, Rectangle
+
+data = """
+id	node_size	shape	fill	border_color	border_width	scope
+Seamount-1	5	Circle	#000	#ffc7ce	2	node
+nzgw24_00002_24521-25989|Abisko_bin3_Ctg1_500245-501715	5	Triangle	#000	#356638	0	node
+17395850	2	Triangle	#000	#000000	0	node
+BAJ05287	3	Star	#fa5e19	#eef4eb	2	node
+CONTAINS==CP00	2	Star	#e5ce3d	#356638	1	node
+n-78	8	Star	#ff0000	#000000	1	clade
+"""

@@ -1,0 +1,258 @@
+import { DropOverlay } from "../DropOverlay.jsx";
+import { LegendSelectionFrame } from "./overlays/LegendSelectionFrame.jsx";
+import { ScaleBarMenu } from "./overlays/ScaleBarMenu.jsx";
+import { NodeTooltip } from "./overlays/NodeTooltip.jsx";
+import { NodeActionMenu } from "./overlays/NodeActionMenu.jsx";
+import { CanvasContext } from "./CanvasContext.js";
+import { useCanvasViewState } from "./hooks/useCanvasViewState.js";
+import { useLayoutGeometry } from "./hooks/useLayoutGeometry.js";
+import { usePointMapping } from "./hooks/usePointMapping.js";
+import { useTreeLinks } from "./hooks/useTreeLinks.js";
+import { useCanvasMeta } from "./hooks/useCanvasMeta.js";
+import { useStyleLookup } from "./hooks/useStyleLookup.js";
+import { useBranchLabelPlacement } from "./hooks/useBranchLabelPlacement.js";
+import { useCollapsedMarkers } from "./hooks/useCollapsedMarkers.js";
+import { useLeafLabelLayout } from "./hooks/useLeafLabelLayout.js";
+import { useCanvasResize } from "./hooks/useCanvasResize.js";
+import { useFloatingPanels } from "./hooks/useFloatingPanels.js";
+import { useContentBounds } from "./hooks/useContentBounds.js";
+import { useViewportFitting } from "./hooks/useViewportFitting.js";
+import { useHitTesting } from "./hooks/useHitTesting.js";
+import { usePointerInteraction } from "./hooks/usePointerInteraction.js";
+import { useCanvasMenus } from "./hooks/useCanvasMenus.js";
+import { useSceneRenderer } from "./hooks/useSceneRenderer.js";
+
+export function TreeCanvas({
+  cladeAnnotations = [],
+  refEl,
+  tree,
+  datasets,
+  settings,
+  coloredRanges = [],
+  branchStyles = [],
+  labelStyles = [],
+  nodeStyles = [],
+  legends = [],
+  selectedTipId = null,
+  searchLeafIds,
+  showAllTipLabels = false,
+  zoom,
+  isRooted = false,
+  onViewportChange,
+  onDatasetDrop,
+  onNodeMenuAction,
+  onStatus,
+  onError,
+  onScaleBarValueChange,
+  onLegendChange,
+  onLegendSelect,
+  onLegendDelete
+}) {
+  const {
+    activeNodeSubmenu, canvasRef, canvasWrapRef, dragDepthRef, focusedLegend, focusedLegendMetrics,
+    focusedTipIdRef, hoveredLeafId, hoveredLegendId, hoveredNodeId, hoveredScaleBar,
+    isDatasetDragActive, legendDragRef, nodeMenu, nodeMenuPosition, nodeMenuRef, panRef,
+    placeFloatingPanel, pointerStartRef, previousViewSizeRef, resizeFrameRef, scaleMenu,
+    setActiveNodeSubmenu, setDatasetDragActive, setFocusedLegendId, setHoveredLeafId,
+    setHoveredLegendId, setHoveredNodeId, setHoveredScaleBar, setNodeMenu, setNodeMenuPosition,
+    setScaleMenu, setTooltip, setTooltipPosition, setViewSize, setViewport, tooltip, tooltipPosition,
+    tooltipRef, viewHeight, viewSize, viewWidth, viewport
+  } = useCanvasViewState({ legends });
+
+  const {
+    autoFitKey, contentRotation, cx, cy, datasetTrackSpan, geometryLeafGap, geometryPositions,
+    geometryRectSlotCount, geometryUnrootedScale, invertedRectLabelX, isRectangular, isSlanted,
+    isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance, outer, positions, radialInner,
+    radialLayoutScale, radialOuter, rectHeight, rectLabelX, rectLeft, rectSlotCount, rectTop,
+    rectWidth, showScale, unrootedScale
+  } = useLayoutGeometry({ datasets, legends, settings, showAllTipLabels, tree, viewHeight, viewWidth, zoom });
+
+  const {
+    currentRadialLeafAngularGap, geometryPoint, nodePoint, radialArcPointsAlong, radialDirection,
+    radialPoint, radialPointAtRadius, radialRadiusForPos, rectPoint, rectangularAncestorBranch,
+    rotateBoardPoint, transformAroundCenter, unrootedPoint
+  } = usePointMapping({
+    contentRotation, cx, cy, geometryLeafGap, geometryRectSlotCount, geometryUnrootedScale,
+    isRectangular, isRooted, isSlanted, isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance,
+    positions, radialInner, radialLayoutScale, radialOuter, rectLeft, rectSlotCount, rectTop,
+    rectWidth, settings, tree, unrootedScale
+  });
+
+  const { incomingLinkByChildId, links, nodes } = useTreeLinks({
+    isRectangular, isSlanted, isUnrooted, nodePoint, positions, radialArcPointsAlong,
+    radialPointAtRadius, radialRadiusForPos, rectPoint, settings, tree, unrootedPoint
+  });
+
+  const {
+    highlightedIds, highlightedLeafIds, hoveredMeta, hoveredTriangleMeta, menuMeta, menuTitle,
+    nodeMeta, rectAlignedLabelX, scaleBarLength, scaleBarValue, selectedTipIds, tooltipCladeName,
+    tooltipIsTip, tooltipMeta, tooltipTitle, visibleLabelEvery
+  } = useCanvasMeta({
+    cladeAnnotations, hoveredLeafId, hoveredNodeId, invertedRectLabelX, isRectangular, isUnrooted,
+    layout, leaves, maxDistance, nodeMenu, positions, radialOuter, rectLabelX, rectPoint, rectWidth,
+    selectedTipId, settings, showAllTipLabels, tree, unrootedScale
+  });
+
+  const {
+    branchStyleForLink, datasetTrackBaseRadius, explicitNodeStyleForNode, labelRadius,
+    labelStyleForNode, nodeLabelValue, shouldDrawNodeLabel
+  } = useStyleLookup({ branchStyles, labelStyles, leaves, nodeMeta, nodeStyles, outer, radialLayoutScale, settings });
+
+  const { branchLabelAnchor, branchLabelTextPlacement, incomingBranchOneThirdPoint, nodeSymbolStyle } = useBranchLabelPlacement({ cx, cy, explicitNodeStyleForNode, incomingLinkByChildId, nodes, settings });
+
+  const { collapsedMarkerPoints } = useCollapsedMarkers({
+    currentRadialLeafAngularGap, cx, cy, geometryPoint, geometryPositions, isRectangular, isSlanted,
+    incomingLinkByChildId, isUnrooted, leafGap, nodeMeta, positions, radialDirection, radialLayoutScale,
+    radialPoint, radialRadiusForPos, rectLeft, rectPoint, rectTop, settings, transformAroundCenter
+  });
+
+  const { cladeLabelBounds, leafLabelGeometry, leafLabelTargets, rectDatasetStartX } = useLeafLabelLayout({
+    cx, cy, highlightedIds, hoveredMeta, incomingLinkByChildId, isRectangular, isUnrooted, labelRadius,
+    labelStyleForNode, leaves, maxDistance, positions, radialDirection, radialPoint, radialPointAtRadius,
+    rectAlignedLabelX, rectPoint, selectedTipId, settings, unrootedPoint, unrootedScale,
+    visibleLabelEvery
+  });
+
+  useCanvasResize({
+    canvasRef, previousViewSizeRef, resizeFrameRef, setViewSize, setViewport, viewHeight, viewSize,
+    viewWidth
+  });
+
+  useFloatingPanels({
+    activeNodeSubmenu, coloredRanges, menuMeta, nodeMenu, nodeMenuRef, placeFloatingPanel,
+    setNodeMenuPosition, setTooltipPosition, tooltip, tooltipCladeName, tooltipMeta, tooltipRef,
+    viewHeight, viewWidth
+  });
+
+  const { collapsedDescriptionGeometry, getContentBounds } = useContentBounds({
+    cladeAnnotations, collapsedMarkerPoints, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
+    datasets, isRectangular, isUnrooted, leafGap, leafLabelTargets, links, nodeMeta, nodeSymbolStyle, nodes,
+    radialLayoutScale, rectDatasetStartX, rectHeight, rectLeft, rectTop, rectangularAncestorBranch,
+    rotateBoardPoint, settings, viewHeight, viewWidth
+  });
+
+  const { canvasPoint, fitViewport, getExportBounds, screenToWorld, zoomViewport } = useViewportFitting({
+    autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
+    focusedTipIdRef, getContentBounds, incomingLinkByChildId, isRectangular, isUnrooted, leafLabelTargets,
+    legends, nodes, onViewportChange, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
+    setViewport, settings, showScale, viewHeight, viewWidth, viewport
+  });
+
+  const { hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt } = useHitTesting({
+    collapsedMarkerPoints, isRectangular, leafLabelTargets, legends, nodes, scaleBarLength, settings,
+    showScale, viewport
+  });
+
+  const { onPointerDown, onPointerLeave, onPointerMove, onPointerUp, onWheel, updateHover } = usePointerInteraction({
+    canvasPoint, hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt, legendDragRef,
+    onLegendChange, onLegendSelect, panRef, pointerStartRef, scaleBarValue, screenToWorld,
+    setActiveNodeSubmenu, setFocusedLegendId, setHoveredLeafId, setHoveredLegendId, setHoveredNodeId,
+    setHoveredScaleBar, setNodeMenu, setScaleMenu, setTooltip, setViewport, viewport, zoomViewport
+  });
+
+  const {
+    applyScaleBarDraft, chooseNodeMenuAction, copyNodeMenuText, onCanvasDragEnter, onCanvasDragLeave,
+    onCanvasDragOver, onCanvasDrop, resetScaleBarValue, updateNodeSubmenu
+  } = useCanvasMenus({
+    dragDepthRef, menuMeta, onDatasetDrop, onError, onNodeMenuAction, onScaleBarValueChange,
+    onStatus, scaleMenu, setActiveNodeSubmenu, setDatasetDragActive, setNodeMenu, setScaleMenu
+  });
+
+  useSceneRenderer({
+    branchLabelAnchor, branchLabelTextPlacement, branchStyleForLink, branchStyles, canvasRef,
+    cladeAnnotations, cladeLabelBounds, collapsedDescriptionGeometry, collapsedMarkerPoints,
+    coloredRanges, contentRotation, cx, cy, datasetTrackBaseRadius, datasets, fitViewport,
+    getExportBounds, highlightedIds, highlightedLeafIds, hoveredNodeId, hoveredScaleBar, hoveredTriangleMeta, incomingBranchOneThirdPoint, isRectangular, isRooted,
+    isUnrooted, labelRadius, labelStyleForNode, labelStyles, leafGap, leafLabelGeometry,
+    leafLabelTargets, leaves, legends, links, maxDistance, nodeLabelValue, nodeMeta, nodeStyles,
+    nodeSymbolStyle, nodes, onNodeMenuAction, outer, positions, radialDirection, radialInner,
+    radialLayoutScale, radialOuter, rectAlignedLabelX, rectDatasetStartX, rectHeight, rectLabelX,
+    rectLeft, rectPoint, rectTop, rectWidth, rectangularAncestorBranch, refEl, scaleBarLength,
+    scaleBarValue, scaleMenu, searchLeafIds, selectedTipId, selectedTipIds, setViewport, settings,
+    shouldDrawNodeLabel, showScale, transformAroundCenter, tree, unrootedScale, viewHeight,
+    viewWidth, viewport, visibleLabelEvery, zoom, zoomViewport
+  });
+
+  const canvasContext = {
+    activeNodeSubmenu,
+    applyScaleBarDraft,
+    chooseNodeMenuAction,
+    coloredRanges,
+    copyNodeMenuText,
+    focusedLegend,
+    focusedLegendMetrics,
+    labelStyleForNode,
+    menuMeta,
+    menuTitle,
+    nodeMenu,
+    nodeMenuPosition,
+    nodeMenuRef,
+    onLegendDelete,
+    positions,
+    resetScaleBarValue,
+    scaleMenu,
+    setActiveNodeSubmenu,
+    setFocusedLegendId,
+    setHoveredLegendId,
+    setScaleMenu,
+    tooltip,
+    tooltipCladeName,
+    tooltipIsTip,
+    tooltipMeta,
+    tooltipPosition,
+    tooltipRef,
+    tooltipTitle,
+    updateNodeSubmenu,
+    viewHeight,
+    viewWidth
+  };
+
+  return (
+    <CanvasContext.Provider value={canvasContext}>
+    <div
+          ref={canvasWrapRef}
+          className={`canvas-wrap ${isDatasetDragActive ? "dataset-drag-active" : ""}`}
+          onDragEnter={onCanvasDragEnter}
+          onDragOver={onCanvasDragOver}
+          onDragLeave={onCanvasDragLeave}
+          onDrop={onCanvasDrop}
+        >
+          <canvas
+            ref={canvasRef}
+            width={viewWidth}
+            height={viewHeight}
+            className="tree-canvas"
+            data-paper-hidpi="on"
+            aria-label="Phylogenetic tree visualization"
+            onWheel={onWheel}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onPointerLeave={onPointerLeave}
+            onMouseMove={updateHover}
+            onMouseLeave={onPointerLeave}
+            onDoubleClick={() => setViewport(fitViewport())}
+            style={{ width: "100%", height: "100%", cursor: legendDragRef.current ? "grabbing" : hoveredLegendId ? "grab" : hoveredScaleBar || hoveredNodeId || hoveredLeafId ? "pointer" : "default" }}
+          />
+          {focusedLegend && focusedLegendMetrics && (
+            <LegendSelectionFrame />
+          )}
+          {scaleMenu && (
+            <ScaleBarMenu />
+          )}
+          <DropOverlay
+            active={isDatasetDragActive}
+            title="Drop dataset to apply"
+            hint="Leaf label style files and tree datasets are accepted here"
+          />
+          {tooltipMeta && tooltip && (
+            <NodeTooltip />
+          )}
+          {nodeMenu && menuMeta && (
+            <NodeActionMenu />
+          )}
+        </div>
+    </CanvasContext.Provider>
+  );
+}

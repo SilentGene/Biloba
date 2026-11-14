@@ -1,0 +1,106 @@
+import { arrayMax, coerceNumber } from "../utils/numbers.js";
+import { defaultSettings } from "../model/settings.js";
+
+export function assignPolar(root, settings = defaultSettings) {
+  const leaves = [];
+  const positions = new Map();
+  const distances = new Map();
+  const leafSlots = new Map();
+  const arc = Math.max(10, Math.min(360, coerceNumber(settings.radialArc, 350))) * (Math.PI / 180);
+  const rotation = coerceNumber(settings.radialRotation, 40) * (Math.PI / 180);
+  const direction = settings.radialClockwise ? 1 : -1;
+  let cursor = 0;
+
+  function walkLeaves(node, distance = 0) {
+    distances.set(node.id, distance);
+    if (!node.children.length) {
+      const span = node.collapsed ? 2 : 1;
+      const leafIndex = cursor + (span - 1) / 2;
+      cursor += span;
+      leaves.push(node);
+      leafSlots.set(node.id, { leafIndex, span });
+      return;
+    }
+    node.children.forEach((child) => walkLeaves(child, distance + Math.max(child.length, 0.000001)));
+  }
+
+  function place(node, depth = 0) {
+    if (!node.children.length) {
+      const slot = leafSlots.get(node.id) || { leafIndex: 0, span: 1 };
+      const fraction = cursor <= 1 ? 0 : slot.leafIndex / Math.max(cursor - 1, 1);
+      const angle = rotation + direction * (fraction * arc - arc / 2);
+      positions.set(node.id, {
+        angle,
+        depth,
+        distance: distances.get(node.id) || 0,
+        leafIndex: slot.leafIndex,
+        slotSpan: slot.span,
+        slotCount: Math.max(cursor, 1)
+      });
+      return angle;
+    }
+    const angles = node.children.map((child) => place(child, depth + 1));
+    const angle = angles.reduce((sum, value) => sum + value, 0) / angles.length;
+    positions.set(node.id, { angle, depth, distance: distances.get(node.id) || 0 });
+    return angle;
+  }
+
+  walkLeaves(root);
+  place(root);
+  return { leaves, positions };
+}
+
+export function assignUnrooted(root) {
+  const leaves = [];
+  const positions = new Map();
+  const leafCounts = new Map();
+  const branchLengths = [];
+
+  function countLeaves(node) {
+    if (!node.children.length) {
+      leafCounts.set(node.id, 1);
+      branchLengths.push(Math.max(node.length, 0));
+      return 1;
+    }
+    const total = node.children.reduce((sum, child) => sum + countLeaves(child), 0);
+    leafCounts.set(node.id, total);
+    branchLengths.push(Math.max(node.length, 0));
+    return total;
+  }
+
+  countLeaves(root);
+  const positiveLengths = branchLengths.filter((length) => length > 0);
+  const maxLength = Math.max(arrayMax(positiveLengths), 0.000001);
+  const minStep = maxLength * 0.035;
+
+  function place(node, x, y, startAngle, endAngle, depth = 0, distance = 0) {
+    const angle = (startAngle + endAngle) / 2;
+    positions.set(node.id, { x, y, angle, depth, distance });
+    if (!node.children.length) {
+      leaves.push(node);
+      return;
+    }
+
+    let cursor = startAngle;
+    const totalLeaves = Math.max(leafCounts.get(node.id) || 1, 1);
+    node.children.forEach((child) => {
+      const childLeaves = leafCounts.get(child.id) || 1;
+      const span = ((endAngle - startAngle) * childLeaves) / totalLeaves;
+      const childStart = cursor;
+      const childEnd = cursor + span;
+      const childAngle = (childStart + childEnd) / 2;
+      const step = Math.max(Math.max(child.length, 0), minStep);
+      const childX = x + Math.cos(childAngle) * step;
+      const childY = y + Math.sin(childAngle) * step;
+      place(child, childX, childY, childStart, childEnd, depth + 1, distance + Math.max(child.length, 0));
+      cursor += span;
+    });
+  }
+
+  place(root, 0, 0, -Math.PI, Math.PI);
+  return { leaves, positions };
+}
+
+export function polar(cx, cy, radius, angle) {
+  return [cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius];
+}

@@ -1,0 +1,88 @@
+import { Paintbrush, RotateCcw, RotateCw, Scissors } from "lucide-react";
+import { DropdownTool, ToolButton } from "../../ui/toolbar/controls.jsx";
+import { pruneModes } from "../appInfo.js";
+import { FileTools } from "./FileTools.jsx";
+import { TreeTools } from "./TreeTools.jsx";
+import { useAppContext } from "../AppContext.js";
+
+// The top toolbar: files, undo, zoom and tree tools.
+export function Toolbar() {
+  const {
+    activeHistory,
+    hasActiveTree,
+    openMenu,
+    openPruneDialog,
+    openStyleRules,
+    redoEditor,
+    setOpenMenu,
+    setStatus,
+    styleRulesOpen,
+    toggleReplacePopover,
+    toolbarRef,
+    undoEditor
+  } = useAppContext();
+  return (
+    <header className="toolbar" ref={toolbarRef}>
+      <div className="toolbar-brand">
+        <img className="brand-mark" src="/logo-360px.png" alt="Biloba logo" />
+        <strong>Biloba</strong>
+      </div>
+      <span className="toolbar-divider" />
+      <FileTools />
+      <span className="toolbar-divider" />
+      <div className="toolbar-group">
+        <ToolButton
+          icon={RotateCcw}
+          label="Undo"
+          onClick={() => {
+            undoEditor();
+            setStatus("Undid last adjustment");
+          }}
+          disabled={!hasActiveTree || !activeHistory.past.length}
+        />
+        <ToolButton
+          icon={RotateCw}
+          label="Redo"
+          onClick={() => {
+            redoEditor();
+            setStatus("Redid adjustment");
+          }}
+          disabled={!hasActiveTree || !activeHistory.future.length}
+        />
+      </div>
+      <span className="toolbar-divider" />
+      <TreeTools />
+      <span className="toolbar-divider" />
+      <div className="toolbar-group overflow-tools">
+        <div className="dropdown-tool replace-tool">
+          <ToolButton
+            iconSrc="/tool-icons/replace-icon.svg"
+            label="Replace"
+            active={openMenu === "replace"}
+            onClick={toggleReplacePopover}
+            disabled={!hasActiveTree}
+          />
+        </div>
+        <DropdownTool
+          icon={Scissors}
+          label="Reduce"
+          open={openMenu === "prune"}
+          onToggle={() => setOpenMenu((value) => (value === "prune" ? null : "prune"))}
+          items={pruneModes}
+          onSelect={openPruneDialog}
+          disabled={!hasActiveTree}
+        />
+      </div>
+      <span className="toolbar-divider" />
+      <div className="toolbar-group style-rules-tool">
+        <ToolButton
+          icon={Paintbrush}
+          label="Style Editor"
+          active={styleRulesOpen}
+          onClick={() => openStyleRules()}
+          disabled={!hasActiveTree}
+        />
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,151 @@
+[[dataset.heatmap]]
+name = "Relative abundance (%)"
+# Used to increase the spacing to the previous content
+margin_left = 1
+# Background color of the heatmap.
+background_color = "#fe8d75"
+
+# Values
+
+# The value will be shown in each box
+show_values = true
+# Round the display values to this number of decimal points
+round_values = 1
+# if set to 1, display values using scientific notation (e.g. 1e03 is 1000). Can be combined with round_values
+values_sci_notation = false
+# Transform the data table to 0/1 matrix by setting a threshold. Values above the threshold will be shown as 1, and values below the threshold will be shown as 0. This can be used to create a binary heatmap.
+binary_threshold = 0.1
+
+# character indicating if the values Z-score normalized using the formula (val-mean)/std.dev in either the row direction or the column direction. Corresponding values are "row", "column". 
+# scale = "row"
+
+# Calculate the value label color automatically, based on the darkness of the heatmap box. Labels will be white or black.
+value_auto_color = true
+
+# Cells
+shape = "square" # can be "rectangle", "square", "circle", "triangle" or "rectangle_rounded"
+width_factor = 2 # only for rectangle and rectangle_rounded, the width of the cell is determined by the height of the cell multiplied by this factor.
+col_spacing = 5 # the spacing between cells, in pixels.
+row_spacing = 5 # the spacing between rows, in pixels.
+
+# define the color for the NULL values in the dataset. NULL values can be anything that are not numbers.
+color_nan = "#000000"
+
+# define the heatmap gradient colors. Values in the dataset will be mapped onto the corresponding color gradient.
+# A color_mid value can be set
+color_min = "#fce74e"
+color_mid = "#2a8f8c"
+color_max = "#430351"
+
+border_width = 1
+border_color = "#000000"
+
+# Column names
+show_colname = true
+colname_color = "#000000"
+colname_size = 10
+colname_rotation = -45
+colname_distance = 8
+colname_shift = 0
+colname_position = "bottom" # can be "top" or "bottom"
+
+sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
+
+data = """
+id	Sample_A	Sample_B	Sample_C
+Seamount-1	0	0.029793577	0.012920745
+ASW-3	0	0.014739708	0
+HydroFe-1_v2	0	0.01395319	0
+Loihi-1	0	0.062408663	0.017115194
+Coldseep-1	0	0.028417295	0
+HGW-1_v2	0.21181709		0
+Kmv03_v2	0		0
+M-psychrophilus	0		0.023889987
+LFW-280_1_1	0.016044267	0.55479914	0.19940372
+VP-1	0	0.025269497	0
+BGW-1	0	0	0
+VRP-1	0	0.011442835	0
+LFW-280_3_2	0	0.009925431	0
+Mn-2	0	0.019818509	0
+ASW-5	0	0.111029655	0.020172976
+ASW-2	0	0.09100229	0.030546885
+Beatrix-1	0.01265631	0.09723304	0.053942285
+Mnitro_retentate	0	0	0
+LC_1	0	0.032152705	0.023154348
+SF-1	0	0	0
+LFW-280_3_1	0.025946742	0.04124713	0.039562963
+Mnv1	0	0.057974637	0
+RifSed_csp2	0	0	0
+Urban-2	0	0.023393236	0
+MGW-1	0	0.33218613	0.01872748
+LFW-280_2_2	0	0.23768954	0.11142122
+KR13_N1_v2	0	0.2439477	0.04181277
+N1_45	0	0.043659724	0.018343842
+AAMD-1	0	0.017163135	0.020869501
+FGCS-2	0	0.054434624	0.040418286
+KR11_01	0	0	0
+UCG-1	0	0.095233954	0.013385286
+OKGR	0	0.045442585	0.024314022
+OWC_0015	0	0	0
+Mulhbacher-1	0	0	0
+Powell-Lake-1	0	0	0
+ASW-4	0	0.024805157	0
+STD1_19	0.019706674	0	0
+ASW-1	0.11814576	0	0
+ASW-6	0.03984932	0	0
+CMD-2	0.4906241	0	0
+WD-1	0.029947266	0	0.011875793
+ASG-1	0	0	0
+OL-DS-2	0.26584753	0	0
+HotSpring-1	0.43065107	0	0
+CMD-1	0.089665875	0	0.008991956
+SR-VP_26_3	0.007743354	0	0
+STD1_6	0.049397036	0	0
+BSW-1	0	0	0
+Landfill-2	0.023722287	0	0
+nzgw23	0.07057791	0	0
+LFW-280_4	0.0853709	0	0
+nzgw24	0.8008451	0	0
+SRVP18_1	0.054538332	0	0
+SR-VP_26_2	0	0	0
+SRVP18_2	0.08685965	0	0
+VP-2	0.048128616	0	0
+Abisko_bin11	0.02400762	0	0.011737125
+MNFE-1	0.83790064	0	0
+Urban-1	0	0	0
+Permafrost-1	0.06600643	0	0
+RBG_1	7.2546854	0	0
+M-ferri	3.1330242	0	0
+WWA-1	0.19669215	0	0
+Arctic-Lake-2	0.08624936	0	0
+Abisko_bin9	0	0	0
+RU-BES	0	0	0
+Chersky-1	0	0	0
+LFW-24	0.26958662	0	0
+Mn-1	0.06610949	0	0
+Vers-1	0.02150611	0	0
+BLZ2	0	0	0
+Landfill-1	0	0	0
+KB-2	0.45851985	0	0
+SR-VP_0	0	0	0
+Abisko_bin2	0	0	0
+Chersky-2	0	0	0
+KB-1	0	0	0
+Landfill-3	0.023517482	0.029085224	0
+Peat-1	0	0	0.76437634
+Peat-2	0	0	0
+Ig_1	0	0	0
+Abisko_bin6	0.020289563	0.021454697	0.011700481
+Arctic-Lake-1	0	0	0.037333388
+Abisko_bin10	0	0	0
+Abisko_bin4	0	0	0
+Abisko_bin1	0	0	0
+Abisko_bin5	0	0	0
+Abisko_bin16	0	0	0
+Abisko_bin7	0	0	0
+Abisko_bin15	0	0	0
+Abisko_bin14	0	0	0
+Abisko_bin8	0	0	0.019529516
+Abisko_bin3	0	0	0
+Slone-1	0	0	0.009276629
+"""

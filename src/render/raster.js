@@ -1,0 +1,42 @@
+import { CANVAS_HEIGHT, CANVAS_WIDTH } from "./canvasSize.js";
+
+export function svgSize(svg) {
+  const width = Number.parseFloat(svg.match(/\bwidth="([^"]+)"/)?.[1]);
+  const height = Number.parseFloat(svg.match(/\bheight="([^"]+)"/)?.[1]);
+  return {
+    width: Number.isFinite(width) ? Math.max(1, Math.ceil(width)) : CANVAS_WIDTH,
+    height: Number.isFinite(height) ? Math.max(1, Math.ceil(height)) : CANVAS_HEIGHT
+  };
+}
+
+export function rasterizeSvg(svg, format) {
+  return new Promise((resolve, reject) => {
+    const { width, height } = svgSize(svg);
+    const image = new Image();
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext("2d");
+      if (!context) {
+        URL.revokeObjectURL(url);
+        reject(new Error("Could not create export canvas"));
+        return;
+      }
+      if (format === "jpg") {
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, width, height);
+      }
+      context.drawImage(image, 0, 0, width, height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL(`image/${format === "jpg" ? "jpeg" : "png"}`, 0.96));
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Could not rasterize SVG export"));
+    };
+    image.src = url;
+  });
+}

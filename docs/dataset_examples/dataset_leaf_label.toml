@@ -1,0 +1,206 @@
+[[dataset.leaf_label]]
+name = "Leaf labels"
+
+sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
+
+# The first column can be "node id", "tip node label", or patterns: 
+# 1) leaf_label1|leaf_label9: find the most recent commen ancester
+# 2) CONTAINS==GCA: find all the leaf labels containing "GCA"
+# 3) NOT_CONTAINS==GCA: find all the leaf labels not containing "GCA"
+data = """
+id	font_size	font_style	font_color	background_color	new_label
+GCMETA_01270605					f__EX4572-44;g__EX4572-44;s__EX4572-44 sp002254825~GCMETA_01270605
+GOMCOTU_14898					f__EX4572-44;g__EX4572-44;s__~GOMCOTU_14898
+Eth-Arch1					f__EX4572-44;g__Argoarchaeum;s__Argoarchaeum ethanivorans~Eth-Arch1
+Guaymas-1					f__EX4572-44;g__Argoarchaeum;s__~Guaymas-1
+GoM-Arc1_E37					f__EX4572-44;g__EX4572-44;s__EX4572-44 sp905171695~GoM-Arc1_E37
+GoM-Arc1-GOS					f__EX4572-44;g__Argoarchaeum;s__Argoarchaeum sp004212095~GoM-Arc1-GOS
+GoM-Arc1-LC-WB58					f__EX4572-44;g__Argoarchaeum;s__Argoarchaeum thermophilum~GoM-Arc1-LC-WB58
+OilSeep-1					f__EX4572-44;g__Argoarchaeum;s__Argoarchaeum ethanivorans_C~OilSeep-1
+binchicken_co5367.197					f__Methanocomedenaceae;g__;s__~binchicken_co5367.197
+binchicken_co6804.203					f__Methanocomedenaceae;g__Methanocomedens_A;s__~binchicken_co6804.203
+binchicken_co7308.76					f__Methanocomedenaceae;g__Methanocomedens_A;s__~binchicken_co7308.76
+binchicken_co7341.13					f__Methanocomedenaceae;g__;s__~binchicken_co7341.13
+binchicken_co7341.9					f__Methanocomedenaceae;g__;s__~binchicken_co7341.9
+binchicken_co7722.75					f__Methanocomedenaceae;g__;s__~binchicken_co7722.75
+binchicken_co7937.182					f__Methanocomedenaceae;g__Methanocomedens_A;s__~binchicken_co7937.182
+binchicken_co8429.122					f__Methanocomedenaceae;g__Methanocomedens_A;s__~binchicken_co8429.122
+binchicken_co8429.21					f__Methanocomedenaceae;g__Kmv04;s__~binchicken_co8429.21
+GOMCOTU_06155					f__Methanocomedenaceae;g__Methanocomedens_A;s__~GOMCOTU_06155
+GOMCOTU_13739					f__Methanocomedenaceae;g__;s__~GOMCOTU_13739
+MGYG000518820					f__Methanocomedenaceae;g__Methanocomedens_A;s__Methanocomedens_A sp048634225~MGYG000518820
+MGYG000523026					f__Methanocomedenaceae;g__Methanocomedens_A;s__~MGYG000523026
+MGYG000525661					f__Methanocomedenaceae;g__Methanocomedens_A;s__~MGYG000525661
+MOTU40_133129					f__Methanocomedenaceae;g__Methanocomedens_B;s__~MOTU40_133129
+SMAGOTU_18503					f__Methanocomedenaceae;g__Kmv04;s__~SMAGOTU_18503
+SPIREOTU_01584091					f__Methanocomedenaceae;g__Kmv04;s__~SPIREOTU_01584091
+AAMD-1					f__Methanoperedenaceae;g__Methanoperedens;s__~AAMD-1
+Abisko_HL_MAG10					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG10
+Abisko_HL_MAG12					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG12
+Abisko_HL_MAG13					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG13
+Abisko_HL_MAG14					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG14
+Abisko_HL_MAG15					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG15
+Abisko_HL_MAG16					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG16
+Abisko_HL_MAG17					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG17
+Abisko_HL_MAG18					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG18
+Abisko_HL_MAG19					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG19
+Abisko_HL_MAG1					f__Methanoperedenaceae;g__;s__~Abisko_HL_MAG1
+Abisko_HL_MAG21					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG21
+Abisko_HL_MAG23					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG23
+Abisko_HL_MAG24					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG24
+Abisko_HL_MAG25					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG25
+Abisko_HL_MAG26					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG26
+Abisko_HL_MAG27					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG27
+Abisko_HL_MAG6					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG6
+Abisko_HL_MAG7					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG7
+Abisko_HL_MAG9					f__Methanoperedenaceae;g__Methanoperedens;s__~Abisko_HL_MAG9
+Arctic-Lake-2					f__Methanoperedenaceae;g__Methanoperedens;s__~Arctic-Lake-2
+ASG-1					f__Methanoperedenaceae;g__Methanoperedens;s__~ASG-1
+ASW-1					f__Methanoperedenaceae;g__;s__~ASW-1
+ASW-3					f__Methanoperedenaceae;g__UBA10536;s__UBA10536 sp10536u~ASW-3
+ASW-4					f__Methanoperedenaceae;g__Methanoperedens;s__~ASW-4
+ASW-5					f__Methanoperedenaceae;g__Methanoperedens;s__~ASW-5
+ASW-6					f__Methanoperedenaceae;g__Methanoperedens;s__~ASW-6
+Beatrix-1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens nitroreducens_B~Beatrix-1
+BGW-1					f__Methanoperedenaceae;g__Methanoperedens;s__~BGW-1
+binchicken_co1437.106					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co1437.106
+binchicken_co4350.304					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4350.304
+binchicken_co4377.808					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4377.808
+binchicken_co4444.650					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4444.650
+binchicken_co4444.693					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4444.693
+binchicken_co4444.982					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4444.982
+binchicken_co4573.306					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4573.306
+binchicken_co4609.526					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4609.526
+binchicken_co4647.330					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4647.330
+binchicken_co4705.216					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4705.216
+binchicken_co4705.22					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4705.22
+binchicken_co4705.238					f__Methanoperedenaceae;g__;s__~binchicken_co4705.238
+binchicken_co4705.241					f__Methanoperedenaceae;g__;s__~binchicken_co4705.241
+binchicken_co4705.248					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4705.248
+binchicken_co4731.560					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4731.560
+binchicken_co4793.266					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4793.266
+binchicken_co4860.668					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4860.668
+binchicken_co4945.137					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4945.137
+binchicken_co4945.144					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co4945.144
+binchicken_co5061.339					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5061.339
+binchicken_co5061.8					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5061.8
+binchicken_co5346.12					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5346.12
+binchicken_co5375.155					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5375.155
+binchicken_co5441.329					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5441.329
+binchicken_co5507.91					f__Methanoperedenaceae;g__UBA10536;s__~binchicken_co5507.91
+binchicken_co5517.118					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5517.118
+binchicken_co5517.126					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5517.126
+binchicken_co5517.183					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5517.183
+binchicken_co5517.92					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5517.92
+binchicken_co5526.35					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5526.35
+binchicken_co5564.6					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co5564.6
+binchicken_co6145.361					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6145.361
+binchicken_co6157.120					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6157.120
+binchicken_co6157.146					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6157.146
+binchicken_co6157.43					f__Methanoperedenaceae;g__;s__~binchicken_co6157.43
+binchicken_co6429.94					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6429.94
+binchicken_co6570.91					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6570.91
+binchicken_co6715.256					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6715.256
+binchicken_co6783.250					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6783.250
+binchicken_co6783.446					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6783.446
+binchicken_co6783.502					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6783.502
+binchicken_co6799.121					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6799.121
+binchicken_co6961.76					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co6961.76
+binchicken_co697.2					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co697.2
+binchicken_co7135.302					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7135.302
+binchicken_co7154.231					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7154.231
+binchicken_co7154.37					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7154.37
+binchicken_co7306.157					f__Methanoperedenaceae;g__;s__~binchicken_co7306.157
+binchicken_co7306.197					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7306.197
+binchicken_co7306.327					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7306.327
+binchicken_co7372.305					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7372.305
+binchicken_co7380.219					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7380.219
+binchicken_co7380.230					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7380.230
+binchicken_co7406.548					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7406.548
+binchicken_co7427.85					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7427.85
+binchicken_co7433.19					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7433.19
+binchicken_co7460.593					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7460.593
+binchicken_co7474.190					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7474.190
+binchicken_co7518.207					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7518.207
+binchicken_co7518.225					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7518.225
+binchicken_co7518.261					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7518.261
+binchicken_co7528.77					f__Methanoperedenaceae;g__;s__~binchicken_co7528.77
+binchicken_co7556.422					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7556.422
+binchicken_co7558.20					f__Methanoperedenaceae;g__;s__~binchicken_co7558.20
+binchicken_co7564.58					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7564.58
+binchicken_co7565.75					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7565.75
+binchicken_co7722.177					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7722.177
+binchicken_co7759.6					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7759.6
+binchicken_co7770.360					f__Methanoperedenaceae;g__;s__~binchicken_co7770.360
+binchicken_co7774.116					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7774.116
+binchicken_co7774.34					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7774.34
+binchicken_co7774.78					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co7774.78
+binchicken_co7937.407					f__Methanoperedenaceae;g__CAZCRM01;s__~binchicken_co7937.407
+binchicken_co8797.316					f__Methanoperedenaceae;g__Methanoperedens;s__~binchicken_co8797.316
+BLZ2					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp002487355~BLZ2
+BSW-1					f__Methanoperedenaceae;g__Methanoperedens;s__~BSW-1
+Chersky-1					f__Methanoperedenaceae;g__Methanoperedens;s__~Chersky-1
+CMD-1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp964465515~CMD-1
+CMD-2					f__Methanoperedenaceae;g__Methanoperedens;s__~CMD-2
+Coldseep-1					f__Methanoperedenaceae;g__Methanoperedens_A;s__~Coldseep-1
+FGCS-2					f__Methanoperedenaceae;g__Methanoperedens;s__~FGCS-2
+GCMETA_00781255					f__Methanoperedenaceae;g__Methanoperedens;s__~GCMETA_00781255
+GCMETA_00799842					f__Methanoperedenaceae;g__Methanoperedens;s__~GCMETA_00799842
+GEMOTU_05450					f__Methanoperedenaceae;g__Methanoperedens;s__~GEMOTU_05450
+GEMOTU_16510					f__Methanoperedenaceae;g__Methanoperedens;s__~GEMOTU_16510
+HGW-1_v2					f__Methanoperedenaceae;g__Methanoperedens_A;s__Methanoperedens_A sp002839545~HGW-1_v2
+HydroFe-1_v2					f__Methanoperedenaceae;g__CAZCRM01;s__CAZCRM01 sp964501085~HydroFe-1_v2
+Ig_1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp026552975~Ig_1
+KB-2					f__Methanoperedenaceae;g__Methanoperedens;s__~KB-2
+Kmv03_v2					f__Methanoperedenaceae;g__Methanoperedens_A;s__Methanoperedens_A sp014859785~Kmv03_v2
+KR11_01					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp018900975~KR11_01
+KR13_N1_v2					f__Methanoperedenaceae;g__Methanoperedens;s__~KR13_N1_v2
+Landfill-3					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp041648475~Landfill-3
+LC_1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp026552855~LC_1
+LFW-24					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp902384525~LFW-24
+LFW-280_1_1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp902386085~LFW-280_1_1
+LFW-280_2_2					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp902386115~LFW-280_2_2
+LFW-280_3_1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp902386135~LFW-280_3_1
+LFW-280_3_2					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp902386205~LFW-280_3_2
+LFW-280_4					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp902386255~LFW-280_4
+M-ferri					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp003104905~M-ferri
+MGW-1					f__Methanoperedenaceae;g__Methanoperedens;s__~MGW-1
+MGYG000501917					f__Methanoperedenaceae;g__Methanoperedens;s__~MGYG000501917
+Mn-1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp012026795~Mn-1
+Mn-2					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp012026835~Mn-2
+MNFE-1					f__Methanoperedenaceae;g__Methanoperedens;s__~MNFE-1
+Mnitro_retentate					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens nitratireducens~Mnitro_retentate
+Mnv1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens nitroreducens_A~Mnv1
+M-psychrophilus					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp021409285~M-psychrophilus
+Mulhbacher-1					f__Methanoperedenaceae;g__Methanoperedens;s__~Mulhbacher-1
+nzgw23					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp023249275~nzgw23
+nzgw24					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp023249105~nzgw24
+OKGR					f__Methanoperedenaceae;g__Methanoperedens;s__~OKGR
+OL-DS-2					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp964431955~OL-DS-2
+OWC_0015					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp028679855~OWC_0015
+QXLSG_01886					f__Methanoperedenaceae;g__Methanoperedens;s__~QXLSG_01886
+RBG_1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp026552955~RBG_1
+RifSed_csp2					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp027460465~RifSed_csp2
+RU-BES					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp905339155~RU-BES
+Slone-1					f__Methanoperedenaceae;g__Methanoperedens;s__~Slone-1
+SMAGOTU_17247					f__Methanoperedenaceae;g__Methanoperedens;s__~SMAGOTU_17247
+SPIREOTU_00097673					f__Methanoperedenaceae;g__Methanoperedens;s__~SPIREOTU_00097673
+SPIREOTU_01121943					f__Methanoperedenaceae;g__Methanoperedens;s__~SPIREOTU_01121943
+SPIREOTU_01291443					f__Methanoperedenaceae;g__Methanoperedens;s__~SPIREOTU_01291443
+SPIREOTU_02189902					f__Methanoperedenaceae;g__Methanoperedens;s__~SPIREOTU_02189902
+SR-VP_0					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp027460585~SR-VP_0
+SRVP18_1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp027460605~SRVP18_1
+SRVP18_2					f__Methanoperedenaceae;g__Methanoperedens;s__~SRVP18_2
+SR-VP_26_2					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp027460615~SR-VP_26_2
+SR-VP_26_3					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp027460525~SR-VP_26_3
+STD1_19					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp028717345~STD1_19
+STD1_6					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp028715885~STD1_6
+UCG-1					f__Methanoperedenaceae;g__Methanoperedens;s__~UCG-1
+Urban-2					f__Methanoperedenaceae;g__Methanoperedens;s__~Urban-2
+VP-1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp027460535~VP-1
+VRP-1					f__Methanoperedenaceae;g__Methanoperedens;s__Methanoperedens sp036567605~VRP-1
+WD-1					f__Methanoperedenaceae;g__Methanoperedens;s__~WD-1
+WWA-1					f__Methanoperedenaceae;g__Methanoperedens;s__~WWA-1
+Seamount-1					f__CAZCCY01;g__CAZCCY01;s__CAZCCY01 sp964497545~Seamount-1
+
+"""

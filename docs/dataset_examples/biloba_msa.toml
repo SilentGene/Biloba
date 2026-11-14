@@ -1,0 +1,48 @@
+[[dataset.MSA]]
+name = "McrA alignment (example)"
+# Residue colors: auto (nucleotide for DNA/RNA, else clustal), none, clustal, zappo, taylor,
+# hydrophobicity, helix, strand, turn, buried, nucleotide, or custom (uses custom_colors)
+color_scheme = "clustal"
+# custom_colors = { A = "#d2d0c9", G = "#746f69", D = "#fb4034", E = "#fb4034" }
+# Positions shown (1-based, inclusive); without end_position up to 1000 positions are shown
+start_position = 1
+# end_position = 60
+# Font size relative to the tip spacing; it also sets the column width
+size_factor = 1
+show_residues = true
+show_ruler = true
+# Draw gaps as dark cells
+inverse_gaps = false
+margin_left = 0
+
+# Dotted highlights: none, consensus or reference. Residues that differ from the consensus (or
+# from the closest reference above) become dots; highlight_disagreements dots the matching ones.
+highlight = "reference"
+references = ["AAMD-1"]
+highlight_disagreements = false
+colored_dots = true
+mark_references = true
+reference_fill = "#ff0000"
+reference_border_color = "#ff0000"
+reference_border_width = 1
+
+# Consensus row and conservation graph below the tree
+show_consensus = true
+consensus_threshold = 50
+ignore_gaps = false
+show_conservation = true
+conservation_colors = true
+
+# Aligned sequences in FASTA form; names must match tip names
+data = """
+>AAMD-1
+MADKLFINALKKKFEESPEEKYTKFYTFGGWKQSERKTEFVNAGKEIAAKRGIPAYNPDIGTPLG
+>ASG-1
+MADKLFINALKKKFEESPEEKYTKFYTFGGWKQSERKAEFVNAGKEIAEKRGIPAYNPDIGTPLG
+>OL-DS-2
+MADKLFLNALKKKFEESPEEKYTRFYTFGGWKQSERKTEFVNAGK-IAAKRGIPAYNPDIGTPLG
+>CMD-1
+MAEKLFLNALKKKFAEDPKEKYTKFYTFGGWKQSPRKTEFVNAGKEIAAKRGIPAYNPDIGTPLG
+>WD-1
+MAEKMFLNALKKKFEDSPEEKYTKFYTYGGWKQS--KTEFVNAGKEIAEKRGIPAYNPDVGTPLG
+"""

@@ -1,0 +1,133 @@
+use serde::Serialize;
+use std::{fs, path::Path};
+
+#[derive(Serialize)]
+struct FilePayload {
+  path: String,
+  name: String,
+  ext: String,
+  content: String,
+}
+
+// Biloba only ever writes trees, projects, datasets and exported figures. Refusing every
+// other kind of file means a compromised page cannot overwrite programs, scripts or settings.
+const TEXT_EXTENSIONS: &[&str] = &[
+  "nwk", "newick", "tree", "trees", "treefile", "tre", "txt", "nex", "nexus", "nxs", "xml", "phyloxml",
+  "nexml", "json", "toml", "biloba", "svg", "csv", "tsv",
+];
+const BINARY_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "pdf"];
+
+fn check_write_target(path: &str, allowed: &[&str]) -> Result<(), String> {
+  let file_path = Path::new(path);
+  if !file_path.is_absolute() {
+    return Err(format!("Refusing to write {path}: not a full file path"));
+  }
+  if file_path.is_dir() {
+    return Err(format!("Refusing to write {path}: it is a folder"));
+  }
+  let ext = file_path
+    .extension()
+    .and_then(|ext| ext.to_str())
+    .map(|ext| ext.to_lowercase())
+    .unwrap_or_default();
+  if !allowed.contains(&ext.as_str()) {
+    return Err(format!("Refusing to write {path}: Biloba does not save .{ext} files"));
+  }
+  Ok(())
+}
+
+#[tauri::command]
+fn read_file_payloads(paths: Vec<String>) -> Result<Vec<FilePayload>, String> {
+  paths.into_iter().map(read_file_payload).collect()
+}
+
+#[tauri::command]
+fn write_text_file(path: String, content: String) -> Result<(), String> {
+  check_write_target(&path, TEXT_EXTENSIONS)?;
+  fs::write(&path, content).map_err(|error| format!("Could not write {path}: {error}"))
+}
+
+#[tauri::command]
+fn write_binary_file(path: String, bytes: Vec<u8>) -> Result<(), String> {
+  check_write_target(&path, BINARY_EXTENSIONS)?;
+  fs::write(&path, bytes).map_err(|error| format!("Could not write {path}: {error}"))
+}
+
+fn read_file_payload(path: String) -> Result<FilePayload, String> {
+  let content = fs::read_to_string(&path).map_err(|error| format!("Could not read {path}: {error}"))?;
+  let file_path = Path::new(&path);
+  Ok(FilePayload {
+    name: file_path
+      .file_name()
+      .and_then(|name| name.to_str())
+      .unwrap_or(&path)
+      .to_string(),
+    ext: file_path
+      .extension()
+      .and_then(|ext| ext.to_str())
+      .map(|ext| format!(".{}", ext.to_lowercase()))
+      .unwrap_or_default(),
+    path,
+    content,
+  })
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+  tauri::Builder::default()
+    .plugin(tauri_plugin_dialog::init())
+    .setup(|app| {
+      if cfg!(debug_assertions) {
+        app.handle().plugin(
+          tauri_plugin_log::Builder::default()
+            .level(log::LevelFilter::Info)
+            .build(),
+        )?;
+      }
+      Ok(())
+    })
+    .invoke_handler(tauri::generate_handler![
+      read_file_payloads,
+      write_text_file,
+      write_binary_file
+    ])
+    .run(tauri::generate_context!())
+    .expect("error while running tauri application");
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  fn absolute(name: &str) -> String {
+    std::env::temp_dir().join(name).to_string_lossy().into_owned()
+  }
+
+  #[test]
+  fn allows_the_files_biloba_saves() {
+    for name in ["tree.nwk", "project.biloba.toml", "trees.NEX", "figure.svg", "data.tsv"] {
+      assert!(check_write_target(&absolute(name), TEXT_EXTENSIONS).is_ok(), "{name}");
+    }
+    for name in ["figure.png", "figure.JPG", "figure.pdf"] {
+      assert!(check_write_target(&absolute(name), BINARY_EXTENSIONS).is_ok(), "{name}");
+    }
+  }
+
+  #[test]
+  fn refuses_other_files() {
+    for name in ["run.exe", "startup.bat", "profile.ps1", "library.dll", ".bashrc", "noextension"] {
+      assert!(check_write_target(&absolute(name), TEXT_EXTENSIONS).is_err(), "{name}");
+    }
+    assert!(check_write_target(&absolute("figure.png"), TEXT_EXTENSIONS).is_err());
+    assert!(check_write_target(&absolute("tree.nwk"), BINARY_EXTENSIONS).is_err());
+  }
+
+  #[test]
+  fn refuses_relative_paths_and_folders() {
+    assert!(check_write_target("tree.nwk", TEXT_EXTENSIONS).is_err());
+    let folder = std::env::temp_dir().join("biloba-test-folder.nwk");
+    fs::create_dir_all(&folder).unwrap();
+    assert!(check_write_target(&folder.to_string_lossy(), TEXT_EXTENSIONS).is_err());
+    fs::remove_dir_all(&folder).unwrap();
+  }
+}

@@ -1,0 +1,236 @@
+[[dataset.bar]]
+name = "MAGs Quality"
+
+margin_left = 1  # Used to increase the spacing to the previous content
+
+# The style of the bar plot. Can be "stacked", "grouped", "percent-stacked", or "Faceted". 
+# The "Faceted" style will create separate panels for each bar, which can be useful when there are many bars and the values vary greatly among bars.
+bar_style = "grouped"
+
+
+# Values
+
+show_values = true
+value_font_size = 8
+value_color = "#000000"
+value_color_auto = true  # If set to true, the value color will be automatically determined based on the darkness of the strip color, regardless of the value_color setting. Only effective when value_position is set to "inside".
+value_position = "inside-center"  # Position of the value, can be "inside-top", "inside-bottom", "inside-center", "outside-top", or "outside-bottom"
+value_rotation = 90  # Rotation of the value, in degree. 0 means horizontal, and positive values mean rotating counter-clockwise.
+value_shift = 0  # Shift the value position, in pixels. Positive values mean shifting away from the strip, and negative values mean shifting towards the strip.
+round_values = 0  # Round the display values to this number of decimal points. If set to 0, values will be rounded to integers.
+
+# Bars
+
+border_width = 0  # The width of the border, in pixels. Set to 0 to remove the border.
+border_color = "#000000"
+height_factor = 1  # The factor to adjust the bar height.
+show_y_axis = true  # Whether to show the y-axis. If set to false, the y-axis will be hidden
+color_palette = [ "#1f77b4", "#ff7f0e" ]  # The color palette used for the bars. Colors can be specified in hex format
+
+# Labels
+show_labels = true  # show bar labels (i.e., the column names in the data table)
+label_font_size = 10
+label_color = "#000000"
+label_rotation = 90  # Rotation of the label, in degree. 0 means horizontal, and positive values mean rotating counter-clockwise.
+label_shift = 0  # Shift the label position
+
+sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
+
+# The first column can be "tip node label" (i.e., leaf label), or pattern:
+data = """
+id	Completeness	Contamination
+AAMD-1	79.78	2.74
+Abisko_HL_MAG1	62.27	0.03
+Abisko_HL_MAG10	80.9	2.63
+Abisko_HL_MAG12	85.41	3.24
+Abisko_HL_MAG13	70.91	1.79
+Abisko_HL_MAG14	81.84	2.6
+Abisko_HL_MAG15	49.14	1.75
+Abisko_HL_MAG16	53.68	8.7
+Abisko_HL_MAG17	79.38	7.25
+Abisko_HL_MAG18	95.11	3.88
+Abisko_HL_MAG19	96.74	0.66
+Abisko_HL_MAG21	100	3.8
+Abisko_HL_MAG23	60.44	5.16
+Abisko_HL_MAG24	96.75	1.33
+Abisko_HL_MAG25	94.2	2.15
+Abisko_HL_MAG26	58.62	4.83
+Abisko_HL_MAG27	53.58	7.32
+Abisko_HL_MAG6	55.46	7.19
+Abisko_HL_MAG7	51.23	7.77
+Abisko_HL_MAG9	83.55	1.94
+Arctic-Lake-2	97.49	2.61
+ASG-1	57.9	1.23
+ASW-1	76.33	0.61
+ASW-3	96.05	1.35
+ASW-4	94.78	0.75
+ASW-5	96.55	5.2
+ASW-6	96.4	2.58
+Beatrix-1	99.92	6.16
+BGW-1	91.49	3.48
+binchicken_co1437.106	87.27	1.98
+binchicken_co4350.304	81.77	3.89
+binchicken_co4377.808	71.27	0.12
+binchicken_co4444.650	97.55	4.24
+binchicken_co4444.693	90.2	1.04
+binchicken_co4444.982	96.52	0.55
+binchicken_co4573.306	76.81	2.68
+binchicken_co4609.526	69.06	3.06
+binchicken_co4647.330	66.52	2.29
+binchicken_co4705.216	80.08	4.33
+binchicken_co4705.22	93.91	3.3
+binchicken_co4705.238	92.71	4.51
+binchicken_co4705.241	95.29	2.94
+binchicken_co4705.248	84.07	3.98
+binchicken_co4731.560	95.47	5.18
+binchicken_co4793.266	96.63	0.28
+binchicken_co4860.668	70.97	4.18
+binchicken_co4945.137	91.57	7.79
+binchicken_co4945.144	90.93	1.85
+binchicken_co5061.339	99.93	1.59
+binchicken_co5061.8	57.8	0.96
+binchicken_co5346.12	93.71	1.22
+binchicken_co5367.197	96.65	0.68
+binchicken_co5375.155	97.04	7.49
+binchicken_co5441.329	67.76	0.64
+binchicken_co5507.91	91.26	0.92
+binchicken_co5517.118	61.57	0.27
+binchicken_co5517.126	94.69	3.54
+binchicken_co5517.183	91.4	5.72
+binchicken_co5517.92	97.53	1.25
+binchicken_co5526.35	99.09	0.49
+binchicken_co5564.6	94.1	1.83
+binchicken_co6145.361	78.95	3.86
+binchicken_co6157.120	71.04	2.64
+binchicken_co6157.146	93.33	5.96
+binchicken_co6157.43	98.14	5.5
+binchicken_co6429.94	50	0.03
+binchicken_co6570.91	98.49	0.74
+binchicken_co6715.256	67	2.12
+binchicken_co6783.250	66.6	0.87
+binchicken_co6783.446	95.79	4.34
+binchicken_co6783.502	95.05	3.95
+binchicken_co6799.121	96.34	4.5
+binchicken_co6804.203	64.66	2.78
+binchicken_co6961.76	99.57	6.49
+binchicken_co697.2	83.35	6.28
+binchicken_co7135.302	83.08	0.54
+binchicken_co7154.231	79.35	0.38
+binchicken_co7154.37	89.62	7.61
+binchicken_co7306.157	90.84	1.35
+binchicken_co7306.197	90.51	6.8
+binchicken_co7306.327	94.54	2.64
+binchicken_co7308.76	67.24	1.29
+binchicken_co7341.13	99.32	0.18
+binchicken_co7341.9	86.55	1.47
+binchicken_co7372.305	86.81	2.83
+binchicken_co7380.219	96.45	2.23
+binchicken_co7380.230	85.39	4.34
+binchicken_co7406.548	83.06	3.29
+binchicken_co7427.85	53.78	0.15
+binchicken_co7433.19	84.52	5.97
+binchicken_co7460.593	95.46	0.83
+binchicken_co7474.190	97.72	5.5
+binchicken_co7518.207	69.13	3.58
+binchicken_co7518.225	96.14	4.31
+binchicken_co7518.261	97.43	2.78
+binchicken_co7528.77	95.52	1.03
+binchicken_co7556.422	80.59	4.49
+binchicken_co7558.20	68.82	0.11
+binchicken_co7564.58	94.55	2.47
+binchicken_co7565.75	87.49	7.2
+binchicken_co7722.177	93.25	9.18
+binchicken_co7722.75	70.16	0.15
+binchicken_co7759.6	96.75	1.78
+binchicken_co7770.360	82.16	2.91
+binchicken_co7774.116	97.81	2.83
+binchicken_co7774.34	97.9	5.24
+binchicken_co7774.78	100	2.08
+binchicken_co7937.182	98.9	2.54
+binchicken_co7937.407	55.5	0.06
+binchicken_co8429.122	91.64	0.18
+binchicken_co8429.21	73.43	0.4
+binchicken_co8797.316	97.19	1.68
+BLZ2	99.97	2.42
+BSW-1	81.46	0.89
+Chersky-1	75.28	2.17
+CMD-1	94.7	0.85
+CMD-2	83.15	0.1
+Coldseep-1	48.58	3.85
+Eth-Arch1	81.03	0.16
+FGCS-2	94.85	3.83
+GCMETA_00781255	78.57	1.13
+GCMETA_00799842	89.95	2.6
+GCMETA_01270605	86.9	0
+GEMOTU_05450	99.41	7
+GEMOTU_16510	94.87	0.79
+GoM-Arc1_E37	94.19	0.16
+GoM-Arc1-GOS	79.6	0
+GoM-Arc1-LC-WB58	60.09	0
+GOMCOTU_06155	82.29	0.51
+GOMCOTU_13739	63.53	1.18
+GOMCOTU_14898	75.06	0.05
+Guaymas-1	84.37	0
+HGW-1_v2	96.33	0.06
+HydroFe-1_v2	95.86	0.6
+Ig_1	92.69	1.85
+KB-2	91.41	3.68
+Kmv03_v2	90.45	3.1
+KR11_01	84.89	3.65
+KR13_N1_v2	86	4.52
+Landfill-3	97.49	2.26
+LC_1	99.28	6.52
+LFW-24	96.91	1.39
+LFW-280_1_1	61.56	2.42
+LFW-280_2_2	73.5	4.74
+LFW-280_3_1	97.3	3.68
+LFW-280_3_2	95.26	2.77
+LFW-280_4	96.22	1.59
+M-ferri	96.66	3.27
+MGW-1	93.74	0.56
+MGYG000501917	61.35	0.7
+MGYG000518820	79.99	0.01
+MGYG000523026	72.7	0.57
+MGYG000525661	71.3	0
+Mn-1	99.9	2.01
+Mn-2	97.77	1.07
+MNFE-1	71.49	6.66
+Mnitro_retentate	99.84	3.31
+Mnv1	98.89	4.87
+MOTU40_133129	77.45	0.01
+M-psychrophilus	96.45	1.39
+Mulhbacher-1	64.65	2.46
+nzgw23	92.2	1.34
+nzgw24	98.2	1.94
+OilSeep-1	61.41	0
+OKGR	76.81	1.74
+OL-DS-2	93.35	2.56
+OWC_0015	78.3	1.69
+QXLSG_01886	71.86	0.51
+RBG_1	93.77	1.26
+RifSed_csp2	100	3.11
+RU-BES	97.16	7.12
+Seamount-1	74.47	0.49
+Slone-1	91.43	2.69
+SMAGOTU_17247	94.35	2.19
+SMAGOTU_18503	77.68	7.52
+SPIREOTU_00097673	80.47	1.71
+SPIREOTU_01121943	97.17	3.25
+SPIREOTU_01291443	66.16	1.06
+SPIREOTU_01584091	94.3	0.9
+SPIREOTU_02189902	62.8	0.02
+SR-VP_0	83.7	3.78
+SR-VP_26_2	79.02	5.22
+SR-VP_26_3	97.95	1.81
+SRVP18_1	85	3.83
+SRVP18_2	92.93	10.04
+STD1_19	95.39	2.9
+STD1_6	95.02	1.55
+UCG-1	80.16	4.74
+Urban-2	96.7	3
+VP-1	99.93	0.6
+VRP-1	95.45	3.81
+WD-1	72.91	1.97
+WWA-1	99.11	1.83
+
+"""

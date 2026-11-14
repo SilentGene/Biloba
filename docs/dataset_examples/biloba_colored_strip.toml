@@ -1,0 +1,42 @@
+[[dataset.colored_strip]]
+name = "Cluster"
+
+margin_left = 1  # Used to increase the spacing to the previous content
+
+strip_style = "curly bracket"  # can be "box", "line", "square bracket", "extended square bracket", or "curly bracket"
+start_position = "outside"  # Controls the top and bottom strip edges for every style: "outside" extends half a leaf spacing past the first and last tips; "middle" aligns the edges with those tip centers.
+
+# Labels
+
+show_labels = true
+label_font_size = 10
+label_color = "#000000"
+label_color_auto = true  # If set to true, the label color will be automatically determined based on the darkness of the strip color, regardless of the label_color setting. Only effective when label_position is set to "inside".
+label_position = "outside"  # Position of the label, can be "inside" or "outside"
+label_rotation = 90  # Rotation of the label, in degree. 0 means horizontal, and positive values mean rotating counter-clockwise.
+label_shift = 0  # Shift the label position, in pixels. Positive values mean shifting away from the strip, and negative values mean shifting towards the strip.
+
+
+# Strips
+strip_width = 15  # The width reserved for the strip, in pixels, for every strip style.
+
+# For box style:
+box_border_width = 1  # The width of the border, in pixels. Set to 0 to remove the border.
+box_border_color = "#000000"
+
+# For "line", "square bracket", "extended square bracket", and "curly bracket" styles:
+line_width = 2  # The width of the line, in pixels.
+
+sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
+
+# The first column can be "tip node label" (i.e., leaf label), or patterns:
+# 1) leaf_label1|leaf_label9: find all leaves under their most recent common ancestor
+# 2) CONTAINS==GCA: find all the tip nodes with labels containing "GCA"
+# 3) NOT_CONTAINS==GCA: find all the tip nodes with labels not containing "GCA"
+# colors indicated in the color column will be used for filling the box style strip, or for coloring the line and bracket styles. Colors can be specified in hex format (e.g., "#ff0000" for red) or rgb format (e.g., "rgb(255,0,0)" for red)
+data = """
+id	strip_label	color
+ASW-6|SR-VP_26_3	cluster_1	#356638
+Mn-1	cluster_2	#d48014
+LFW-280_4|SRVP18_2	cluster_3	#5b3566
+"""

@@ -1,0 +1,12 @@
+[[dataset.leaf_label]]
+name = "highlight refs"
+
+sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
+
+# The first column can be "node id", "tip node label", or patterns: 
+# 1) leaf_label1|leaf_label9: find the most recent commen ancester
+# 2) CONTAINS==GCA: find all the leaf labels containing "GCA"
+data = """
+id	font_size	font_style	font_color	background_color	new_label
+CONTAINS==NiFe			#426638		
+"""

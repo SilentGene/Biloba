@@ -1,0 +1,171 @@
+import {
+  Button,
+  Input,
+  InputNumber,
+  Select,
+  Space,
+  Tooltip
+} from "antd";
+import { Plus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { AppearanceControlRow } from "./controls.jsx";
+import { FloatingStyleColorPicker } from "../ColorPicker.jsx";
+import { colorToHex } from "../../utils/color.js";
+
+export const heatmapCellShapeOptions = [
+  { value: "rectangle", label: "Rectangle" },
+  { value: "rectangle_rounded", label: "Rounded rectangle" },
+  { value: "square", label: "Square" },
+  { value: "circle", label: "Circle" },
+  { value: "triangle", label: "Triangle" }
+];
+
+export const barStyleOptions = [
+  { value: "stacked", label: "Stacked" },
+  { value: "grouped", label: "Grouped" },
+  { value: "percent-stacked", label: "Percent stacked" },
+  { value: "faceted", label: "Faceted" }
+];
+
+export const barValuePositionOptions = [
+  "inside-top", "inside-center", "inside-bottom", "outside-top", "outside-bottom"
+].map((value) => ({ value, label: value.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ") }));
+
+export const binaryShapeOptions = [
+  "square", "circle", "star", "triangle-up", "triangle-down", "triangle-left", "triangle-right",
+  "checkmark", "cross", "arrow-up", "arrow-down", "arrow-left", "arrow-right"
+].map((value) => ({ value, label: value.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ") }));
+
+export function datasetConfigValue(dataset, section, key, fallback) {
+  return Object.hasOwn(dataset.config?.[section] || {}, key) ? dataset.config[section][key] : fallback;
+}
+
+export function DatasetNameControl({ dataset, onChange }) {
+  const [draft, setDraft] = useState(dataset.name || "");
+  const invalid = !draft.trim();
+  useEffect(() => setDraft(dataset.name || ""), [dataset.id, dataset.name]);
+  return (
+    <AppearanceControlRow label="Name">
+      <Input
+        value={draft}
+        status={invalid ? "error" : undefined}
+        aria-invalid={invalid}
+        onChange={(event) => {
+          const value = event.target.value;
+          setDraft(value);
+          if (value.trim()) onChange(value.trim());
+        }}
+        onBlur={() => {
+          if (invalid) setDraft(dataset.name || "");
+        }}
+      />
+    </AppearanceControlRow>
+  );
+}
+
+// placeholder: shown while the value is not set (the drawing then uses its own default).
+export function DatasetNumberControl({ label, value, onChange, min, max, step = 1, suffix, placeholder }) {
+  return (
+    <AppearanceControlRow label={label}>
+      <Space.Compact block>
+        <InputNumber
+          value={value}
+          min={min}
+          max={max}
+          step={step}
+          placeholder={placeholder}
+          onChange={(next) => onChange(next === null ? undefined : next)}
+        />
+        {suffix && <span className="compact-suffix">{suffix}</span>}
+      </Space.Compact>
+    </AppearanceControlRow>
+  );
+}
+
+// A number field without its own row, for use inside compact rows and pairs.
+export function DatasetNumberInput({ label, value, onChange, min, max, step = 1, suffix, placeholder }) {
+  return (
+    <Space.Compact block>
+      <InputNumber
+        aria-label={label}
+        value={value}
+        min={min}
+        max={max}
+        step={step}
+        placeholder={placeholder}
+        onChange={(next) => onChange(next === null ? undefined : next)}
+      />
+      {suffix && <span className="compact-suffix">{suffix}</span>}
+    </Space.Compact>
+  );
+}
+
+// A color swatch without the hex text, named by its tooltip.
+// `outline` draws it as a hollow square (for border colors).
+export function DatasetSwatch({ label, value, onChange, fallback = "#000000", outline = false }) {
+  return (
+    <Tooltip title={label}>
+      <span className="swatch-picker" aria-label={label}>
+        <FloatingStyleColorPicker value={value || fallback} outline={outline} onChangeComplete={(color) => onChange(colorToHex(color, fallback))} />
+      </span>
+    </Tooltip>
+  );
+}
+
+export function DatasetColorControl({ label, value, onChange, fallback = "#000000" }) {
+  return (
+    <AppearanceControlRow label={label}>
+      <FloatingStyleColorPicker value={value || fallback} showText onChangeComplete={(color) => onChange(colorToHex(color, fallback))} />
+    </AppearanceControlRow>
+  );
+}
+
+export function DatasetPaletteEditor({ values, onChange }) {
+  const palette = Array.isArray(values) && values.length ? values : ["#1f77b4"];
+  const updateAt = (index, color) => onChange(palette.map((value, itemIndex) => itemIndex === index ? color : value));
+  const move = (index, offset) => {
+    const target = index + offset;
+    if (target < 0 || target >= palette.length) return;
+    const next = [...palette];
+    [next[index], next[target]] = [next[target], next[index]];
+    onChange(next);
+  };
+  return (
+    <div className="dataset-list-editor">
+      {palette.map((color, index) => (
+        <div className="dataset-list-row" key={`${index}-${color}`}>
+          <FloatingStyleColorPicker value={color} onChange={(next) => updateAt(index, colorToHex(next, color))} />
+          <Button size="small" disabled={index === 0} onClick={() => move(index, -1)} aria-label={`Move color ${index + 1} up`}>↑</Button>
+          <Button size="small" disabled={index === palette.length - 1} onClick={() => move(index, 1)} aria-label={`Move color ${index + 1} down`}>↓</Button>
+          <Button size="small" danger disabled={palette.length === 1} onClick={() => onChange(palette.filter((_, itemIndex) => itemIndex !== index))} aria-label={`Remove color ${index + 1}`}>−</Button>
+        </div>
+      ))}
+      <Button size="small" icon={<Plus size={13} />} onClick={() => onChange([...palette, "#356638"])}>Add color</Button>
+    </div>
+  );
+}
+
+export function DatasetShapeEditor({ values, onChange }) {
+  const shapes = Array.isArray(values) && values.length ? values : ["square"];
+  const updateAt = (index, shape) => onChange(shapes.map((value, itemIndex) => itemIndex === index ? shape : value));
+  const move = (index, offset) => {
+    const target = index + offset;
+    if (target < 0 || target >= shapes.length) return;
+    const next = [...shapes];
+    [next[index], next[target]] = [next[target], next[index]];
+    onChange(next);
+  };
+  return (
+    <div className="dataset-list-editor">
+      {shapes.map((shape, index) => (
+        <div className="dataset-list-row dataset-shape-row" key={`${index}-${shape}`}>
+          <Select value={shape} options={binaryShapeOptions} onChange={(next) => updateAt(index, next)} />
+          <Button size="small" disabled={index === 0} onClick={() => move(index, -1)} aria-label={`Move shape ${index + 1} up`}>↑</Button>
+          <Button size="small" disabled={index === shapes.length - 1} onClick={() => move(index, 1)} aria-label={`Move shape ${index + 1} down`}>↓</Button>
+          <Button size="small" danger disabled={shapes.length === 1} onClick={() => onChange(shapes.filter((_, itemIndex) => itemIndex !== index))} aria-label={`Remove shape ${index + 1}`}>−</Button>
+        </div>
+      ))}
+      <Button size="small" icon={<Plus size={13} />} onClick={() => onChange([...shapes, "square"])}>Add shape</Button>
+    </div>
+  );
+}

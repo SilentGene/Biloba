@@ -1,0 +1,3 @@
+# Biloba project documents are user data, not Rust application sources.
+*.biloba.toml
+*.biloba

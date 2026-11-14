@@ -1,0 +1,74 @@
+# Biloba project file
+notes = '''
+First line
+Second line
+'''
+
+[view]
+layout = "radial"
+label_color = "#123456"
+branch_width = 2.5
+
+[view.branch_label]
+source = "bootstrap"
+
+[view.branch_label.rules.1]
+min = 0
+max = 50
+shape = "circle"
+fill_color = "#ff0000"
+border_color = "#000000"
+border_width = 1
+size = 4
+
+[trees]
+"Fixture tree" = '((Alpha:0.1,Beta:0.2)95:0.3,(Gamma:0.15,(Delta:0.05,Epsilon:0.07)88:0.2)70:0.1);'
+
+[annotations."Fixture tree"]
+source = "fixture.nwk"
+rooted = true
+collapsed = [ [ "Delta", "Epsilon" ] ]
+rotated = [ [ "Alpha", "Beta" ] ]
+colored_ranges = [
+  { id = "r1", label = "Range one", color = "#00aa00", fill_opacity = 0.16, border_opacity = 0.42, border_width = 0.8, show_border = true, rounded_corner = true, show_label = true, edge_aligned_label = false, label_font_size = 10, range_scope = "clade", nodes = [ [ "Alpha", "Beta" ], [ "Gamma" ] ] },
+]
+branch_styles = [
+  { node = [ "Gamma", "Epsilon" ], id = "b1", scope = "clade", color = "#aa0000", line_style = "dashed", width_factor = 2 },
+]
+label_styles = [
+  { node = [ "Beta" ], id = "l1", scope = "node", kind = "tip", color = "#0000ff", text = "Beta renamed", has_text_override = true, bold = true },
+]
+node_styles = [
+  { node = [ "Alpha", "Epsilon" ], id = "n1", scope = "node", shape = "circle", fill_color = "#ffcc00", size = 5 },
+]
+clade_names = [
+  { node = [ "Delta", "Epsilon" ], text = "DE clade", font_size = 12, color = "#333333", bold = false, italic = false, offset_x = 12, offset_y = 0 },
+]
+
+[legends.Legend]
+id = "leg1"
+x = 24
+y = 72
+show_border = false
+show_divider = false
+background_color = "#ffffff"
+border_color = "#6b756b"
+border_width = 1
+title_color = "#1f2621"
+text_color = "#242a25"
+title_size = 20
+text_size = 16
+symbol_size = 16
+category_gap = 7
+entries = [
+  { id = "e1", label = "one", shape = "circle", fill_color = "#000000", stroke_color = "#4a554b", stroke_width = 1 },
+]
+
+[[dataset.heatmap]]
+name = "Abundance"
+sep = "\t"
+data = """
+id	S1	S2
+Alpha	1	2
+Beta	3	4
+"""

@@ -1,0 +1,80 @@
+import { defaultSettings, symbolRulesForRange } from "../../model/settings.js";
+
+// What each appearance section's reset button puts back to its default.
+export function createSectionResets({ nodeLabelRange, nodeLabelRanges, update }) {
+  const resetLayout = () => update({
+    layoutScaleX: defaultSettings.layoutScaleX,
+    layoutScaleY: defaultSettings.layoutScaleY,
+    radialRotation: defaultSettings.radialRotation,
+    radialArc: defaultSettings.radialArc,
+    radialClockwise: defaultSettings.radialClockwise,
+    boardRotation: defaultSettings.boardRotation,
+    rectangularRotation: defaultSettings.rectangularRotation,
+    rectangularStyle: defaultSettings.rectangularStyle,
+    rectangularLayoutStyle: defaultSettings.rectangularLayoutStyle,
+    collapsedStyle: defaultSettings.collapsedStyle,
+    invertTree: defaultSettings.invertTree,
+    unrootedRotation: defaultSettings.unrootedRotation,
+    unrootedStyle: defaultSettings.unrootedStyle,
+    useBranchLengths: defaultSettings.useBranchLengths
+  });
+
+  const resetTipLabels = () => update({
+    showLabels: defaultSettings.showLabels,
+    sampleTipLabels: defaultSettings.sampleTipLabels,
+    alignTips: defaultSettings.alignTips,
+    labelFont: defaultSettings.labelFont,
+    labelSize: defaultSettings.labelSize,
+    labelColor: defaultSettings.labelColor,
+    labelShift: defaultSettings.labelShift,
+    guideColor: defaultSettings.guideColor,
+    guideWidth: defaultSettings.guideWidth
+  });
+
+  const resetBranches = () => update({
+    branchColor: defaultSettings.branchColor,
+    branchWidth: defaultSettings.branchWidth,
+    leafSorting: defaultSettings.leafSorting
+  });
+
+  const resetBranchLabels = () => {
+    const range = nodeLabelRanges?.[defaultSettings.nodeLabelSource] || nodeLabelRange || {
+      min: defaultSettings.nodeLabelMin,
+      max: defaultSettings.nodeLabelMax
+    };
+    update({
+      showBootstrap: defaultSettings.showBootstrap,
+      nodeLabelSource: defaultSettings.nodeLabelSource,
+      nodeLabelStyle: defaultSettings.nodeLabelStyle,
+      nodeLabelMin: range.min,
+      nodeLabelMax: range.max,
+      nodeLabelColor: defaultSettings.nodeLabelColor,
+      nodeLabelSize: defaultSettings.nodeLabelSize,
+      nodeLabelPosition: defaultSettings.nodeLabelPosition,
+      nodeLabelOffset: defaultSettings.nodeLabelOffset,
+      symbolShape: defaultSettings.symbolShape,
+      symbolFillColor: defaultSettings.symbolFillColor,
+      symbolBorderColor: defaultSettings.symbolBorderColor,
+      symbolBorderWidth: defaultSettings.symbolBorderWidth,
+      symbolSize: defaultSettings.symbolSize,
+      symbolRules: symbolRulesForRange(range, defaultSettings.symbolRules)
+    });
+  };
+
+  const resetNodeSymbols = () => update({
+    showLeafSymbol: defaultSettings.showLeafSymbol,
+    leafSymbolShape: defaultSettings.leafSymbolShape,
+    leafSymbolFillColor: defaultSettings.leafSymbolFillColor,
+    leafSymbolBorderColor: defaultSettings.leafSymbolBorderColor,
+    leafSymbolBorderWidth: defaultSettings.leafSymbolBorderWidth,
+    leafSymbolSize: defaultSettings.leafSymbolSize,
+    showInternalSymbol: defaultSettings.showInternalSymbol,
+    internalSymbolShape: defaultSettings.internalSymbolShape,
+    internalSymbolFillColor: defaultSettings.internalSymbolFillColor,
+    internalSymbolBorderColor: defaultSettings.internalSymbolBorderColor,
+    internalSymbolBorderWidth: defaultSettings.internalSymbolBorderWidth,
+    internalSymbolSize: defaultSettings.internalSymbolSize
+  });
+
+  return { resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols, resetTipLabels };
+}

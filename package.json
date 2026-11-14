@@ -1,0 +1,49 @@
+{
+  "name": "biloba",
+  "version": "0.5.0",
+  "description": "A local desktop workbench for viewing and annotating phylogenetic trees, built with Tauri.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:vite": "vite --host 127.0.0.1 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test \"tests/*.test.js\"",
+    "lint": "eslint .",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "typecheck": "tsc -p tsconfig.typecheck.json"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@codemirror/language": "^6.12.4",
+    "@codemirror/legacy-modes": "^6.5.3",
+    "@codemirror/lint": "^6.9.7",
+    "@tauri-apps/api": "^2.11.1",
+    "@tauri-apps/plugin-dialog": "^2.7.2",
+    "@uiw/react-codemirror": "^4.25.11",
+    "antd": "^6.3.7",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.561.0",
+    "paper": "^0.12.18",
+    "phylojs": "^1.12.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "smol-toml": "^1.7.1",
+    "svg2pdf.js": "^2.7.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tauri-apps/cli": "^2.11.4",
+    "@vitejs/plugin-react": "^5.1.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^15.15.0",
+    "typescript": "^5.6.3",
+    "vite": "^7.3.0"
+  }
+}

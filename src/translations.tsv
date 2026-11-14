@@ -1,0 +1,258 @@
+﻿en	zh-CN	zh-TW	ja	ko	es	fr	de
+Preferences	偏好设置	偏好設定	設定	환경설정	Preferencias	Préférences	Einstellungen
+Documentation	文档	文件	ドキュメント	문서	Documentación	Documentation	Dokumentation
+Language	语言	語言	言語	언어	Idioma	Langue	Sprache
+Check for Updates	检查更新	檢查更新	更新を確認	업데이트 확인	Buscar actualizaciones	Rechercher les mises à jour	Nach Updates suchen
+About Biloba	关于 Biloba	關於 Biloba	Biloba について	Biloba 정보	Acerca de Biloba	À propos de Biloba	Über Biloba
+Back	返回	返回	戻る	뒤로	Atrás	Retour	Zurück
+Open	打开	開啟	開く	열기	Abrir	Ouvrir	Öffnen
+Recent	最近	最近	最近使った項目	최근 항목	Recientes	Récents	Zuletzt verwendet
+Save	保存	儲存	保存	저장	Guardar	Enregistrer	Speichern
+Save As	另存为						
+Export	导出	匯出	書き出し	내보내기	Exportar	Exporter	Exportieren
+Undo	撤销	復原	元に戻す	실행 취소	Deshacer	Annuler	Rückgängig
+Redo	重做	重做	やり直す	다시 실행	Rehacer	Rétablir	Wiederholen
+Replace	替换	取代	置換	바꾸기	Reemplazar	Remplacer	Ersetzen
+Topology	树形						
+Zoom out	缩小	縮小	縮小	축소	Alejar	Dézoomer	Verkleinern
+Zoom in	放大	放大	拡大	확대	Acercar	Zoomer	Vergrößern
+Fit	适应窗口	符合視窗	全体表示	화면 맞춤	Ajustar	Ajuster	Einpassen
+Layout	布局	版面配置	レイアウト	레이아웃	Diseño	Disposition	Layout
+Variants	变体	變體	バリエーション	변형	Variantes	Variantes	Varianten
+Slanted	斜线	斜線	斜線	사선	Inclinado	Incliné	Schräg
+Collapsed style	折叠样式	折疊樣式	折りたたみスタイル	접힌 스타일	Estilo contraído	Style réduit	Eingeklappter Stil
+Normal	普通	一般	標準	일반	Normal	Normal	Normal
+Isosceles	等腰三角形	等腰三角形	二等辺三角形	이등변삼각형	Isósceles	Isocèle	Gleichschenklig
+Circular	环形	環形	円形	원형	Circular	Circulaire	Kreisförmig
+Rectangular	矩形	矩形	矩形	직사각형	Rectangular	Rectangulaire	Rechteckig
+Unrooted	无根	無根	無根	무근	Sin raíz	Non enraciné	Ungewurzelt
+Rotate	旋转	旋轉	回転	회전	Girar	Pivoter	Drehen
+Reroot	重新定根	重新定根	再ルート化	루트 재설정	Cambiar raíz	Réenraciner	Neu verwurzeln
+Prune	修剪	修剪	剪定	가지치기	Podar	Élaguer	Beschneiden
+Reduce	精简	精簡	削減	축소	Reducir	Réduire	Reduzieren
+Search	搜索	搜尋	検索	검색	Buscar	Rechercher	Suchen
+Appearance	外观	外觀	外観	모양	Apariencia	Apparence	Darstellung
+Dataset	数据集	資料集	データセット	데이터 세트	Conjunto de datos	Jeu de données	Datensatz
+Dataset Editor	编辑数据集						
+Legend	图例	圖例	凡例	범례	Leyenda	Légende	Legende
+Notes	备注	備註	メモ	메모	Notas	Notes	Notizen
+NOTES	备注	備註
+Project	项目						
+Trees	树						
+TREES	树						
+Datasets	数据集	資料集	データセット	데이터셋	Conjuntos de datos	Jeux de données	Datensätze
+DATASETS	数据集	資料集	データセット	데이터셋	Conjuntos de datos	Jeux de données	Datensätze
+No trees imported	未导入树						
+No datasets imported	未导入数据集						
+Import dataset	导入数据集						
+Write project notes...	添加项目备注……						
+Open another tree	打开另一棵树						
+Open a tree to begin	打开一个树文件						
+Import a phylogenetic tree or open an existing Biloba project file	导入系统发育树，或打开 Biloba 项目文件						
+Import phylogenetic tree	导入系统发育树	匯入系統發育樹	系統樹をインポート	계통수 가져오기	Importar árbol filogenético	Importer un arbre phylogénétique	Phylogenetischen Baum importieren
+Open Biloba Project (.toml)	打开 Biloba 项目 (.toml)	開啟 Biloba 專案 (.toml)	Biloba プロジェクトを開く (.toml)	Biloba 프로젝트 열기 (.toml)	Abrir proyecto Biloba (.toml)	Ouvrir un projet Biloba (.toml)	Biloba-Projekt öffnen (.toml)
+Start by importing a phylogenetic tree	导入系统发育树						
+No tree open	未打开树文件	未開啟樹檔案	ツリーが開かれていません	열린 트리 없음	No hay ningún árbol abierto	Aucun arbre ouvert	Kein Baum geöffnet
+Tree information	树信息	樹資訊	ツリー情報	트리 정보	Información del árbol	Informations sur l’arbre	Bauminformationen
+Tips: {value}	末端：{value}	葉端：{value}	末端：{value}	말단: {value}	Puntas: {value}	Feuilles : {value}	Blätter: {value}
+Nodes: {value}	节点：{value}	節點：{value}	ノード：{value}	노드: {value}	Nodos: {value}	Nœuds : {value}	Knoten: {value}
+Max depth: {value}	最大深度：{value}	最大深度：{value}	最大深度：{value}	최대 깊이: {value}	Profundidad máxima: {value}	Profondeur max. : {value}	Max. Tiefe: {value}
+Mean branch length: {value}	平均枝长：{value}	平均枝長：{value}	平均枝長：{value}	평균 가지 길이: {value}	Longitud media de rama: {value}	Longueur moyenne des branches : {value}	Mittlere Astlänge: {value}
+Ready for Newick, Nexus, phyloXML, or Biloba project files	可打开 Newick、Nexus、phyloXML 或 Biloba 项目文件	可開啟 Newick、Nexus、phyloXML 或 Biloba 專案檔案	Newick、Nexus、phyloXML、Biloba プロジェクトを開けます				
+Apply	应用	套用	適用	적용	Aplicar	Appliquer	Anwenden
+Cancel	取消	取消	キャンセル	취소	Cancelar	Annuler	Abbrechen
+Delete	删除	刪除	削除	삭제	Eliminar	Supprimer	Löschen
+Add	添加	新增	追加	추가	Añadir	Ajouter	Hinzufügen
+Reset	重置	重設	リセット	초기화	Restablecer	Réinitialiser	Zurücksetzen
+Auto	自动	自動	自動	자동	Automático	Auto	Automatisch
+Off	关闭	關閉	オフ	끔	Desactivado	Désactivé	Aus
+Close	关闭	關閉	閉じる	닫기	Cerrar	Fermer	Schließen
+Edit	编辑	編輯	編集	편집	Editar	Modifier	Bearbeiten
+Name	名称	名稱	名前	이름	Nombre	Nom	Name
+Color	颜色	顏色	色	색상	Color	Couleur	Farbe
+Size	大小	大小	サイズ	크기	Tamaño	Taille	Größe
+Line width	线宽						
+Dashed line	虚线						
+Leaf sorting	末端排序						
+Reverse sorted	反向排序						
+Not sorted	不排序						
+Branch	分支	分支	枝				
+Tip Labels	末端标签	葉端標籤	末端ラベル				
+LEAF TEXT	末端文字						
+Node Labels	节点标签	節點標籤	ノードラベル				
+Branch Label	分支标签						
+Node Symbol	节点符号	節點符號	ノード記号				
+Background	背景	背景	背景				
+General	常规	一般	一般				
+Scaling factor	缩放系数						
+Rotation	旋转角度						
+Use branch lengths	使用枝长						
+Invert tree	反转树						
+Align tips	末端对齐						
+Font	字体						
+Shift	偏移						
+Sorted	排序						
+Bootstrap	自举值						
+Text	文字						
+Border	边框						
+Show Leaf symbol	显示末端节点符号						
+Show Internal symbol	显示内部节点符号						
+Reset Layout	重置布局						
+Reset Leaf Text	重置末端文本						
+Reset Branch	重置分支						
+Reset Branch Label	重置分支标签						
+Reset Node Symbol	重置节点符号						
+Drop dataset to apply	拖放数据集以应用						
+Leaf label style files and tree datasets are accepted here	此处支持末端标签样式和树数据集文件						
+Phylogenetic tree visualization	系统发育树可视化						
+Scale value	比例尺数值						
+Structure editing	树形编辑						
+Style editing	样式编辑						
+Source	来源						
+Style	样式						
+Display range	显示范围						
+Fill	填充						
+Node ID	节点ID						
+Branch length	枝长						
+Search leaf names...	搜索末端文字……						
+Shape	形状						
+Tip labels are being sampled	末端标签正在抽样显示	末端標籤正在抽樣顯示
+This tree contains {total} tip labels. Biloba is showing about {shown} labels in the current layout to keep rendering responsive. You can try showing all labels, but rendering may be slower. All tips and branches are still present.	此树包含 {total} 个末端标签。为保持渲染流畅，Biloba 在当前布局中约显示 {shown} 个标签。您可以尝试显示全部标签，但渲染可能变慢。所有末端和分支仍然完整存在。	此樹包含 {total} 個末端標籤。為保持渲染流暢，Biloba 在目前配置中約顯示 {shown} 個標籤。您可以嘗試顯示全部標籤，但渲染可能變慢。所有末端和分支仍然完整存在。
+Some loaded trees contain many tip labels. Biloba is sampling labels to keep rendering responsive. You can try showing all labels, but rendering may be slower. All tips and branches are still present.	部分载入的树包含大量末端标签。为保持渲染流畅，Biloba 正在抽样显示标签。您可以尝试显示全部标签，但渲染可能变慢。所有末端和分支仍然完整存在。	部分載入的樹包含大量末端標籤。為保持渲染流暢，Biloba 正在抽樣顯示標籤。您可以嘗試顯示全部標籤，但渲染可能變慢。所有末端和分支仍然完整存在。
+about {value} labels shown	约显示 {value} 个标签	約顯示 {value} 個標籤
+Show all tip labels	显示全部末端标签	顯示全部末端標籤
+Keep sampled labels	保持抽样显示	保持抽樣顯示
+Preset	预设	預設	プリセット	프리셋	Preajuste	Préréglage	Voreinstellung
+Custom	自定义	自訂	カスタム	사용자 지정	Personalizado	Personnalisé	Benutzerdefiniert
+Position on branch	分支上的位置	分支上的位置	枝上の位置	가지 위 위치	Posición en la rama	Position sur la branche	Position auf dem Ast
+Guide line	引导线	引導線	ガイド線	가이드 선	Línea guía	Ligne de guidage	Hilfslinie
+Guide line color	引导线颜色	引導線顏色	ガイド線の色	가이드 선 색상	Color de la línea guía	Couleur de la ligne de guidage	Farbe der Hilfslinie
+Line	线条	線條	線	선	Línea	Ligne	Linie
+Branch color	分支颜色	分支顏色	枝の色	가지 색상	Color de rama	Couleur des branches	Astfarbe
+Colors	颜色	顏色	色	색상	Colores	Couleurs	Farben
+Panel sections	面板分区	面板分區	パネルのセクション	패널 섹션	Secciones del panel	Sections du panneau	Bereiche des Bedienfelds
+Border color	边框颜色	邊框顏色	枠線の色	테두리 색상	Color del borde	Couleur de bordure	Rahmenfarbe
+Border width	边框宽度	邊框寬度	枠線の幅	테두리 두께	Ancho del borde	Épaisseur de bordure	Rahmenbreite
+Arc	弧度	弧度	円弧	호	Arco	Arc	Bogen
+Font size	字号	字號	フォントサイズ	글꼴 크기	Tamaño de fuente	Taille de police	Schriftgröße
+Column spacing	列间距	欄間距	列の間隔	열 간격	Espaciado de columnas	Espacement des colonnes	Spaltenabstand
+Row spacing	行间距	列間距	行の間隔	행 간격	Espaciado de filas	Espacement des lignes	Zeilenabstand
+Minimum color	最小值颜色	最小值顏色	最小値の色	최솟값 색상	Color mínimo	Couleur minimale	Minimalfarbe
+Maximum color	最大值颜色	最大值顏色	最大値の色	최댓값 색상	Color máximo	Couleur maximale	Maximalfarbe
+Midpoint color	中间值颜色	中間值顏色	中間値の色	중간값 색상	Color del punto medio	Couleur médiane	Mittelpunktfarbe
+NaN color	缺失值颜色	缺失值顏色	欠損値の色	결측값 색상	Color de NaN	Couleur des NaN	Farbe für NaN
+Fill opacity	填充不透明度	填充不透明度	塗りの不透明度	채우기 불투명도	Opacidad de relleno	Opacité du remplissage	Füllungsdeckkraft
+Border opacity	边框不透明度	邊框不透明度	枠線の不透明度	테두리 불투명도	Opacidad del borde	Opacité de la bordure	Rahmendeckkraft
+Maximum width	最大宽度	最大寬度	最大幅	최대 너비	Ancho máximo	Largeur maximale	Maximale Breite
+Height factor	高度系数	高度係數	高さ係数	높이 배율	Factor de altura	Facteur de hauteur	Höhenfaktor
+Size factor	大小系数	大小係數	サイズ係数	크기 배율	Factor de tamaño	Facteur de taille	Größenfaktor
+Spacing factor	间距系数	間距係數	間隔係数	간격 배율	Factor de espaciado	Facteur d'espacement	Abstandsfaktor
+Clockwise	顺时针	順時針	時計回り	시계 방향	Sentido horario	Sens horaire	Im Uhrzeigersinn
+You can switch this at any time with Sample labels under Leaf Text.	之后可随时在“末端文字”中通过“抽样显示标签”切换。	之後可隨時在「Leaf Text」中透過「抽樣顯示標籤」切換。	この設定は「Leaf Text」の「ラベルを間引いて表示」でいつでも切り替えられます。	이 설정은 'Leaf Text'의 '레이블 샘플링 표시'에서 언제든지 바꿀 수 있습니다.	Puede cambiarlo en cualquier momento con «Mostrar muestra de etiquetas» en Leaf Text.	Vous pouvez changer cela à tout moment avec « Échantillonner les étiquettes » dans Leaf Text.	Sie können dies jederzeit unter Leaf Text mit „Beschriftungen ausdünnen“ umschalten.
+Sample labels	抽样显示标签	抽樣顯示標籤	ラベルを間引いて表示	레이블 샘플링 표시	Mostrar muestra de etiquetas	Échantillonner les étiquettes	Beschriftungen ausdünnen
+Trees with more than 1,000 tips show only some tip labels, to keep drawing fast. Turn off to show every label.	末端超过 1,000 个的树只显示部分末端标签，以保持绘制流畅。关闭后显示全部标签。	末端超過 1,000 個的樹只顯示部分末端標籤，以保持繪製流暢。關閉後顯示全部標籤。	末端が 1,000 を超えるツリーでは、描画を速く保つため一部のラベルだけを表示します。オフにするとすべて表示します。	말단이 1,000개를 넘는 트리는 그리기 속도를 위해 일부 레이블만 표시합니다. 끄면 모든 레이블을 표시합니다.	Los árboles con más de 1.000 hojas muestran solo algunas etiquetas para dibujar con rapidez. Desactívelo para ver todas.	Les arbres de plus de 1 000 feuilles n’affichent qu’une partie des étiquettes pour rester rapides. Désactivez pour toutes les afficher.	Bäume mit mehr als 1.000 Blättern zeigen nur einen Teil der Beschriftungen, damit das Zeichnen schnell bleibt. Ausschalten, um alle zu zeigen.
+Dataset guide	数据集使用说明	資料集使用說明	データセットガイド	데이터셋 안내	Guía de datasets	Guide des jeux de données	Datensatz-Anleitung
+Vertical offset	上下偏移	上下偏移	上下のオフセット	상하 오프셋	Desplazamiento vertical	Décalage vertical	Vertikaler Versatz
+SH-aLRT	SH-aLRT	SH-aLRT	SH-aLRT	SH-aLRT	SH-aLRT	SH-aLRT	SH-aLRT
+Original label	原始标签	原始標籤	元のラベル	원래 레이블	Etiqueta original	Étiquette d’origine	Ursprüngliche Beschriftung
+Clear search	清除搜索	清除搜尋	検索をクリア	검색 지우기	Borrar búsqueda	Effacer la recherche	Suche löschen
+Drop to open	拖放以打开	拖放以開啟	ドロップして開く	놓아서 열기	Suelta para abrir	Déposez pour ouvrir	Zum Öffnen ablegen
+Tree files and Biloba projects are accepted here	此处支持树文件和 Biloba 项目文件	此處支援樹檔案和 Biloba 專案檔案	ツリーファイルと Biloba プロジェクトをここにドロップできます	트리 파일과 Biloba 프로젝트를 여기에 놓을 수 있습니다	Aquí se aceptan archivos de árbol y proyectos de Biloba	Fichiers d’arbre et projets Biloba acceptés ici	Baumdateien und Biloba-Projekte werden hier angenommen
+{count} matching leaves, highlighted on the tree	{count} 个末端匹配，已在树上高亮	{count} 個葉端符合，已在樹上醒目標示	{count} 件の末端が一致（ツリー上で強調表示）	일치하는 말단 {count}개, 트리에 강조 표시됨	{count} hojas coinciden, resaltadas en el árbol	{count} feuilles correspondantes, surlignées dans l’arbre	{count} passende Blätter, im Baum hervorgehoben
+{count} matching leaves, too many to highlight on the tree (at most {limit})	{count} 个末端匹配，太多无法在树上高亮（最多 {limit} 个）	{count} 個葉端符合，太多無法在樹上醒目標示（最多 {limit} 個）	{count} 件の末端が一致。多すぎるためツリー上では強調表示しません（最大 {limit} 件）	일치하는 말단 {count}개, 너무 많아 트리에 강조 표시하지 않음 (최대 {limit}개)	{count} hojas coinciden, demasiadas para resaltarlas en el árbol (máximo {limit})	{count} feuilles correspondantes, trop nombreuses pour être surlignées dans l’arbre (au plus {limit})	{count} passende Blätter, zu viele zum Hervorheben im Baum (höchstens {limit})
+Style Editor	样式编辑器	樣式編輯器	スタイルエディター	스타일 편집기	Editor de estilos	Éditeur de styles	Stileditor
+Rules match the original tip names and update when the tree changes. Lower rules win over higher ones; styles set on a single tip win over rules.	规则按树文件中的原始末端名称匹配，树改变时会自动更新。下方的规则优先于上方的规则；单独给某个末端设置的样式优先于规则。	規則依樹檔案中的原始末端名稱比對，樹改變時會自動更新。下方的規則優先於上方的規則；單獨為某個末端設定的樣式優先於規則。	ルールは元の末端名で一致を判定し、ツリーが変わると自動で更新されます。下のルールが上のルールより優先され、個別の末端に設定したスタイルはルールより優先されます。	규칙은 원래 말단 이름으로 일치 여부를 판단하며, 트리가 바뀌면 자동으로 갱신됩니다. 아래쪽 규칙이 위쪽 규칙보다 우선하고, 개별 말단에 지정한 스타일이 규칙보다 우선합니다.	Las reglas comparan los nombres originales de las hojas y se actualizan cuando cambia el árbol. Las reglas de abajo prevalecen sobre las de arriba; los estilos puestos en una sola hoja prevalecen sobre las reglas.	Les règles comparent les noms d’origine des feuilles et se mettent à jour quand l’arbre change. Les règles du bas l’emportent sur celles du haut ; les styles définis sur une seule feuille l’emportent sur les règles.	Regeln vergleichen die ursprünglichen Blattnamen und werden aktualisiert, wenn sich der Baum ändert. Untere Regeln haben Vorrang vor oberen; Stile, die für ein einzelnes Blatt gesetzt wurden, haben Vorrang vor Regeln.
+Tip name	末端名称	末端名稱	末端名	말단 이름	Nombre de hoja	Nom de feuille	Blattname
+contains	包含	包含	を含む	포함	contiene	contient	enthält
+does not contain	不包含	不包含	を含まない	포함하지 않음	no contiene	ne contient pas	enthält nicht
+starts with	开头是	開頭是	で始まる	으로 시작	empieza por	commence par	beginnt mit
+ends with	结尾是	結尾是	で終わる	으로 끝남	termina en	finit par	endet mit
+is	等于	等於	と一致	같음	es	est	ist
+matches regex	匹配正则	符合正規表示式	正規表現に一致	정규식 일치	coincide con regex	correspond à la regex	passt zu Regex
+Regular expression	正则表达式	正規表示式	正規表現	정규식	Expresión regular	Expression régulière	Regulärer Ausdruck
+Upper and lower case are treated alike	不区分大小写	不分大小寫	大文字と小文字を区別しない	대소문자 구분 안 함	No distingue mayúsculas y minúsculas	Majuscules et minuscules sont confondues	Groß- und Kleinschreibung wird ignoriert
+Upper and lower case must match	区分大小写	區分大小寫	大文字と小文字を区別する	대소문자 구분	Distingue mayúsculas y minúsculas	Respecte la casse	Groß- und Kleinschreibung beachten
+Match case	区分大小写	區分大小寫	大文字と小文字を区別	대소문자 구분	Coincidir mayúsculas	Respecter la casse	Groß-/Kleinschreibung
+Move up	上移	上移	上へ移動	위로 이동	Subir	Monter	Nach oben
+Move down	下移	下移	下へ移動	아래로 이동	Bajar	Descendre	Nach unten
+Delete rule	删除规则	刪除規則	ルールを削除	규칙 삭제	Eliminar regla	Supprimer la règle	Regel löschen
+Invalid regular expression	正则表达式无效	正規表示式無效	正規表現が正しくありません	잘못된 정규식	Expresión regular no válida	Expression régulière non valide	Ungültiger regulärer Ausdruck
+Type the text to match	输入要匹配的文字	輸入要比對的文字	一致させるテキストを入力	일치시킬 텍스트 입력	Escribe el texto a buscar	Saisissez le texte à rechercher	Zu suchenden Text eingeben
+{count} matching tips	{count} 个末端匹配	{count} 個末端符合	{count} 件の末端が一致	일치하는 말단 {count}개	{count} hojas coinciden	{count} feuilles correspondantes	{count} passende Blätter
+Rule {number}	规则 {number}	規則 {number}	ルール {number}	규칙 {number}	Regla {number}	Règle {number}	Regel {number}
+Label	标签	標籤	ラベル	레이블	Etiqueta	Étiquette	Beschriftung
+Symbol	符号	符號	シンボル	기호	Símbolo	Symbole	Symbol
+Unchanged	不变	不變	変更なし	변경 안 함	Sin cambios	Inchangé	Unverändert
+Regular	常规	一般	標準	보통	Normal	Normal	Normal
+Bold	粗体	粗體	太字	굵게	Negrita	Gras	Fett
+Italic	斜体	斜體	斜体	기울임	Cursiva	Italique	Kursiv
+Bold italic	粗斜体	粗斜體	太字斜体	굵은 기울임	Negrita cursiva	Gras italique	Fett kursiv
+Font size (empty: unchanged)	字号（留空：不变）	字級（留空：不變）	フォントサイズ（空欄: 変更なし）	글꼴 크기 (비우면 변경 안 함)	Tamaño de letra (vacío: sin cambios)	Taille de police (vide : inchangée)	Schriftgröße (leer: unverändert)
+Symbol size (empty: unchanged)	符号大小（留空：不变）	符號大小（留空：不變）	シンボルのサイズ（空欄: 変更なし）	기호 크기 (비우면 변경 안 함)	Tamaño del símbolo (vacío: sin cambios)	Taille du symbole (vide : inchangée)	Symbolgröße (leer: unverändert)
+Font style	字体样式	字型樣式	フォントスタイル	글꼴 스타일	Estilo de letra	Style de police	Schriftstil
+Symbol size	符号大小	符號大小	シンボルのサイズ	기호 크기	Tamaño del símbolo	Taille du symbole	Symbolgröße
+Circle	圆形	圓形	円	원	Círculo	Cercle	Kreis
+Triangle	三角形	三角形	三角形	삼각형	Triángulo	Triangle	Dreieck
+Star	星形	星形	星	별	Estrella	Étoile	Stern
+Rectangle	矩形	矩形	四角形	사각형	Rectángulo	Rectangle	Rechteck
+Pick at least one style for this rule.	请为这条规则至少选择一种样式。	請為這條規則至少選擇一種樣式。	このルールのスタイルを1つ以上選んでください。	이 규칙에 스타일을 하나 이상 선택하세요.	Elige al menos un estilo para esta regla.	Choisissez au moins un style pour cette règle.	Wählen Sie mindestens einen Stil für diese Regel.
+No rules yet.	还没有规则。	還沒有規則。	ルールはまだありません。	아직 규칙이 없습니다.	Aún no hay reglas.	Aucune règle pour l’instant.	Noch keine Regeln.
+Add rule	添加规则	新增規則	ルールを追加	규칙 추가	Añadir regla	Ajouter une règle	Regel hinzufügen
+Applied {value} style rules	已应用 {value} 条样式规则	已套用 {value} 條樣式規則	スタイルルールを {value} 件適用しました	스타일 규칙 {value}개를 적용했습니다	Se aplicaron {value} reglas de estilo	{value} règles de style appliquées	{value} Stilregeln angewendet
+Removed the style rules	已移除样式规则	已移除樣式規則	スタイルルールを削除しました	스타일 규칙을 제거했습니다	Se quitaron las reglas de estilo	Règles de style supprimées	Stilregeln entfernt
+Width	宽度	寬度	幅	너비	Ancho	Largeur	Breite
+Border width (empty: unchanged)	边框宽度（留空：不变）	框線寬度（留空：不變）	枠線の幅（空欄: 変更なし）	테두리 두께 (비우면 변경 안 함)	Grosor del borde (vacío: sin cambios)	Épaisseur de bordure (vide : inchangée)	Randbreite (leer: unverändert)
+Label style rules	标签样式规则	標籤樣式規則	ラベルのスタイルルール	레이블 스타일 규칙	Reglas de estilo de etiquetas	Règles de style des étiquettes	Stilregeln für Beschriftungen
+Symbol style rules	符号样式规则	符號樣式規則	シンボルのスタイルルール	기호 스타일 규칙	Reglas de estilo de símbolos	Règles de style des symboles	Stilregeln für Symbole
+Binary threshold	二值阈值	二值閾值	二値しきい値	이진 임계값	Umbral binario	Seuil binaire	Binärschwelle
+Shows each cell as 1 when its value is above the threshold and 0 otherwise, so the heatmap only tells which values pass it. Turn off to show the values themselves.	数值大于阈值的格子显示为 1，其余显示为 0，热图只表示哪些值超过了阈值。取消勾选即按原始数值显示。	數值大於閾值的格子顯示為 1，其餘顯示為 0，熱圖只表示哪些值超過了閾值。取消勾選即按原始數值顯示。	値がしきい値を超えるセルを 1、それ以外を 0 として表示し、しきい値を超えたかどうかだけを示します。オフにすると元の値を表示します。	값이 임계값보다 큰 셀은 1, 나머지는 0으로 표시하여 임계값을 넘는지만 보여 줍니다. 끄면 원래 값을 표시합니다.	Muestra cada celda como 1 si su valor supera el umbral y 0 si no, de modo que el mapa de calor solo indica qué valores lo superan. Desactívelo para mostrar los valores reales.	Affiche chaque cellule à 1 si sa valeur dépasse le seuil et à 0 sinon : la carte de chaleur indique seulement quelles valeurs le dépassent. Désactivez-le pour afficher les valeurs elles-mêmes.	Zeigt jede Zelle als 1, wenn ihr Wert über der Schwelle liegt, sonst als 0 – die Heatmap zeigt dann nur, welche Werte sie überschreiten. Ausschalten, um die Werte selbst zu zeigen.
+Alignments are shown only in the Rectangular layout	序列比对仅在矩形布局中显示	序列比對僅在矩形版面中顯示	アラインメントは矩形レイアウトでのみ表示されます	정렬은 직사각형 레이아웃에서만 표시됩니다	Los alineamientos solo se muestran en el diseño rectangular	Les alignements ne s'affichent que dans la disposition rectangulaire	Alignments werden nur im rechteckigen Layout angezeigt
+Alignment	比对	比對	アラインメント	정렬	Alineamiento	Alignement	Alignment
+Dotted highlights	点状突出显示	點狀突顯	ドット表示	점 강조	Resaltado con puntos	Mise en évidence par points	Punkt-Hervorhebung
+Consensus	一致序列	一致序列	コンセンサス	컨센서스	Consenso	Consensus	Konsensus
+Color scheme	配色方案	配色方案	配色スキーム	색 구성표	Esquema de colores	Jeu de couleurs	Farbschema
+Automatic	自动	自動	自動	자동	Automático	Automatique	Automatisch
+None	无	無	なし	없음	Ninguno	Aucun	Keine
+Hydrophobicity	疏水性	疏水性	疎水性	소수성	Hidrofobicidad	Hydrophobicité	Hydrophobizität
+Helix propensity	螺旋倾向	螺旋傾向	ヘリックス傾向	나선 경향	Propensión a hélice	Propension hélice	Helix-Neigung
+Strand propensity	折叠片倾向	摺疊片傾向	ストランド傾向	가닥 경향	Propensión a hebra	Propension brin	Strang-Neigung
+Turn propensity	转角倾向	轉角傾向	ターン傾向	회전 경향	Propensión a giro	Propension coude	Schleifen-Neigung
+Buried index	包埋指数	包埋指數	埋没指数	매몰 지수	Índice de enterramiento	Indice d'enfouissement	Vergrabungsindex
+Nucleotide	核苷酸	核苷酸	ヌクレオチド	뉴클레오타이드	Nucleótido	Nucléotide	Nukleotid
+Custom (custom_colors)	自定义（custom_colors）	自訂（custom_colors）	カスタム（custom_colors）	사용자 지정(custom_colors)	Personalizado (custom_colors)	Personnalisé (custom_colors)	Eigene (custom_colors)
+Start position	起始位置	起始位置	開始位置	시작 위치	Posición inicial	Position de début	Startposition
+End position	结束位置	結束位置	終了位置	끝 위치	Posición final	Position de fin	Endposition
+Font size factor	字号系数	字級係數	フォントサイズ係数	글꼴 크기 배율	Factor de tamaño de fuente	Facteur de taille de police	Schriftgrößenfaktor
+Show residue letters	显示残基字母	顯示殘基字母	残基の文字を表示	잔기 문자 표시	Mostrar letras de residuos	Afficher les lettres des résidus	Restbuchstaben anzeigen
+Inverse gaps	反色显示空位	反色顯示空位	ギャップを反転表示	갭 반전 표시	Invertir huecos	Inverser les lacunes	Lücken invertieren
+Show position ruler	显示位置标尺	顯示位置標尺	位置ルーラーを表示	위치 눈금자 표시	Mostrar regla de posiciones	Afficher la règle des positions	Positionslineal anzeigen
+Compare with	比较对象	比較對象	比較対象	비교 대상	Comparar con	Comparer avec	Vergleichen mit
+Reference sequences	参考序列	參考序列	参照配列	참조 서열	Secuencias de referencia	Séquences de référence	Referenzsequenzen
+References	参考序列	參考序列	参照	참조	Referencias	Références	Referenzen
+Choose sequences	选择序列	選擇序列	配列を選択	서열 선택	Elegir secuencias	Choisir des séquences	Sequenzen wählen
+Dot matching residues instead	改为将相同的残基显示为点	改為將相同的殘基顯示為點	一致する残基をドットにする	일치하는 잔기를 점으로 표시	Mostrar con puntos los residuos coincidentes	Remplacer plutôt les résidus identiques par des points	Stattdessen übereinstimmende Reste als Punkte
+Colored dots	彩色点	彩色點	色付きドット	색이 있는 점	Puntos coloreados	Points colorés	Farbige Punkte
+Mark references with a box	用方框标出参考序列	用方框標出參考序列	参照配列を枠で囲む	참조 서열을 상자로 표시	Marcar referencias con un recuadro	Encadrer les références	Referenzen mit Rahmen markieren
+Box	方框	方框	枠	상자	Recuadro	Cadre	Rahmen
+Fill color	填充色	填色	塗りつぶし色	채우기 색	Color de relleno	Couleur de remplissage	Füllfarbe
+Show consensus	显示一致序列	顯示一致序列	コンセンサスを表示	컨센서스 표시	Mostrar consenso	Afficher le consensus	Konsensus anzeigen
+Consensus threshold	一致序列阈值	一致序列閾值	コンセンサス閾値	컨센서스 임계값	Umbral de consenso	Seuil du consensus	Konsensus-Schwelle
+Ignore gaps	忽略空位	忽略空位	ギャップを無視	갭 무시	Ignorar huecos	Ignorer les lacunes	Lücken ignorieren
+Show conservation graph	显示保守性图	顯示保守性圖	保存度グラフを表示	보존도 그래프 표시	Mostrar gráfico de conservación	Afficher le graphique de conservation	Konservierungsgrafik anzeigen
+Color graph by conservation	按保守程度为图着色	依保守程度為圖著色	保存度でグラフを色分け	보존도에 따라 그래프 색칠	Colorear el gráfico según la conservación	Colorer le graphique selon la conservation	Grafik nach Konservierung färben
+Distance	距离	距離					
+Show Border	显示边框	顯示邊框	枠線を表示	테두리 표시	Mostrar borde	Afficher la bordure	Rahmen anzeigen
+Show border	显示边框	顯示邊框	枠線を表示	테두리 표시	Mostrar borde	Afficher la bordure	Rahmen anzeigen
+Show whitespace	显示空白符	顯示空白符	空白文字を表示	공백 문자 표시	Mostrar espacios en blanco	Afficher les espaces	Leerzeichen anzeigen
+Data	数据	資料	データ	데이터	Datos	Données	Daten
+{rows} rows × {columns} columns	{rows} 行 × {columns} 列	{rows} 列 × {columns} 欄	{rows} 行 × {columns} 列	{rows}행 × {columns}열	{rows} filas × {columns} columnas	{rows} lignes × {columns} colonnes	{rows} Zeilen × {columns} Spalten
+Show {count} more rows	再显示 {count} 行	再顯示 {count} 列	さらに {count} 行を表示	{count}행 더 보기	Mostrar {count} filas más	Afficher {count} lignes de plus	{count} weitere Zeilen anzeigen
+Preview data	预览数据	預覽資料	データをプレビュー	데이터 미리보기	Vista previa de datos	Aperçu des données	Datenvorschau
+The data cannot be previewed	无法预览数据	無法預覽資料	データをプレビューできません	데이터를 미리 볼 수 없습니다	No se pueden previsualizar los datos	Impossible d’afficher un aperçu des données	Die Daten können nicht in der Vorschau angezeigt werden
+Delete row	删除行	刪除列	行を削除	행 삭제	Eliminar fila	Supprimer la ligne	Zeile löschen
+Delete column	删除列	刪除欄	列を削除	열 삭제	Eliminar columna	Supprimer la colonne	Spalte löschen
+Add row	添加行	新增列	行を追加	행 추가	Añadir fila	Ajouter une ligne	Zeile hinzufügen
+Add column	添加列	新增欄	列を追加	열 추가	Añadir columna	Ajouter une colonne	Spalte hinzufügen
+Attach to tip labels	紧跟末端标签	緊跟末端標籤	末端ラベルの直後に配置	말단 라벨 바로 뒤에 배치	Adjuntar a las etiquetas de punta	Attacher aux étiquettes des feuilles	An Spitzenbeschriftungen anhängen
+Node	节点	節點	ノード	노드	Nodo	Nœud	Knoten
+Clade	进化枝	演化支	クレード	분기군	Clado	Clade	Klade

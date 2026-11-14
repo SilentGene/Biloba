@@ -1,0 +1,190 @@
+export const fontOptions = ["Arial", "Inter", "Segoe UI", "Helvetica", "Georgia", "Times New Roman", "Courier New"].map((font) => ({
+  value: font,
+  label: font
+}));
+
+export const labelSourceOptions = [
+  { value: "bootstrap", label: "Bootstrap" },
+  { value: "sh-alrt", label: "SH-aLRT" },
+  { value: "original", label: "Original label" },
+  { value: "node-id", label: "Node ID" },
+  { value: "branch-length", label: "Branch length" }
+];
+
+export const nodeLabelStyleOptions = [
+  { value: "text", label: "Text" },
+  { value: "symbol", label: "Symbol" },
+  { value: "different-symbols", label: "Different symbols" }
+];
+
+export const symbolShapeOptions = [
+  { value: "circle", label: "Circle" },
+  { value: "triangle", label: "Triangle" },
+  { value: "star", label: "Star" },
+  { value: "rectangle", label: "Rectangle" }
+];
+
+export const bootstrapSymbolPresets = [
+  {
+    value: "0~70~90~100",
+    label: "0~70~90~100",
+    rules: [
+      { min: 0, max: 70, shape: "circle", fillColor: "#e4e4e4", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 71, max: 90, shape: "circle", fillColor: "#828282", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 91, max: 100, shape: "circle", fillColor: "#000000", borderColor: "#000000", borderWidth: 1, size: 4 }
+    ]
+  },
+  {
+    value: "70~90~100",
+    label: "70~90~100",
+    rules: [
+      { min: 71, max: 90, shape: "circle", fillColor: "#e4e4e4", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 91, max: 100, shape: "circle", fillColor: "#000000", borderColor: "#000000", borderWidth: 1, size: 4 }
+    ]
+  },
+  {
+    value: "70~90~100~100",
+    label: "70~90~100~100",
+    rules: [
+      { min: 71, max: 90, shape: "circle", fillColor: "#e4e4e4", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 91, max: 99, shape: "circle", fillColor: "#828282", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 100, max: 100, shape: "circle", fillColor: "#000000", borderColor: "#000000", borderWidth: 1, size: 4 }
+    ]
+  }
+];
+
+export const defaultTipLabelSize = 12;
+
+export const defaultBranchLabelSize = 10;
+
+export const defaultSettings = {
+  layout: "rectangular",
+  layoutScaleX: 1,
+  layoutScaleY: 1,
+  radialRotation: 40,
+  radialArc: 350,
+  radialClockwise: true,
+  boardRotation: 0,
+  rectangularRotation: 0,
+  rectangularStyle: "rectangular",
+  rectangularLayoutStyle: "normal",
+  collapsedStyle: "normal",
+  invertTree: false,
+  unrootedRotation: 0,
+  unrootedStyle: "equal-angle",
+  useBranchLengths: true,
+  labelSize: defaultTipLabelSize,
+  labelFont: "Arial",
+  labelColor: "#000000",
+  labelShift: 0,
+  alignTips: true,
+  branchColor: "#000000",
+  branchWidth: 1,
+  guideColor: "#5b5b5b",
+  guideWidth: 0.5,
+  leafSorting: "sorted",
+  ringGap: 13,
+  showScale: true,
+  scaleBarValue: null,
+  showLabels: true,
+  // Above tipLabelSamplingThreshold tips, show only every n-th tip label (see tipLabelSamplingInfo).
+  sampleTipLabels: true,
+  showBootstrap: true,
+  nodeLabelSource: "bootstrap",
+  nodeLabelStyle: "text",
+  nodeLabelMin: 0,
+  nodeLabelMax: 100,
+  nodeLabelColor: "#000000",
+  nodeLabelSize: defaultBranchLabelSize,
+  nodeLabelPosition: 50,
+  // Moves branch labels across their branch, in px; positive is up (towards the top of the text).
+  nodeLabelOffset: 0,
+  symbolShape: "circle",
+  symbolFillColor: "#A1A1A1",
+  symbolBorderColor: "#000000",
+  symbolBorderWidth: 1,
+  symbolSize: 4,
+  symbolRules: [
+    { id: "rule-default", min: 0, max: 100, shape: "circle", fillColor: "#A1A1A1", borderColor: "#000000", borderWidth: 1, size: 4 }
+  ],
+  showLeafSymbol: true,
+  leafSymbolShape: "circle",
+  leafSymbolFillColor: "#000000",
+  leafSymbolBorderColor: "#000000",
+  leafSymbolBorderWidth: 0,
+  leafSymbolSize: 2,
+  showInternalSymbol: false,
+  internalSymbolShape: "circle",
+  internalSymbolFillColor: "#000000",
+  internalSymbolBorderColor: "#000000",
+  internalSymbolBorderWidth: 0,
+  internalSymbolSize: 2,
+  background: "#ffffff"
+};
+
+export function createDefaultSettings() {
+  return {
+    ...defaultSettings,
+    symbolRules: defaultSettings.symbolRules.map((rule) => ({ ...rule }))
+  };
+}
+
+export function symbolRulesForRange(range, currentRules = defaultSettings.symbolRules) {
+  const baseRule = currentRules?.[0] || defaultSettings.symbolRules[0];
+  return [{ ...baseRule, id: baseRule.id || "rule-default", min: range.min, max: range.max }];
+}
+
+export const layoutOptions = [
+  { id: "rectangular", label: "Rectangular", hint: "Horizontal branches", iconSrc: "/layout-icons/Rectangular.svg" },
+  { id: "radial", label: "Circular", hint: "Circular tree", iconSrc: "/layout-icons/Radial.svg" },
+  { id: "unrooted", label: "Unrooted", hint: "Free topology", iconSrc: "/layout-icons/Unrooted.svg" }
+];
+
+export const tipLabelSamplingThreshold = 1000;
+
+export const maxVisibleTipLabelsByLayout = {
+  rectangular: 70,
+  radial: 96,
+  unrooted: 96
+};
+
+export function tipLabelSamplingInfo(leafCount, layout = "rectangular") {
+  if (!Number.isFinite(leafCount) || leafCount <= tipLabelSamplingThreshold) return null;
+  const maxVisibleLabels = maxVisibleTipLabelsByLayout[layout] || maxVisibleTipLabelsByLayout.radial;
+  const every = Math.ceil(leafCount / maxVisibleLabels);
+  return {
+    leafCount,
+    every,
+    visibleCount: Math.ceil(leafCount / every)
+  };
+}
+
+export function autoTipLabelSizeForLayout(layout, leafCount, arc = 360, scale = 1) {
+  if (layout === "rectangular") return defaultTipLabelSize;
+  const visibleLeaves = Math.max(2, Number.isFinite(leafCount) ? leafCount : 2);
+  const span = Math.max(10, Math.min(360, Number.isFinite(arc) ? arc : 360));
+  const endpointAdjustment = span === 360 ? 0 : 1;
+  const angularGap = span / Math.max(1, visibleLeaves - endpointAdjustment);
+  const localRadialFontBase = 320;
+  const size = Math.floor((localRadialFontBase * Math.tan((angularGap * Math.PI) / 180) * Math.max(scale, 0.000001)) / 2);
+  return Math.max(6, Math.min(defaultTipLabelSize, size));
+}
+
+export function isAutoTipLabelSize(value, layout, leafCount, arc, scale) {
+  const numericValue = Number(value);
+  if (!Number.isFinite(numericValue)) return true;
+  const autoSize = autoTipLabelSizeForLayout(layout, leafCount, arc, scale);
+  return Math.abs(numericValue - defaultTipLabelSize) < 0.5 || Math.abs(numericValue - autoSize) < 0.5;
+}
+
+export function mergeSettings(settings = {}) {
+  return {
+    ...createDefaultSettings(),
+    ...settings,
+    symbolRules: (settings.symbolRules || defaultSettings.symbolRules).map((rule) => ({ ...rule })),
+    rectangularStyle: defaultSettings.rectangularStyle,
+    rectangularLayoutStyle: settings.rectangularLayoutStyle === "slanted" ? "slanted" : "normal",
+    unrootedStyle: defaultSettings.unrootedStyle,
+    collapsedStyle: settings.collapsedStyle === "isosceles" ? "isosceles" : defaultSettings.collapsedStyle
+  };
+}

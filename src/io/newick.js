@@ -1,0 +1,249 @@
+import { read, writeNewick } from "phylojs";
+import { collectTree, countLeaves } from "../model/tree.js";
+import { newickProblem } from "./newickCheck.js";
+import { readAnnotatedNewick as readNewick } from "../cladeAnnotations.js";
+
+/**
+ * Parse Newick text into Biloba's tree shape (children ladderised).
+ * @param {string} source
+ * @returns {import("../model/types.js").TreeNode}
+ */
+export function parseNewick(source) {
+  const phyloTree = readNewick(source.trim());
+  phyloTree.ladderise();
+  return normalizePhyloNode(phyloTree.root);
+}
+
+const parsedCache = new Map();
+const parsedCacheSize = 16;
+
+/**
+ * The parsed tree for a Newick text, parsed once and shared: the same text always gives the same
+ * object, so node ids stay the same and nothing derived from it has to be rebuilt. Callers must
+ * not change the returned tree (copy it first, as `cloneTreeForView` does). Parse errors are not
+ * cached.
+ * @param {string} source
+ * @returns {import("../model/types.js").TreeNode}
+ */
+export function cachedNewickTree(source) {
+  const key = String(source ?? "");
+  const cached = parsedCache.get(key);
+  if (cached) {
+    // Most recently used last, so the oldest entry is dropped first.
+    parsedCache.delete(key);
+    parsedCache.set(key, cached);
+    return cached;
+  }
+  const tree = parseNewick(key);
+  parsedCache.set(key, tree);
+  if (parsedCache.size > parsedCacheSize) parsedCache.delete(parsedCache.keys().next().value);
+  return tree;
+}
+
+const summaryCache = new Map();
+
+// Tip and node counts of a Newick text, for lists of trees; { leaves: 0, nodes: 0 } if it does not parse.
+export function newickSummary(source) {
+  const key = String(source ?? "");
+  if (summaryCache.has(key)) return summaryCache.get(key);
+  let summary;
+  try {
+    const stats = collectTree(cachedNewickTree(key));
+    summary = { leaves: stats.leaves, nodes: stats.rows.length };
+  } catch {
+    summary = { leaves: 0, nodes: 0 };
+  }
+  summaryCache.set(key, summary);
+  if (summaryCache.size > 64) summaryCache.delete(summaryCache.keys().next().value);
+  return summary;
+}
+
+export function inferNewickRooted(source) {
+  const text = String(source || "").trim();
+  if (/^\[&R\]/i.test(text)) return true;
+  if (/^\[&U\]/i.test(text)) return false;
+  try {
+    return readNewick(text).root.children.length === 2;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Split text holding several Newick trees into one string per tree.
+ * @param {string} source
+ * @returns {string[]}
+ */
+export function splitNewickTrees(source) {
+  const trees = [];
+  let start = 0;
+  let depth = 0;
+  let inQuote = false;
+  let quote = "";
+  let escaped = false;
+  const text = String(source || "");
+
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (inQuote) {
+      if (escaped) {
+        escaped = false;
+      } else if (char === "\\") {
+        escaped = true;
+      } else if (char === quote) {
+        inQuote = false;
+      }
+      continue;
+    }
+    if (char === "'" || char === "\"") {
+      inQuote = true;
+      quote = char;
+      continue;
+    }
+    if (char === "(") depth += 1;
+    if (char === ")") depth = Math.max(0, depth - 1);
+    if (char === ";" && depth === 0) {
+      const tree = text.slice(start, index + 1).trim();
+      if (tree) trees.push(tree);
+      start = index + 1;
+    }
+  }
+
+  const remainder = text.slice(start).trim();
+  if (remainder) trees.push(remainder.endsWith(";") ? remainder : `${remainder};`);
+  return trees;
+}
+
+// Throws a readable error when a tree cannot be shown, instead of letting a broken tree through.
+/**
+ * Throws a readable error when a tree cannot be shown.
+ * @param {string} treeSource
+ * @param {string} label How to name the tree in the error (usually the file name).
+ * @returns {string} The same Newick text.
+ */
+export function checkedNewick(treeSource, label) {
+  const problem = newickProblem(treeSource);
+  if (problem) throw new Error(`${label} is not a valid Newick tree: ${problem}`);
+  let tipCount;
+  try {
+    tipCount = countLeaves(cachedNewickTree(treeSource));
+  } catch (error) {
+    throw new Error(`${label} is not a valid Newick tree: ${error.message}`);
+  }
+  if (tipCount < 2) throw new Error(`${label} has fewer than 2 tips`);
+  return treeSource;
+}
+
+export function convertTreeFileToTabs(file, format) {
+  const baseName = file.name.replace(/\.[^.]+$/, "");
+  const treeLabel = (index, count) => (count > 1 ? `Tree ${index + 1} in ${file.name}` : file.name);
+  if (format === "newick") {
+    const trees = splitNewickTrees(file.content);
+    if (!trees.length) throw new Error("No Newick tree found");
+    trees.forEach((treeSource, index) => checkedNewick(treeSource, treeLabel(index, trees.length)));
+    return trees.map((treeSource, index) => ({
+      name: trees.length > 1 ? `Tree ${index + 1}` : baseName,
+      source: file.path,
+      fileName: file.name,
+      filePath: file.path,
+      fileFormat: format,
+      newick: treeSource,
+      rooted: inferNewickRooted(treeSource)
+    }));
+  }
+
+  const trees = read(file.content, format);
+  if (!trees.length) throw new Error(`No ${format} tree found`);
+  return trees.map((phyloTree, index) => ({
+    // phylojs does not keep Nexus tree names, so this is always empty for now.
+    name: /** @type {any} */ (phyloTree).name || /** @type {any} */ (phyloTree).label || (trees.length > 1 ? `Tree ${index + 1}` : baseName),
+    source: file.path,
+    fileName: file.name,
+    filePath: file.path,
+    fileFormat: format,
+    newick: checkedNewick(writeNewick(phyloTree), treeLabel(index, trees.length)),
+    rooted: phyloTree.root.children.length === 2
+  }));
+}
+
+export function countNewickNodes(source) {
+  const summary = newickSummary(source);
+  return summary.nodes || null;
+}
+
+export function totalTreeTabNodes(tabs) {
+  const counts = tabs.map((tab) => countNewickNodes(tab.newick)).filter(Number.isFinite);
+  return counts.length ? counts.reduce((sum, count) => sum + count, 0) : null;
+}
+
+export function countNewickLeaves(source) {
+  const summary = newickSummary(source);
+  return summary.leaves || null;
+}
+
+export function totalTreeTabLeaves(tabs) {
+  const counts = tabs.map((tab) => countNewickLeaves(tab.newick)).filter(Number.isFinite);
+  return counts.length ? counts.reduce((sum, count) => sum + count, 0) : null;
+}
+
+/**
+ * @param {any} node A phylojs node.
+ * @returns {import("../model/types.js").TreeNode}
+ */
+export function normalizePhyloNode(node) {
+  return {
+    id: `n-${node.id}`,
+    name: node.label || "",
+    length: Number.isFinite(node.branchLength) ? node.branchLength : 0,
+    annotation: node.annotation || {},
+    children: node.children.map(normalizePhyloNode)
+  };
+}
+
+export function rerootNewickAtNodeId(source, normalizedNodeId) {
+  const nodeId = Number(String(normalizedNodeId).replace(/^n-/, ""));
+  if (!Number.isFinite(nodeId)) throw new Error("Invalid node id");
+  const phyloTree = readNewick(source.trim());
+  const targetNode = phyloTree.getNode(nodeId);
+  if (!targetNode) throw new Error("Node not found");
+  phyloTree.reroot(targetNode);
+  return writeNewick(phyloTree);
+}
+
+export function pruneNewickAtNodeId(source, normalizedNodeId) {
+  const nodeId = Number(String(normalizedNodeId).replace(/^n-/, ""));
+  if (!Number.isFinite(nodeId)) throw new Error("Invalid node id");
+  const phyloTree = readNewick(source.trim());
+  const targetNode = phyloTree.getNode(nodeId);
+  if (!targetNode) throw new Error("Node not found");
+  if (!targetNode.parent) throw new Error("Cannot prune the root node");
+  const prunedTipCount = targetNode.applyPreOrder((node) => (node.isLeaf() ? 1 : 0)).reduce((sum, value) => sum + value, 0);
+  if (phyloTree.leafList.length - prunedTipCount < 2) throw new Error("Cannot prune below 2 remaining tips");
+
+  let cursor = targetNode.parent;
+  cursor.removeChild(targetNode);
+  while (cursor && cursor.children.length === 1) {
+    const onlyChild = cursor.children[0];
+    const cursorLength = Number.isFinite(cursor.branchLength) ? cursor.branchLength : 0;
+    const childLength = Number.isFinite(onlyChild.branchLength) ? onlyChild.branchLength : 0;
+    if (cursor.parent) {
+      const parent = cursor.parent;
+      const cursorIndex = parent.children.indexOf(cursor);
+      cursor.removeChild(onlyChild);
+      parent.children.splice(cursorIndex, 1, onlyChild);
+      onlyChild.parent = parent;
+      onlyChild.branchLength = cursorLength + childLength;
+      cursor.parent = undefined;
+      cursor = parent;
+    } else {
+      cursor.removeChild(onlyChild);
+      onlyChild.parent = undefined;
+      onlyChild.branchLength = undefined;
+      phyloTree.root = onlyChild;
+      cursor = null;
+    }
+  }
+  phyloTree.clearCaches();
+  phyloTree.reassignNodeIDs();
+  return writeNewick(phyloTree);
+}

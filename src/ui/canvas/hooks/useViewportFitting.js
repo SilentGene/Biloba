@@ -1,0 +1,162 @@
+import { useEffect } from "react";
+import { legendDimensions } from "../../../model/legends.js";
+import { arrayMax, arrayMin } from "../../../utils/numbers.js";
+
+// Fitting, zooming and focusing the view, and converting screen to drawing coordinates.
+export function useViewportFitting({
+  autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
+  focusedTipIdRef, getContentBounds, isRectangular, incomingLinkByChildId, isUnrooted, leafLabelTargets, legends,
+  nodes, onViewportChange, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
+  setViewport, settings, showScale, viewHeight, viewWidth, viewport
+}) {
+  function getExportBounds() {
+    const bounds = getContentBounds();
+    const margin = 32;
+    const contentMaxX = bounds.maxX ?? bounds.minX + bounds.width;
+    const contentMaxY = bounds.maxY ?? bounds.minY + bounds.height;
+    const boxes = [{
+      minX: bounds.minX * viewport.scale + viewport.x,
+      minY: bounds.minY * viewport.scale + viewport.y,
+      maxX: contentMaxX * viewport.scale + viewport.x,
+      maxY: contentMaxY * viewport.scale + viewport.y
+    }];
+    legends.forEach((legend) => {
+      const { width, height } = legendDimensions(legend);
+      boxes.push({ minX: legend.x, minY: legend.y, maxX: legend.x + width, maxY: legend.y + height });
+    });
+    if (showScale) {
+      boxes.push({ minX: 18, minY: 24, maxX: 32 + scaleBarLength, maxY: 62 });
+    }
+    const minX = arrayMin(boxes.map((box) => box.minX)) - margin;
+    const minY = arrayMin(boxes.map((box) => box.minY)) - margin;
+    const maxX = arrayMax(boxes.map((box) => box.maxX)) + margin;
+    const maxY = arrayMax(boxes.map((box) => box.maxY)) + margin;
+    return { minX, minY, width: Math.max(maxX - minX, 1), height: Math.max(maxY - minY, 1) };
+  }
+
+  function fitViewport(bounds = getContentBounds()) {
+    const margin = 42;
+    if (!isRectangular && !isUnrooted) {
+      const datasetRadius = datasetTrackBaseRadius + datasetTrackSpan + 12;
+      const fitRadius = Math.max(1, datasetRadius * radialLayoutScale + 50);
+      const fitScale = (0.95 * Math.min(viewWidth, viewHeight)) / (2 * fitRadius);
+      const scale = Math.max(0.12, Math.min(3, fitScale));
+      return {
+        scale,
+        x: viewWidth / 2 - cx * scale,
+        y: viewHeight / 2 - cy * scale
+      };
+    }
+    const shouldCenterFit = !isRectangular || Boolean(contentRotation);
+    const fitScale = !shouldCenterFit
+      ? Math.min((viewWidth - margin * 2) / bounds.width, 1)
+      : Math.min((viewWidth - margin * 2) / bounds.width, (viewHeight - margin * 2) / bounds.height, 1.4);
+    const scale = Math.max(0.12, Math.min(3, fitScale));
+    const x = !shouldCenterFit
+      ? (viewWidth - bounds.width * scale) / 2 - bounds.minX * scale
+      : (viewWidth - bounds.width * scale) / 2 - bounds.minX * scale;
+    const y = !shouldCenterFit
+      ? margin - bounds.minY * scale
+      : (viewHeight - bounds.height * scale) / 2 - bounds.minY * scale;
+    return { scale, x, y };
+  }
+
+  function getTipFocusBounds(tipId) {
+    const points = [];
+    const addPoint = (point) => points.push(rotateBoardPoint(point));
+    const addBox = (box) => {
+      addPoint([box.left, box.top]);
+      addPoint([box.right, box.bottom]);
+    };
+    const target = leafLabelTargets.find((item) => item.leaf.id === tipId);
+    if (target) {
+      addBox(target.box);
+      addPoint(target.guideFrom);
+      addPoint(target.guideTo);
+    }
+    const node = nodes.find((item) => item.id === tipId);
+    if (node) addBox({ left: node.x - 12, top: node.y - 12, right: node.x + 12, bottom: node.y + 12 });
+    const branch = incomingLinkByChildId.get(tipId);
+    if (branch) {
+      addPoint([branch.x1, branch.y1]);
+      addPoint([branch.x2, branch.y2]);
+    }
+    if (!points.length) return null;
+    const xs = points.map(([x]) => x);
+    const ys = points.map(([, y]) => y);
+    const minX = arrayMin(xs);
+    const minY = arrayMin(ys);
+    const maxX = arrayMax(xs);
+    const maxY = arrayMax(ys);
+    const pad = Math.max(28, settings.labelSize * 2);
+    return {
+      minX: minX - pad,
+      minY: minY - pad,
+      maxX: maxX + pad,
+      maxY: maxY + pad,
+      width: Math.max(maxX - minX + pad * 2, 1),
+      height: Math.max(maxY - minY + pad * 2, 1)
+    };
+  }
+
+  useEffect(() => {
+    setViewport(fitViewport());
+  }, [autoFitKey]);
+
+  useEffect(() => {
+    if (!selectedTipId) {
+      focusedTipIdRef.current = null;
+      return;
+    }
+    if (focusedTipIdRef.current === selectedTipId) return;
+    const bounds = getTipFocusBounds(selectedTipId);
+    if (!bounds) return;
+    focusedTipIdRef.current = selectedTipId;
+    setViewport((current) => {
+      const screenLeft = bounds.minX * current.scale + current.x;
+      const screenRight = bounds.maxX * current.scale + current.x;
+      const screenTop = bounds.minY * current.scale + current.y;
+      const screenBottom = bounds.maxY * current.scale + current.y;
+      const margin = 36;
+      const visible = screenLeft >= margin && screenRight <= viewWidth - margin && screenTop >= margin && screenBottom <= viewHeight - margin;
+      if (visible) return current;
+      const scale = Math.max(0.12, Math.min(3, current.scale));
+      return {
+        scale,
+        x: viewWidth / 2 - (bounds.minX + bounds.width / 2) * scale,
+        y: viewHeight / 2 - (bounds.minY + bounds.height / 2) * scale
+      };
+    });
+  }, [selectedTipId, leafLabelTargets, nodes, incomingLinkByChildId, viewWidth, viewHeight, contentRotation, settings.labelSize]);
+
+  useEffect(() => {
+    onViewportChange?.(viewport.scale);
+  }, [viewport.scale, onViewportChange]);
+
+  function zoomViewport(multiplier, center = [viewWidth / 2, viewHeight / 2]) {
+    setViewport((value) => {
+      const scale = Math.max(0.12, Math.min(8, value.scale * multiplier));
+      const worldX = (center[0] - value.x) / value.scale;
+      const worldY = (center[1] - value.y) / value.scale;
+      return {
+        scale,
+        x: center[0] - worldX * scale,
+        y: center[1] - worldY * scale
+      };
+    });
+  }
+
+  function canvasPoint(event) {
+    const rect = canvasRef.current.getBoundingClientRect();
+    return [
+      ((event.clientX - rect.left) / rect.width) * viewWidth,
+      ((event.clientY - rect.top) / rect.height) * viewHeight
+    ];
+  }
+
+  function screenToWorld(point) {
+    return rotateBoardPoint([(point[0] - viewport.x) / viewport.scale, (point[1] - viewport.y) / viewport.scale], -contentRotation);
+  }
+
+  return { canvasPoint, fitViewport, getExportBounds, screenToWorld, zoomViewport };
+}

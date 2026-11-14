@@ -1,0 +1,449 @@
+import paper from "paper/dist/paper-core.js";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { arrayMax } from "../../../utils/numbers.js";
+import { createBarDrawing } from "../../../render/scene/bars.js";
+import { createBarLabelDrawing } from "../../../render/scene/barLabels.js";
+import { createBinaryDrawing } from "../../../render/scene/binary.js";
+import { createCollapsedMarkerDrawing } from "../../../render/scene/collapsedMarkers.js";
+import { createColoredRangeDrawing } from "../../../render/scene/coloredRanges.js";
+import { createColoredStripDrawing } from "../../../render/scene/coloredStrips.js";
+import { createColoredStripShapes } from "../../../render/scene/coloredStripShapes.js";
+import { createDatasetRowLookup } from "../../../render/scene/datasetRows.js";
+import { createDrawingPrimitives } from "../../../render/scene/primitives.js";
+import { createHeatmapCellDrawing } from "../../../render/scene/heatmapCells.js";
+import { createHeatmapDrawing } from "../../../render/scene/heatmap.js";
+import { createHeatmapLabelDrawing } from "../../../render/scene/heatmapLabels.js";
+import { createLegendDrawing } from "../../../render/scene/legends.js";
+import { createMsaDrawing } from "../../../render/scene/msa.js";
+import { createLinkHelpers } from "../../../render/scene/linkHelpers.js";
+import { createRadialBarDrawing } from "../../../render/scene/radialBars.js";
+import { createRadialTrackGeometry } from "../../../render/scene/radialTracks.js";
+import { createTrackDrawing } from "../../../render/scene/tracks.js";
+import { createBranchAndNodeDrawing } from "../../../render/scene/drawBranchesAndNodes.js";
+import { drawCladeHighlight, drawColoredRanges } from "../../../render/scene/cladeHighlightAndRanges.js";
+import { createLeafLabelDrawing, drawTreeLabels } from "../../../render/scene/drawTreeLabels.js";
+import { createHoverLayer, createSceneRecorder } from "../../../render/scene/hoverLayer.js";
+import { drawScaleBar } from "../../../render/scene/scaleBar.js";
+import { createScenePainter } from "../../../render/scene/painter.js";
+
+const noHover = { highlightedIds: null, highlightedLeafIds: new Set(), hoveredNodeId: null, hoveredTriangleMeta: null };
+const noSearch = new Set();
+const extraLabelGroupSize = 32;
+
+// Draws the tree scene with paper.js. The scene is rebuilt only when what it shows changes; panning
+// and zooming only move it, and hovering swaps a few items in place (see render/scene/hoverLayer.js).
+// Leaves matching the leaf search (`searchLeafIds`) are highlighted the same way, in a layer below
+// the hover highlight.
+export function useSceneRenderer({
+  branchLabelAnchor, branchLabelTextPlacement, branchStyleForLink, branchStyles, canvasRef,
+  cladeAnnotations, cladeLabelBounds, collapsedDescriptionGeometry, collapsedMarkerPoints,
+  coloredRanges, contentRotation, cx, cy, datasetTrackBaseRadius, datasets, fitViewport,
+  getExportBounds, highlightedIds, highlightedLeafIds, hoveredNodeId, hoveredScaleBar,
+  hoveredTriangleMeta, incomingBranchOneThirdPoint, isRectangular, isRooted, isUnrooted, labelRadius,
+  labelStyleForNode, labelStyles, leafGap, leafLabelGeometry, leafLabelTargets, leaves, legends,
+  links, maxDistance, nodeLabelValue, nodeMeta, nodeStyles, nodeSymbolStyle, nodes, onNodeMenuAction,
+  outer, positions, radialDirection, radialInner, radialLayoutScale, radialOuter, rectAlignedLabelX,
+  rectDatasetStartX, rectHeight, rectLabelX, rectLeft, rectPoint, rectTop, rectWidth,
+  rectangularAncestorBranch, refEl, scaleBarLength, scaleBarValue, scaleMenu, searchLeafIds = noSearch,
+  selectedTipId, selectedTipIds, setViewport, settings, shouldDrawNodeLabel, showScale, transformAroundCenter, tree,
+  unrootedScale, viewHeight, viewWidth, viewport, visibleLabelEvery, zoom, zoomViewport
+}) {
+  const sceneRef = useRef(null);
+
+  // What the view and hover passes need, always from the latest render.
+  const latestRef = useRef(null);
+  useLayoutEffect(() => {
+    latestRef.current = {
+      cladeLabelBounds, fitViewport, getExportBounds, highlightedIds, highlightedLeafIds,
+      hoveredNodeId, hoveredScaleBar, hoveredTriangleMeta, onNodeMenuAction, scaleBarLength,
+      scaleBarValue, scaleMenu, searchLeafIds, setViewport, showScale, viewport, zoomViewport
+    };
+  });
+
+  useEffect(() => {
+    const { coloredStripEntries, heatmapRowForLeaf, leafHeatmapRowMap } = createDatasetRowLookup({ tree });
+
+    const { isHighlighted, isSelectedTipLink, treeLeftEdge } = createLinkHelpers({ links, nodes, rectLeft, selectedTipId });
+
+    if (!canvasRef.current) return;
+
+    if (!Number.isFinite(viewWidth) || !Number.isFinite(viewHeight) || viewWidth <= 0 || viewHeight <= 0) return;
+
+    const scope = new paper.PaperScope();
+
+    canvasRef.current.width = viewWidth;
+
+    canvasRef.current.height = viewHeight;
+
+    scope.setup(canvasRef.current);
+
+    scope.view.viewSize = new scope.Size(viewWidth, viewHeight);
+
+    const project = scope.project;
+
+    project.clear();
+
+    const background = new scope.Path.Rectangle({
+      point: [0, 0],
+      size: [viewWidth, viewHeight],
+      fillColor: settings.background
+    });
+
+    const viewportGroup = new scope.Group();
+
+    viewportGroup.applyMatrix = false;
+
+    const contentGroup = new scope.Group();
+
+    const {
+      addContent, collectContent, createLine, createText, drawLine, drawText, leafTextOptions,
+      measuredLeafTextBounds
+    } = createDrawingPrimitives({
+      contentGroup, labelStyleForNode, leafLabelGeometry, scope, selectedTipIds, settings
+    });
+
+    const recorder = createSceneRecorder(contentGroup);
+
+    const {
+      drawRadialAnnularSector, drawRadialProjectedCell, drawRadialRing, radialAnglesForTargets,
+      radialLeafAngularGap, radialTrackPoint, radialTrackRadiusAtOffset, unscaledRadiusFromPoint
+    } = createRadialTrackGeometry({
+      addContent, cx, cy, datasetTrackBaseRadius, leaves, positions, radialLayoutScale, scope,
+      settings, transformAroundCenter
+    });
+
+    const {
+      drawColoredRangeLabel, drawRadialColoredRangeLabel, drawRadialRangeSector,
+      drawUnrootedCladeRange
+    } = createColoredRangeDrawing({ addContent, createText, cx, cy, drawText, isRectangular, links, radialTrackPoint, scope });
+
+    const { drawCollapsedMarker, drawCollapsedTriangle } = createCollapsedMarkerDrawing({
+      addContent, cladeAnnotations, collapsedDescriptionGeometry, collapsedMarkerPoints, drawText,
+      nodeMeta, scope, settings,
+      // The handler can change without the scene being rebuilt, so always call the latest one.
+      onNodeMenuAction: (...args) => latestRef.current.onNodeMenuAction?.(...args)
+    });
+
+    const { drawRadialHeatmapCell, drawRectangularHeatmapCell } = createHeatmapCellDrawing({
+      addContent, drawRadialProjectedCell, drawText, leafGap, radialLeafAngularGap, scope, settings
+    });
+
+    const { drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, radialHeatmapBoundaryAngle } = createHeatmapLabelDrawing({
+      addContent, createText, drawText, leaves, positions, radialLeafAngularGap, radialTrackPoint,
+      scope, settings
+    });
+
+    // Where a tip's attached dataset starts: right behind that tip's own label, measured from the
+    // drawn text so that the same left margin leaves the same gap for every tip.
+    const attachGap = 4;
+    const rectLeafStartX = (leaf) => {
+      if (!settings.showLabels) return leafLabelGeometry(leaf).guideFrom[0] + attachGap;
+      const bounds = measuredLeafTextBounds(leaf);
+      return bounds.right + bounds.backgroundPadding + attachGap;
+    };
+
+    // The same in a circular layout, as a radius.
+    const radialLeafStartRadius = (leaf) => {
+      if (!settings.showLabels) {
+        const [x, y] = leafLabelGeometry(leaf).guideFrom;
+        return (Math.hypot(x - cx, y - cy) + attachGap) / radialLayoutScale;
+      }
+      const bounds = measuredLeafTextBounds(leaf);
+      const corners = [
+        [bounds.left, bounds.top], [bounds.right, bounds.top],
+        [bounds.left, bounds.bottom], [bounds.right, bounds.bottom]
+      ];
+      return (arrayMax(corners.map(([x, y]) => Math.hypot(x - cx, y - cy))) + bounds.backgroundPadding + attachGap) / radialLayoutScale;
+    };
+
+    const { drawHeatmapBackground, drawHeatmapDataset } = createHeatmapDrawing({
+      addContent, drawAlignedHeatmapColumnName, drawRadialAnnularSector, drawRadialHeatmapCell,
+      drawRadialHeatmapColumnName, drawRectangularHeatmapCell, heatmapRowForLeaf, isRectangular,
+      isUnrooted, leafGap, leafHeatmapRowMap, leaves, positions, radialDirection,
+      radialHeatmapBoundaryAngle, radialLeafAngularGap, radialTrackPoint, radialTrackRadiusAtOffset,
+      radialLeafStartRadius, rectDatasetStartX, rectHeight, rectLeafStartX, rectPoint, rectTop, scope, settings
+    });
+
+    const {
+      drawColoredStripLabel, drawRadialColoredStripSector, drawRadialStrokeArc,
+      drawRectangularColoredStripShape
+    } = createColoredStripShapes({ addContent, drawLine, drawText, isRectangular, radialTrackPoint, scope, settings });
+
+    const { drawColoredStripDataset } = createColoredStripDrawing({
+      addContent, coloredStripEntries, cx, cy, drawColoredStripLabel, drawRadialColoredStripSector,
+      drawRadialStrokeArc, drawRectangularColoredStripShape, isRectangular, isUnrooted, leafGap,
+      leaves, measuredLeafTextBounds, positions, radialLayoutScale, radialLeafAngularGap,
+      radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX, rectPoint, scope, settings
+    });
+
+    const { drawBarColumnLabel, drawBarValueLabel } = createBarLabelDrawing({
+      drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular,
+      radialHeatmapBoundaryAngle, radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX,
+      rectTop, settings
+    });
+
+    const { drawBinaryDataset } = createBinaryDrawing({
+      addContent, drawBarColumnLabel, heatmapRowForLeaf, isRectangular, isUnrooted, leafGap,
+      leafHeatmapRowMap, leaves, positions, radialTrackPoint, radialTrackRadiusAtOffset,
+      radialLeafStartRadius, rectDatasetStartX, rectLeafStartX, rectPoint, scope
+    });
+
+    const { drawRadialBarSegment, drawRectangularBarDataset } = createBarDrawing({
+      addContent, drawBarColumnLabel, drawBarValueLabel, drawHeatmapBackground, drawLine,
+      drawRadialAnnularSector, heatmapRowForLeaf, leafGap, leafHeatmapRowMap, leaves, positions,
+      rectDatasetStartX, rectHeight, rectPoint, rectTop, scope, settings
+    });
+
+    const { drawBarDataset } = createRadialBarDrawing({
+      drawBarColumnLabel, drawBarValueLabel, drawHeatmapBackground, drawRadialBarSegment,
+      drawRadialRing, drawRectangularBarDataset, heatmapRowForLeaf, isRectangular, isUnrooted,
+      leafHeatmapRowMap, leaves, positions, radialLeafAngularGap, radialTrackPoint,
+      radialTrackRadiusAtOffset, settings
+    });
+
+    const { drawMsaDataset } = createMsaDrawing({
+      addContent, isRectangular, leafGap, leaves, positions, rectDatasetStartX, rectPoint, scope
+    });
+
+    const { drawDatasetTracks, drawNodeHalo } = createTrackDrawing({
+      addContent, datasets, drawBarDataset, drawBinaryDataset, drawColoredStripDataset,
+      drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap, outer,
+      rectDatasetStartX, rectHeight, rectTop, scope, settings
+    });
+
+    const { drawBranchesAndNodes, drawLink, drawNodeSymbol } = createBranchAndNodeDrawing({
+      addContent, branchStyleForLink, drawCollapsedMarker, drawLine, isSelectedTipLink, links,
+      nodeMeta, nodeSymbolStyle, nodes, rectangularAncestorBranch, scope, selectedTipIds, settings
+    });
+
+    const { drawLeafGuide, drawLeafText } = createLeafLabelDrawing({
+      drawLine, drawText, leafTextOptions, selectedTipIds, settings
+    });
+
+    contentGroup.applyMatrix = false;
+
+    viewportGroup.addChild(contentGroup);
+
+    const legendGroup = new scope.Group();
+
+    const { drawLegends } = createLegendDrawing({ createLine, createText, legendGroup, legends, scope });
+
+    legendGroup.applyMatrix = false;
+
+    // Ranges go behind the dataset tracks, so a range never hides a heatmap or strip.
+    recorder.anchor("ranges");
+
+    drawColoredRanges({
+      addContent, coloredRanges, datasetTrackBaseRadius, drawColoredRangeLabel, drawRadialColoredRangeLabel,
+      drawRadialRangeSector, drawUnrootedCladeRange, incomingBranchOneThirdPoint, isRectangular,
+      isUnrooted, labelRadius, leafLabelTargets, nodeMeta, nodes, radialAnglesForTargets,
+      radialInner, scope, settings, treeLeftEdge, unscaledRadiusFromPoint
+    });
+
+    drawDatasetTracks();
+
+    drawBranchesAndNodes(recorder);
+
+    drawTreeLabels({
+      addContent, branchLabelAnchor, branchLabelTextPlacement, drawLeafGuide, drawLeafText,
+      drawText, labelStyleForNode, leafLabelTargets, mark: recorder.mark, nodeLabelValue, nodeMeta,
+      nodes, scope, settings, shouldDrawNodeLabel
+    });
+
+    recorder.anchor("leafLabelsEnd");
+
+    drawLegends();
+
+    if (contentRotation) {
+      contentGroup.rotate(contentRotation, new scope.Point(cx, cy));
+    }
+
+    const searchLayer = createHoverLayer({ collectContent, contentGroup, recorder });
+    const hoverLayer = createHoverLayer({ base: searchLayer, collectContent, contentGroup, recorder });
+    const nodeById = new Map(nodes.map((node) => [node.id, node]));
+    const leafLabelTargetById = new Map(leafLabelTargets.map((target) => [target.leaf.id, target]));
+    let scaleBarItems = [];
+    let appliedView = null;
+    let appliedHover = noHover;
+    let appliedSearch = noSearch;
+
+    // Pan, zoom and the scale bar (drawn in screen space, so its stroke follows the zoom).
+    function applyView(state) {
+      const highlighted = Boolean(state.hoveredScaleBar || state.scaleMenu);
+      const { scaleBarLength: length, scaleBarValue: value, showScale: visible, viewport: view } = state;
+      const key = [view.x, view.y, view.scale, visible, highlighted, length, value].join(",");
+      if (key === appliedView) return false;
+      appliedView = key;
+      scope.activate();
+      viewportGroup.matrix = new scope.Matrix(view.scale, 0, 0, view.scale, view.x, view.y);
+      scaleBarItems.forEach((item) => item.remove());
+      scaleBarItems = visible
+        ? drawScaleBar({ branchWidth: settings.branchWidth, createLine, createText, highlighted, length, scale: view.scale, value })
+        : [];
+      return true;
+    }
+
+    const isHovering = (state) => Boolean(
+      state.highlightedIds || state.highlightedLeafIds.size || state.hoveredNodeId || state.hoveredTriangleMeta
+    );
+
+    // Highlight the hovered clade, node, collapsed triangle or leaf label, in drawing order.
+    function applyHover(state) {
+      const previous = appliedHover;
+      if (previous.highlightedIds === state.highlightedIds
+        && previous.highlightedLeafIds === state.highlightedLeafIds
+        && previous.hoveredNodeId === state.hoveredNodeId
+        && previous.hoveredTriangleMeta === state.hoveredTriangleMeta) return false;
+      appliedHover = state;
+      if (!isHovering(previous) && !isHovering(state)) return false;
+      scope.activate();
+      hoverLayer.clear();
+      const { highlightedIds, highlightedLeafIds, hoveredNodeId } = state;
+      const triangleId = state.hoveredTriangleMeta?.node.id;
+      const labelBounds = highlightedIds ? state.cladeLabelBounds() : null;
+      if (labelBounds) {
+        hoverLayer.insertAt("ranges", () => drawCladeHighlight({
+          addContent, drawRadialRangeSector, highlightedIds, hoveredNodeId,
+          incomingBranchOneThirdPoint, isRectangular, isUnrooted, labelBounds, labelRadius,
+          leafLabelTargets, nodes, radialAnglesForTargets, scope, unscaledRadiusFromPoint
+        }));
+      }
+      if (highlightedIds) {
+        links.forEach((link, index) => {
+          if (isHighlighted(link, highlightedIds) && !isSelectedTipLink(link)) {
+            hoverLayer.replace(`link:${index}`, () => drawLink(link, true));
+          }
+        });
+      }
+      nodes.forEach((node) => {
+        if (highlightedIds?.has(node.id) && !selectedTipIds.has(node.id)) {
+          hoverLayer.replace(`symbol:${node.id}`, () => drawNodeSymbol(node, true));
+        }
+        if (node.id === triangleId) {
+          hoverLayer.replace(`marker:${node.id}`, () => drawCollapsedTriangle(node, true));
+        }
+      });
+      const hoveredNode = hoveredNodeId ? nodeById.get(hoveredNodeId) : null;
+      if (hoveredNode && !nodeMeta.get(hoveredNode.id)?.node.collapsed) {
+        hoverLayer.insertAt(`node:${hoveredNode.id}`, () => drawNodeHalo(hoveredNode));
+      }
+      if (highlightedLeafIds.size && settings.showLabels) {
+        leafLabelTargets.forEach((target) => {
+          if (!highlightedLeafIds.has(target.leaf.id)) return;
+          if (settings.alignTips) hoverLayer.replace(`guide:${target.leaf.id}`, () => drawLeafGuide(target, true));
+          hoverLayer.replace(`text:${target.leaf.id}`, () => drawLeafText(target, true, appliedSearch.has(target.leaf.id)));
+        });
+      }
+      return true;
+    }
+
+    // Highlight the leaves matching the leaf search. Labels left out by tip label sampling are
+    // drawn too, after all other leaf labels. The hover highlight sits on top, so it is cleared
+    // first and applied again.
+    function applySearch(state) {
+      const matches = state.searchLeafIds || noSearch;
+      if (matches === appliedSearch) return false;
+      const hadMatches = appliedSearch.size > 0;
+      scope.activate();
+      const hover = appliedHover;
+      applyHover(noHover);
+      appliedSearch = matches;
+      if (hadMatches) searchLayer.clear();
+      if (matches.size && settings.showLabels) {
+        const extra = [];
+        leaves.forEach((leaf) => {
+          if (!matches.has(leaf.id) || leaf.collapsed) return;
+          const target = leafLabelTargetById.get(leaf.id);
+          if (target) searchLayer.replace(`text:${leaf.id}`, () => drawLeafText(target, false, true));
+          else extra.push(leafLabelGeometry(leaf));
+        });
+        // Grouped by runs of neighbouring leaves: inserting one item at a time into the large
+        // content group is slow, while small groups can still be skipped when off screen.
+        const groups = [];
+        for (let start = 0; start < extra.length; start += extraLabelGroupSize) {
+          const children = collectContent(() => extra.slice(start, start + extraLabelGroupSize).forEach((target) => {
+            if (settings.alignTips) drawLeafGuide(target);
+            drawLeafText(target, false, true);
+          }));
+          groups.push(new scope.Group({ children, insert: false }));
+        }
+        if (groups.length) searchLayer.insertAt("leafLabelsEnd", () => groups.forEach(addContent));
+      }
+      applyHover(hover);
+      return true;
+    }
+
+    const takeChangedRegions = () => [...searchLayer.takeChangedRegions(), ...hoverLayer.takeChangedRegions()];
+
+    function svgWithBackground(svg, bounds) {
+      const background = `<rect x="${bounds.minX}" y="${bounds.minY}" width="${bounds.width}" height="${bounds.height}" fill="${settings.background || "#ffffff"}"/>`;
+      return svg.replace(/(<svg\b[^>]*>)/, `$1${background}`);
+    }
+
+    // Exports never include the hover or search highlight.
+    function exportFullSvg() {
+      const latest = latestRef.current;
+      const bounds = latest.getExportBounds();
+      const search = appliedSearch;
+      const hover = appliedHover;
+      applySearch({ searchLeafIds: noSearch });
+      applyHover(noHover);
+      const svg = project.exportSVG({
+        asString: true,
+        bounds: [bounds.minX, bounds.minY, bounds.width, bounds.height]
+      });
+      applySearch({ searchLeafIds: search });
+      applyHover(hover);
+      // The highlights are back as they were, so the canvas needs no repaint.
+      takeChangedRegions();
+      return svgWithBackground(svg, bounds);
+    }
+
+    applyView(latestRef.current);
+    applySearch(latestRef.current);
+    applyHover(latestRef.current);
+    takeChangedRegions();
+
+    const painter = createScenePainter({ background, contentGroup, project, scope, viewportGroup });
+    painter.paintNow(latestRef.current.viewport);
+
+    sceneRef.current = {
+      viewChanged(state) {
+        if (applyView(state)) painter.viewChanged(state.viewport);
+      },
+      hoverChanged(state) {
+        if (applyHover(state)) painter.regionsChanged(takeChangedRegions());
+      },
+      searchChanged(state) {
+        if (applySearch(state)) painter.regionsChanged(takeChangedRegions());
+      }
+    };
+
+    if (refEl) {
+      refEl.current = {
+        exportSvg: exportFullSvg,
+        fit: () => latestRef.current.setViewport(latestRef.current.fitViewport()),
+        zoomBy: (multiplier) => latestRef.current.zoomViewport(multiplier)
+      };
+    }
+
+    return () => {
+      if (refEl?.current?.exportSvg) refEl.current = null;
+      sceneRef.current = null;
+      painter.dispose();
+      scope.remove();
+    };
+  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft]);
+
+  useEffect(() => {
+    sceneRef.current?.viewChanged(latestRef.current);
+  }, [viewport, hoveredScaleBar, scaleMenu, scaleBarLength, scaleBarValue, showScale]);
+
+  useEffect(() => {
+    sceneRef.current?.hoverChanged(latestRef.current);
+  }, [highlightedIds, highlightedLeafIds, hoveredNodeId, hoveredTriangleMeta]);
+
+  useEffect(() => {
+    sceneRef.current?.searchChanged(latestRef.current);
+  }, [searchLeafIds]);
+}

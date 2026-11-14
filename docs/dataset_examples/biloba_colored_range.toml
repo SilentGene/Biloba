@@ -1,0 +1,17 @@
+[[dataset.colored_range]]
+name = "Colored ranges"
+
+sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
+
+# The first column can be "node id", "tip node label", or pattern: 
+# 1) leaf_label1|leaf_label9: find the most recent commen ancester node
+# 2) CONTAINS==GCA: find all the tip nodes with labels containing "GCA"
+# 3) NOT_CONTAINS==GCA: find all the tip nodes with labels not containing "GCA"
+# scope: Label, Clade, or Full
+
+data = """
+id	range_label	rounded_corner	scope	color	fill_opacity	border_opacity	border_width	show_label	label_font_size	rotate_label
+n-150	TEST 1	TRUE	Clade	#356638	0.16	0.42	0.8	TRUE	12	TRUE
+WD-1|SR-VP_26_3	test2	FALSE	Full	#943333	0.16	0.42	0.8	TRUE	22	FALSE
+taxa1|taxa2	Mimic	TRUE	Clade	#0ddbf9	0.16	0.42	0.8	TRUE	12	TRUE
+"""
