@@ -348,16 +348,21 @@ export const automationTools = [
   }
 ];
 
-// Tools only the running app has: they need the drawing.
-export const appOnlyTools = [
+// Tools that need the drawing (automation/imageCommands.js): the app draws it, the offline server
+// has the app page draw it in a headless browser.
+export const imageTools = [
   {
     name: "screenshot",
-    description: "A PNG image of the active tree as drawn now (the whole drawing, as exported), to check what an edit looks like.",
+    description: "A PNG image of the active tree as drawn (the whole drawing, as exported), to check what an edit looks like.",
     inputSchema: object({ width: { type: "integer", minimum: 200, maximum: 4000, description: "Image width in px (default 1200)." } })
   },
   {
     name: "export_image",
     description: "Export the drawing of the active tree to a file, as the Export menu does: svg, png, jpg or pdf (from the path's extension unless format is given). path must be absolute.",
-    inputSchema: object({ path: { type: "string" }, format: { type: "string", enum: ["svg", "png", "jpg", "pdf"] } }, ["path"])
+    inputSchema: object({
+      path: { type: "string" },
+      format: { type: "string", enum: ["svg", "png", "jpg", "pdf"] },
+      width: { type: "integer", minimum: 200, maximum: 4000, description: "png, jpg: image width in px (default: the drawing's own size)." }
+    }, ["path"])
   }
 ];

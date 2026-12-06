@@ -6,7 +6,8 @@
 //   npm run mcp
 //
 // Files are read and written on this computer: paths must be absolute, and only the file types
-// the app itself writes can be written (as src-tauri/src/lib.rs allows).
+// the app itself writes can be written (as src-tauri/src/lib.rs allows). screenshot and
+// export_image have the app page draw the tree in a headless Edge or Chrome (./renderer.js).
 
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -20,9 +21,12 @@ import {
   ReadResourceRequestSchema
 } from "@modelcontextprotocol/sdk/types.js";
 import { viewSettingsSchema } from "../src/automation/commands.js";
+import { imageCommands } from "../src/automation/imageCommands.js";
+import { toolError, toolResult } from "../src/automation/mcpProtocol.js";
 import { createAutomationSession } from "../src/automation/session.js";
 import { AutomationError } from "../src/automation/targets.js";
-import { automationTools } from "../src/automation/tools.js";
+import { automationTools, imageTools } from "../src/automation/tools.js";
+import { createRenderer, RendererError } from "./renderer.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const packageInfo = JSON.parse(await fs.readFile(path.join(root, "package.json"), "utf8"));
@@ -32,6 +36,8 @@ const writableExtensions = new Set([
   "nwk", "newick", "tree", "trees", "treefile", "tre", "txt", "nex", "nexus", "nxs", "xml", "phyloxml",
   "nexml", "json", "toml", "biloba", "svg", "csv", "tsv"
 ]);
+// As BINARY_EXTENSIONS there.
+const binaryExtensions = new Set(["png", "jpg", "jpeg", "pdf"]);
 
 function absolute(filePath) {
   const text = String(filePath || "");
@@ -61,7 +67,39 @@ const host = {
   }
 };
 
-const session = createAutomationSession({ host });
+const renderer = createRenderer({ root });
+
+async function renderImage(present, options) {
+  try {
+    return await renderer.image(present, options);
+  } catch (error) {
+    if (error instanceof RendererError) throw new AutomationError(error.message);
+    throw error;
+  }
+}
+
+// An export path must be absolute and end in an extension the app writes for that format.
+function checkImageTarget(filePath, format) {
+  const target = absolute(filePath);
+  const extension = path.extname(target).slice(1).toLowerCase();
+  const allowed = format === "svg" ? writableExtensions : binaryExtensions;
+  if (!allowed.has(extension)) throw new AutomationError(`Biloba does not write ${format} images to .${extension} files.`);
+  return target;
+}
+
+async function writeImage(filePath, image) {
+  const target = checkImageTarget(filePath, image.format);
+  if (image.encoding === "utf8") return host.writeText(target, image.data);
+  try {
+    await fs.writeFile(target, Buffer.from(image.data, "base64"));
+  } catch (error) {
+    throw new AutomationError(`Could not write ${target}: ${error.message}`);
+  }
+  return target;
+}
+
+const session = createAutomationSession({ host, extraCommands: imageCommands({ renderImage, writeImage, checkTarget: checkImageTarget }) });
+const tools = [...automationTools, ...imageTools];
 
 // Resources: the format guides and examples, so a client can read them when it needs them.
 const exampleDir = path.join(root, "examples", "datasets");
@@ -93,7 +131,7 @@ const server = new Server(
   {
     capabilities: { tools: {}, resources: {} },
     instructions: [
-      "Biloba views and annotates phylogenetic trees. Call get_session first, then get_tree (format outline) to see the tree and the refs that name its nodes.",
+      "Biloba views and annotates phylogenetic trees. Call get_session first, then get_tree (format outline) to see the tree and the refs that name its nodes; screenshot shows the drawing.",
       "Every edit applies to the active file and is one undo step; run_commands makes several edits one step. Nothing is written to disk until save.",
       "Styles, ranges and strips are datasets (TOML tables); read biloba://docs/dataset-format before writing dataset text.",
       "Save as project (.toml) to keep everything; open the saved project in the Biloba app to see it."
@@ -101,7 +139,7 @@ const server = new Server(
   }
 );
 
-server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: automationTools }));
+server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));
 
 server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
   const { name, arguments: args = {} } = request.params;
@@ -114,12 +152,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
     extra.sendNotification({ method: "notifications/progress", params: { progressToken, progress, total: 100 } }).catch(() => {});
   };
   try {
-    const result = await session.run(name, args, { onProgress });
-    return { content: [{ type: "text", text: JSON.stringify(result ?? {}, null, 2) }] };
+    return toolResult(await session.run(name, args, { onProgress }));
   } catch (error) {
-    const known = error instanceof AutomationError;
-    if (!known) console.error(error);
-    return { isError: true, content: [{ type: "text", text: known ? error.message : `Biloba error: ${error.message}` }] };
+    if (!(error instanceof AutomationError)) console.error(error);
+    return toolError(error);
   }
 });
 
@@ -127,5 +163,16 @@ server.setRequestHandler(ListResourcesRequestSchema, async () => ({ resources: a
 
 server.setRequestHandler(ReadResourceRequestSchema, async (request) => ({ contents: [await readResource(request.params.uri)] }));
 
+// The drawing browser and Vite would keep the process alive: stop when the client goes.
+let exiting = false;
+function shutDown() {
+  if (exiting) return;
+  exiting = true;
+  renderer.close().finally(() => process.exit(0));
+}
+server.onclose = shutDown;
+process.stdin.on("end", shutDown);
+process.on("exit", () => renderer.kill());
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, shutDown);
 await server.connect(new StdioServerTransport());
 console.error(`Biloba MCP server ${packageInfo.version} ready (stdio)`);

@@ -2,13 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { handleMcpMessage, supportedProtocolVersions, toolResult } from "../src/automation/mcpProtocol.js";
 import { createAutomationSession, emptyEditorHistoryState, memoryEditorStore } from "../src/automation/session.js";
-import { appOnlyTools, automationTools } from "../src/automation/tools.js";
+import { imageTools, automationTools } from "../src/automation/tools.js";
 import { editorHistoryReducer } from "../src/state/editorState.js";
 
 function handlers(session = createAutomationSession()) {
   return {
     serverInfo: { name: "biloba", version: "test" },
-    tools: [...automationTools, ...appOnlyTools],
+    tools: [...automationTools, ...imageTools],
     callTool: (name, args) => session.run(name, args),
     listResources: async () => [{ uri: "biloba://x", name: "x" }],
     readResource: async (uri) => ({ uri, text: "hello" })

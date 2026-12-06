@@ -5,6 +5,7 @@ import { open, save } from "@tauri-apps/plugin-dialog";
 import { installNativeFileDrop } from "./nativeFileDrop.js";
 import { gitHubStorage } from "./githubStorage.js";
 import { isGitHubPath } from "./io/githubPaths.js";
+import { base64ToBytes, svgToPdfBytes } from "./render/pdf.js";
 
 const importFilters = {
   newick: [{ name: "Newick trees", extensions: ["nwk", "newick", "tree", "treefile", "txt"] }],
@@ -43,63 +44,6 @@ function dataUrlToBytes(dataUrl) {
   const payload = dataUrl.replace(/^data:image\/\w+;base64,/, "");
   const binary = atob(payload);
   return Uint8Array.from(binary, (char) => char.charCodeAt(0));
-}
-
-function svgExportSize(svgElement) {
-  const viewBox = String(svgElement.getAttribute("viewBox") || "")
-    .trim()
-    .split(/[\s,]+/)
-    .map(Number);
-  const viewBoxWidth = viewBox.length === 4 && Number.isFinite(viewBox[2]) ? viewBox[2] : 0;
-  const viewBoxHeight = viewBox.length === 4 && Number.isFinite(viewBox[3]) ? viewBox[3] : 0;
-  const attributeWidth = Number.parseFloat(svgElement.getAttribute("width"));
-  const attributeHeight = Number.parseFloat(svgElement.getAttribute("height"));
-  return {
-    width: Math.max(1, Number.isFinite(attributeWidth) ? attributeWidth : viewBoxWidth || 1),
-    height: Math.max(1, Number.isFinite(attributeHeight) ? attributeHeight : viewBoxHeight || 1)
-  };
-}
-
-function sanitizeSvgForPdf(svgElement) {
-  const attributesWhereNoneIsInvalid = [
-    "stroke-width",
-    "stroke-linecap",
-    "font-family",
-    "font-weight",
-    "font-size",
-    "text-anchor"
-  ];
-  svgElement.querySelectorAll("*").forEach((element) => {
-    attributesWhereNoneIsInvalid.forEach((attribute) => {
-      if (String(element.getAttribute(attribute) || "").trim().toLowerCase() === "none") {
-        element.removeAttribute(attribute);
-      }
-    });
-  });
-}
-
-async function svgToPdfBytes(svgContent) {
-  const { jsPDF } = await import("jspdf");
-  await import("svg2pdf.js");
-  const parsed = new DOMParser().parseFromString(String(svgContent || ""), "image/svg+xml");
-  if (parsed.querySelector("parsererror") || parsed.documentElement.localName !== "svg") {
-    throw new Error("Could not parse the SVG for PDF export");
-  }
-  const svgElement = parsed.documentElement;
-  sanitizeSvgForPdf(svgElement);
-  const { width, height } = svgExportSize(svgElement);
-  const pointsPerPixel = 72 / 96;
-  const pageWidth = width * pointsPerPixel;
-  const pageHeight = height * pointsPerPixel;
-  const pdf = new jsPDF({
-    orientation: pageWidth >= pageHeight ? "landscape" : "portrait",
-    unit: "pt",
-    format: [pageWidth, pageHeight],
-    compress: true,
-    putOnlyUsedFonts: true
-  });
-  await pdf.svg(svgElement, { x: 0, y: 0, width: pageWidth, height: pageHeight });
-  return new Uint8Array(pdf.output("arraybuffer"));
 }
 
 async function defaultSavePath(fileName) {
@@ -248,12 +192,11 @@ function tauriDesktopApi() {
       await invoke("write_binary_file", { path, bytes: dataUrlToBytes(dataUrl) });
       return path;
     },
-    // Writes an export to a path without asking (AI connection: export_image). content is the
-    // SVG text for svg and pdf, a data URL for png and jpg.
-    writeExportFile: async (path, format, content) => {
-      if (format === "svg") await invoke("write_text_file", { path, content });
-      else if (format === "pdf") await invoke("write_binary_file", { path, bytes: await svgToPdfBytes(content) });
-      else await invoke("write_binary_file", { path, bytes: dataUrlToBytes(content) });
+    // Writes an image made by exportImageData (render/imageExport.js) to a path without asking
+    // (AI connection: export_image).
+    writeImageFile: async (path, image) => {
+      if (image.encoding === "utf8") await invoke("write_text_file", { path, content: image.data });
+      else await invoke("write_binary_file", { path, bytes: base64ToBytes(image.data) });
       return path;
     },
     // The live MCP endpoint (src-tauri/src/mcp.rs).

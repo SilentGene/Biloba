@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { listAppResources, readAppResource } from "../../automation/appResources.js";
 import { handleMcpMessage } from "../../automation/mcpProtocol.js";
+import { imageCommands } from "../../automation/imageCommands.js";
 import { createAutomationSession } from "../../automation/session.js";
-import { fail, requireActiveTab } from "../../automation/targets.js";
-import { appOnlyTools, automationTools } from "../../automation/tools.js";
-import { rasterizeSvg } from "../../render/raster.js";
+import { fail } from "../../automation/targets.js";
+import { automationTools, imageTools } from "../../automation/tools.js";
+import { exportImageData } from "../../render/imageExport.js";
 import { editorHistoryReducer } from "../../state/editorState.js";
 import { runTreeTask } from "../../workers/treeTaskClient.js";
 
@@ -12,6 +13,9 @@ import { runTreeTask } from "../../workers/treeTaskClient.js";
 // (src-tauri/src/mcp.rs) hands each JSON-RPC message to this hook, which runs it with the same
 // automation commands as the offline server (src/automation/) on the app's own editor state.
 // Edits show at once and are undone with Ctrl+Z like the user's own.
+// Opened with ?render (by the offline server, mcp/renderer.js, in a headless browser), the page
+// instead offers window.bilobaRender.image(state, options): it draws the given editor state and
+// returns it as an image, so offline screenshots and exports are drawn by the app's own code.
 
 const storageKey = "biloba.mcp";
 export const defaultMcpPort = 52718;
@@ -38,9 +42,18 @@ function writeSettings(settings) {
   } catch {}
 }
 
+const renderMode = typeof window !== "undefined" && new URLSearchParams(window.location.search).has("render");
+
 // Two frames and a moment, so the drawing shows the latest edit before it is exported.
 function afterRender() {
   return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 60))));
+}
+
+// The SVG of the drawing once it shows the latest state (the scene is built after React commits).
+async function drawnSvg(svgRef) {
+  await afterRender();
+  for (let tries = 0; !svgRef.current?.exportSvg && tries < 50; tries += 1) await afterRender();
+  return svgRef.current?.exportSvg?.() || fail("The drawing is not ready; try again.");
 }
 
 export function useAutomationBridge({ appVersion, dispatchEditor, editorState, setStatus, svgRef, t }) {
@@ -66,10 +79,6 @@ export function useAutomationBridge({ appVersion, dispatchEditor, editorState, s
         dispatchEditor({ type: "replace", state: next });
       }
     };
-    async function exportedSvg() {
-      await afterRender();
-      return helpersRef.current.svgRef.current?.exportSvg?.() || fail("The drawing is not ready; try again.");
-    }
     return createAutomationSession({
       store,
       host: {
@@ -83,35 +92,28 @@ export function useAutomationBridge({ appVersion, dispatchEditor, editorState, s
       context: {
         runTreeTask: (task, args) => runTreeTask(task, args).promise
       },
-      extraCommands: {
-        screenshot: {
-          kind: "read",
-          run: async (present, args) => {
-            requireActiveTab(present);
-            const width = Math.max(200, Math.min(4000, Math.round(Number(args.width) || 1200)));
-            const dataUrl = await rasterizeSvg(await exportedSvg(), "png", { width });
-            return { result: { image: { data: dataUrl.split(",")[1], mimeType: "image/png" }, width } };
-          }
-        },
-        export_image: {
-          kind: "file",
-          run: async (present, args) => {
-            requireActiveTab(present);
-            const path = String(args.path || "") || fail("path is required.");
-            const extension = path.split(".").pop().toLowerCase();
-            const format = args.format || (extension === "jpeg" ? "jpg" : extension);
-            if (!["svg", "png", "jpg", "pdf"].includes(format)) fail("format must be svg, png, jpg or pdf.");
-            const svg = await exportedSvg();
-            const content = format === "png" || format === "jpg" ? await rasterizeSvg(svg, format) : svg;
-            const saved = await window.biloba.writeExportFile(path, format, content);
-            return { result: { exported: saved, format } };
-          }
-        }
-      }
+      extraCommands: imageCommands({
+        renderImage: async (present, { format, width }) => exportImageData(await drawnSvg(helpersRef.current.svgRef), format, { width }),
+        writeImage: (path, image) => window.biloba.writeImageFile(path, image)
+      })
     });
   }, [dispatchEditor]);
 
-  const tools = useMemo(() => [...automationTools, ...appOnlyTools], []);
+  const tools = useMemo(() => [...automationTools, ...imageTools], []);
+
+  // Render mode (see the top): draw a state handed over by the offline server.
+  useEffect(() => {
+    if (!renderMode) return undefined;
+    window.bilobaRender = {
+      async image(present, { format = "png", width = null } = {}) {
+        dispatchEditor({ type: "replace", state: { present, histories: {} } });
+        return exportImageData(await drawnSvg(helpersRef.current.svgRef), format, { width });
+      }
+    };
+    return () => {
+      delete window.bilobaRender;
+    };
+  }, [dispatchEditor]);
 
   // Messages are handled one at a time, in the order they came.
   const queueRef = useRef(Promise.resolve());
