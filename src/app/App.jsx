@@ -12,6 +12,7 @@ import { DatasetGuideDialog } from "./dialogs/DatasetGuideDialog.jsx";
 import { PruneDialog } from "./dialogs/PruneDialog.jsx";
 import { TreeTaskDialog } from "./dialogs/TreeTaskDialog.jsx";
 import { GitHubDialog } from "./dialogs/GitHubDialog.jsx";
+import { McpDialog } from "./dialogs/McpDialog.jsx";
 import { AppContext } from "./AppContext.js";
 import { useEditorStore } from "./hooks/useEditorStore.js";
 import { useAppUi } from "./hooks/useAppUi.js";
@@ -42,6 +43,7 @@ import { useNodeMenu } from "./hooks/useNodeMenu.js";
 import { useShortcuts } from "./hooks/useShortcuts.js";
 import { useFileSwitchCleanup } from "./hooks/useFileSwitchCleanup.js";
 import { useStyleRules } from "./hooks/useStyleRules.js";
+import { useAutomationBridge } from "./hooks/useAutomationBridge.js";
 import { StyleRulesWindow } from "./layout/StyleRulesWindow.jsx";
 
 export function App() {
@@ -159,6 +161,10 @@ export function App() {
     setStyleDialog, setUnmatchedRowsDialog
   });
 
+  const { mcp, mcpDialogOpen, renewMcpToken, setMcpDialogOpen, setMcpEnabled, setMcpPort } = useAutomationBridge({
+    appVersion, dispatchEditor, editorState, setStatus, svgRef, t
+  });
+
   // Everything the layout and dialog components read from the app.
   const appContext = {
     aboutOpen, activeFile, activeHistory, activeTree, activeTreeId, addInferredLegend,
@@ -171,7 +177,7 @@ export function App() {
     closeReplacePopover, closeRequest, confirmCloseWithoutSaving, currentFileName, currentFileTrees,
     datasetDropTarget, datasetEditor, datasetElementModeById, datasets, deleteDataset, deleteLegend,
     dismissCanvasAlert, displayTree, draggedDatasetId, effectiveLabelStyles, effectiveNodeStyles,
-    exportAs, fileTabs, gitHubAvailable, gitHubDialog, openFromGitHub, saveToGitHub, setGitHubDialog, finishDatasetDrag, handleNodeMenuAction, hasActiveTree, importPayloads,
+    exportAs, fileTabs, mcp, mcpDialogOpen, renewMcpToken, setMcpDialogOpen, setMcpEnabled, setMcpPort, gitHubAvailable, gitHubDialog, openFromGitHub, saveToGitHub, setGitHubDialog, finishDatasetDrag, handleNodeMenuAction, hasActiveTree, importPayloads,
     isReplacePopoverClosing, legends, liveColoredRanges, liveVisualDatasets, moveDataset,
     moveDatasetByOffset, nodeLabelRange, nodeLabelRanges, notes, openDatasetEditor, openDatasetFiles,
     openFiles, openFilesAs, openMenu, openPruneDialog, openRecentFile, panelScrollRequest,
@@ -214,6 +220,7 @@ export function App() {
       <PruneDialog />
       <TreeTaskDialog />
       <GitHubDialog />
+      <McpDialog />
     </AppContext.Provider>
   );
 }

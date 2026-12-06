@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Bot,
   Check,
   ChevronRight,
   Database,
@@ -14,12 +15,13 @@ import { languageOptions, useLanguage } from "../../i18n.jsx";
 export const preferenceMenuItems = [
   { id: "documentation", label: "Documentation", icon: BookOpen },
   { id: "dataset-guide", label: "Dataset guide", icon: Database },
+  { id: "ai-connection", label: "AI connection", icon: Bot },
   { id: "language", label: "Language", icon: Languages },
   { id: "updates", label: "Check for Updates", icon: RotateCw },
   { id: "about", label: "About Biloba", icon: Info }
 ];
 
-export function PreferencesMenu({ open, onToggle, onAbout, onDatasetGuide }) {
+export function PreferencesMenu({ open, onToggle, onAbout, onAiConnection, onDatasetGuide }) {
   const { language, setLanguage, t } = useLanguage();
 
   return (
@@ -62,7 +64,7 @@ export function PreferencesMenu({ open, onToggle, onAbout, onDatasetGuide }) {
               key={id}
               type="button"
               role="menuitem"
-              onClick={id === "about" ? onAbout : id === "dataset-guide" ? onDatasetGuide : undefined}
+              onClick={id === "about" ? onAbout : id === "dataset-guide" ? onDatasetGuide : id === "ai-connection" ? onAiConnection : undefined}
             >
               <Icon size={16} aria-hidden="true" />
               <span>{t(label)}</span>

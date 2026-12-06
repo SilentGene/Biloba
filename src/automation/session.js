@@ -1,6 +1,7 @@
-// An automation session: the editor state (with its undo history, state/editorHistory.js) that
-// commands (./commands.js) read and change. The offline MCP server keeps one in memory; in the app
-// the same commands run against the app's own store.
+// An automation session: runs commands (./commands.js) on an editor state with its undo history
+// (state/editorHistory.js). The offline MCP server keeps that state in memory; in the app the
+// session works on the app's own store (useAutomationBridge), so edits show at once and are undone
+// with Ctrl+Z like the user's own.
 
 import { historyForActiveFile } from "../state/editorHistory.js";
 import { editorHistoryReducer } from "../state/editorState.js";
@@ -25,27 +26,52 @@ export function emptyEditorHistoryState() {
   };
 }
 
-/**
- * @param {{ host?: { readText?: (path: string) => Promise<string>, writeText?: (path: string, content: string) => Promise<string> } }} [options]
- *   host: file access for open_file, add_dataset (path) and save.
- */
-export function createAutomationSession({ host } = {}) {
-  let state = emptyEditorHistoryState();
+/** A store kept in memory (the offline server, tests). */
+export function memoryEditorStore(initial = emptyEditorHistoryState()) {
+  let state = initial;
+  return {
+    getState: () => state,
+    dispatch: (action) => {
+      state = editorHistoryReducer(state, action);
+    }
+  };
+}
 
-  function dispatch(action) {
-    state = editorHistoryReducer(state, action);
-  }
+/**
+ * @typedef {object} AutomationHost
+ * @property {(path: string) => Promise<string>} [readText]
+ * @property {(path: string, content: string) => Promise<string>} [writeText] Resolves to the path written.
+ */
+
+/**
+ * @param {{
+ *   host?: AutomationHost,
+ *   store?: { getState: () => any, dispatch: (action: any) => void },
+ *   extraCommands?: Record<string, { kind: string, run: Function }>,
+ *   context?: Record<string, any>
+ * }} [options]
+ *   host: file access for open_file, add_dataset (path) and save. store: the editor history state
+ *   and a dispatch that applies an action at once (getState sees it immediately); default: in
+ *   memory. extraCommands: commands only this host has (the app's screenshot). context: passed to
+ *   every command (e.g. runTreeTask).
+ */
+export function createAutomationSession({ host, store = memoryEditorStore(), extraCommands = {}, context: baseContext = {} } = {}) {
+  const getState = () => store.getState();
 
   function context(extra = {}) {
-    return { host, history: historyForActiveFile(state), ...extra };
+    return { host, history: historyForActiveFile(getState()), ...baseContext, ...extra };
+  }
+
+  function commandFor(name) {
+    return extraCommands[name] || commands[name] || null;
   }
 
   // Applies a command's outcome; returns whether the editor state changed.
   function apply(outcome) {
-    const before = state.present;
-    if (outcome.update) dispatch({ type: outcome.mode === "navigate" ? "navigate" : "set", update: outcome.update });
-    for (const action of outcome.actions || []) dispatch(action);
-    return state.present !== before;
+    const before = getState().present;
+    if (outcome.update) store.dispatch({ type: outcome.mode === "navigate" ? "navigate" : "set", update: outcome.update });
+    for (const action of outcome.actions || []) store.dispatch(action);
+    return getState().present !== before;
   }
 
   /**
@@ -56,10 +82,10 @@ export function createAutomationSession({ host } = {}) {
    * @returns {Promise<any>} The command's result; edits add `changed`.
    */
   async function run(name, args = {}, extra = {}) {
-    if (name === "undo" || name === "redo") return undoRedo(name, args);
-    if (name === "run_commands") return runCommands(args.steps, extra);
-    const command = commands[name] || fail(`Unknown command "${name}".`);
-    const outcome = await command.run(state.present, args || {}, context(extra));
+    if (name === "undo" || name === "redo") return undoRedo(name, args || {});
+    if (name === "run_commands") return runCommands(args?.steps, extra);
+    const command = commandFor(name) || fail(`Unknown command "${name}".`);
+    const outcome = await command.run(getState().present, args || {}, context(extra));
     if (command.kind === "read") return outcome.result;
     const changed = apply(outcome);
     return command.kind === "edit" ? { changed, ...outcome.result } : outcome.result;
@@ -69,11 +95,11 @@ export function createAutomationSession({ host } = {}) {
     const steps = Math.max(1, Math.min(200, Math.round(Number(args.steps) || 1)));
     let done = 0;
     for (; done < steps; done += 1) {
-      const before = state;
-      dispatch({ type: name });
-      if (state === before) break;
+      const before = getState();
+      store.dispatch({ type: name });
+      if (getState() === before) break;
     }
-    const history = historyForActiveFile(state);
+    const history = historyForActiveFile(getState());
     return { [name === "undo" ? "undone" : "redone"]: done, can_undo: history.past.length > 0, can_redo: history.future.length > 0 };
   }
 
@@ -83,7 +109,7 @@ export function createAutomationSession({ host } = {}) {
    */
   async function runCommands(steps, extra = {}) {
     if (!Array.isArray(steps) || !steps.length) fail("steps must be a non-empty list of { command, args }.");
-    const start = state.present;
+    const start = getState().present;
     let working = start;
     const results = [];
     for (const [index, step] of steps.entries()) {
@@ -101,18 +127,27 @@ export function createAutomationSession({ host } = {}) {
       if (outcome.update) working = outcome.update(working);
       results.push({ command: name, ...outcome.result });
     }
-    const changed = working !== start;
-    if (changed) dispatch({ type: "set", update: () => working });
-    return { changed: changed && state.present !== start, steps: results };
+    let changed = false;
+    if (working !== start) {
+      store.dispatch({ type: "set", update: () => working });
+      changed = getState().present !== start;
+    }
+    return { changed, steps: results };
   }
 
   return {
     run,
+    /** Whether a command (or undo/redo/run_commands) changes the editor state. */
+    isEdit(name) {
+      if (["undo", "redo", "run_commands"].includes(name)) return true;
+      const kind = commandFor(name)?.kind;
+      return kind === "edit" || kind === "file";
+    },
     get state() {
-      return state;
+      return getState();
     },
     get present() {
-      return state.present;
+      return getState().present;
     }
   };
 }

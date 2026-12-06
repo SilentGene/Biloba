@@ -347,3 +347,17 @@ export const automationTools = [
     }, ["steps"])
   }
 ];
+
+// Tools only the running app has: they need the drawing.
+export const appOnlyTools = [
+  {
+    name: "screenshot",
+    description: "A PNG image of the active tree as drawn now (the whole drawing, as exported), to check what an edit looks like.",
+    inputSchema: object({ width: { type: "integer", minimum: 200, maximum: 4000, description: "Image width in px (default 1200)." } })
+  },
+  {
+    name: "export_image",
+    description: "Export the drawing of the active tree to a file, as the Export menu does: svg, png, jpg or pdf (from the path's extension unless format is given). path must be absolute.",
+    inputSchema: object({ path: { type: "string" }, format: { type: "string", enum: ["svg", "png", "jpg", "pdf"] } }, ["path"])
+  }
+];

@@ -8,6 +8,7 @@ export function StatusBar() {
     openMenu,
     setAboutOpen,
     setDatasetGuideOpen,
+    setMcpDialogOpen,
     setOpenMenu,
     status,
     t,
@@ -22,6 +23,10 @@ export function StatusBar() {
           onAbout={() => {
             setOpenMenu(null);
             setAboutOpen(true);
+          }}
+          onAiConnection={() => {
+            setOpenMenu(null);
+            setMcpDialogOpen(true);
           }}
           onDatasetGuide={() => {
             setOpenMenu(null);

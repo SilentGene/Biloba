@@ -81,6 +81,10 @@ export function createEditorHistoryReducer({ isEqual }) {
       };
     }
 
+    // A state computed with this reducer outside React (the automation bridge, which needs the
+    // result at once), taken as it is.
+    if (action.type === "replace") return action.state;
+
     if (action.type === "navigate" || (action.type === "set" && action.preserveDirty)) {
       const present = reconcileFileEditorState(state.present, action.update(state.present));
       return { present, histories: withoutClosedFiles(histories, present) };

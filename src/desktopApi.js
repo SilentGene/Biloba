@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { documentDir, join } from "@tauri-apps/api/path";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import { installNativeFileDrop } from "./nativeFileDrop.js";
@@ -246,6 +247,22 @@ function tauriDesktopApi() {
       if (!path) return null;
       await invoke("write_binary_file", { path, bytes: dataUrlToBytes(dataUrl) });
       return path;
+    },
+    // Writes an export to a path without asking (AI connection: export_image). content is the
+    // SVG text for svg and pdf, a data URL for png and jpg.
+    writeExportFile: async (path, format, content) => {
+      if (format === "svg") await invoke("write_text_file", { path, content });
+      else if (format === "pdf") await invoke("write_binary_file", { path, bytes: await svgToPdfBytes(content) });
+      else await invoke("write_binary_file", { path, bytes: dataUrlToBytes(content) });
+      return path;
+    },
+    // The live MCP endpoint (src-tauri/src/mcp.rs).
+    mcp: {
+      start: (port, token) => invoke("mcp_start", { port, token }),
+      stop: () => invoke("mcp_stop"),
+      status: () => invoke("mcp_status"),
+      respond: (id, body) => invoke("mcp_respond", { id, body }),
+      onRequest: (handler) => listen("mcp-request", (event) => handler(event.payload))
     },
     exportPdf: async (svgContent, fileName = "biloba-export.pdf") => {
       const path = await save({

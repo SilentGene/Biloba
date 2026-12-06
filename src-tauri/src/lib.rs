@@ -1,4 +1,5 @@
 mod github;
+mod mcp;
 
 use serde::Serialize;
 use std::{fs, path::Path};
@@ -78,6 +79,7 @@ fn read_file_payload(path: String) -> Result<FilePayload, String> {
 pub fn run() {
   tauri::Builder::default()
     .plugin(tauri_plugin_dialog::init())
+    .manage(mcp::McpState::default())
     .setup(|app| {
       if cfg!(debug_assertions) {
         app.handle().plugin(
@@ -100,7 +102,11 @@ pub fn run() {
       github::github_repositories,
       github::github_list,
       github::github_read,
-      github::github_write
+      github::github_write,
+      mcp::mcp_start,
+      mcp::mcp_stop,
+      mcp::mcp_status,
+      mcp::mcp_respond
     ])
     .run(tauri::generate_context!())
     .expect("error while running tauri application");

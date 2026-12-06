@@ -9,9 +9,13 @@ export function svgSize(svg) {
   };
 }
 
-export function rasterizeSvg(svg, format) {
+// width: the image width in px (the drawing is scaled to it); by default the SVG's own size.
+export function rasterizeSvg(svg, format, { width: targetWidth = null } = {}) {
   return new Promise((resolve, reject) => {
-    const { width, height } = svgSize(svg);
+    const size = svgSize(svg);
+    const scale = targetWidth ? targetWidth / size.width : 1;
+    const width = Math.max(1, Math.round(size.width * scale));
+    const height = Math.max(1, Math.round(size.height * scale));
     const image = new Image();
     const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
