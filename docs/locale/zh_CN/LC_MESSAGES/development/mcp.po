@@ -1,0 +1,607 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 16:13+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../development/mcp.md:1
+msgid "Connecting AI assistants (MCP)"
+msgstr "连接 AI 助手（MCP）"
+
+#: ../../development/mcp.md:3
+msgid "Biloba can be operated by an AI assistant such as Claude Code or Claude Desktop through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). The assistant gets the same operations as the app: open trees, find nodes, reroot and prune, style nodes, add colored ranges, strips, datasets and legends, change view settings, take a screenshot, export images and save projects."
+msgstr "Biloba 可以通过 [Model Context Protocol](https://modelcontextprotocol.io)（MCP）由 Claude Code、Claude Desktop 等 AI 助手操作。助手能做的与 app 中相同：打开树、查找节点、重定根和剪枝、设置节点样式、添加着色区间、色条、数据集和图例、修改视图设置、截图、导出图片和保存项目。"
+
+#: ../../development/mcp.md:5
+msgid "There are two ways to connect:"
+msgstr "有两种连接方式："
+
+#: ../../development/mcp.md:7 ../../development/mcp.md:17
+msgid "Live connection"
+msgstr "实时连接"
+
+#: ../../development/mcp.md:7 ../../development/mcp.md:53
+msgid "Offline server"
+msgstr "离线服务"
+
+#: ../../development/mcp.md:7
+msgid "What it operates"
+msgstr "操作的对象"
+
+#: ../../development/mcp.md:7
+msgid "The running desktop app: you see every change"
+msgstr "正在运行的桌面版：每处修改都看得到"
+
+#: ../../development/mcp.md:7
+msgid "Its own copy in memory, without a window"
+msgstr "它自己在内存中的副本，没有窗口"
+
+#: ../../development/mcp.md:7
+msgid "How it starts"
+msgstr "如何启动"
+
+#: ../../development/mcp.md:7
+msgid "Preferences → **AI connection** in the desktop app"
+msgstr "桌面版的 偏好设置 → **AI 连接**"
+
+#: ../../development/mcp.md:10
+msgid "`npm run mcp` in the Biloba source folder"
+msgstr "在 Biloba 源码目录中运行 `npm run mcp`"
+
+#: ../../development/mcp.md:10
+msgid "Transport"
+msgstr "传输方式"
+
+#: ../../development/mcp.md:10
+msgid "HTTP on `127.0.0.1` (MCP Streamable HTTP)"
+msgstr "`127.0.0.1` 上的 HTTP（MCP Streamable HTTP）"
+
+#: ../../development/mcp.md:11
+msgid "stdio"
+msgstr ""
+
+#: ../../development/mcp.md:11
+msgid "Undo"
+msgstr "撤销"
+
+#: ../../development/mcp.md:11
+msgid "Ctrl+Z in the app, or the `undo` tool"
+msgstr "app 中的 Ctrl+Z，或 `undo` 工具"
+
+#: ../../development/mcp.md:12
+msgid "The `undo` tool"
+msgstr "`undo` 工具"
+
+#: ../../development/mcp.md:12
+msgid "Changes on disk"
+msgstr "写入磁盘"
+
+#: ../../development/mcp.md:12
+msgid "Only through `save` and `export_image`"
+msgstr "只通过 `save` 和 `export_image`"
+
+#: ../../development/mcp.md:13
+msgid "The same; save before the server stops"
+msgstr "相同；服务停止前要保存"
+
+#: ../../development/mcp.md:15
+msgid "Both offer the same 32 tools and the same resources."
+msgstr "两者提供相同的 32 个工具和相同的资源。"
+
+#: ../../development/mcp.md:19
+msgid "In the desktop app, open **Preferences** (the gear at the bottom left) → **AI connection**."
+msgstr "在桌面版中打开 **偏好设置**（左下角的齿轮）→ **AI 连接**。"
+
+#: ../../development/mcp.md:20
+msgid "Switch on **Allow AI connections**. The dialog shows the address, by default `http://127.0.0.1:52718/mcp`, and a token."
+msgstr "打开 **允许 AI 连接**。对话框会显示地址（默认 `http://127.0.0.1:52718/mcp`）和令牌。"
+
+#: ../../development/mcp.md:21
+msgid "Register Biloba with the assistant. For Claude Code, click **Copy** beside the command the dialog shows and run it in a terminal:"
+msgstr "在助手中注册 Biloba。对于 Claude Code，点对话框中命令旁的 **复制**，然后在终端中运行："
+
+#: ../../development/mcp.md:27
+msgid "For other clients that connect to MCP servers over HTTP, the dialog shows a configuration to copy:"
+msgstr "对于其他通过 HTTP 连接 MCP 服务的客户端，对话框给出一段可复制的配置："
+
+#: ../../development/mcp.md:41
+msgid "Clients that can only start a program and talk to it over stdio can use the [offline server](#offline-server) instead."
+msgstr "只能启动程序并通过 stdio 通信的客户端，可以改用[离线服务](#offline-server)。"
+
+#: ../../development/mcp.md:43
+msgid "The connection stays on while the app runs and is switched on again at the next start. Every change the assistant makes appears at once, the status bar shows which tool made it (for example \"AI connection: style_nodes\"), and each tool call is one undo step: Ctrl+Z undoes it like your own edits."
+msgstr "app 运行期间连接一直开着，下次启动时会自动重新打开。助手做的每处修改都会立即显示，状态栏会显示是哪个工具做的（例如“AI 连接：style_nodes”），每次工具调用是一步撤销：Ctrl+Z 可以像撤销自己的编辑一样撤销它。"
+
+#: ../../development/mcp.md:45
+msgid "Security"
+msgstr "安全"
+
+#: ../../development/mcp.md:47
+msgid "The app listens only on `127.0.0.1`, so other computers cannot connect."
+msgstr "app 只在 `127.0.0.1` 上监听，其他电脑无法连接。"
+
+#: ../../development/mcp.md:48
+msgid "Every request must carry the token (`Authorization: Bearer …`). **New token** in the dialog makes a new one; clients set up with the old token can no longer connect."
+msgstr "每个请求都必须带上令牌（`Authorization: Bearer …`）。对话框中的 **新令牌** 会生成新的令牌；用旧令牌配置的客户端将无法再连接。"
+
+#: ../../development/mcp.md:49
+msgid "Requests from web pages are refused (any request with an `Origin` header, and any `Host` other than `127.0.0.1` or `localhost`), so a website open in your browser cannot reach the app."
+msgstr "来自网页的请求一律拒绝（带 `Origin` 头的请求，以及 `Host` 不是 `127.0.0.1` 或 `localhost` 的请求），所以浏览器中打开的网站无法访问 app。"
+
+#: ../../development/mcp.md:50
+msgid "Files are read and written only at absolute paths, and only file types the app writes itself (trees, projects, datasets, SVG, PNG, JPG, PDF)."
+msgstr "只能读写绝对路径上的文件，而且只能写 app 自己会写的文件类型（树、项目、数据集、SVG、PNG、JPG、PDF）。"
+
+#: ../../development/mcp.md:51
+msgid "The port can be changed in the dialog if 52718 is taken."
+msgstr "如果 52718 端口被占用，可以在对话框中修改端口。"
+
+#: ../../development/mcp.md:55
+msgid "The offline server runs without the app window. It needs the Biloba source folder with its packages installed (`npm install`):"
+msgstr "离线服务不需要 app 窗口。它需要 Biloba 源码目录，并已安装依赖包（`npm install`）："
+
+#: ../../development/mcp.md:61
+msgid "Usually the assistant starts it. For Claude Code:"
+msgstr "通常由助手来启动它。对于 Claude Code："
+
+#: ../../development/mcp.md:67
+msgid "For Claude Desktop and other clients that start servers themselves, add to their configuration (with the path to your copy of Biloba):"
+msgstr "对于 Claude Desktop 等自己启动服务的客户端，在它们的配置中加入（路径改为你的 Biloba 所在位置）："
+
+#: ../../development/mcp.md:77
+msgid "The server keeps its trees in memory for as long as it runs. Ask the assistant to save a project (`.toml`) before it stops; you can open that project in the app later."
+msgstr "服务运行期间，树保存在内存中。在服务停止前，请让助手保存项目（`.toml`）；之后可以在 app 中打开这个项目。"
+
+#: ../../development/mcp.md:79
+msgid "`screenshot` and `export_image` draw with the app's own code: the server opens the app page in a hidden (headless) Microsoft Edge, Google Chrome or Chromium that is already installed on the computer, so the images look exactly as in the app. The first image takes a few seconds; later ones are quick. The browser closes after five idle minutes and when the server stops. To use a particular browser, set `BILOBA_BROWSER` to the path of its program. Without a Chromium-based browser, every other tool still works."
+msgstr "`screenshot` 和 `export_image` 用 app 自己的代码画图：服务在电脑上已安装的 Microsoft Edge、Google Chrome 或 Chromium 中以隐藏（无头）方式打开 app 页面，因此图片与 app 中完全一样。第一张图需要几秒钟，之后很快。浏览器在空闲五分钟后以及服务停止时关闭。要使用指定的浏览器，把 `BILOBA_BROWSER` 设为它的程序路径。没有 Chromium 系浏览器时，其他工具照常可用。"
+
+#: ../../development/mcp.md:81
+msgid "What the assistant can do"
+msgstr "助手能做什么"
+
+#: ../../development/mcp.md:83
+msgid "**Reading**"
+msgstr "**读取**"
+
+#: ../../development/mcp.md:85 ../../development/mcp.md:96
+#: ../../development/mcp.md:106
+msgid "Tool"
+msgstr "工具"
+
+#: ../../development/mcp.md:85 ../../development/mcp.md:96
+#: ../../development/mcp.md:106
+msgid "What it does"
+msgstr "作用"
+
+#: ../../development/mcp.md:85
+msgid "`get_session`"
+msgstr ""
+
+#: ../../development/mcp.md:87
+msgid "Open files and trees, the active file's datasets (with ids that match no node), legends, collapsed and rotated nodes"
+msgstr "打开的文件和树，当前文件的数据集（含匹配不到节点的 id）、图例、折叠和旋转的节点"
+
+#: ../../development/mcp.md:87
+msgid "`get_tree`"
+msgstr ""
+
+#: ../../development/mcp.md:88
+msgid "A tree as a summary, an indented outline with a ref for every node, a list of tips, or Newick; paged for large trees"
+msgstr "树的内容：摘要、每个节点带 ref 的缩进大纲、tip 列表或 Newick；大树分页返回"
+
+#: ../../development/mcp.md:88
+msgid "`find_nodes`"
+msgstr ""
+
+#: ../../development/mcp.md:89
+msgid "Nodes by name, pattern, kind or support value"
+msgstr "按名称、模式、类型或支持值查找节点"
+
+#: ../../development/mcp.md:89
+msgid "`get_dataset`"
+msgstr ""
+
+#: ../../development/mcp.md:90
+msgid "A dataset's full text and the ids that match no node"
+msgstr "数据集的完整文本以及匹配不到节点的 id"
+
+#: ../../development/mcp.md:90
+msgid "`get_style_rules`, `get_view_settings`"
+msgstr ""
+
+#: ../../development/mcp.md:91
+msgid "The style rules and all view settings"
+msgstr "样式规则和全部视图设置"
+
+#: ../../development/mcp.md:91
+msgid "`screenshot`"
+msgstr ""
+
+#: ../../development/mcp.md:92
+msgid "A PNG image of the drawing, so the assistant can check its work"
+msgstr "绘图的 PNG 图片，供助手检查结果"
+
+#: ../../development/mcp.md:94
+msgid "**Files**"
+msgstr "**文件**"
+
+#: ../../development/mcp.md:96
+msgid "`open_file`"
+msgstr ""
+
+#: ../../development/mcp.md:98
+msgid "Open a tree file or project by absolute path"
+msgstr "按绝对路径打开树文件或项目"
+
+#: ../../development/mcp.md:98
+msgid "`new_tree`"
+msgstr ""
+
+#: ../../development/mcp.md:99
+msgid "Open a tree from Newick text"
+msgstr "从 Newick 文本打开一棵树"
+
+#: ../../development/mcp.md:99
+msgid "`select_tree`"
+msgstr ""
+
+#: ../../development/mcp.md:100
+msgid "Make another open tree the active one"
+msgstr "把另一棵已打开的树设为当前树"
+
+#: ../../development/mcp.md:100
+msgid "`save`"
+msgstr ""
+
+#: ../../development/mcp.md:101
+msgid "Save as a project (`.toml`), Nexus with the project embedded, Newick or Nexus"
+msgstr "保存为项目（`.toml`）、嵌入项目的 Nexus、Newick 或 Nexus"
+
+#: ../../development/mcp.md:101
+msgid "`export_image`"
+msgstr ""
+
+#: ../../development/mcp.md:102
+msgid "Export the drawing as SVG, PNG, JPG or PDF"
+msgstr "把绘图导出为 SVG、PNG、JPG 或 PDF"
+
+#: ../../development/mcp.md:104
+msgid "**Editing** (each call is one undo step)"
+msgstr "**编辑**（每次调用是一步撤销）"
+
+#: ../../development/mcp.md:106
+msgid "`reroot`"
+msgstr ""
+
+#: ../../development/mcp.md:108
+msgid "Midpoint, MinVAR or MAD rerooting, or rerooting at a node"
+msgstr "Midpoint、MinVAR 或 MAD 重定根，或在某个节点处重定根"
+
+#: ../../development/mcp.md:108
+msgid "`prune`"
+msgstr ""
+
+#: ../../development/mcp.md:109
+msgid "Remove a clade, or reduce the tree with Treemmer"
+msgstr "删除一个分支，或用 Treemmer 精简树"
+
+#: ../../development/mcp.md:109
+msgid "`style_nodes`"
+msgstr ""
+
+#: ../../development/mcp.md:110
+msgid "Label, symbol and branch styles of nodes or whole clades, as the node dialogs on the canvas set them"
+msgstr "节点或整个分支的标签、符号和分支样式，与画布上的节点对话框相同"
+
+#: ../../development/mcp.md:110
+msgid "`set_clade_name`"
+msgstr ""
+
+#: ../../development/mcp.md:111
+msgid "Name a clade and set how the name and the collapsed triangle look"
+msgstr "给分支命名，并设置名称和折叠三角形的外观"
+
+#: ../../development/mcp.md:111
+msgid "`collapse`, `rotate`"
+msgstr ""
+
+#: ../../development/mcp.md:112
+msgid "Collapse or expand clades; swap the order of children"
+msgstr "折叠或展开分支；交换子节点的顺序"
+
+#: ../../development/mcp.md:112
+msgid "`add_colored_range`, `add_colored_strip`"
+msgstr ""
+
+#: ../../development/mcp.md:113
+msgid "A colored box behind a clade, or a strip beside it"
+msgstr "分支背后的彩色方框，或分支旁边的色条"
+
+#: ../../development/mcp.md:113
+msgid "`replace_tip_labels`"
+msgstr ""
+
+#: ../../development/mcp.md:114
+msgid "Find and replace in the shown tip labels (the tree keeps the original names)"
+msgstr "在显示的 tip 标签中查找替换（树保留原来的名称）"
+
+#: ../../development/mcp.md:114
+msgid "`set_style_rules`"
+msgstr ""
+
+#: ../../development/mcp.md:115
+msgid "Styles for every tip whose name matches a pattern"
+msgstr "为名称符合某个模式的所有 tip 设置样式"
+
+#: ../../development/mcp.md:115
+msgid "`add_dataset`, `update_dataset`, `remove_dataset`"
+msgstr ""
+
+#: ../../development/mcp.md:116
+msgid "Datasets of any type, from TOML text or a file; rename, change settings, add or change rows, show or hide"
+msgstr "任意类型的数据集，来自 TOML 文本或文件；改名、修改设置、添加或修改行、显示或隐藏"
+
+#: ../../development/mcp.md:116
+msgid "`add_legend`, `update_legend`, `remove_legend`"
+msgstr ""
+
+#: ../../development/mcp.md:117
+msgid "Legends, written by hand or inferred from a dataset"
+msgstr "图例，手写或从数据集推断"
+
+#: ../../development/mcp.md:117
+msgid "`set_view_settings`"
+msgstr ""
+
+#: ../../development/mcp.md:118
+msgid "Layout, label sizes, colors and the other view settings"
+msgstr "布局、标签大小、颜色及其他视图设置"
+
+#: ../../development/mcp.md:118
+msgid "`undo`, `redo`"
+msgstr ""
+
+#: ../../development/mcp.md:119
+msgid "Undo or redo edits of the active file"
+msgstr "撤销或重做当前文件的编辑"
+
+#: ../../development/mcp.md:119
+msgid "`run_commands`"
+msgstr ""
+
+#: ../../development/mcp.md:120
+msgid "Several tools in one call and one undo step; if one fails, nothing changes"
+msgstr "一次调用运行多个工具，算作一步撤销；任何一步失败则什么都不改"
+
+#: ../../development/mcp.md:122
+msgid "Every edit applies to the active tree's file. Styles, ranges and strips are stored as datasets, as when you make them by hand, so they appear in the inspector and are saved with the project."
+msgstr "每次编辑都作用于当前树所在的文件。样式、着色区间和色条与手工添加时一样以数据集保存，所以它们会出现在检查器中，并随项目保存。"
+
+#: ../../development/mcp.md:124
+msgid "Naming nodes"
+msgstr "指定节点"
+
+#: ../../development/mcp.md:126
+msgid "Tools that take nodes accept the same forms as dataset ids (see [Dataset files](../formats/dataset.md)):"
+msgstr "需要节点的工具接受与数据集 id 相同的写法（见[数据集文件](../formats/dataset.md)）："
+
+#: ../../development/mcp.md:128
+msgid "a tip name: `Escherichia_coli`;"
+msgstr "tip 名称：`Escherichia_coli`；"
+
+#: ../../development/mcp.md:129
+msgid "two tips, for their closest common ancestor: `\"A|B\"` or `[\"A\", \"B\"]`;"
+msgstr "两个 tip，表示它们最近的共同祖先：`\"A|B\"` 或 `[\"A\", \"B\"]`；"
+
+#: ../../development/mcp.md:130
+msgid "a clade name;"
+msgstr "分支名称；"
+
+#: ../../development/mcp.md:131
+msgid "a tip name pattern, such as `CONTAINS==GCA` or `REGEX==^Seq[0-9]+$` (every matching tip);"
+msgstr "tip 名称模式，例如 `CONTAINS==GCA` 或 `REGEX==^Seq[0-9]+$`（所有匹配的 tip）；"
+
+#: ../../development/mcp.md:132
+msgid "an internal id such as `n-12`, as a last resort. `get_tree` with the outline format shows a ref for every node that the assistant can use."
+msgstr "内部 id，例如 `n-12`，作为最后手段。`get_tree` 的 outline 格式会为每个节点给出助手可以使用的 ref。"
+
+#: ../../development/mcp.md:134
+msgid "Rerooting and pruning renumber the internal ids. Dataset rows that name nodes by such an id are rewritten to fit the new tree, and the reply says which ones were rewritten (`dataset_ids: \"abort\"` refuses the change instead)."
+msgstr "重定根和剪枝会重新编号内部 id。用这种 id 指定节点的数据集行会被改写以适应新树，回复中会说明改写了哪些（`dataset_ids: \"abort\"` 则拒绝这次修改）。"
+
+#: ../../development/mcp.md:136
+msgid "Resources"
+msgstr "资源"
+
+#: ../../development/mcp.md:138
+msgid "The servers also offer documents the assistant can read when it needs them:"
+msgstr "服务还提供一些文档，助手需要时可以读取："
+
+#: ../../development/mcp.md:140
+msgid "Resource"
+msgstr "资源"
+
+#: ../../development/mcp.md:140
+msgid "Content"
+msgstr "内容"
+
+#: ../../development/mcp.md:140
+msgid "`biloba://docs/dataset-format`"
+msgstr ""
+
+#: ../../development/mcp.md:142
+msgid "The dataset file format"
+msgstr "数据集文件格式"
+
+#: ../../development/mcp.md:142
+msgid "`biloba://docs/project-format`"
+msgstr ""
+
+#: ../../development/mcp.md:143
+msgid "The project file format"
+msgstr "项目文件格式"
+
+#: ../../development/mcp.md:143
+msgid "`biloba://schema/view-settings`"
+msgstr ""
+
+#: ../../development/mcp.md:144
+msgid "Every view setting with its type and allowed values"
+msgstr "每个视图设置及其类型和允许的取值"
+
+#: ../../development/mcp.md:144
+msgid "`biloba://examples/datasets/<file>.toml`"
+msgstr ""
+
+#: ../../development/mcp.md:145
+msgid "The example datasets of `examples/datasets/`"
+msgstr "`examples/datasets/` 中的示例数据集"
+
+#: ../../development/mcp.md:147
+msgid "Examples"
+msgstr "示例"
+
+#: ../../development/mcp.md:149
+msgid "Things to ask the assistant once Biloba is connected:"
+msgstr "连接 Biloba 后可以这样请助手："
+
+#: ../../development/mcp.md:151
+msgid "\"Open `D:/data/16S.nwk`, reroot it with MAD and collapse every clade with support below 50.\""
+msgstr "“打开 `D:/data/16S.nwk`，用 MAD 重定根，并折叠所有支持值低于 50 的分支。”"
+
+#: ../../development/mcp.md:152
+msgid "\"Color the branches of the clade of `Bacillus_subtilis` and `Bacillus_cereus` red and label it *Bacillus*.\""
+msgstr "“把 `Bacillus_subtilis` 和 `Bacillus_cereus` 所在分支的枝条涂成红色，并标为 *Bacillus*。”"
+
+#: ../../development/mcp.md:153
+msgid "\"Add a heatmap from `D:/data/abundance.tsv`, show a legend for it, and take a screenshot.\""
+msgstr "“用 `D:/data/abundance.tsv` 添加一个热图，为它显示图例，然后截个图。”"
+
+#: ../../development/mcp.md:154
+msgid "\"Make the tips whose names start with `GCA_` bold and blue, then save the project to `D:/data/16S.toml` and export a PDF next to it.\""
+msgstr "“把名称以 `GCA_` 开头的 tip 设为蓝色粗体，然后把项目保存到 `D:/data/16S.toml`，并在同一位置导出 PDF。”"
+
+#: ../../development/mcp.md:156
+msgid "For developers"
+msgstr "开发者说明"
+
+#: ../../development/mcp.md:158
+msgid "File"
+msgstr "文件"
+
+#: ../../development/mcp.md:158
+msgid "What it holds"
+msgstr "内容"
+
+#: ../../development/mcp.md:158
+msgid "`src/automation/commands.js`"
+msgstr ""
+
+#: ../../development/mcp.md:160
+msgid "The commands: each reads the editor state and returns the new state and a result"
+msgstr "命令：每个命令读取编辑状态，返回新状态和结果"
+
+#: ../../development/mcp.md:160
+msgid "`src/automation/targets.js`"
+msgstr ""
+
+#: ../../development/mcp.md:161
+msgid "Resolving node, tree, dataset and legend names"
+msgstr "解析节点、树、数据集和图例的名称"
+
+#: ../../development/mcp.md:161
+msgid "`src/automation/session.js`"
+msgstr ""
+
+#: ../../development/mcp.md:162
+msgid "Running commands on an editor state with its undo history; `run_commands`"
+msgstr "在编辑状态及其撤销历史上运行命令；`run_commands`"
+
+#: ../../development/mcp.md:162
+msgid "`src/automation/tools.js`"
+msgstr ""
+
+#: ../../development/mcp.md:163
+msgid "The MCP tool definitions (names, descriptions, JSON schemas)"
+msgstr "MCP 工具定义（名称、说明、JSON schema）"
+
+#: ../../development/mcp.md:163
+msgid "`src/automation/imageCommands.js`"
+msgstr ""
+
+#: ../../development/mcp.md:164
+msgid "`screenshot` and `export_image`, for any host that can draw"
+msgstr "`screenshot` 和 `export_image`，供任何能画图的宿主使用"
+
+#: ../../development/mcp.md:164
+msgid "`src/automation/mcpProtocol.js`"
+msgstr ""
+
+#: ../../development/mcp.md:165
+msgid "JSON-RPC handling for the live connection"
+msgstr "实时连接的 JSON-RPC 处理"
+
+#: ../../development/mcp.md:165
+msgid "`src/app/hooks/useAutomationBridge.js`"
+msgstr ""
+
+#: ../../development/mcp.md:166
+msgid "The live connection's page side; also the render mode the offline server uses"
+msgstr "实时连接的页面端；也包括离线服务使用的 render 模式"
+
+#: ../../development/mcp.md:166
+msgid "`src/app/dialogs/McpDialog.jsx`"
+msgstr ""
+
+#: ../../development/mcp.md:167
+msgid "The AI connection dialog"
+msgstr "AI 连接对话框"
+
+#: ../../development/mcp.md:167
+msgid "`src-tauri/src/mcp.rs`"
+msgstr ""
+
+#: ../../development/mcp.md:168
+msgid "The HTTP endpoint: address, `Host`/`Origin` and token checks; hands messages to the page"
+msgstr "HTTP 端点：地址、`Host`/`Origin` 和令牌检查；把消息交给页面"
+
+#: ../../development/mcp.md:168
+msgid "`mcp/server.js`"
+msgstr ""
+
+#: ../../development/mcp.md:169
+msgid "The offline server (MCP SDK, stdio): file access, resources"
+msgstr "离线服务（MCP SDK，stdio）：文件访问、资源"
+
+#: ../../development/mcp.md:169
+msgid "`mcp/renderer.js`"
+msgstr ""
+
+#: ../../development/mcp.md:170
+msgid "Offline drawing: serves the app page with Vite and opens it in a headless browser"
+msgstr "离线画图：用 Vite 提供 app 页面，并在无头浏览器中打开"
+
+#: ../../development/mcp.md:172
+msgid "The commands work on the editor state the app uses, with the same reducers and helpers as the app's own hooks, so the assistant's edits follow the same rules as the user's: datasets are matched live, nodes are saved by tip names, and the undo history is the app's."
+msgstr "命令作用于 app 使用的编辑状态，使用与 app 自己的 hook 相同的 reducer 和辅助函数，所以助手的编辑与用户的编辑遵循同样的规则：数据集实时匹配，节点按 tip 名称保存，撤销历史就是 app 的撤销历史。"
+
+#: ../../development/mcp.md:174
+msgid "To add a tool: add a command to `commands.js` (kind `read`, `file` or `edit`), its definition to `tools.js`, and a test to `tests/automation.test.js`; both servers pick it up. `tests/mcpProtocol.test.js` covers the protocol and `tests/imageCommands.test.js` the image tools. The test that draws with a real browser runs only when asked:"
+msgstr "添加工具：在 `commands.js` 中添加命令（kind 为 `read`、`file` 或 `edit`），在 `tools.js` 中添加定义，在 `tests/automation.test.js` 中添加测试；两个服务都会自动包含它。`tests/mcpProtocol.test.js` 测试协议，`tests/imageCommands.test.js` 测试图片工具。用真实浏览器画图的测试只在要求时运行："
+

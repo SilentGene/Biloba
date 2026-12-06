@@ -11,6 +11,7 @@ Biloba is a local desktop workbench for viewing and annotating phylogenetic tree
 - Legends, a scale bar, and per-node styling.
 - Export SVG, PNG and PDF; save everything as a Biloba project (`.toml`, or Nexus with an embedded project).
 - Interface in English, Chinese (simplified and traditional), Japanese, Korean, Spanish, French and German.
+- Can be operated by AI assistants such as Claude Code through MCP, in the running app or without it (see below).
 
 ## Development
 
@@ -30,6 +31,22 @@ npm install
 | `npm run check` | Lint, type check, test and build in one go |
 | `npm run build` | Build the front end into `dist/` |
 | `npm run tauri:build` | Build installable desktop packages |
+| `npm run mcp` | Start the offline MCP server (stdio) for AI assistants |
+
+## AI assistants (MCP)
+
+Biloba offers its operations to AI assistants (Claude Code, Claude Desktop and other [MCP](https://modelcontextprotocol.io) clients): opening trees, finding nodes, rerooting and pruning, styling nodes and clades, colored ranges and strips, datasets, legends, view settings, screenshots, image export and saving projects. There are 32 tools in all.
+
+- **Live, in the desktop app**: Preferences → **AI connection** → switch on **Allow AI connections**. The app then listens on `http://127.0.0.1:52718/mcp` (only on this computer, with a token), and the dialog shows the command to register it, for example:
+
+  ```bash
+  claude mcp add --transport http biloba http://127.0.0.1:52718/mcp --header "Authorization: Bearer <token>"
+  ```
+
+  You see every change the assistant makes, and Ctrl+Z undoes it.
+- **Offline, without the app**: `npm run mcp` starts a stdio server from this source folder, for example `claude mcp add biloba -- node /path/to/Biloba/mcp/server.js`. It keeps its trees in memory until they are saved. For screenshots and image export it draws with the app's own code in a headless Edge, Chrome or Chromium already installed on the computer.
+
+The tools, the ways to name nodes, the security rules and the code are described in `docs/development/mcp.md`.
 
 ## Web version (GitHub Pages)
 
@@ -48,7 +65,7 @@ To turn it on, open the repository's **Settings → Pages → Build and deployme
 The web version is the same app with these differences:
 
 - Files are opened and saved through the browser. In Chrome and Edge, Ctrl+S writes back to a file you opened or saved before; in other browsers saving downloads a copy.
-- Files can still be dragged onto the window. GitHub storage needs the desktop app.
+- Files can still be dragged onto the window. GitHub storage and the AI connection need the desktop app.
 - Everything still runs locally in the browser: trees and datasets are not uploaded anywhere.
 
 ## Documentation
@@ -84,8 +101,10 @@ src/
   state/                Undo history, editor state helpers, preferences
   rerooting.js          Midpoint, MinVAR and MAD rerooting
   pruning.js            Treemmer pruning
+  automation/           Commands and MCP tool definitions for AI assistants
   i18n.jsx              Language switching; translations live in translations.tsv
-src-tauri/              Rust side of the desktop app (file reading and writing)
+src-tauri/              Rust side of the desktop app (files, GitHub storage, MCP endpoint)
+mcp/                    Offline MCP server and its headless renderer
 tests/                  Unit tests
 docs/                   Documentation (Sphinx) and file format specs
 examples/datasets/      Example dataset files
@@ -93,13 +112,13 @@ examples/datasets/      Example dataset files
 
 ## Dataset files
 
-Datasets are TOML files with config sections and a `data` table:
+A dataset adds information to a tree: label styles, node symbols, branch styles, colored ranges, colored strips, heatmaps, bar charts, binary traits or sequence alignments. Dataset files are TOML; each dataset is one `[[dataset.<type>]]` table with its name, its settings, the column separator and the data table:
 
 ```toml
-[heatmap.config.general]
+[[dataset.heatmap]]
 name = "Relative abundance (%)"
-
-[heatmap.data]
+color_min = "#fce74e"
+color_max = "#430351"
 sep = "\t"
 data = """
 id	Sample_A	Sample_B
@@ -110,14 +129,14 @@ ASW-3	0	0.0147
 ```
 
 - The first line of the table that does not start with `#` is the header. It must have an `id` column (any case: `id`, `ID`, `Id`).
-- Every line starting with `#` is ignored.
-- See `examples/datasets/` for every dataset type, and `docs/formats/dataset.md` for every column and setting.
-
-Projects saved by older versions, where the header was written as `#id ...`, are upgraded automatically when opened.
+- An `id` is a tip name, `TipA|TipB` for the clade the two tips span, or a tip name pattern such as `CONTAINS==GCA` or `REGEX==^GC[AF]_`.
+- `sep` is `"\t"` (tab), `","`, `";"` or `'\s'` (any run of spaces and tabs, the default).
+- One file may hold several datasets, one table after the other.
+- See `examples/datasets/` for every type, and `docs/formats/dataset.md` for every column and setting. The same is explained in the app under Preferences → Dataset guide.
 
 ## Project files
 
-A Biloba project (`.toml`) keeps every tree of a file with its collapses, styles, ranges and clade names, plus view settings, datasets, legends and notes. Nodes are saved by tip names, so a project still fits its trees if they are re-written in another order. See `docs/formats/project.md`. Projects from earlier versions are opened and upgraded.
+A Biloba project (`.toml`) keeps all trees of a file with everything done to them: clade names (as internal node names in each tree's Newick), collapsed and rotated nodes, datasets, legends, view settings and notes. Every style is a dataset: the node dialogs on the canvas write into the `Manual …` datasets. Nodes are saved by tip names, so a project still fits its trees if they are re-written in another order. See `docs/formats/project.md`.
 
 ## License
 

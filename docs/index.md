@@ -22,5 +22,6 @@ formats/project
 :maxdepth: 2
 :caption: Development
 
+development/mcp
 development/github-storage
 ```
