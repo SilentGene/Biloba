@@ -1,14 +1,23 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { legendDimensions } from "../../../model/legends.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
+
+// The tree position saved in a project's settings, or null.
+function savedViewport(settings) {
+  const { treeX: x, treeY: y, treeZoom: scale } = settings;
+  if (![x, y, scale].every((value) => typeof value === "number" && Number.isFinite(value))) return null;
+  return { scale: Math.max(0.12, Math.min(8, scale)), x, y };
+}
 
 // Fitting, zooming and focusing the view, and converting screen to drawing coordinates.
 export function useViewportFitting({
   autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
   focusedTipIdRef, getContentBounds, isRectangular, incomingLinkByChildId, isUnrooted, leafLabelTargets, legends,
-  nodes, onViewportChange, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
-  setViewport, settings, showScale, viewHeight, viewWidth, viewport
+  nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
+  setViewport, settings, showScale, viewHeight, viewKey, viewWidth, viewport
 }) {
+  const lastFitRef = useRef(null);
+
   function getExportBounds() {
     const bounds = getContentBounds();
     const margin = 32;
@@ -99,9 +108,20 @@ export function useViewportFitting({
     };
   }
 
+  // A tree tab is first shown where the project put it ([view] x, y, zoom), else fitted; later
+  // changes of the layout fit it again. A repeated run for the same key changes nothing.
   useEffect(() => {
-    setViewport(fitViewport());
-  }, [autoFitKey]);
+    const fitKey = String(autoFitKey);
+    const last = lastFitRef.current;
+    if (last && last.viewKey === viewKey && last.fitKey === fitKey) return;
+    lastFitRef.current = { viewKey, fitKey };
+    const firstShown = !last || last.viewKey !== viewKey;
+    setViewport((firstShown && savedViewport(settings)) || fitViewport());
+  }, [autoFitKey, viewKey]);
+
+  useEffect(() => {
+    onViewportMove?.(viewport);
+  }, [viewport, onViewportMove]);
 
   useEffect(() => {
     if (!selectedTipId) {

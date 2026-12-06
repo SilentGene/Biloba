@@ -9,6 +9,8 @@ export function useAppUi() {
   // The canvas zoom changes on every wheel step; only the zoom label shows it, so it lives in a
   // store the label subscribes to instead of App state (which would re-render everything).
   const [canvasScaleStore] = useState(() => createValueStore(1));
+  // The canvas viewport ({ scale, x, y }), read when a project is saved; also no App state.
+  const [canvasViewportStore] = useState(() => createValueStore(null));
 
   const [status, setStatus] = useState("Ready for Newick, Nexus, phyloXML, or Biloba project files");
 
@@ -44,7 +46,7 @@ export function useAppUi() {
   }
 
   return {
-    aboutOpen, appVersion, canvasScaleStore, datasetGuideOpen, openMenu, setAboutOpen,
+    aboutOpen, appVersion, canvasScaleStore, canvasViewportStore, datasetGuideOpen, openMenu, setAboutOpen,
     setDatasetGuideOpen, setOpenMenu, setStatus, status, svgRef, toggleFullscreen, toolbarRef
   };
 }

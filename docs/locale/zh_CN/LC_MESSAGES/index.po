@@ -1,0 +1,41 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 14:17+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../index.md:6
+msgid "User guide"
+msgstr "使用指南"
+
+#: ../../index.md:13
+msgid "File formats"
+msgstr "文件格式"
+
+#: ../../index.md:21
+msgid "Development"
+msgstr "开发"
+
+#: ../../index.md:1
+msgid "Biloba"
+msgstr "Biloba"
+
+#: ../../index.md:3
+msgid "Biloba is a local desktop workbench for viewing and annotating phylogenetic trees. It runs offline; your trees and data never leave your machine."
+msgstr "Biloba 是一个在本地运行的桌面工作台，用来查看和注释系统发育树。它离线运行，你的树和数据不会离开你的电脑。"
+

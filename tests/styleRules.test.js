@@ -19,6 +19,7 @@ import {
   rulesFromRows,
   rulesToRows
 } from "../src/datasets/labelRules.js";
+import { datasetEffects } from "../src/datasets/effects.js";
 import { buildStyleIndex, stylesForNodes } from "../src/ui/canvas/styleIndex.js";
 import { projectToToml, readProjectToml } from "../src/io/projectFile.js";
 
@@ -139,13 +140,16 @@ test("rules give matching tips label and symbol styles, live", () => {
   assert.equal(liveRuleEffects({ datasets: [], tree, settings, draft }).nodeStyles.length, 1, "before the datasets exist");
 });
 
-test("other leaf_label and node datasets are not matched live", () => {
+test("other leaf_label and node datasets are matched by datasetEffects, not as rules", () => {
   const datasets = [
     { id: "a", type: "LEAF_LABEL", name: "Imported", enabled: true, rows: [{ id: "Ref_A", fontColor: "#ff0000" }] },
     { id: "b", type: "NODE", name: "Marked", enabled: true, rows: [{ id: "Ref_A", shape: "star", scope: "node" }] }
   ];
   const effects = liveRuleEffects({ datasets, tree, settings });
-  assert.equal(effects.labelStyles.length + effects.nodeStyles.length, 0, "their styles are stored when they are loaded");
+  assert.equal(effects.labelStyles.length + effects.nodeStyles.length, 0);
+  const own = datasetEffects({ datasets, tree, settings });
+  assert.deepEqual([own.labelStyles.length, own.nodeStyles.length], [1, 1]);
+  assert.equal(datasetEffects({ datasets: datasetsWithStyleRules([], rulesToRows([rule("Ref", { fontColor: "#ff0000" })])), tree, settings }).labelStyles.length, 0, "rules are left to liveRuleEffects");
 });
 
 test("hand-made styles beat rules, and rules beat imported datasets", () => {
@@ -155,8 +159,7 @@ test("hand-made styles beat rules, and rules beat imported datasets", () => {
   const ruleStyle = { id: "r", nodeId: "n-1", scope: "node", sourceDatasetId: "rules", ruleStyle: true };
   const ordered = orderStylesWithRules([handMade, imported, manual], [ruleStyle], new Set(["manual"]));
   assert.deepEqual(ordered.map((style) => style.id), ["i", "r", "h", "m"]);
-  const stored = [handMade];
-  assert.equal(orderStylesWithRules(stored, [], new Set()), stored, "no rules: the same list");
+  assert.deepEqual(orderStylesWithRules([handMade, imported], [], new Set()).map((style) => style.id), ["i", "h"], "no rules: hand-made still win");
 });
 
 test("rules count their matches", () => {
@@ -185,17 +188,13 @@ test("the rules datasets are created, updated and removed with their rows", () =
   assert.deepEqual(datasetsWithStyleRules(symbolsOnly, { labelRows: [], symbolRows: [] }), [other]);
 });
 
-test("a saved project keeps rules that match no tree yet, and no rule styles in its trees", () => {
+test("a saved project keeps rules that match no tree yet", () => {
   const rows = rulesToRows([
     rule("Ref", { fontColor: "#ff0000", nodeShape: "star" }),
     rule("Nothing", { nodeFill: "#00ff00" })
   ]);
   const project = {
-    trees: [{
-      name: "t", source: "t.nwk", rooted: true, newick,
-      collapsedNodeIds: [], rotatedNodeIds: [], coloredRanges: [], branchStyles: [], labelStyles: [],
-      nodeStyles: [], cladeAnnotations: []
-    }],
+    trees: [{ name: "t", rooted: true, newick }],
     activeTree: 0, datasets: datasetsWithStyleRules([], rows), legends: [], notes: "",
     settings: createDefaultSettings()
   };
@@ -205,7 +204,6 @@ test("a saved project keeps rules that match no tree yet, and no rule styles in 
   assert.ok(isSymbolRulesDataset(symbols));
   assert.deepEqual(labels.rows.map((row) => row.id), ["CONTAINS==Ref"]);
   assert.deepEqual(symbols.rows.map((row) => row.id), ["CONTAINS==Ref", "CONTAINS==Nothing"]);
-  assert.equal(read.trees[0].labelStyles.length + read.trees[0].nodeStyles.length, 0);
 });
 
 test("the style index finds the same styles, in the same order, as a scan", () => {

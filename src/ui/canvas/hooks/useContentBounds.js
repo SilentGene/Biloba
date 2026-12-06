@@ -39,9 +39,44 @@ export function useContentBounds({
     const annotation = cladeAnnotations.find((item) => item.nodeId === node.id);
     const points = annotation?.text.trim() && collapsedMarkerPoints(node);
     if (!points) return null;
-    const right = arrayMax(points.map(([x]) => x));
-    const middle = (arrayMin(points.map(([, y]) => y)) + arrayMax(points.map(([, y]) => y))) / 2;
-    return { annotation, point: [right + annotation.offsetX, middle + annotation.offsetY + annotation.fontSize * 0.35] };
+    const baseline = annotation.fontSize * 0.35;
+    if (isRectangular) {
+      const right = arrayMax(points.map(([x]) => x));
+      const middle = (arrayMin(points.map(([, y]) => y)) + arrayMax(points.map(([, y]) => y))) / 2;
+      return {
+        annotation,
+        point: [right + annotation.offsetX, middle + annotation.offsetY + baseline],
+        rotation: 0,
+        justification: "left"
+      };
+    }
+    // Circular and unrooted: past the triangle's base, pointing away from the clade's node like
+    // tip labels (turned half a circle on the left so it is never upside down). offsetX moves it
+    // outwards, offsetY sideways.
+    const [apex, ...base] = points;
+    const baseMiddle = [
+      base.reduce((sum, [x]) => sum + x, 0) / base.length,
+      base.reduce((sum, [, y]) => sum + y, 0) / base.length
+    ];
+    const length = Math.hypot(baseMiddle[0] - apex[0], baseMiddle[1] - apex[1]) || 1;
+    const dirX = (baseMiddle[0] - apex[0]) / length;
+    const dirY = (baseMiddle[1] - apex[1]) / length;
+    const reach = arrayMax(points.map(([x, y]) => (x - apex[0]) * dirX + (y - apex[1]) * dirY));
+    const along = reach + 4 + annotation.offsetX;
+    const flip = dirX < 0;
+    // Down the text's lines (after turning), to put the baseline below the axis of the clade.
+    const downX = flip ? dirY : -dirY;
+    const downY = flip ? -dirX : dirX;
+    const angle = (Math.atan2(dirY, dirX) * 180) / Math.PI + (flip ? 180 : 0);
+    return {
+      annotation,
+      point: [
+        apex[0] + dirX * along + downX * (baseline + annotation.offsetY),
+        apex[1] + dirY * along + downY * (baseline + annotation.offsetY)
+      ],
+      rotation: angle,
+      justification: flip ? "right" : "left"
+    };
   }
 
   function getContentBounds() {
@@ -71,12 +106,22 @@ export function useContentBounds({
       collapsedMarkerPoints(node)?.forEach(([x, y]) => addPoint(x, y));
       const description = collapsedDescriptionGeometry(node);
       if (description) {
-        const { annotation, point: [x, y] } = description;
+        const { annotation, justification, point: [x, y], rotation } = description;
         const lines = annotation.text.split("\n");
         const context = document.createElement("canvas").getContext("2d");
         context.font = `${annotation.italic ? "italic " : ""}${annotation.bold ? "bold " : ""}${annotation.fontSize}px ${settings.labelFont || "Arial"}`;
         const width = arrayMax(lines.map((line) => context.measureText(line).width));
-        addBox(x - 2, y - annotation.fontSize, x + width + 4, y + (lines.length - 1) * annotation.fontSize * 1.3 + 4);
+        const left = justification === "right" ? -width - 4 : -2;
+        const right = justification === "right" ? 2 : width + 4;
+        const top = -annotation.fontSize;
+        const bottom = (lines.length - 1) * annotation.fontSize * 1.3 + 4;
+        // The text box's corners, turned around the anchor as the text is.
+        const radians = ((rotation || 0) * Math.PI) / 180;
+        const cos = Math.cos(radians);
+        const sin = Math.sin(radians);
+        [[left, top], [right, top], [right, bottom], [left, bottom]].forEach(([dx, dy]) => {
+          addPoint(x + dx * cos - dy * sin, y + dx * sin + dy * cos);
+        });
       }
     });
     const ancestorBranch = rectangularAncestorBranch();

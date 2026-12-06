@@ -126,7 +126,7 @@ test("sequences find tips by name, case or first word", () => {
 
 test("an alignment is written back as TOML with FASTA data and reads the same", () => {
   const dataset = { ...describeDataset(example), id: "x", sourceContent: null };
-  const text = datasetEditableText(dataset, {}, dataset.rows);
+  const text = datasetEditableText(dataset, dataset.rows);
   assert.match(text, /^\[\[dataset\.MSA\]\]\nname = "Kinase domain"\n/);
   assert.match(text, /^custom_colors = \{ A = "#ff0000", C = "#00ff00" \}$/m);
   assert.match(text, /^references = \["B"\]$/m);
@@ -148,7 +148,7 @@ test("a project keeps every sequence of an alignment, matched or not", () => {
 });
 
 test("the example alignment in docs opens", () => {
-  const text = fs.readFileSync(new URL("../docs/dataset_examples/biloba_msa.toml", import.meta.url), "utf8");
+  const text = fs.readFileSync(new URL("../examples/datasets/biloba_msa.toml", import.meta.url), "utf8");
   const info = describeDataset(text);
   assert.equal(info.type, "MSA");
   assert.ok(info.items >= 2);

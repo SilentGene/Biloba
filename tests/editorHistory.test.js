@@ -6,8 +6,8 @@ const reduce = createEditorHistoryReducer({ isEqual: (a, b) => JSON.stringify(a)
 
 function editorFields(notes = "") {
   return {
-    settings: { branchWidth: 1 }, datasets: [], selectedDataset: null, collapsedNodeIds: [], rotatedNodeIds: [],
-    coloredRanges: [], branchStyles: [], labelStyles: [], nodeStyles: [], legends: [], notes
+    settings: { branchWidth: 1 }, datasets: [], selectedDataset: null, collapsedNodes: [], rotatedNodes: [],
+    legends: [], notes
   };
 }
 
@@ -117,18 +117,16 @@ test("history keeps at most historyLimit steps per file", () => {
   assert.equal(historyForActiveFile(state).past.length, historyLimit);
 });
 
-test("undo of an edit in one tree, made before switching trees, restores that tree", () => {
+test("the trees of a file share its collapsed nodes, and undo works across trees", () => {
   let state = start([tab("a1", "A"), tab("a2", "A")]);
-  state = reduce(state, edit((present) => ({ ...present, labelStyles: [{ nodeId: "n-1", text: "renamed" }] })));
+  state = reduce(state, edit((present) => ({ ...present, collapsedNodes: [["A", "B"]] })));
   state = reduce(state, activate("a2"));
-  assert.deepEqual(state.present.labelStyles, []);
+  assert.deepEqual(state.present.collapsedNodes, [["A", "B"]]);
   state = reduce(state, { type: "undo" });
   assert.equal(state.present.activeTreeId, "a1");
-  assert.deepEqual(state.present.labelStyles, []);
-  // Redo returns to where undo was pressed (tree a2); the redone rename is back on a1.
+  assert.deepEqual(state.present.collapsedNodes, []);
+  // Redo returns to where undo was pressed (tree a2), with the edit back.
   state = reduce(state, { type: "redo" });
   assert.equal(state.present.activeTreeId, "a2");
-  assert.deepEqual(state.present.labelStyles, []);
-  state = reduce(state, activate("a1"));
-  assert.deepEqual(state.present.labelStyles, [{ nodeId: "n-1", text: "renamed" }]);
+  assert.deepEqual(state.present.collapsedNodes, [["A", "B"]]);
 });

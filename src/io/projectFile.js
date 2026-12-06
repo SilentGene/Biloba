@@ -1,30 +1,27 @@
 // Biloba project files (see docs/formats/project.md).
 //
-// A project holds every tree of a file, each with its own collapses, rotations, ranges, styles and
-// clade names, plus what the trees share: view settings, datasets, legends and notes. Nodes are
-// named by tips (io/nodeRefs.js), so a project still fits its trees however they are numbered.
+// A project holds every tree of a file (with its clade names as internal node names) and what the
+// trees share: view settings, the collapsed and rotated nodes ([edits]), datasets (every style is
+// one), legends and notes. Nodes are named by tips (io/nodeRefs.js), so the same [edits] fit every
+// tree, however it is numbered.
 
 import { parse as parseToml, stringify as stringifyToml } from "smol-toml";
-import { normalizeCladeAnnotations } from "../cladeAnnotations.js";
-import { contentWithoutByteOrderMark } from "../datasets/table.js";
+import { annotationsFromNewick, newickWithCladeNames } from "../cladeAnnotations.js";
+import { contentWithoutByteOrderMark, datasetLines, splitDatasetRow } from "../datasets/table.js";
 import { datasetEditableText, datasetRowsForEditor } from "../datasets/editing.js";
 import { datasetRootByType } from "../datasets/parse.js";
-import { splitDatasetDocuments } from "../datasets/toml.js";
+import { splitDatasetDocuments, tomlTextBlock } from "../datasets/toml.js";
 import { isStyleRulesDataset } from "../datasets/labelRules.js";
-import { isManualLeafLabelDataset, leafLabelStylesFromRows } from "../datasets/manual.js";
 import { defaultSettings, mergeSettings } from "../model/settings.js";
 import { normalizeLegends } from "../model/legends.js";
-import { normalizeBranchStyles, normalizeColoredRanges, normalizeLabelStyles, normalizeNodeStyles } from "../model/styles.js";
-import { cachedNewickTree, checkedNewick } from "./newick.js";
+import { cachedNewickTree, checkedNewick, inferNewickRooted, withoutRootingComment, withRootingComment } from "./newick.js";
 import { createNodeRefs } from "./nodeRefs.js";
 import {
   datasetFromProjectContent,
-  datasetStyleEntriesForProject,
   decodeBase64,
   encodeBase64,
   matchedDatasetRowsForProject,
   projectViewSettingFields,
-  restoreDatasetStyleEntries,
   viewSettingsFromValues
 } from "./project.js";
 import { ensureNewickTerminator, quoteNexusName } from "./treeWriters.js";
@@ -32,22 +29,17 @@ import { ensureNewickTerminator, quoteNexusName } from "./treeWriters.js";
 /**
  * @typedef {object} ProjectTree
  * @property {string} name
- * @property {string} source
  * @property {boolean} rooted
  * @property {string} newick
- * @property {Set<string>} collapsedNodeIds
- * @property {Set<string>} rotatedNodeIds
- * @property {any[]} coloredRanges
- * @property {any[]} branchStyles
- * @property {any[]} labelStyles
- * @property {any[]} nodeStyles
- * @property {any[]} cladeAnnotations
+ * @property {any[]} [cladeAnnotations] Its clade names ({ nodeId, text }); by default those of the Newick text.
  */
 
 /**
  * @typedef {object} Project
  * @property {ProjectTree[]} trees
  * @property {number} activeTree Index of the tree shown when the project opens.
+ * @property {import("./nodeRefs.js").NodeRef[]} [collapsedNodes] Collapsed nodes, named by tips, of every tree.
+ * @property {import("./nodeRefs.js").NodeRef[]} [rotatedNodes] Rotated nodes, named by tips, of every tree.
  * @property {Record<string, any>} settings
  * @property {any[]} datasets
  * @property {any[]} legends
@@ -101,8 +93,9 @@ function tomlLiteralString(text) {
   return /['\u0000-\u001f\u007f]/.test(value) ? tomlMultiline(value) : `'${value}'`;
 }
 
-// One TOML value written inline: tables as { k = v }, lists as [ a, b ]. Project files use no
-// [[array of tables]] sections, so lists of tables are written as lists of inline tables.
+// One TOML value written inline: tables as { k = v }, lists as [ a, b ]. Besides [[dataset.<type>]]
+// and [[legends]], project files use no [[array of tables]] sections, so other lists of tables are
+// written as lists of inline tables.
 function tomlValue(value) {
   if (Array.isArray(value)) return value.length ? `[ ${value.map(tomlValue).join(", ")} ]` : "[]";
   if (value && typeof value === "object" && !(value instanceof Date)) {
@@ -163,33 +156,30 @@ function viewSections(settings = {}) {
   return sections;
 }
 
+// The Newick text of a tree as saved: its clade names as internal node names and support values
+// beside them (io/newickText.js), so other programs read both. Node numbering does not change.
+function savedNewick(tree) {
+  return newickWithCladeNames(tree.newick, tree.cladeAnnotations);
+}
+
 // Leave out empty lists so files only show what was set.
 function withoutEmptyLists(table) {
   return Object.fromEntries(Object.entries(table).filter(([, value]) => !(Array.isArray(value) && !value.length)));
 }
 
-function treeTable(tree, datasets) {
-  const refs = createNodeRefs(cachedNewickTree(tree.newick));
-  const ref = (nodeId) => refs.toRef(nodeId);
-  const manualIds = new Set(datasets.filter(isManualLeafLabelDataset).map((dataset) => dataset.id));
-  const withNode = (items) => items.map(({ nodeId, ...rest }) => ({ node: ref(nodeId), ...toFileValue(rest) }));
+// What a reference names in each tree (null where nothing).
+function treeRefResolvers(project) {
+  return project.trees.map((tree) => createNodeRefs(cachedNewickTree(tree.newick)));
+}
+
+// [edits]: the collapsed and rotated nodes, named by tips, for every tree of the file. References
+// that name nothing in any tree are left out.
+function editsTable(project) {
+  const resolvers = treeRefResolvers(project);
+  const named = (refs) => (refs || []).filter((ref) => resolvers.some((refs) => refs.fromRefExact(ref)));
   return withoutEmptyLists({
-    source: tree.source || "",
-    rooted: tree.rooted === true,
-    collapsed: [...(tree.collapsedNodeIds || [])].map(String).sort().map(ref),
-    rotated: [...(tree.rotatedNodeIds || [])].map(String).sort().map(ref),
-    colored_ranges: datasetStyleEntriesForProject(normalizeColoredRanges(tree.coloredRanges || []), datasets)
-      .map(({ nodeIds, ...rest }) => ({ ...toFileValue(rest), nodes: nodeIds.map(ref) })),
-    branch_styles: withNode(normalizeBranchStyles(tree.branchStyles || [])),
-    // The Manual leaf labels dataset's styles are not saved: opening the project matches its rows again.
-    label_styles: withNode(datasetStyleEntriesForProject(
-      normalizeLabelStyles(tree.labelStyles || []).filter((style) => !manualIds.has(style.sourceDatasetId)),
-      datasets
-    )),
-    node_styles: withNode(datasetStyleEntriesForProject(normalizeNodeStyles(tree.nodeStyles || []), datasets)),
-    clade_names: normalizeCladeAnnotations(tree.cladeAnnotations || [])
-      .filter((item) => item.nodeId)
-      .map(({ nodeId, cladeKey, ...rest }) => ({ node: ref(nodeId), ...toFileValue(rest) }))
+    collapsed: named(project.collapsedNodes),
+    rotated: named(project.rotatedNodes)
   });
 }
 
@@ -198,17 +188,36 @@ function treeTable(tree, datasets) {
 // opened later.
 function datasetSource(dataset, project) {
   const active = project.trees[project.activeTree] || project.trees[0];
-  const effects = active || {};
-  const rows = datasetRowsForEditor(dataset, effects);
+  const rows = datasetRowsForEditor(dataset);
   const matched = new Set(isStyleRulesDataset(dataset) ? rows : []);
   project.trees.forEach((tree) => {
-    matchedDatasetRowsForProject(dataset, cachedNewickTree(tree.newick), tree).forEach((row) => matched.add(row));
+    matchedDatasetRowsForProject(dataset, cachedNewickTree(tree.newick)).forEach((row) => matched.add(row));
   });
   const activeRefs = active ? createNodeRefs(cachedNewickTree(active.newick)) : null;
   const keptRows = rows
     .filter((row) => matched.has(row))
     .map((row) => (activeRefs && row.id ? { ...row, id: activeRefs.toDatasetToken(row.id) } : row));
-  return datasetEditableText(dataset, effects, keptRows).trim();
+  return datasetEditableText(dataset, keptRows).trim();
+}
+
+// The columns of a legend's data table and the entry fields they hold; label is required.
+/** @type {[string, string][]} */
+const legendEntryColumns = [
+  ["label", "label"],
+  ["shape", "shape"],
+  ["fill_color", "fillColor"],
+  ["stroke_color", "strokeColor"],
+  ["stroke_width", "strokeWidth"]
+];
+
+// A legend's entries as a tab-separated table with a header row. Tabs and line breaks in labels
+// become spaces.
+function legendEntriesText(entries) {
+  const cell = (value) => String(value ?? "").replace(/[\t\r\n]+/g, " ").trim();
+  return [
+    legendEntryColumns.map(([column]) => column).join("\t"),
+    ...entries.map((entry) => legendEntryColumns.map(([, field]) => cell(entry[field])).join("\t"))
+  ].join("\n");
 }
 
 /**
@@ -224,15 +233,23 @@ export function projectToToml(project) {
     ...(project.notes ? [`notes = ${tomlMultiline(project.notes)}`] : [])
   ].join("\n");
   const sections = [
-    ...viewSections(project.settings),
     // The Newick text is written as a literal string, so it has no \ escapes.
-    tomlSection("trees", project.trees.map((tree, index) => `${tomlKey(treeKeys[index])} = ${tomlLiteralString(tree.newick)}`)),
-    ...project.trees.map((tree, index) => tomlSection(`annotations.${tomlKey(treeKeys[index])}`, tomlLines(treeTable(tree, datasets))))
+    tomlSection("trees", project.trees.map((tree, index) => `${tomlKey(treeKeys[index])} = ${tomlLiteralString(withRootingComment(savedNewick(tree), tree.rooted === true))}`)),
+    ...viewSections(project.settings)
   ];
-  const legends = toFileValue(normalizeLegends(project.legends || []));
-  uniqueKeys(legends.map((legend) => legend.title)).forEach((key, index) => {
-    const { title, ...rest } = legends[index];
-    sections.push(tomlSection(`legends.${tomlKey(key)}`, tomlLines(rest)));
+  const edits = tomlLines(editsTable(project));
+  if (edits.length) sections.push(tomlSection("edits", edits));
+  // One [[legends]] table per legend: its title as name, whether it is drawn as show_name, its
+  // settings, and its entries as a tab-separated data = """ ... """ table like a dataset's. Legend
+  // and entry ids are not written; reading gives them new ones.
+  normalizeLegends(project.legends || []).forEach(({ id, title, showTitle, entries, ...rest }) => {
+    const table = { name: title, show_name: showTitle, ...toFileValue(rest) };
+    sections.push([
+      "[[legends]]",
+      ...tomlLines(table),
+      `sep = ${tomlValue("\t")}`,
+      `data = ${tomlTextBlock(legendEntriesText(entries))}`
+    ].join("\n"));
   });
   // Each dataset as its [[dataset.<type>]] table, in drawing order.
   datasets.forEach((dataset) => {
@@ -249,7 +266,7 @@ export function projectToToml(project) {
  */
 export function projectToNexus(project) {
   const trees = project.trees
-    .map((tree) => `  TREE ${quoteNexusName(tree.name)} = ${ensureNewickTerminator(tree.newick)}`)
+    .map((tree) => `  TREE ${quoteNexusName(tree.name)} = ${ensureNewickTerminator(withRootingComment(savedNewick(tree), tree.rooted === true))}`)
     .join("\n");
   return `#NEXUS
 
@@ -289,57 +306,54 @@ function expectText(value, where, { required = false } = {}) {
   return value;
 }
 
-// The stored styles with the Manual leaf labels dataset's styles matched to the tree from its rows.
-function withManualLeafLabelStyles(styles, datasets, tree, settings) {
-  const manual = datasets.filter(isManualLeafLabelDataset);
-  if (!manual.length) return styles;
-  const manualIds = new Set(manual.map((dataset) => dataset.id));
-  const matchSettings = { labelColor: settings.labelColor, labelSize: settings.labelSize };
-  return [
-    ...styles.filter((style) => !manualIds.has(style.sourceDatasetId)),
-    ...manual.flatMap((dataset) => leafLabelStylesFromRows(dataset.rows || [], dataset.id, tree, matchSettings)
-      .map((style) => ({ ...style, id: crypto.randomUUID() })))
-  ];
+// The entries of a legend's data table: a header row naming its columns (label required, in any
+// order, any case), then one entry per non-empty line. Empty cells take the default.
+function readLegendEntries(text, sep, where) {
+  const lines = datasetLines(withoutFinalLineBreak(text)).filter((line) => line.trim());
+  if (!lines.length) return [];
+  const known = new Map(legendEntryColumns);
+  const header = splitDatasetRow(lines[0], sep).map((cell) => cell.toLowerCase());
+  const unknown = header.filter((column) => !known.has(column));
+  if (unknown.length) {
+    throw new ProjectError(`${where}: unknown data column ${unknown.map((column) => `"${column}"`).join(", ")} (columns: ${legendEntryColumns.map(([column]) => column).join(", ")})`);
+  }
+  if (!header.includes("label")) throw new ProjectError(`${where}: the data must start with a header row with a label column`);
+  return lines.slice(1).map((line) => {
+    const cells = splitDatasetRow(line, sep);
+    const entry = {};
+    header.forEach((column, index) => {
+      const value = cells[index] ?? "";
+      if (value !== "") entry[known.get(column)] = column === "stroke_width" ? Number(value) : value;
+    });
+    return entry;
+  });
 }
 
-function readTree(name, rawNewick, rawAnnotations, index, datasets, settings, warnings) {
+function readTree(name, rawNewick, index) {
   const where = `Tree ${index + 1} (${name})`;
-  const newick = checkedNewick(withoutFinalLineBreak(expectText(rawNewick, `${where}: the Newick text`, { required: true })), where);
-  const table = expectTable(rawAnnotations, `[annotations.${tomlKey(name)}]`);
-  const parsedTree = cachedNewickTree(newick);
-  const refs = createNodeRefs(parsedTree);
-  let lost = 0;
-  const resolve = (ref) => {
-    const id = refs.fromRef(ref);
-    if (!id) lost += 1;
-    return id;
-  };
-  const items = (key) => expectArray(table[key], `${where}: ${key}`).map((item, itemIndex) => (
-    expectTable(item, `${where}: ${key} ${itemIndex + 1}`)
-  ));
-  const withNode = (key) => items(key)
-    .map(({ node, ...rest }) => ({ ...fromFileValue(rest), nodeId: resolve(node) }))
-    .filter((item) => item.nodeId);
-  const tree = {
+  const text = checkedNewick(withoutFinalLineBreak(expectText(rawNewick, `${where}: the Newick text`, { required: true })), where);
+  // The tree keeps the text without its [&R] / [&U] mark; saving writes the mark again from rooted.
+  const newick = withoutRootingComment(text);
+  return {
     name,
-    source: expectText(table.source, `${where}: source`) || "project file",
-    rooted: table.rooted === true,
+    // [&R] / [&U] before the Newick text, else rooted when the root has two children.
+    rooted: inferNewickRooted(text),
     newick,
-    collapsedNodeIds: new Set(expectArray(table.collapsed, `${where}: collapsed`).map(resolve).filter(Boolean)),
-    rotatedNodeIds: new Set(expectArray(table.rotated, `${where}: rotated`).map(resolve).filter(Boolean)),
-    coloredRanges: normalizeColoredRanges(restoreDatasetStyleEntries(items("colored_ranges").map(({ nodes, ...rest }) => ({
-      ...fromFileValue(rest),
-      nodeIds: expectArray(nodes, `${where}: colored range nodes`).map(resolve).filter(Boolean)
-    })), datasets)),
-    branchStyles: normalizeBranchStyles(withNode("branch_styles")),
-    labelStyles: normalizeLabelStyles(withManualLeafLabelStyles(
-      restoreDatasetStyleEntries(withNode("label_styles"), datasets), datasets, parsedTree, settings
-    )),
-    nodeStyles: normalizeNodeStyles(restoreDatasetStyleEntries(withNode("node_styles"), datasets)),
-    cladeAnnotations: normalizeCladeAnnotations(withNode("clade_names"))
+    // Clade names are the names of the tree's internal nodes.
+    cladeAnnotations: annotationsFromNewick(newick)
   };
-  if (lost) warnings.push(`${where}: ${lost} saved ${lost === 1 ? "node" : "nodes"} no longer match the tree and were skipped`);
-  return tree;
+}
+
+// The node references of an [edits] list; those naming nothing in any tree are skipped with a warning.
+function readEditRefs(table, key, trees, warnings) {
+  const resolvers = treeRefResolvers({ trees });
+  const refs = expectArray(table[key], `[edits] ${key}`).filter((ref) => (
+    typeof ref === "string" || (Array.isArray(ref) && ref.length >= 1 && ref.length <= 2 && ref.every((part) => typeof part === "string"))
+  ));
+  const kept = refs.filter((ref) => resolvers.some((refs) => refs.fromRefExact(ref)));
+  const lost = expectArray(table[key], "").length - kept.length;
+  if (lost) warnings.push(`[edits] ${key}: ${lost} ${lost === 1 ? "node matches" : "nodes match"} no tree and ${lost === 1 ? "was" : "were"} skipped`);
+  return kept;
 }
 
 function readProjectDocument(doc, source) {
@@ -367,16 +381,24 @@ function readProjectDocument(doc, source) {
   ));
   const treeEntries = Object.entries(expectTable(doc.trees, "[trees]"));
   if (!treeEntries.length) throw new ProjectError("the project has no [trees]");
-  const annotations = expectTable(doc.annotations, "[annotations]");
-  const trees = treeEntries.map(([name, newick], index) => (
-    readTree(name, newick, annotations[name], index, datasets, settings, warnings)
-  ));
-  const legends = Object.entries(expectTable(doc.legends, "[legends]")).map(([title, raw]) => (
-    { ...fromFileValue(expectTable(raw, `[legends.${tomlKey(title)}]`)), title }
-  ));
+  const trees = treeEntries.map(([name, newick], index) => readTree(name, newick, index));
+  const edits = expectTable(doc.edits, "[edits]");
+  const legends = expectArray(doc.legends, "[[legends]]").map((raw, index) => {
+    const where = `[[legends]] ${index + 1}`;
+    const { name, show_name: showName, sep, data, ...rest } = expectTable(raw, where);
+    if (sep !== undefined && typeof sep !== "string") throw new ProjectError(`${where}: sep must be text, like "\\t", "," or '\\s'`);
+    return {
+      ...fromFileValue(rest),
+      title: expectText(name, `${where}: name`),
+      showTitle: showName !== false,
+      entries: readLegendEntries(expectText(data, `${where}: data`), sep || "\\s", where)
+    };
+  });
   return {
     trees,
     activeTree: 0,
+    collapsedNodes: readEditRefs(edits, "collapsed", trees, warnings),
+    rotatedNodes: readEditRefs(edits, "rotated", trees, warnings),
     settings,
     datasets,
     legends: normalizeLegends(legends),

@@ -1,8 +1,10 @@
-import { writeNewick, writeNexus } from "phylojs";
-import { annotationsFromNewick, normalizeCladeAnnotations, writeNodeAnnotations } from "../../cladeAnnotations.js";
+import { writeNewickTree } from "../../io/newickText.js";
+import { annotationsFromNewick, normalizeCladeAnnotations } from "../../cladeAnnotations.js";
 import { projectToNexus, projectToToml } from "../../io/projectFile.js";
 import { projectFromEditor } from "../../state/projectEditor.js";
-import { treeEditorFor } from "../../fileEditorState.js";
+import { nodeIdsFromRefs } from "../../state/nodeSets.js";
+import { cachedNewickTree } from "../../io/newick.js";
+import { datasetEffects } from "../../datasets/effects.js";
 import { defaultExportFileName } from "../../io/exportFileName.js";
 import {
   treeToNeXml,
@@ -14,13 +16,13 @@ import {
 
 // Saving the active file in its own format (Ctrl+S) or as Newick, and Save As.
 export function useSaveFile({
-  activeTree, cladeAnnotations, currentFileTrees, dispatchEditor, editorState, labelStyles, newick,
+  activeTree, cladeAnnotations, currentFileTrees, dispatchEditor, editorState, effectiveLabelStyles, newick,
   rememberRecentFile, rotatedNodeIds, saveNexusProject, saveProject, setOpenMenu, setStatus,
-  showCanvasError, treeStats, withTreeSaving
+  showCanvasError, treeStats, withTreeSaving, openGitHubDialog
 }) {
   async function saveNewick() {
     if (!activeTree) return;
-    const structuralNewick = writeNewick(treeWithSaveableEdits(newick, labelStyles, rotatedNodeIds, cladeAnnotations), writeNodeAnnotations);
+    const structuralNewick = writeNewickTree(treeWithSaveableEdits(newick, effectiveLabelStyles, rotatedNodeIds, cladeAnnotations));
     const saved = await withTreeSaving(activeTree.id, () => window.biloba?.exportNewick(structuralNewick, defaultExportFileName(activeTree, "nwk")));
     if (saved) {
       const savedName = saved.split(/[\\/]/).pop() || saved;
@@ -47,7 +49,9 @@ export function useSaveFile({
     }
     if (format === "biloba-nexus") {
       await saveNexusProject();
+      return;
     }
+    if (format === "github") openGitHubDialog("save");
   }
 
   async function saveCurrentFile() {
@@ -56,15 +60,18 @@ export function useSaveFile({
       return false;
     }
     try {
-      const phyloTree = treeWithSaveableEdits(newick, labelStyles, rotatedNodeIds, cladeAnnotations);
-      const structuralNewick = writeNewick(phyloTree, writeNodeAnnotations);
+      const phyloTree = treeWithSaveableEdits(newick, effectiveLabelStyles, rotatedNodeIds, cladeAnnotations);
+      const structuralNewick = writeNewickTree(phyloTree);
       // A file can hold several trees: write all of them, each with its own edits.
       const fileTrees = currentFileTrees.length ? currentFileTrees : [activeTree];
       const editedFileTrees = fileTrees.map((tab) => {
         if (tab.id === activeTree.id) return { name: tab.name, phyloTree };
-        const edits = treeEditorFor(editorState.present, tab.id);
         const annotations = normalizeCladeAnnotations(tab.cladeAnnotations ?? annotationsFromNewick(tab.newick));
-        return { name: tab.name, phyloTree: treeWithSaveableEdits(tab.newick, edits.labelStyles, edits.rotatedNodeIds, annotations) };
+        // New leaf labels from the file's datasets and its rotated nodes, matched to this tree.
+        const tree = cachedNewickTree(tab.newick);
+        const { labelStyles } = datasetEffects({ datasets: editorState.present.datasets, tree });
+        const rotated = nodeIdsFromRefs(tree, editorState.present.rotatedNodes);
+        return { name: tab.name, phyloTree: treeWithSaveableEdits(tab.newick, labelStyles, rotated, annotations) };
       });
       const isMultiTree = editedFileTrees.length > 1;
       if (isMultiTree && !["newick", "nexus", "toml", "biloba-nexus"].includes(activeTree.fileFormat)) {
@@ -79,7 +86,7 @@ export function useSaveFile({
           content = projectToNexus(projectFromEditor(editorState.present, fileTrees));
           break;
         case "nexus":
-          content = isMultiTree ? writeMultiTreeNexus(editedFileTrees) : writeNexus(phyloTree, writeNodeAnnotations);
+          content = writeMultiTreeNexus(editedFileTrees);
           break;
         case "phyloxml":
           content = treeToPhyloXml(phyloTree);
@@ -92,7 +99,7 @@ export function useSaveFile({
           break;
         case "newick":
           content = isMultiTree
-            ? editedFileTrees.map(({ phyloTree: tree }) => writeNewick(tree, writeNodeAnnotations).trim()).join("\n")
+            ? editedFileTrees.map(({ phyloTree: tree }) => writeNewickTree(tree)).join("\n")
             : structuralNewick;
           break;
         default:

@@ -8,6 +8,8 @@
  * @property {string} name Tip label or internal node label ("" when there is none).
  * @property {number} length Branch length to the parent (0 when missing).
  * @property {Record<string, unknown>} annotation
+ * @property {string} [support] An internal node's support value: a numeric label or its
+ *   [&support=…] attribute (io/newickText.js).
  * @property {TreeNode[]} children
  */
 
@@ -112,28 +114,20 @@
  */
 
 /**
- * The edits that belong to one tree (they point at nodes by id).
- * @typedef {object} TreeEditor
- * @property {Set<string>} collapsedNodeIds
- * @property {Set<string>} rotatedNodeIds
- * @property {ColoredRange[]} coloredRanges
- * @property {BranchStyle[]} branchStyles
- * @property {LabelStyle[]} labelStyles
- * @property {NodeStyle[]} nodeStyles
- */
-
-/**
- * Everything the editor holds at one moment; undo/redo store these.
- * @typedef {TreeEditor & {
+ * Everything the editor holds at one moment; undo/redo store these. The editor fields (settings to
+ * notes) belong to the active file and are shared by its trees; collapsedNodes and rotatedNodes
+ * name nodes by tips (io/nodeRefs.js), so they fit every tree of the file. Styles are datasets.
+ * @typedef {{
  *   treeTabs: TreeTab[],
  *   activeTreeId: string | null,
  *   settings: Record<string, any>,
  *   datasets: Record<string, any>[],
  *   selectedDataset: string | null,
+ *   collapsedNodes: (string[] | string)[],
+ *   rotatedNodes: (string[] | string)[],
  *   legends: Record<string, any>[],
  *   notes: string,
- *   fileEditorStates?: Record<string, Record<string, unknown>>,
- *   treeEditorStates?: Record<string, TreeEditor>
+ *   fileEditorStates?: Record<string, Record<string, unknown>>
  * }} EditorSnapshot
  */
 

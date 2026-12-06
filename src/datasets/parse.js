@@ -10,6 +10,10 @@ export const leafLabelFontStyles = new Set(["Normal", "Bold", "Italic", "Bold-It
 
 export const nodeTomlRoot = "node";
 
+export const branchTomlRoot = "branch";
+
+export const branchLineStyles = new Set(["solid", "dashed", "dotted"]);
+
 export const coloredRangeTomlRoot = "colored_range";
 
 export const heatmapTomlRoot = "heatmap";
@@ -25,6 +29,7 @@ export const msaTomlRoot = "MSA";
 export function datasetTypeColor(type, index = 0) {
   if (type === "LEAF_LABEL") return "#336633";
   if (type === "NODE") return "#8a3ffc";
+  if (type === "BRANCH") return "#a8551f";
   if (type === "COLORED_RANGE") return "#0f8b8d";
   if (type === "COLORED_STRIP") return "#356638";
   if (type === "BAR") return "#1f77b4";
@@ -59,6 +64,10 @@ export function describeDataset(content) {
   if (isNodeDataset(content)) {
     const parsed = parseNodeDataset(content);
     return { type: "NODE", name: parsed.config.general.name, items: parsed.rows.length, rows: parsed.rows, config: parsed.config };
+  }
+  if (isBranchDataset(content)) {
+    const parsed = parseBranchDataset(content);
+    return { type: "BRANCH", name: parsed.config.general.name, items: parsed.rows.length, rows: parsed.rows, config: parsed.config };
   }
   if (isColoredRangeDataset(content)) {
     const parsed = parseColoredRangeDataset(content);
@@ -149,6 +158,9 @@ export const datasetConfigSections = {
   node: {
     node: listed("node_size", "shape", "fill", "scope", "border_color", "border_width")
   },
+  branch: {
+    branch: listed("color", "line_style", "width", "scope")
+  },
   colored_range: {
     range: listed("fill_opacity", "border_opacity", "border_width", "show_border", "border_color", "color", "rounded_corner", "scope"),
     label: (key) => labelKey(key) || key === "rotate_label"
@@ -213,6 +225,10 @@ export function isLeafLabelDataset(content) {
 
 export function isNodeDataset(content) {
   return datasetRootOf(content) === nodeTomlRoot;
+}
+
+export function isBranchDataset(content) {
+  return datasetRootOf(content) === branchTomlRoot;
 }
 
 export function isColoredRangeDataset(content) {
@@ -361,6 +377,79 @@ export function parseNodeDataset(content) {
       borderColor: hasDatasetValue(row, "border_color") ? row.border_color : undefined,
       borderWidth,
       scope,
+      ...nodeNameColumns(row, record, targetId),
+      lineNumber,
+      sourceLine
+    });
+  }
+  return { rows, config };
+}
+
+// The label_* columns of a node row: the look of the node's name (an internal node's name is the
+// clade name shown beside its collapsed triangle).
+function nodeNameColumns(row, record, targetId) {
+  const columns = {};
+  const number = (key, check, message) => {
+    if (!hasDatasetValue(row, key)) return undefined;
+    const value = Number(row[key]);
+    if (!Number.isFinite(value) || !check(value)) throw rowError(nodeTomlRoot, record, `${key} "${row[key]}" for ${targetId} ${message}`);
+    return value;
+  };
+  const fontSize = number("label_font_size", (value) => value > 0, "must be a number above 0");
+  const offsetX = number("label_offset_x", () => true, "must be a number");
+  const offsetY = number("label_offset_y", () => true, "must be a number");
+  if (fontSize !== undefined) columns.labelFontSize = fontSize;
+  if (hasDatasetValue(row, "label_color")) columns.labelColor = row.label_color;
+  if (hasDatasetValue(row, "label_font_style")) {
+    if (!leafLabelFontStyles.has(row.label_font_style)) {
+      throw rowError(nodeTomlRoot, record, `label_font_style "${row.label_font_style}" for ${targetId} must be one of ${[...leafLabelFontStyles].join(", ")}`);
+    }
+    columns.labelFontStyle = row.label_font_style;
+  }
+  if (offsetX !== undefined) columns.labelOffsetX = offsetX;
+  if (offsetY !== undefined) columns.labelOffsetY = offsetY;
+  return columns;
+}
+
+// The dataset-wide color, line_style, width and scope of a branch dataset must be valid too.
+function checkBranchDefaults(settings) {
+  const has = (key) => settings[key] !== undefined && settings[key] !== null && settings[key] !== "";
+  if (has("width") && !(Number(settings.width) > 0)) throw new Error(`width "${settings.width}" must be a number above 0`);
+  if (has("line_style") && !branchLineStyles.has(String(settings.line_style).toLowerCase())) {
+    throw new Error(`line_style "${settings.line_style}" must be one of ${[...branchLineStyles].join(", ")}`);
+  }
+  if (has("scope") && !["node", "clade"].includes(String(settings.scope).toLowerCase())) throw new Error(`scope "${settings.scope}" must be node or clade`);
+}
+
+export function parseBranchDataset(content) {
+  const config = parseDatasetConfig(content, branchTomlRoot);
+  checkBranchDefaults(config.branch || {});
+  const rows = [];
+  for (const record of parseDatasetTable(content, branchTomlRoot)) {
+    const { row, lineNumber, sourceLine } = record;
+    const targetId = row.id;
+    if (!targetId) throw rowError(branchTomlRoot, record, "the id column is empty");
+    const number = (key, check, message) => {
+      if (!hasDatasetValue(row, key)) return undefined;
+      const value = Number(row[key]);
+      if (!Number.isFinite(value) || !check(value)) throw rowError(branchTomlRoot, record, `${key} "${row[key]}" for ${targetId} ${message}`);
+      return value;
+    };
+    const lineStyle = hasDatasetValue(row, "line_style") ? String(row.line_style).toLowerCase() : undefined;
+    if (lineStyle !== undefined && !branchLineStyles.has(lineStyle)) {
+      throw rowError(branchTomlRoot, record, `line_style "${row.line_style}" for ${targetId} must be one of ${[...branchLineStyles].join(", ")}`);
+    }
+    const scope = hasDatasetValue(row, "scope") ? String(row.scope).toLowerCase() : undefined;
+    if (scope !== undefined && !["node", "clade"].includes(scope)) throw rowError(branchTomlRoot, record, `scope "${row.scope}" for ${targetId} must be node or clade`);
+    rows.push({
+      id: targetId,
+      color: hasDatasetValue(row, "color") ? row.color : undefined,
+      lineStyle,
+      width: number("width", (value) => value > 0, "must be a number above 0"),
+      scope,
+      triangleFill: hasDatasetValue(row, "triangle_fill") ? row.triangle_fill : undefined,
+      triangleBorderColor: hasDatasetValue(row, "triangle_border_color") ? row.triangle_border_color : undefined,
+      triangleBorderWidth: number("triangle_border_width", (value) => value >= 0, "must be a number, 0 or more"),
       lineNumber,
       sourceLine
     });
@@ -538,6 +627,7 @@ export function parseMsaDataset(content) {
 export const datasetRootByType = {
   LEAF_LABEL: leafLabelTomlRoot,
   NODE: nodeTomlRoot,
+  BRANCH: branchTomlRoot,
   COLORED_RANGE: coloredRangeTomlRoot,
   HEATMAP: heatmapTomlRoot,
   COLORED_STRIP: coloredStripTomlRoot,

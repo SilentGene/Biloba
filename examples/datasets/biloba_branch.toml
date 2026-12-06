@@ -1,0 +1,17 @@
+[[dataset.branch]]
+name = "Branch styles"
+
+sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
+
+# The first column names a node like in every dataset: a tip name, TipA|TipB (their closest common
+# ancestor), a pattern such as CONTAINS==GCA, or a Biloba node number such as n-78.
+# line_style: solid, dashed or dotted. width: a multiple of the tree's branch width.
+# scope: node (the branch leading to the node) or clade (that branch and every branch below it).
+# triangle_*: how the node's triangle looks when its clade is collapsed.
+
+data = """
+id	color	line_style	width	scope	triangle_fill	triangle_border_color	triangle_border_width
+Seamount-1	#d62728	solid	2	node
+nzgw24_00002_24521-25989|Abisko_bin3_Ctg1_500245-501715	#1f77b4	dashed	1.5	clade	#dbe8f5	#1f77b4	1
+CONTAINS==CP00	#356638	dotted		node
+"""

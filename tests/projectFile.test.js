@@ -3,7 +3,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { parse as parseToml } from "smol-toml";
 import { parseNewick } from "../src/io/newick.js";
+import { parseNewickTree, writeNewickTree } from "../src/io/newickText.js";
 import { projectToNexus, projectToToml, readProjectNexus, readProjectToml } from "../src/io/projectFile.js";
+import { cachedNewickTree } from "../src/io/newick.js";
+import { createNodeRefs } from "../src/io/nodeRefs.js";
+import { datasetEffects } from "../src/datasets/effects.js";
 
 const fixture = (name) => fs.readFileSync(new URL(`./support/${name}`, import.meta.url), "utf8");
 
@@ -33,25 +37,31 @@ function checkFixtureProject(project) {
   assert.equal(project.settings.symbolRules.length, 1);
   assert.equal(project.settings.symbolRules[0].fillColor, "#ff0000");
   const clade = (id) => cladeOf(tree.newick, id);
-  assert.deepEqual([...tree.collapsedNodeIds].map(clade), ["Delta,Epsilon"]);
-  assert.deepEqual([...tree.rotatedNodeIds].map(clade), ["Alpha,Beta"]);
-  assert.equal(tree.coloredRanges.length, 1);
-  assert.equal(tree.coloredRanges[0].label, "Range one");
-  assert.deepEqual(tree.coloredRanges[0].nodeIds.map(clade), ["Alpha,Beta", "Gamma"]);
-  assert.equal(clade(tree.branchStyles[0].nodeId), "Delta,Epsilon,Gamma");
-  assert.equal(tree.branchStyles[0].lineStyle, "dashed");
-  assert.equal(clade(tree.labelStyles[0].nodeId), "Beta");
-  assert.equal(tree.labelStyles[0].text, "Beta renamed");
-  assert.equal(tree.labelStyles[0].bold, true);
-  assert.equal(clade(tree.nodeStyles[0].nodeId), "Alpha,Beta,Delta,Epsilon,Gamma");
+  // [edits] name nodes by tips; they are matched to the tree as it is.
+  const refs = createNodeRefs(cachedNewickTree(tree.newick));
+  assert.deepEqual(project.collapsedNodes.map((ref) => clade(refs.fromRef(ref))), ["Delta,Epsilon"]);
+  assert.deepEqual(project.rotatedNodes.map((ref) => clade(refs.fromRef(ref))), ["Alpha,Beta"]);
+  // Every style is a dataset row.
+  const shown = datasetEffects({ datasets: project.datasets, tree: cachedNewickTree(tree.newick), settings: { labelColor: "#123456", labelSize: 12 } });
+  assert.deepEqual(shown.coloredRanges.map((range) => [range.label, clade(range.nodeIds[0])]), [["Range one", "Alpha,Beta"], ["Range one", "Gamma"]]);
+  assert.equal(clade(shown.branchStyles[0].nodeId), "Delta,Epsilon,Gamma");
+  assert.equal(shown.branchStyles[0].lineStyle, "dashed");
+  assert.equal(shown.branchStyles[0].scope, "clade");
+  assert.equal(clade(shown.labelStyles[0].nodeId), "Beta");
+  assert.equal(shown.labelStyles[0].text, "Beta renamed");
+  assert.equal(shown.labelStyles[0].bold, true);
+  assert.equal(clade(shown.nodeStyles[0].nodeId), "Alpha,Beta,Delta,Epsilon,Gamma");
+  // The clade name is the node's name in the tree; its look comes from the node and branch datasets.
   assert.equal(clade(tree.cladeAnnotations[0].nodeId), "Delta,Epsilon");
-  assert.equal(tree.cladeAnnotations[0].text, "DE clade");
+  assert.equal(tree.cladeAnnotations[0].text, "DE_clade");
+  const deStyle = shown.cladeStyles.find((item) => clade(item.nodeId) === "Delta,Epsilon");
+  assert.equal(deStyle.fontSize, 12);
+  assert.equal(deStyle.triangleFillColor, "#ffeeaa");
   assert.equal(project.legends.length, 1);
   assert.equal(project.legends[0].entries[0].label, "one");
   assert.equal(project.notes, "First line\nSecond line");
-  assert.equal(project.datasets.length, 1);
+  assert.deepEqual(project.datasets.map((dataset) => dataset.type), ["HEATMAP", "COLORED_RANGE", "BRANCH", "LEAF_LABEL", "NODE"]);
   assert.equal(project.datasets[0].name, "Abundance");
-  assert.equal(project.datasets[0].type, "HEATMAP");
 }
 
 test("a project file is read", () => {
@@ -79,36 +89,26 @@ test("saved nodes are named by tips, so they survive the tree being written in a
   assert.doesNotMatch(written, /"n-\d+"/);
   const reordered = written.replace(
     /^"Fixture tree" = .*$/m,
-    '"Fixture tree" = "((((Epsilon:0.07,Delta:0.05)88:0.2,Gamma:0.15)70:0.1,(Beta:0.2,Alpha:0.1)95:0.3));"'
+    '"Fixture tree" = "[&R] ((((Epsilon:0.07,Delta:0.05)DE_clade[&support=88]:0.2,Gamma:0.15)70:0.1,(Beta:0.2,Alpha:0.1)95:0.3));"'
   );
   checkFixtureProject(readProjectToml(reordered));
 });
 
-test("a project keeps every tree with its own edits, and opens on the first tree", () => {
+test("[edits] apply to every tree of the file, each matched by tips", () => {
   const base = readProjectToml(fixture("project.toml"));
-  const first = base.trees[0];
-  const second = {
-    ...first,
-    name: "Second tree",
-    newick: "((Gamma,Alpha),(Beta,(Delta,Epsilon)));",
-    collapsedNodeIds: new Set(),
-    rotatedNodeIds: new Set(),
-    coloredRanges: [],
-    branchStyles: [],
-    nodeStyles: [],
-    labelStyles: [],
-    cladeAnnotations: []
-  };
-  const gammaAlpha = parseNewick(second.newick).children[0].id;
-  second.collapsedNodeIds = new Set([gammaAlpha]);
-  const project = readProjectToml(projectToToml({ ...base, trees: [first, second], activeTree: 1 }));
+  const second = { name: "Second tree", rooted: false, newick: "((Gamma,Alpha),(Beta,(Delta,Epsilon)));" };
+  const project = readProjectToml(projectToToml({ ...base, trees: [base.trees[0], second], activeTree: 1 }));
   assert.equal(project.trees.length, 2);
   assert.equal(project.activeTree, 0);
   assert.equal(project.trees[1].name, "Second tree");
-  assert.deepEqual([...project.trees[1].collapsedNodeIds].map((id) => cladeOf(second.newick, id)), ["Alpha,Gamma"]);
-  assert.deepEqual([...project.trees[0].collapsedNodeIds].map((id) => cladeOf(first.newick, id)), ["Delta,Epsilon"]);
-  assert.equal(project.trees[1].branchStyles.length, 0);
-  assert.equal(project.trees[0].branchStyles.length, 1);
+  assert.equal(project.trees[1].rooted, false);
+  const collapsedIn = (tree) => {
+    const refs = createNodeRefs(cachedNewickTree(tree.newick));
+    return project.collapsedNodes.map((ref) => cladeOf(tree.newick, refs.fromRef(ref)));
+  };
+  assert.deepEqual(collapsedIn(project.trees[0]), ["Delta,Epsilon"]);
+  assert.deepEqual(collapsedIn(project.trees[1]), ["Delta,Epsilon"]);
+  assert.doesNotMatch(projectToToml(project), /^\[annotations/m);
 });
 
 test("a Nexus project lists every tree and carries the project", () => {
@@ -123,12 +123,12 @@ test("a Nexus project lists every tree and carries the project", () => {
   checkFixtureProject({ ...project, trees: [project.trees[0]] });
 });
 
-test("nodes that no longer exist are skipped with a warning", () => {
+test("nodes that no tree has are skipped with a warning", () => {
   const written = projectToToml(readProjectToml(fixture("project.toml")));
   const project = readProjectToml(written.replace('collapsed = [ [ "Delta", "Epsilon" ] ]', 'collapsed = [ [ "Delta", "Omega" ] ]'));
-  assert.equal(project.trees[0].collapsedNodeIds.size, 0);
+  assert.equal(project.collapsedNodes.length, 0);
   assert.equal(project.warnings.length, 1);
-  assert.match(project.warnings[0], /1 saved node no longer match/);
+  assert.match(project.warnings[0], /\[edits\] collapsed: 1 node matches no tree/);
 });
 
 test("problems in a project file are reported clearly", () => {
@@ -182,15 +182,24 @@ test("branch labels are written as [view.branch_label] with the source and numbe
   assert.match(def, /^\[view\.branch_label\]\nsource = "bootstrap"$/m);
 });
 
-test("only datasets are [[array of tables]] sections; trees are named keys of [trees]", () => {
+test("the tree position is written as x, y and zoom in [view] and read back", () => {
+  const base = readProjectToml(fixture("project.toml"));
+  assert.equal(base.settings.treeX, null);
+  const text = projectToToml({ ...base, settings: { ...base.settings, treeX: 412.5, treeY: -18, treeZoom: 0.85 } });
+  assert.match(text, /^\[view\]\nx = 412\.5\ny = -18\nzoom = 0\.85\nlayout = "radial"$/m);
+  const read = readProjectToml(text);
+  assert.deepEqual([read.settings.treeX, read.settings.treeY, read.settings.treeZoom], [412.5, -18, 0.85]);
+});
+
+test("only datasets and legends are [[array of tables]] sections; trees are named keys of [trees]", () => {
   const base = readProjectToml(fixture("project.toml"));
   const second = { ...base.trees[0], name: "tree 2" };
   const text = projectToToml({ ...base, trees: [base.trees[0], second, { ...second }] });
-  assert.doesNotMatch(text, /^\[\[(?!dataset\.)/m);
-  assert.match(text, /^\[trees\]\n"Fixture tree" = '\(\(Alpha/m);
+  assert.doesNotMatch(text, /^\[\[(?!dataset\.|legends\]\])/m);
+  assert.match(text, /^\[trees\]\n"Fixture tree" = '\[&R\] \(\(Alpha/m);
   assert.match(text, /^"tree 2 \(2\)" = '/m);
-  assert.match(text, /^\[annotations\."tree 2"\]$/m);
-  assert.match(text, /^\[legends\.Legend\]$/m);
+  assert.match(text, /^\[edits\]\ncollapsed = /m);
+  assert.match(text, /^\[\[legends\]\]\nname = "Legend"\nshow_name = true$/m);
   assert.match(text, /^\[\[dataset\.heatmap\]\]\nname = "Abundance"$/m);
   const project = readProjectToml(text);
   assert.deepEqual(project.trees.map((tree) => tree.name), ["Fixture tree", "tree 2", "tree 2 (2)"]);
@@ -206,7 +215,7 @@ tree_1 = '(("Alpha":0.1,"Beta":0.2)"95":0.3,(("Gamma":0.15,"Delta":0.05)"88":0.2
   assert.equal(project.activeTree, 0);
 });
 
-test("the Newick text is written without backslash escapes and read back unchanged", () => {
+test("the Newick text is written without backslash escapes and read back as written", () => {
   const base = readProjectToml(fixture("project.toml"));
   for (const newick of [
     "((Alpha:0.1,Beta:0.2)95:0.3,Gamma:0.15);",
@@ -214,11 +223,12 @@ test("the Newick text is written without backslash escapes and read back unchang
     "((Alpha:0.1,Beta:0.2)95:0.3,\"Gamma\":0.15);",
     "((Alpha:0.1,Beta:0.2)95:0.3,\n(Gamma:0.15,Delta:0.1)88:0.2);"
   ]) {
-    const text = projectToToml({ ...base, trees: [{ ...base.trees[0], newick }] });
+    const text = projectToToml({ ...base, trees: [{ ...base.trees[0], newick, cladeAnnotations: [] }] });
     const at = text.indexOf("\"Fixture tree\" =");
     const written = text.slice(at, text.indexOf("\n\n", at));
     assert.doesNotMatch(written.split("\n").slice(0, 1)[0], /[\\]/);
-    assert.equal(readProjectToml(text).trees[0].newick, newick);
+    // Written by io/newickText.js: labels quoted only when needed, so "Gamma" is read back as Gamma.
+    assert.equal(readProjectToml(text).trees[0].newick, writeNewickTree(parseNewickTree(newick)));
   }
 });
 
@@ -244,10 +254,79 @@ test("datasets of different types keep their file order, and enabled = false is 
     ""
   ].join("\n");
   const project = readProjectToml(fixture("project.toml") + extra);
-  assert.deepEqual(project.datasets.map((dataset) => [dataset.name, dataset.enabled]), [["Abundance", true], ["Labels", false], ["Second heatmap", true]]);
-  assert.deepEqual(project.datasets[2].rows.map((row) => row.values), [{ S3: 5 }]);
+  // The fixture also has the manual datasets; these three are the ones looked at.
+  const own = (datasets) => datasets.filter((dataset) => !dataset.name.startsWith("Manual "));
+  assert.deepEqual(own(project.datasets).map((dataset) => [dataset.name, dataset.enabled]), [["Abundance", true], ["Labels", false], ["Second heatmap", true]]);
+  assert.deepEqual(own(project.datasets)[2].rows.map((row) => row.values), [{ S3: 5 }]);
   const again = readProjectToml(projectToToml(project));
-  assert.deepEqual(again.datasets.map((dataset) => [dataset.name, dataset.type, dataset.enabled]), [
+  assert.deepEqual(own(again.datasets).map((dataset) => [dataset.name, dataset.type, dataset.enabled]), [
     ["Abundance", "HEATMAP", true], ["Labels", "LEAF_LABEL", false], ["Second heatmap", "HEATMAP", true]
   ]);
+});
+
+test("whether a tree is rooted is kept as [&R] / [&U] before its Newick text", () => {
+  const base = readProjectToml(fixture("project.toml"));
+  assert.ok(!base.trees[0].newick.startsWith("["), "the tree keeps the text without the mark");
+  // A two-child root that is unrooted, and a three-child root that is rooted (rerooted at a node).
+  const unrooted = { ...base.trees[0], name: "u", rooted: false };
+  const rooted = { ...base.trees[0], name: "r", rooted: true, newick: "(A:1,B:1,C:1);", collapsedNodeIds: new Set(), rotatedNodeIds: new Set(), coloredRanges: [], labelStyles: [], cladeAnnotations: [] };
+  const project = { ...base, trees: [unrooted, rooted] };
+  const toml = projectToToml(project);
+  assert.match(toml, /^u = '\[&U\] \(\(Alpha/m);
+  assert.match(toml, /^r = '\[&R\] \(A:1/m);
+  assert.doesNotMatch(toml, /^rooted =/m);
+  for (const read of [readProjectToml(toml), readProjectNexus(projectToNexus(project))]) {
+    assert.deepEqual(read.trees.map((tree) => tree.rooted), [false, true]);
+    assert.equal(read.trees[1].newick, "(A:1,B:1,C:1);");
+  }
+});
+
+test("legends are [[legends]] tables with name, show_name and a data table, without ids", () => {
+  const base = readProjectToml(fixture("project.toml"));
+  const entry = base.legends[0].entries[0];
+  const legends = [
+    { ...base.legends[0], title: "Same" },
+    { ...base.legends[0], title: "Same", showTitle: false, entries: [entry, { ...entry, id: "x", label: "two\twords", shape: "star" }] }
+  ];
+  const text = projectToToml({ ...base, legends });
+  assert.doesNotMatch(text, /\bid = /);
+  assert.doesNotMatch(text, /entries/);
+  assert.equal(text.match(/^\[\[legends\]\]$/gm).length, 2);
+  assert.match(text, /^name = "Same"\nshow_name = false$/m);
+  assert.match(text, /^sep = "\\t"\ndata = """\nlabel\tshape\tfill_color\tstroke_color\tstroke_width\none\tcircle\t#000000\t#4a554b\t1\ntwo words\tstar\t/m);
+  const read = readProjectToml(text);
+  assert.deepEqual(read.legends.map((legend) => [legend.title, legend.showTitle]), [["Same", true], ["Same", false]]);
+  assert.deepEqual(read.legends[1].entries.map(({ id, ...rest }) => rest), [
+    { label: "one", shape: "circle", fillColor: "#000000", strokeColor: "#4a554b", strokeWidth: 1 },
+    { label: "two words", shape: "star", fillColor: "#000000", strokeColor: "#4a554b", strokeWidth: 1 }
+  ]);
+  assert.ok(read.legends[0].id && read.legends[0].entries[0].id);
+});
+
+test("hand-written legends: show_name defaults to true, data columns in any order, empty cells take defaults", () => {
+  const read = readProjectToml(`[trees]
+t = '(A,B);'
+
+[[legends]]
+name = "Hand written"
+sep = ","
+data = """
+Fill_Color,label
+#ff0000,Red one
+,Plain
+"""
+`);
+  const [legend] = read.legends;
+  assert.equal(legend.title, "Hand written");
+  assert.equal(legend.showTitle, true);
+  assert.deepEqual(legend.entries.map((entry) => [entry.label, entry.fillColor, entry.shape]), [
+    ["Red one", "#ff0000", "square"],
+    ["Plain", "#FFFFFF", "square"]
+  ]);
+});
+
+test("a legend data table needs a label column and known columns", () => {
+  const project = (data) => `[trees]\nt = '(A,B);'\n\n[[legends]]\nname = "L"\nsep = ","\ndata = """\n${data}\n"""\n`;
+  assert.throws(() => readProjectToml(project("shape\ncircle")), /label column/);
+  assert.throws(() => readProjectToml(project("label,colour\na,red")), /unknown data column "colour"/);
 });

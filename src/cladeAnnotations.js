@@ -1,62 +1,9 @@
-import { readNewick as readPhyloNewick } from "phylojs";
+import { nodeName, nodeSupport, parseNewickTree, writeNewickTree } from "./io/newickText.js";
 
-const textField = /\b(CladeName|node_text)\s*=\s*("(?:\\.|[^"\\])*")/g;
-
-function parseMetadata(raw) {
-  const nhx = raw.startsWith("&&NHX:");
-  const body = raw.replace(nhx ? /^&&NHX:/ : /^&/, "");
-  const annotation = {};
-  const fields = body.match(nhx
-    ? /(?:"(?:\\.|[^"\\])*"|'[^']*'|\{[^}]*\}|[^:])+/g
-    : /(?:"(?:\\.|[^"\\])*"|'[^']*'|\{[^}]*\}|[^,])+/g) || [];
-  for (const field of fields) {
-    const separator = field.indexOf("=");
-    if (separator < 1) continue;
-    const key = field.slice(0, separator).trim();
-    const value = field.slice(separator + 1).trim();
-    annotation[key] = value.startsWith("{") && value.endsWith("}")
-      ? value.slice(1, -1).split(/[:,]/) : value;
-  }
-  return annotation;
-}
-
-// PhyloJS splits BEAST values on commas and stops at the first closing bracket.
-// Protect quoted text before parsing, then decode it separately from other metadata.
-// Some tools write the support value of an internal node in square brackets after the branch
-// length, "):0.05[100]". Move it to the node label ")100:0.05" so it reads like any other support.
-const bracketSupport = /\)(\s*:\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s*\[\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?(?:\s*\/\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)?)\s*\]/gi;
-
-export function readAnnotatedNewick(source) {
-  const protectedSource = String(source).replace(bracketSupport, (_, length, support) => `)${support}${length}`).replace(textField, (_, key, quoted) =>
-    `${key}=${quoted.replace(/\]/g, "\\u005d").replace(/\[/g, "\\u005b").replace(/\r/g, "\\r").replace(/\n/g, "\\n")}`);
-  return readPhyloNewick(protectedSource, (raw) => {
-    let text;
-    let hasCladeName = false;
-    const rest = raw.replace(textField, (_, key, quoted) => {
-      if (key === "CladeName" || !hasCladeName) {
-        try { text = JSON.parse(quoted); } catch { text = quoted.slice(1, -1); }
-      }
-      if (key === "CladeName") hasCladeName = true;
-      return "";
-    });
-    const annotation = parseMetadata(rest);
-    if (text !== undefined) annotation.CladeName = text;
-    else if (annotation.CladeName === undefined && annotation.node_text !== undefined) annotation.CladeName = annotation.node_text;
-    delete annotation.node_text;
-    return annotation;
-  });
-}
-
-export function writeNodeAnnotations(annotation = {}) {
-  const { CladeName, node_text: legacyText, ...other } = annotation;
-  const text = CladeName ?? legacyText;
-  const fields = Object.entries(other).map(([key, value]) =>
-    `${key}=${Array.isArray(value) ? `{${value.join(",")}}` : String(value)}`);
-  const existing = fields.length ? `[&${fields.join(",")}]` : "";
-  if (typeof text !== "string" || !text.trim()) return existing;
-  const quoted = JSON.stringify(text).replace(/\[/g, "\\u005b").replace(/\]/g, "\\u005d");
-  return existing ? `${existing.slice(0, -1)},CladeName=${quoted}]` : `[&CladeName=${quoted}]`;
-}
+// Clade names are the names of internal nodes: the label in the Newick text, written as
+// ")INT1:0.1" or, beside a support value, ")INT1[&support=90]:0.1" (io/newickText.js). How a
+// name and its collapsed triangle look comes from node and branch datasets (datasets/effects.js);
+// normalizeCladeAnnotations fills in the defaults.
 
 export function normalizeCladeAnnotations(items = []) {
   if (!Array.isArray(items)) return [];
@@ -105,41 +52,61 @@ export function cladeKeyForNode(node) {
   return cladeIndex(source).byId.get(node.id) || "";
 }
 
+// The clade names of a Newick tree: the names of its internal nodes (not support values).
 export function annotationsFromNewick(source) {
   if (!source) return [];
-  const tree = readAnnotatedNewick(source);
+  const tree = parseNewickTree(source);
   const index = cladeIndex(tree.root);
   const items = [];
-  function visit(node) {
-    if (node.children.length && typeof node.annotation.CladeName === "string") {
+  const pending = [tree.root];
+  while (pending.length) {
+    const node = pending.pop();
+    if (!node.children.length) continue;
+    const text = nodeName(node);
+    if (text) {
       const nodeId = `n-${node.id}`;
-      items.push({ nodeId, cladeKey: index.byId.get(nodeId), text: node.annotation.CladeName });
+      items.push({ nodeId, cladeKey: index.byId.get(nodeId), text });
     }
-    node.children.forEach(visit);
+    for (let child = node.children.length - 1; child >= 0; child -= 1) pending.push(node.children[child]);
   }
-  visit(tree.root);
   return normalizeCladeAnnotations(items);
 }
 
 export function remapCladeAnnotations(items, previousSource, nextSource) {
-  const before = cladeIndex(readAnnotatedNewick(previousSource).root);
-  const after = cladeIndex(readAnnotatedNewick(nextSource).root);
+  const before = cladeIndex(parseNewickTree(previousSource).root);
+  const after = cladeIndex(parseNewickTree(nextSource).root);
   return normalizeCladeAnnotations(items).map((item) => {
     const cladeKey = item.cladeKey || before.byId.get(item.nodeId) || "";
     return { ...item, cladeKey, nodeId: after.byKey.get(cladeKey) || null };
   });
 }
 
+// Make the clade names the names of the tree's internal nodes. Support values are kept, as the
+// support attribute, so the Newick writer can put them where the names leave room.
 export function applyCladeAnnotations(tree, items) {
-  function clear(node) {
-    delete node.annotation.CladeName;
-    node.children.forEach(clear);
+  const pending = [tree.root];
+  while (pending.length) {
+    const node = pending.pop();
+    if (!node.children.length) continue;
+    const support = nodeSupport(node);
+    node.label = undefined;
+    if (support !== undefined) node.annotation.support = support;
+    for (const child of node.children) pending.push(child);
   }
-  clear(tree.root);
   normalizeCladeAnnotations(items).forEach((item) => {
     if (!item.nodeId) return;
     const node = tree.getNode(Number(item.nodeId.replace(/^n-/, "")));
-    if (node?.children.length && item.text.trim()) node.annotation.CladeName = item.text;
+    if (node?.children.length && item.text.trim()) node.label = item.text;
   });
   return tree;
+}
+
+/**
+ * Newick text of a tree with its clade names as internal node names (io/newickText.js rules).
+ * @param {string} source
+ * @param {any[]} [items] The clade annotations; by default those of the text itself.
+ */
+export function newickWithCladeNames(source, items) {
+  const tree = parseNewickTree(String(source || "").trim());
+  return writeNewickTree(applyCladeAnnotations(tree, items ?? annotationsFromNewick(source)));
 }

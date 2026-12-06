@@ -5,7 +5,7 @@ import { datasetFileParts, describeDataset, isBilobaDataset } from "../src/datas
 import { datasetEditableText } from "../src/datasets/editing.js";
 import { splitDatasetDocuments, tomlTextBlock } from "../src/datasets/toml.js";
 
-const examples = new URL("../docs/dataset_examples/", import.meta.url);
+const examples = new URL("../examples/datasets/", import.meta.url);
 
 test("every example dataset opens", () => {
   for (const name of readdirSync(examples)) {

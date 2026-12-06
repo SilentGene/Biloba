@@ -6,7 +6,7 @@ import { arrayMax, arrayMin } from "../../../utils/numbers.js";
 export function useCanvasMeta({
   cladeAnnotations, hoveredLeafId, hoveredNodeId, invertedRectLabelX, isRectangular, isUnrooted,
   layout, leaves, maxDistance, nodeMenu, positions, radialOuter, rectLabelX, rectPoint, rectWidth,
-  selectedTipId, settings, showAllTipLabels, tree, unrootedScale
+  scaleMenu, selectedTipId, settings, showAllTipLabels, tree, unrootedScale
 }) {
   const labelSampling = showAllTipLabels ? null : tipLabelSamplingInfo(leaves.length, layout);
 
@@ -20,7 +20,11 @@ export function useCanvasMeta({
     return nice * magnitude;
   }, [maxDistance]);
 
-  const customScaleBarValue = Number(settings.scaleBarValue);
+  // While the scale bar menu is open, a valid value typed in it is shown at once.
+  const draftScaleBarValue = scaleMenu && String(scaleMenu.draft ?? "").trim() !== "" ? Number(scaleMenu.draft) : NaN;
+  const customScaleBarValue = Number.isFinite(draftScaleBarValue) && draftScaleBarValue > 0
+    ? draftScaleBarValue
+    : Number(settings.scaleBarValue);
 
   const scaleBarValue = Number.isFinite(customScaleBarValue) && customScaleBarValue > 0 ? customScaleBarValue : autoScaleBarValue;
 

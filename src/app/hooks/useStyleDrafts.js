@@ -6,44 +6,36 @@ import {
   isManualColoredStripDataset,
   cladeRowTargetId,
   isManualLeafLabelDataset,
-  leafLabelRowFromDraft,
-  leafLabelTextRow,
+  manualBranchStyleDatasetName,
   manualColoredRangeDatasetName,
   manualColoredStripDatasetName,
   manualLeafLabelDatasetName,
-  manualLeafLabelRowForTip,
-  withManualLeafLabelEdits
+  manualNodeSymbolDatasetName,
+  withColoredRangeRowForNode
 } from "../../datasets/manual.js";
-import { coerceNumber } from "../../utils/numbers.js";
-import { colorToHex } from "../../utils/color.js";
-import { normalizeColoredRanges } from "../../model/styles.js";
-import { upsertScopedStyle } from "../../model/labelReplace.js";
+import { styleDraftUpdate } from "../../state/styleDraftUpdates.js";
 
-// Applying the node style dialog's drafts (ranges, strips, branches, labels, nodes).
+// Applying the node style dialog's drafts (ranges, strips, branches, labels, nodes, clade names).
+// Every style goes into a dataset, with the node named by its tips, so it applies to every tree of
+// the file and survives rerooting.
 export function useStyleDrafts({
-  coloredRanges, coloredStripDraftMemoryRef, datasets, setBranchStyles, setColoredRanges,
-  setDatasets, setNodeStyles, setSelectedDataset, setStatus, setStyleDialog,
-  settings, styleDialog, tree, updateEditor
+  coloredStripDraftMemoryRef, datasets, effectiveColoredRanges, setDatasets, setSelectedDataset,
+  setStatus, setStyleDialog, settings, styleDialog, tree, updateEditor
 }) {
+  const rowTarget = (node) => (tree ? cladeRowTargetId(tree, node) : node.id);
+
   function applyRangeDraft(draft) {
     if (!styleDialog?.node) return;
     const range = coloredRangeFromDraft(styleDialog.node, draft);
     if (!range) return;
+    const targetId = rowTarget(styleDialog.node);
     const manualDataset = datasets.find(isManualColoredRangeDataset);
-    const dataset = appendManualColoredRangeDataset(manualDataset, range);
+    const dataset = appendManualColoredRangeDataset(manualDataset, range, targetId);
     if (!dataset) return;
-    setColoredRanges((items) => [
-      ...items,
-      ...normalizeColoredRanges([{
-        ...range,
-        sourceDatasetId: dataset.id,
-        sourceDatasetType: "COLORED_RANGE"
-      }])
-    ]);
     setDatasets((items) => {
       const target = items.find(isManualColoredRangeDataset);
       if (!target) return [...items, dataset];
-      const updated = appendManualColoredRangeDataset(target, range);
+      const updated = appendManualColoredRangeDataset(target, range, targetId);
       return items.map((item) => item.id === target.id ? updated : item);
     });
     setSelectedDataset(dataset.id);
@@ -69,77 +61,63 @@ export function useStyleDrafts({
     setStyleDialog(null);
   }
 
+  // The range's dataset gets a row for the node (the dataset is what is shown and saved).
   function addNodeToColoredRange(rangeId, node) {
-    setColoredRanges((items) => items.map((item) => (
-      item.id === rangeId
-        ? { ...item, nodeIds: [...new Set([...(item.nodeIds || []), node.id])] }
+    const range = effectiveColoredRanges.find((item) => item.id === rangeId);
+    if (!range?.sourceDatasetId) return;
+    setDatasets((items) => items.map((item) => (
+      item.id === range.sourceDatasetId
+        ? withColoredRangeRowForNode(item, range.sourceRowIndex, rowTarget(node)) || item
         : item
     )));
-    const range = coloredRanges.find((item) => item.id === rangeId);
-    setStatus(`Added ${node.name || node.id} to ${range?.label || "colored range"}`);
+    setStatus(`Added ${node.name || node.id} to ${range.label || "colored range"}`);
+  }
+
+  // Branch, node symbol, leaf label, text and clade name dialogs: the same update the tree shows
+  // while the dialog is open (styleDraftUpdate), recorded as one undo step.
+  function applyEditorDraft(draft, onUpdate = undefined) {
+    const node = styleDialog?.node;
+    if (!node) return null;
+    const ids = { node: crypto.randomUUID(), branch: crypto.randomUUID(), leafLabel: crypto.randomUUID() };
+    const update = styleDraftUpdate(styleDialog, draft, { target: rowTarget(node), settings, ids });
+    if (!update) return null;
+    onUpdate?.(update, ids);
+    updateEditor(update);
+    setStyleDialog(null);
+    return node;
   }
 
   function applyBranchDraft(draft) {
-    if (!styleDialog?.node) return;
-    const style = {
-      nodeId: styleDialog.node.id,
-      scope: styleDialog.scope,
-      color: colorToHex(draft.color, settings.branchColor),
-      lineStyle: draft.lineStyle,
-      widthFactor: coerceNumber(draft.widthFactor, 1)
-    };
-    setBranchStyles((items) => upsertScopedStyle(items, style));
-    setStatus(`Updated branches for ${styleDialog.scope === "clade" ? "clade" : "node"} ${styleDialog.node.name || styleDialog.node.id}`);
-    setStyleDialog(null);
+    const scope = styleDialog?.scope === "clade" ? "clade" : "node";
+    const node = applyEditorDraft(draft);
+    if (node) setStatus(`Updated branches for ${scope} ${node.name || node.id} in ${manualBranchStyleDatasetName}`);
   }
 
-  // Every "Leaf Label" / "Leaf labels" / "Edit leaf text" edit goes into the "Manual leaf labels"
-  // leaf_label dataset (created on first use): one row per tip, or per clade for "Leaf labels".
-  // One editor update, so the labels and the dataset rows are undone together.
   function applyLabelDraft(draft) {
-    const node = styleDialog?.node;
+    const isClade = styleDialog?.scope === "clade";
+    // The "Manual leaf labels" dataset is selected when it exists after the edit.
+    const node = applyEditorDraft(draft, (update) => {
+      const dataset = update({ datasets, treeTabs: [], activeTreeId: null }).datasets.find(isManualLeafLabelDataset);
+      if (dataset) setSelectedDataset(dataset.id);
+    });
     if (!node) return;
-    const manualDataset = datasets.find(isManualLeafLabelDataset);
-    const isClade = styleDialog.scope === "clade";
-    let edit;
-    let dropOwnStyles = false;
-    if (styleDialog.type === "text-only") {
-      const existing = manualLeafLabelRowForTip(manualDataset, node);
-      edit = { node, row: leafLabelTextRow(node, existing, typeof draft.text === "string" ? draft.text : "") };
-    } else if (isClade) {
-      edit = { node, row: leafLabelRowFromDraft(node, draft, settings, tree ? cladeRowTargetId(tree, node) : node.id) };
-    } else {
-      edit = { node, row: leafLabelRowFromDraft(node, draft, settings) };
-      // The dialog sets the tip's whole label look, so it replaces earlier hand-made styles of this tip.
-      dropOwnStyles = true;
-    }
-    const datasetId = manualDataset?.id || crypto.randomUUID();
-    updateEditor((present) => withManualLeafLabelEdits(present, [edit], { tree, settings, dropOwnStyles, datasetId }));
-    if (edit.row || manualDataset) setSelectedDataset(datasetId);
     setStatus(isClade
       ? `Updated leaf labels of clade ${node.name || node.id} in ${manualLeafLabelDatasetName}`
       : `Updated leaf label ${node.name || node.id} in ${manualLeafLabelDatasetName}`);
-    setStyleDialog(null);
   }
 
   function applyNodeDraft(draft) {
-    if (!styleDialog?.node) return;
-    const style = {
-      nodeId: styleDialog.node.id,
-      scope: styleDialog.scope,
-      shape: draft.shape || "circle",
-      fillColor: colorToHex(draft.fillColor, "#000000"),
-      borderColor: colorToHex(draft.borderColor, "#000000"),
-      borderWidth: coerceNumber(draft.borderWidth, 0),
-      size: coerceNumber(draft.size, 2)
-    };
-    setNodeStyles((items) => upsertScopedStyle(items, style));
-    setStatus(`Updated node style for ${styleDialog.scope === "clade" ? "clade" : "node"} ${styleDialog.node.name || styleDialog.node.id}`);
-    setStyleDialog(null);
+    const scope = styleDialog?.scope === "clade" ? "clade" : "node";
+    const node = applyEditorDraft(draft);
+    if (node) setStatus(`Updated node style for ${scope} ${node.name || node.id} in ${manualNodeSymbolDatasetName}`);
+  }
+
+  function applyCladeTextDraft(draft) {
+    if (applyEditorDraft(draft)) setStatus("Updated collapsed triangle");
   }
 
   return {
-    addNodeToColoredRange, applyBranchDraft, applyColoredStripDraft, applyLabelDraft, applyNodeDraft,
-    applyRangeDraft
+    addNodeToColoredRange, applyBranchDraft, applyCladeTextDraft, applyColoredStripDraft, applyLabelDraft,
+    applyNodeDraft, applyRangeDraft
   };
 }

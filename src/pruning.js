@@ -1,4 +1,4 @@
-import { readNewick, writeNewick } from "phylojs";
+import { parseNewickTree as readNewick, writeNewickTree as writeNewick } from "./io/newickText.js";
 
 const MIN_TIPS = 3;
 const DISTANCE_EPSILON = 1e-12;

@@ -21,6 +21,15 @@ GCA_001234\t6\tCircle\t#d62728\t#000000\t1\tnode
 GCA_001234|GCA_009999\t8\tStar\t#ffbf00\t#000000\t1\tnode
 """
 `,
+  branch: `[[dataset.branch]]
+name = "Lineages"
+sep = "\\t"
+data = """
+id\tcolor\tline_style\twidth\tscope
+GCA_001234|GCA_005678\t#d62728\tsolid\t2\tclade
+GCA_009999\t#1f77b4\tdashed\t\tnode
+"""
+`,
   colored_range: `[[dataset.colored_range]]
 name = "Clades"
 sep = "\\t"

@@ -1,16 +1,22 @@
 import { useMemo, useRef, useState } from "react";
 import {
   appendManualColoredStripDataset,
+  cladeRowTargetId,
   coloredRangeFromDraft,
   coloredStripDatasetFromDraft,
-  isManualColoredStripDataset,
-  isManualLeafLabelDataset,
-  labelStylesWithLeafLabelDraft
+  isManualColoredStripDataset
 } from "../../datasets/manual.js";
 import { defaultColoredStripColor, defaultColoredStripWidth } from "../../datasets/config.js";
+import { cachedNewickTree } from "../../io/newick.js";
+import { cladeNamesWithDraft, styleDraftUpdate } from "../../state/styleDraftUpdates.js";
 
-// The node style dialog's state and its live preview on the canvas.
-export function useStyleDialog({ datasets, effectiveColoredRanges, effectiveLabelStyles, settings, tree, visualDatasets }) {
+// Dataset ids the preview gives a manual dataset that does not exist yet.
+const previewDatasetIds = { node: "draft-manual-node-symbols", branch: "draft-manual-branch-styles", leafLabel: "draft-manual-leaf-labels" };
+
+// The node style dialog's state, and the datasets and clade names the tree is drawn with while it is
+// open: the dialog's draft applied as "Apply" would apply it, so every change shows on the tree at
+// once. Nothing is recorded until "Apply"; "Cancel" leaves the tree as it was.
+export function useStyleDialog({ cladeAnnotations, datasets, newick, settings }) {
   const [styleDialog, setStyleDialog] = useState(null);
 
   const coloredStripDraftMemoryRef = useRef({
@@ -31,6 +37,39 @@ export function useStyleDialog({ datasets, effectiveColoredRanges, effectiveLabe
     lineWidth: 2
   });
 
+  const dialogNode = styleDialog?.node || null;
+
+  // The row id naming the dialog's node by its tips (computed once per dialog, not per keystroke).
+  const previewTarget = useMemo(() => {
+    if (!dialogNode || !newick) return null;
+    try {
+      return cladeRowTargetId(cachedNewickTree(newick), dialogNode);
+    } catch {
+      return dialogNode.id;
+    }
+  }, [dialogNode, newick]);
+
+  const previewDatasets = useMemo(() => {
+    if (!styleDialog || !previewTarget) return null;
+    const update = styleDraftUpdate(styleDialog, styleDialog.draft || {}, { target: previewTarget, settings, ids: previewDatasetIds });
+    // Clade names are previewed separately (below), so no tree tabs are passed.
+    return update ? update({ datasets, treeTabs: [], activeTreeId: null }).datasets : null;
+  }, [datasets, previewTarget, settings, styleDialog]);
+
+  const previewCladeAnnotations = useMemo(() => (
+    styleDialog?.type === "clade-text" && dialogNode
+      ? cladeNamesWithDraft(cladeAnnotations, dialogNode, styleDialog.draft?.text)
+      : null
+  ), [cladeAnnotations, dialogNode, styleDialog]);
+
+  return {
+    coloredStripDraftMemoryRef, previewCladeAnnotations, previewDatasets, setStyleDialog, styleDialog
+  };
+}
+
+// The "Create colored range" and "Create colored strip" dialogs' drafts on the canvas: the new range
+// or strip is drawn next to the existing ones.
+export function useStyleDialogLiveItems({ datasets, effectiveColoredRanges, settings, styleDialog, visualDatasets }) {
   const liveVisualDatasets = useMemo(() => {
     if (styleDialog?.type !== "strip" || !styleDialog.node || settings.layout === "unrooted") return visualDatasets;
     const manualDataset = datasets.find(isManualColoredStripDataset);
@@ -48,14 +87,5 @@ export function useStyleDialog({ datasets, effectiveColoredRanges, effectiveLabe
     return liveRange ? [...effectiveColoredRanges, liveRange] : effectiveColoredRanges;
   }, [effectiveColoredRanges, styleDialog]);
 
-  // The "Leaf Label" and "Leaf labels" dialogs show its draft on the tree while it is open.
-  const liveLabelStyles = useMemo(() => {
-    if (styleDialog?.type !== "label" || (styleDialog.kind || "tip") !== "tip" || !styleDialog.node) {
-      return effectiveLabelStyles;
-    }
-    const manualDatasetId = datasets.find(isManualLeafLabelDataset)?.id || null;
-    return labelStylesWithLeafLabelDraft(effectiveLabelStyles, styleDialog.node, styleDialog.draft, settings, manualDatasetId, tree);
-  }, [datasets, effectiveLabelStyles, settings, styleDialog, tree]);
-
-  return { coloredStripDraftMemoryRef, liveColoredRanges, liveLabelStyles, liveVisualDatasets, setStyleDialog, styleDialog };
+  return { liveColoredRanges, liveVisualDatasets };
 }

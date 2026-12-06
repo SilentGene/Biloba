@@ -18,6 +18,7 @@ import {
   datasetConfigValue
 } from "./datasetControls.jsx";
 import { addNodeSections } from "./datasetSections/node.jsx";
+import { addBranchSections } from "./datasetSections/branch.jsx";
 import { addColoredRangeSections } from "./datasetSections/coloredRange.jsx";
 import { addColoredStripSections } from "./datasetSections/coloredStrip.jsx";
 import { addHeatmapSections } from "./datasetSections/heatmap.jsx";
@@ -131,6 +132,8 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
 
   addNodeSections({ commonName, config, dataset, sections, update });
 
+  addBranchSections({ commonName, config, dataset, sections, update });
+
   addColoredRangeSections({ commonName, config, dataset, sections, update });
 
   addColoredStripSections({ commonName, config, dataset, marginControl, sections, update });
@@ -143,7 +146,7 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
 
   addMsaSections({ commonName, config, dataset, marginControl, sections, update });
 
-  const showsOverrideWarning = ["NODE", "COLORED_RANGE", "COLORED_STRIP"].includes(dataset.type);
+  const showsOverrideWarning = ["NODE", "BRANCH", "COLORED_RANGE", "COLORED_STRIP"].includes(dataset.type);
 
   return (
     <div className="dataset-panel-editor">

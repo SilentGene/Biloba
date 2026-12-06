@@ -1,0 +1,58 @@
+name: Deploy web version and docs to GitHub Pages
+
+# Builds the front end (the same code as the desktop app, using browser file APIs)
+# and the Sphinx documentation, and publishes them together to GitHub Pages:
+#   https://<owner>.github.io/<repo>/              the web version
+#   https://<owner>.github.io/<repo>/docs/         documentation (English)
+#   https://<owner>.github.io/<repo>/docs/zh_CN/   documentation (Simplified Chinese)
+# Enable it once under Settings → Pages → Build and deployment → Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      # The documentation goes into dist/docs after the front end, because
+      # vite empties dist/ when it builds.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+      - run: pip install -r docs/requirements.txt
+      - run: python docs/build.py --out dist/docs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

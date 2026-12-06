@@ -17,12 +17,8 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
       settings: createDefaultSettings(),
       datasets: [],
       selectedDataset: null,
-      collapsedNodeIds: new Set(),
-      rotatedNodeIds: new Set(),
-      coloredRanges: [],
-      branchStyles: [],
-      labelStyles: [],
-      nodeStyles: [],
+      collapsedNodes: [],
+      rotatedNodes: [],
       legends: [],
       notes: ""
     }));
@@ -104,12 +100,8 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
           : {
               datasets: [],
               selectedDataset: null,
-              collapsedNodeIds: new Set(),
-              rotatedNodeIds: new Set(),
-              coloredRanges: [],
-              branchStyles: [],
-              labelStyles: [],
-              nodeStyles: [],
+              collapsedNodes: [],
+              rotatedNodes: [],
               legends: [],
               notes: ""
             })

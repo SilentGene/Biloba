@@ -1,5 +1,5 @@
 // Opening files from dialogs, recent files, and drag and drop.
-export function useOpenFiles({ importPayloads, setOpenMenu, setStatus, showCanvasError }) {
+export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError }) {
 
   async function openFiles() {
     if (!window.biloba) return;
@@ -13,6 +13,10 @@ export function useOpenFiles({ importPayloads, setOpenMenu, setStatus, showCanva
 
   async function openFilesAs(format) {
     setOpenMenu(null);
+    if (format === "github") {
+      openGitHubDialog("open");
+      return;
+    }
     if (!window.biloba) return;
     try {
       const files = await window.biloba.openFiles(format);

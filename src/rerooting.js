@@ -1,4 +1,4 @@
-import { readNewick, writeNewick } from "phylojs";
+import { parseNewickTree as readNewick, writeNewickTree as writeNewick } from "./io/newickText.js";
 
 const EPSILON = 1e-12;
 

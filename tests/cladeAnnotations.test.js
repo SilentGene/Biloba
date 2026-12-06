@@ -1,43 +1,29 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { writeNewick } from "phylojs";
-import { readAnnotatedNewick, writeNodeAnnotations, annotationsFromNewick, normalizeCladeAnnotations, applyCladeAnnotations, remapCladeAnnotations, cladeKeyForNode } from "../src/cladeAnnotations.js";
+import { annotationsFromNewick, normalizeCladeAnnotations, applyCladeAnnotations, remapCladeAnnotations, cladeKeyForNode, newickWithCladeNames } from "../src/cladeAnnotations.js";
+import { parseNewickTree, writeNewickTree } from "../src/io/newickText.js";
 
-test("Newick descriptions round trip punctuation, Unicode, brackets and multiple lines", () => {
-  const tree = readAnnotatedNewick("((A:0.1,B:0.2)95:0.3,C:0.4);");
-  const text = '产甲烷古菌, x=y; [group] "quoted" \\ path\nSecond line';
-  tree.root.children[0].annotation = { support: "95", CladeName: text };
-  const exported = writeNewick(tree, writeNodeAnnotations);
-  assert.match(exported, /\[&support=95,CladeName="/);
-  const restored = readAnnotatedNewick(exported);
-  assert.equal(restored.root.children[0].annotation.CladeName, text);
-  assert.equal(restored.root.children[0].annotation.support, "95");
-  assert.equal(restored.root.children[0].label, "95");
-  assert.equal(restored.root.children[0].branchLength, 0.3);
-});
-
-test("imports quoted CladeName without splitting commas or equals", () => {
-  const items = annotationsFromNewick('((A,B)95[&CladeName="Methanogens, x=y",height=2],C);');
-  assert.equal(items.length, 1);
-  assert.equal(items[0].text, "Methanogens, x=y");
+test("clade names are the names of internal nodes, not their support values", () => {
+  const items = annotationsFromNewick("((A,B)'Methanogens, x=y':0.1,(C,D)95,(E,F)INT3[&support=80]);");
+  assert.deepEqual(items.map((item) => item.text), ["Methanogens, x=y", "INT3"]);
   assert.equal(items[0].fontSize, 14);
   assert.equal(items[0].cladeKey, '["A","B"]');
 });
 
-test("legacy node_text imports are exported with the CladeName keyword", () => {
-  const tree = readAnnotatedNewick('((A,B)[&node_text="Old clade, x=y"],C);');
-  assert.equal(tree.root.children[0].annotation.CladeName, "Old clade, x=y");
-  const exported = writeNewick(tree, writeNodeAnnotations);
-  assert.match(exported, /\[&CladeName="Old clade, x=y"\]/);
-  assert.doesNotMatch(exported, /node_text/);
+test("names with punctuation, Unicode and quotes round trip beside support values", () => {
+  const text = "产甲烷古菌, x=y; [group] \"quoted\" it's";
+  const items = [{ nodeId: "n-2", text }];
+  const exported = newickWithCladeNames("((A:0.1,B:0.2)95:0.3,C:0.4);", items);
+  assert.ok(exported.includes("'[&support=95]:0.3"), exported);
+  const restored = parseNewickTree(exported).root.children[0];
+  assert.equal(restored.label, text);
+  assert.equal(restored.annotation.support, "95");
+  assert.equal(restored.branchLength, 0.3);
 });
 
-test("clearing description removes source annotation and preserves other metadata", () => {
-  const tree = readAnnotatedNewick('((A,B)95[&CladeName="old",height=2],C);');
-  applyCladeAnnotations(tree, []);
-  const exported = writeNewick(tree, writeNodeAnnotations);
-  assert.doesNotMatch(exported, /CladeName/);
-  assert.match(exported, /height=2/);
+test("clearing a name keeps the support value and other attributes", () => {
+  const tree = applyCladeAnnotations(parseNewickTree("((A,B)old[&support=95,height=2],C);"), []);
+  assert.equal(writeNewickTree(tree), "((A,B)95[&height=2],C);");
 });
 
 test("saved style and relative offsets survive normalization", () => {
@@ -47,13 +33,13 @@ test("saved style and relative offsets survive normalization", () => {
 });
 
 test("clade annotations follow members through reordered Newick and unbind after pruning", () => {
-  const before = '((A,B)[&CladeName="AB"],C);';
+  const before = "((A,B)AB,C);";
   const items = annotationsFromNewick(before);
   const reordered = "(C,(B,A));";
   const remapped = remapCladeAnnotations(items, before, reordered);
   assert.notEqual(remapped[0].nodeId, items[0].nodeId);
-  const tree = applyCladeAnnotations(readAnnotatedNewick(reordered), remapped);
-  assert.equal(tree.root.children[1].annotation.CladeName, "AB");
+  const tree = applyCladeAnnotations(parseNewickTree(reordered), remapped);
+  assert.equal(tree.root.children[1].label, "AB");
   const unmatched = remapCladeAnnotations(items, before, "(A,C);");
   assert.equal(unmatched[0].nodeId, null);
   assert.equal(unmatched[0].text, "AB");
@@ -66,8 +52,7 @@ test("triangle colors and border width persist without a clade name", () => {
   assert.equal(saved[0].triangleBorderColor, item.triangleBorderColor);
   assert.equal(saved[0].triangleBorderWidth, 0);
   assert.equal(saved[0].triangleFillColor, item.triangleFillColor);
-  const tree = applyCladeAnnotations(readAnnotatedNewick('((A,B)95[&CladeName="old"],C);'), saved);
-  assert.doesNotMatch(writeNewick(tree, writeNodeAnnotations), /CladeName/);
+  assert.equal(newickWithCladeNames("((A,B)old[&support=95],C);", saved), "((A,B)95,C);");
   const remapped = remapCladeAnnotations(saved, "((A,B)95,C);", "(C,(B,A)95);");
   assert.equal(remapped[0].triangleFillColor, item.triangleFillColor);
   assert.equal(remapped[0].cladeKey, item.cladeKey);

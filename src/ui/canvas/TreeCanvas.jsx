@@ -38,7 +38,9 @@ export function TreeCanvas({
   showAllTipLabels = false,
   zoom,
   isRooted = false,
+  viewKey,
   onViewportChange,
+  onViewportMove,
   onDatasetDrop,
   onNodeMenuAction,
   onStatus,
@@ -90,7 +92,7 @@ export function TreeCanvas({
   } = useCanvasMeta({
     cladeAnnotations, hoveredLeafId, hoveredNodeId, invertedRectLabelX, isRectangular, isUnrooted,
     layout, leaves, maxDistance, nodeMenu, positions, radialOuter, rectLabelX, rectPoint, rectWidth,
-    selectedTipId, settings, showAllTipLabels, tree, unrootedScale
+    scaleMenu, selectedTipId, settings, showAllTipLabels, tree, unrootedScale
   });
 
   const {
@@ -134,8 +136,8 @@ export function TreeCanvas({
   const { canvasPoint, fitViewport, getExportBounds, screenToWorld, zoomViewport } = useViewportFitting({
     autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
     focusedTipIdRef, getContentBounds, incomingLinkByChildId, isRectangular, isUnrooted, leafLabelTargets,
-    legends, nodes, onViewportChange, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
-    setViewport, settings, showScale, viewHeight, viewWidth, viewport
+    legends, nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
+    setViewport, settings, showScale, viewHeight, viewKey, viewWidth, viewport
   });
 
   const { hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt } = useHitTesting({

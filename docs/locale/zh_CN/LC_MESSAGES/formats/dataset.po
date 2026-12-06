@@ -1,0 +1,342 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 14:22+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset.md:1
+msgid "Biloba dataset files"
+msgstr "Biloba 数据集文件"
+
+#: ../../formats/dataset.md:3
+msgid "A dataset adds information to a tree: label styles, node symbols, branch styles, colored ranges, colored strips, heatmaps, bar charts, binary traits or sequence alignments. Dataset files are [TOML](https://toml.io) (`.toml`) and can be written by hand or with any spreadsheet plus a text editor. `examples/datasets/` has one example for every type."
+msgstr "数据集给树添加信息：标签样式、节点符号、分支样式、彩色范围、彩色条带、热图、柱状图、二元性状或序列比对。数据集文件是 [TOML](https://toml.io) 格式（`.toml`），可以手写，也可以用任意电子表格加文本编辑器来写。`examples/datasets/` 里每种类型都有一个示例。"
+
+#: ../../formats/dataset.md:8
+msgid "Layout"
+msgstr "结构"
+
+#: ../../formats/dataset.md:10
+msgid "Each dataset is one table that starts with `[[dataset.<type>]]` (two brackets) and holds its name, its settings, the column separator and the data table:"
+msgstr "每个数据集是一张以 `[[dataset.<type>]]`（两层方括号）开头的表，里面有它的名称、设置、列分隔符和数据表："
+
+#: ../../formats/dataset.md:27
+msgid "Key"
+msgstr "键"
+
+#: ../../formats/dataset.md:27
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset.md:27
+msgid "`name`"
+msgstr "`name`"
+
+#: ../../formats/dataset.md:29
+msgid "Required: the dataset's name (text in quotes)."
+msgstr "必填：数据集的名称（加引号的文本）。"
+
+#: ../../formats/dataset.md:29
+msgid "settings"
+msgstr "设置"
+
+#: ../../formats/dataset.md:29
+msgid "Optional, all directly in the table as `key = value` (see each type below). Settings left out use Biloba's defaults. Each type below lists all of its settings; the in-app Dataset guide gives each one's meaning and default."
+msgstr "可选，都以 `key = value` 的形式直接写在表里（见下面各类型）。没写的设置使用 Biloba 的默认值。下面每种类型都列出了它的全部设置；应用内的“数据集使用说明”给出每一项的含义和默认值。"
+
+#: ../../formats/dataset.md:30
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset.md:31
+msgid "The column separator: `'\\s'` for any run of spaces and tabs (also used if `sep` is left out), `\"\\t\"` (tab), `\",\"` or `\";\"`. Write `'\\s'` in single quotes: in `\"...\"` a backslash starts an escape, and `\"\\s\"` is not valid TOML. With `'\\s'` a cell cannot contain spaces; use `\"\\t\"` for such tables."
+msgstr "列分隔符：`'\\s'` 表示任意连续的空格和制表符（不写 `sep` 时也用它），`\"\\t\"`（制表符），`\",\"` 或 `\";\"`。`'\\s'` 要用单引号：在 `\"...\"` 里反斜杠表示转义，`\"\\s\"` 不是合法的 TOML。用 `'\\s'` 时单元格里不能有空格；这样的表请用 `\"\\t\"`。"
+
+#: ../../formats/dataset.md:31
+msgid "`data`"
+msgstr "`data`"
+
+#: ../../formats/dataset.md:32
+msgid "Required: the table, as a multi-line text block."
+msgstr "必填：数据表，写成多行文本块。"
+
+#: ../../formats/dataset.md:34
+msgid "One file may hold several datasets, of the same or different types, one `[[dataset.<type>]]` table after the other; opening it adds each of them, in file order. A Biloba project stores its datasets the same way."
+msgstr "一个文件可以包含多个数据集，类型可以相同也可以不同，一个 `[[dataset.<type>]]` 表接着一个；打开文件时按文件中的顺序逐个添加。Biloba 项目也用同样的方式保存数据集。"
+
+#: ../../formats/dataset.md:38
+msgid "The file must be valid TOML. Text values go in quotes (`name = \"Nodes\"`, not `name = Nodes`); numbers and `true`/`false` do not."
+msgstr "文件必须是合法的 TOML。文本值要加引号（写 `name = \"Nodes\"`，不要写 `name = Nodes`）；数字和 `true`/`false` 不加引号。"
+
+#: ../../formats/dataset.md:41
+msgid "The table is written between `\"\"\"` and `\"\"\"`. Inside it, a backslash starts an escape as in any TOML text (`\\t` is a tab, `\\\\` is one backslash). If the table holds backslashes that should stay as they are, such as Windows paths, write it between `'''` and `'''` instead: nothing inside is changed. Biloba does this itself when it saves such a table."
+msgstr "数据表写在 `\"\"\"` 和 `\"\"\"` 之间。和其他 TOML 文本一样，表里的反斜杠表示转义（`\\t` 是制表符，`\\\\` 是一个反斜杠）。如果表里有需要原样保留的反斜杠，比如 Windows 路径，就改写在 `'''` 和 `'''` 之间：里面的内容不会被改动。Biloba 保存这样的表时会自动这样做。"
+
+#: ../../formats/dataset.md:46
+msgid "The data table"
+msgstr "数据表"
+
+#: ../../formats/dataset.md:48
+msgid "The first line that does not start with `#` is the header. It must have an `id` column (any case: `id`, `ID`, `Id`). The other columns depend on the type."
+msgstr "第一行不以 `#` 开头的行是表头。表头必须有 `id` 列（大小写不限：`id`、`ID`、`Id`）。其他列取决于数据集类型。"
+
+#: ../../formats/dataset.md:50
+msgid "Every line starting with `#` is ignored, and so are empty lines."
+msgstr "以 `#` 开头的行都会被忽略，空行也是。"
+
+#: ../../formats/dataset.md:51
+msgid "An empty cell means \"not set\": the row keeps the default for that column."
+msgstr "空单元格表示“未设置”：这一行在该列使用默认值。"
+
+#: ../../formats/dataset.md:53
+msgid "What `id` can be"
+msgstr "`id` 可以写什么"
+
+#: ../../formats/dataset.md:55
+msgid "`id`"
+msgstr "`id`"
+
+#: ../../formats/dataset.md:55
+msgid "Points at"
+msgstr "指向"
+
+#: ../../formats/dataset.md:55
+msgid "a tip name, e.g. `Seamount-1`"
+msgstr "叶子名，例如 `Seamount-1`"
+
+#: ../../formats/dataset.md:57
+msgid "that tip"
+msgstr "这个叶子"
+
+#: ../../formats/dataset.md:57
+msgid "`TipA|TipB`"
+msgstr "`TipA|TipB`"
+
+#: ../../formats/dataset.md:58
+msgid "the closest common ancestor of the two tips (the clade they span)"
+msgstr "两个叶子的最近共同祖先（它们所跨的分支）"
+
+#: ../../formats/dataset.md:58
+msgid "`CONTAINS==GCA`"
+msgstr "`CONTAINS==GCA`"
+
+#: ../../formats/dataset.md:59
+msgid "every tip whose name contains `GCA`"
+msgstr "名字包含 `GCA` 的所有叶子"
+
+#: ../../formats/dataset.md:59
+msgid "`NOT_CONTAINS==GCA`"
+msgstr "`NOT_CONTAINS==GCA`"
+
+#: ../../formats/dataset.md:60
+msgid "every tip whose name does not contain `GCA`"
+msgstr "名字不包含 `GCA` 的所有叶子"
+
+#: ../../formats/dataset.md:60
+msgid "`STARTS_WITH==GCA`"
+msgstr "`STARTS_WITH==GCA`"
+
+#: ../../formats/dataset.md:61
+msgid "every tip whose name starts with `GCA`"
+msgstr "名字以 `GCA` 开头的所有叶子"
+
+#: ../../formats/dataset.md:61
+msgid "`ENDS_WITH==_ref`"
+msgstr "`ENDS_WITH==_ref`"
+
+#: ../../formats/dataset.md:62
+msgid "every tip whose name ends with `_ref`"
+msgstr "名字以 `_ref` 结尾的所有叶子"
+
+#: ../../formats/dataset.md:62
+msgid "`EQUALS==Seamount-1`"
+msgstr "`EQUALS==Seamount-1`"
+
+#: ../../formats/dataset.md:63
+msgid "the tip named exactly `Seamount-1`"
+msgstr "名字正好是 `Seamount-1` 的叶子"
+
+#: ../../formats/dataset.md:63
+msgid "`REGEX==^GC[AF]_[0-9]+`"
+msgstr "`REGEX==^GC[AF]_[0-9]+`"
+
+#: ../../formats/dataset.md:64
+msgid "every tip whose name matches the regular expression (JavaScript syntax)"
+msgstr "名字匹配该正则表达式（JavaScript 语法）的所有叶子"
+
+#: ../../formats/dataset.md:64
+msgid "a Biloba node number, e.g. `n-150`"
+msgstr "Biloba 节点编号，例如 `n-150`"
+
+#: ../../formats/dataset.md:65
+msgid "that node, in the exact tree it was made for"
+msgstr "这个节点，仅限它所针对的那棵完全相同的树"
+
+#: ../../formats/dataset.md:67
+msgid "The patterns above (`CONTAINS==` to `REGEX==`) compare with the tip names in the tree file, not with labels changed by `new_label`. Upper and lower case must match, unless `_I` is added before `==`: `CONTAINS_I==ref` also matches `Ref` and `REF`, `REGEX_I==^ref` ignores case in the expression. An empty pattern text or an invalid regular expression matches nothing."
+msgstr "上面这些模式（从 `CONTAINS==` 到 `REGEX==`）比较的是树文件里的叶子名，而不是被 `new_label` 改过的标签。大小写必须一致，除非在 `==` 前加上 `_I`：`CONTAINS_I==ref` 也能匹配 `Ref` 和 `REF`，`REGEX_I==^ref` 在正则表达式里忽略大小写。模式文本为空或正则表达式无效时什么也匹配不到。"
+
+#: ../../formats/dataset.md:72
+msgid "Only `leaf_label`, `node`, `branch`, `colored_range` and `colored_strip` accept all of these (leaf labels and strips use every tip in the clade; node symbols, branch styles and ranges use the clade's node). `heatmap`, `bar` and `binary` rows must name one tip exactly (upper/lower case does not matter); so must the sequence names of an `MSA`, which may also match by their first word."
+msgstr "只有 `leaf_label`、`node`、`branch`、`colored_range` 和 `colored_strip` 接受上面所有写法（叶子标签和条带作用于分支里的每个叶子；节点符号、分支样式和范围作用于分支的节点）。`heatmap`、`bar` 和 `binary` 的行必须准确写出一个叶子名（大小写不限）；`MSA` 的序列名也是如此，另外也可以按名字的第一个词匹配。"
+
+#: ../../formats/dataset.md:78
+msgid "Rows whose `id` matches nothing in the tree are listed when the dataset is loaded. The same explanations, with a drawing of each type, are in the app under Preferences → Dataset guide."
+msgstr "载入数据集时，`id` 在树中匹配不到任何东西的行会被列出来。同样的说明以及每种类型的示意图，在应用的“偏好设置 → 数据集使用说明”里也有。"
+
+#: ../../formats/dataset.md:81
+msgid "Types"
+msgstr "类型"
+
+#: ../../formats/dataset.md:83
+msgid "`leaf_label`: label styles"
+msgstr "`leaf_label`：标签样式"
+
+#: ../../formats/dataset.md:85
+msgid "Columns: `font_size` (number above 0), `font_style` (`Normal`, `Bold`, `Italic` or `Bold-Italic`), `font_color`, `background_color`, `new_label` (replaces the label text)."
+msgstr "列：`font_size`（大于 0 的数）、`font_style`（`Normal`、`Bold`、`Italic` 或 `Bold-Italic`）、`font_color`、`background_color`、`new_label`（替换标签文字）。"
+
+#: ../../formats/dataset.md:88
+msgid "`node`: node symbols"
+msgstr "`node`：节点符号"
+
+#: ../../formats/dataset.md:90
+msgid "Columns: `node_size` (number above 0), `shape` (`Circle`, `Triangle`, `Star`, `Rectangle`, ...), `fill`, `border_color`, `border_width` (0 or more), `scope` (`node`, or `clade` for every node below). The same six names can also be given once as settings of the dataset; they apply to every row that leaves its own column empty. A row's own value wins."
+msgstr "列：`node_size`（大于 0 的数）、`shape`（`Circle`、`Triangle`、`Star`、`Rectangle` 等）、`fill`、`border_color`、`border_width`（0 或更大）、`scope`（`node`，或 `clade` 表示其下的每个节点）。这六个名字也可以作为数据集的设置写一次，对该列留空的每一行生效。行里自己的值优先。"
+
+#: ../../formats/dataset.md:95
+msgid "Optional columns for the node's name: `label_font_size`, `label_color`, `label_font_style` (`Normal`, `Bold`, `Italic` or `Bold-Italic`), `label_offset_x`, `label_offset_y` (pixels). An internal node's name is its clade name (the node's label in the Newick text), shown beside its triangle when the clade is collapsed. A row with only these columns draws no symbol."
+msgstr "节点名称的可选列：`label_font_size`、`label_color`、`label_font_style`（`Normal`、`Bold`、`Italic` 或 `Bold-Italic`）、`label_offset_x`、`label_offset_y`（像素）。内部节点的名称就是它的分支名（Newick 文本里该节点的标签），在分支折叠时显示在三角形旁边。只有这些列的行不画符号。"
+
+#: ../../formats/dataset.md:100
+msgid "The node dialogs on the canvas write symbols and the look of clade names into a `node` dataset named `Manual node symbols`, one row per node and scope; their rows win over the style rules."
+msgstr "画布上的节点对话框把符号和分支名的样式写进名为 `Manual node symbols` 的 `node` 数据集，每个节点和作用范围一行；这些行优先于样式规则。"
+
+#: ../../formats/dataset.md:103
+msgid "`branch`: branch styles"
+msgstr "`branch`：分支样式"
+
+#: ../../formats/dataset.md:105
+msgid "Columns: `color`, `line_style` (`solid`, `dashed` or `dotted`), `width` (a multiple of the tree's branch width, above 0), `scope` (`node`: the branch leading to this node; `clade`: that branch and every branch below it). The same four names can also be given once as settings of the dataset; they apply to every row that leaves its own column empty."
+msgstr "列：`color`、`line_style`（`solid`、`dashed` 或 `dotted`）、`width`（树的分支线宽的倍数，大于 0）、`scope`（`node`：通向这个节点的分支；`clade`：这条分支及其下的所有分支）。这四个名字也可以作为数据集的设置写一次，对该列留空的每一行生效。"
+
+#: ../../formats/dataset.md:110
+msgid "Optional columns for a collapsed clade's triangle: `triangle_fill`, `triangle_border_color`, `triangle_border_width` (pixels, 0 or more). A row with only these columns styles no branch."
+msgstr "折叠分支三角形的可选列：`triangle_fill`、`triangle_border_color`、`triangle_border_width`（像素，0 或更大）。只有这些列的行不改变任何分支的样式。"
+
+#: ../../formats/dataset.md:124
+msgid "The branch dialog on the canvas, and the triangle colors of the collapsed-clade dialog, write into a `branch` dataset named `Manual branch styles`."
+msgstr "画布上的分支对话框，以及折叠分支对话框里的三角形颜色，写进名为 `Manual branch styles` 的 `branch` 数据集。"
+
+#: ../../formats/dataset.md:127
+msgid "Style rules"
+msgstr "样式规则"
+
+#: ../../formats/dataset.md:129
+msgid "The Style Editor button at the right end of the toolbar edits rules such as \"every tip whose name contains `Ref`: bold, red, star symbol\". They are kept as two ordinary datasets, saved with the project: the label styles as a `leaf_label` dataset named `Label style rules`, the symbols as a `node` dataset named `Symbol style rules`, one row per rule with the rule's pattern as `id`. Like all datasets they are matched again whenever the tree changes (other trees of the file, rerooting, pruning), and a rule matching no tip is kept. Lower rows win over higher ones. Styles set on one tip by hand win over rules, and rules win over other datasets."
+msgstr "工具栏右端的“样式编辑器”按钮用来编辑这样的规则：“名字包含 `Ref` 的所有叶子：加粗、红色、星形符号”。它们保存为两个普通数据集，随项目一起保存：标签样式是名为 `Label style rules` 的 `leaf_label` 数据集，符号是名为 `Symbol style rules` 的 `node` 数据集，每条规则一行，规则的模式写在 `id` 里。和所有数据集一样，每当树变化（文件里的其他树、重定根、剪枝）它们都会重新匹配，匹配不到任何叶子的规则也会保留。下面的行优先于上面的行。在单个叶子上手动设置的样式优先于规则，规则优先于其他数据集。"
+
+#: ../../formats/dataset.md:138
+msgid "`colored_range`: colored ranges behind clades"
+msgstr "`colored_range`：分支背后的彩色范围"
+
+#: ../../formats/dataset.md:140
+msgid "Columns: `range_label`, `rounded_corner`, `scope` (`Label`, `Clade` or `Full`), `color`, `fill_opacity`, `border_opacity`, `border_width`, `show_border`, `border_color` (default: the range's color), `show_label`, `label_font_size`, `rotate_label`. Settings (used for every row that leaves the column of the same name empty): `scope`, `color`, `fill_opacity`, `border_opacity`, `border_width`, `show_border`, `border_color`, `rounded_corner`, `show_label`, `label_font_size`, `rotate_label`."
+msgstr "列：`range_label`、`rounded_corner`、`scope`（`Label`、`Clade` 或 `Full`）、`color`、`fill_opacity`、`border_opacity`、`border_width`、`show_border`、`border_color`（默认为范围的颜色）、`show_label`、`label_font_size`、`rotate_label`。设置（对同名列留空的每一行生效）：`scope`、`color`、`fill_opacity`、`border_opacity`、`border_width`、`show_border`、`border_color`、`rounded_corner`、`show_label`、`label_font_size`、`rotate_label`。"
+
+#: ../../formats/dataset.md:147
+msgid "`colored_strip`: a strip next to the labels"
+msgstr "`colored_strip`：标签旁的条带"
+
+#: ../../formats/dataset.md:149
+msgid "Columns: `strip_label`, `color`, and optionally per-row overrides of the settings below. Settings: `strip_style` (`box`, `line`, `square bracket`, `extended square bracket` or `curly bracket`), `start_position` (`outside` or `middle`), `margin_left`, `strip_width`, `box_border_width`, `box_border_color`, `line_width`, `show_labels`, `label_font_size`, `label_color`, `label_color_auto`, `label_position` (`inside` or `outside`), `label_rotation`, `label_shift`."
+msgstr "列：`strip_label`、`color`，以及可选的、按行覆盖下列设置的列。设置：`strip_style`（`box`、`line`、`square bracket`、`extended square bracket` 或 `curly bracket`）、`start_position`（`outside` 或 `middle`）、`margin_left`、`strip_width`、`box_border_width`、`box_border_color`、`line_width`、`show_labels`、`label_font_size`、`label_color`、`label_color_auto`、`label_position`（`inside` 或 `outside`）、`label_rotation`、`label_shift`。"
+
+#: ../../formats/dataset.md:156
+msgid "`heatmap`"
+msgstr "`heatmap`"
+
+#: ../../formats/dataset.md:158
+msgid "Every column after `id` is one heatmap column; cells are numbers (anything else is shown as missing). Each column is colored from its own lowest value (`color_min`) to its highest (`color_max`). Settings: `margin_left`, `attach_to_labels`, `background_color`, `show_values`, `round_values`, `values_sci_notation`, `value_auto_color`, `binary_threshold`, `shape` (`rectangle`, `rectangle_rounded`, `square`, `circle` or `triangle`), `width_factor`, `col_spacing`, `row_spacing`, `color_min`, `color_mid`, `color_max`, `color_nan`, `border_width`, `border_color`, `show_colname`, `colname_size`, `colname_color`, `colname_position` (`top` or `bottom`), `colname_rotation` (degrees; in the circular layout, relative to the text running along the arc), `colname_distance` (pixels between the names and the heatmap, default 8) and `colname_shift` (pixels along the heatmap edge: sideways in the rectangular layout, outward along the radius in the circular layout, default 0)."
+msgstr "`id` 之后的每一列是热图的一列；单元格是数字（其他内容显示为缺失）。每一列按自己的最小值（`color_min`）到最大值（`color_max`）着色。设置：`margin_left`、`attach_to_labels`、`background_color`、`show_values`、`round_values`、`values_sci_notation`、`value_auto_color`、`binary_threshold`、`shape`（`rectangle`、`rectangle_rounded`、`square`、`circle` 或 `triangle`）、`width_factor`、`col_spacing`、`row_spacing`、`color_min`、`color_mid`、`color_max`、`color_nan`、`border_width`、`border_color`、`show_colname`、`colname_size`、`colname_color`、`colname_position`（`top` 或 `bottom`）、`colname_rotation`（角度；在圆形布局中相对于沿弧线排列的文字）、`colname_distance`（列名与热图之间的像素距离，默认 8）以及 `colname_shift`（沿热图边缘的像素偏移：矩形布局中为横向，圆形布局中沿半径向外，默认 0）。"
+
+#: ../../formats/dataset.md:169
+msgid "`bar`: bar charts"
+msgstr "`bar`：柱状图"
+
+#: ../../formats/dataset.md:171
+msgid "Every column after `id` is one bar; cells are numbers. Settings: `bar_style` (`stacked`, `grouped`, `percent-stacked` or `faceted`), `margin_left`, `background_color`, `max_width`, `height_factor`, `border_width`, `border_color`, `show_y_axis`, `color_palette` (a list), `show_values`, `value_font_size`, `value_color`, `value_color_auto`, `value_position` (`inside-top`, `inside-center`, `inside-bottom`, `outside-top` or `outside-bottom`), `value_rotation`, `value_shift`, `round_values`, and for the title above the chart `show_labels`, `label_font_size`, `label_color`, `label_rotation`, `label_shift`."
+msgstr "`id` 之后的每一列是一个柱；单元格是数字。设置：`bar_style`（`stacked`、`grouped`、`percent-stacked` 或 `faceted`）、`margin_left`、`background_color`、`max_width`、`height_factor`、`border_width`、`border_color`、`show_y_axis`、`color_palette`（一个列表）、`show_values`、`value_font_size`、`value_color`、`value_color_auto`、`value_position`（`inside-top`、`inside-center`、`inside-bottom`、`outside-top` 或 `outside-bottom`）、`value_rotation`、`value_shift`、`round_values`，以及图表上方标题用的 `show_labels`、`label_font_size`、`label_color`、`label_rotation`、`label_shift`。"
+
+#: ../../formats/dataset.md:179
+msgid "`binary`: binary traits"
+msgstr "`binary`：二元性状"
+
+#: ../../formats/dataset.md:181
+msgid "Every column after `id` is one trait: `1` a filled symbol, `0` an outline, `-1` no symbol. Settings: `margin_left`, `attach_to_labels`, `shape` (a list used in turn), `size_factor`, `spacing_factor`, `border_width`, `color_palette` (a list), and for the column names `show_labels`, `label_font_size`, `label_color`, `label_rotation`, `label_shift`."
+msgstr "`id` 之后的每一列是一个性状：`1` 为实心符号，`0` 为空心轮廓，`-1` 不画符号。设置：`margin_left`、`attach_to_labels`、`shape`（一个列表，依次使用）、`size_factor`、`spacing_factor`、`border_width`、`color_palette`（一个列表），以及列名用的 `show_labels`、`label_font_size`、`label_color`、`label_rotation`、`label_shift`。"
+
+#: ../../formats/dataset.md:186
+msgid "`MSA`: multiple sequence alignments"
+msgstr "`MSA`：多序列比对"
+
+#: ../../formats/dataset.md:188
+msgid "`data` holds aligned sequences in FASTA form instead of a table, so there is no `sep`:"
+msgstr "`data` 里放的是 FASTA 格式的比对序列，而不是表格，所以没有 `sep`："
+
+#: ../../formats/dataset.md:204
+msgid "A line starting with `>` names a sequence (a tip name); the lines up to the next `>` are its residues, spaces dropped. `-`, `.` and `~` are gaps. Lines starting with `#` are ignored. All sequences must be equally long, and a name may appear once."
+msgstr "以 `>` 开头的行给出序列名（一个叶子名）；直到下一个 `>` 之前的行是它的残基，空格会被去掉。`-`、`.` 和 `~` 表示空位。以 `#` 开头的行会被忽略。所有序列必须等长，每个名字只能出现一次。"
+
+#: ../../formats/dataset.md:208
+msgid "Drawn only in the rectangular layout: a row of residue cells per tip, a position ruler above the tips, and a consensus row and conservation graph below them. The consensus and conservation count every sequence of the dataset, whether a tip matches it or not; a project keeps them all."
+msgstr "只在矩形布局中绘制：每个叶子一行残基格子，叶子上方是位置标尺，下方是一致序列行和保守性曲线。一致序列和保守性统计数据集中的每条序列，不管它是否匹配到叶子；项目会保留所有序列。"
+
+#: ../../formats/dataset.md:212
+#, python-brace-format
+msgid "Settings: `color_scheme` = `auto` (nucleotide for DNA/RNA, else clustal), `none`, `clustal`, `zappo`, `taylor`, `hydrophobicity`, `helix`, `strand`, `turn`, `buried`, `nucleotide` or `custom`; `custom_colors`, an inline table such as `{ A = \"#d2d0c9\", G = \"#746f69\" }`, used by `custom`; `start_position` and `end_position`, 1-based and inclusive; without `end_position` at most 1000 positions are shown; `size_factor`, the font size relative to the tip spacing, which also sets the column width; `show_residues`; `show_ruler`; `inverse_gaps`, gaps drawn as dark cells; `margin_left`; `highlight` = `none`, `consensus` or `reference`: residues that differ from the consensus, or from the closest reference above them, become dots; `references`, a list of sequence names; `highlight_disagreements`, dot the matching residues instead; `colored_dots`, keep the residue color behind dots; `mark_references`, `reference_fill`, `reference_border_color`, `reference_border_width`, a box around reference rows; `show_consensus`; `consensus_threshold` in percent: the most common residue of a column is the consensus when at least that share of sequences has it, otherwise `-`; `ignore_gaps`, count only sequences without a gap there; `show_conservation`, a graph of that share per column; `conservation_colors`, green above 95 %, orange above 30 %, red below."
+msgstr "设置：`color_scheme` = `auto`（DNA/RNA 用 nucleotide，否则用 clustal）、`none`、`clustal`、`zappo`、`taylor`、`hydrophobicity`、`helix`、`strand`、`turn`、`buried`、`nucleotide` 或 `custom`；`custom_colors`，一个内联表，例如 `{ A = \"#d2d0c9\", G = \"#746f69\" }`，供 `custom` 使用；`start_position` 和 `end_position`，从 1 开始计数、包含两端；不写 `end_position` 时最多显示 1000 个位置；`size_factor`，字号相对于叶子间距的比例，同时决定列宽；`show_residues`；`show_ruler`；`inverse_gaps`，空位画成深色格子；`margin_left`；`highlight` = `none`、`consensus` 或 `reference`：与一致序列不同的残基，或与其上方最近的参考序列不同的残基，显示为点；`references`，一个序列名列表；`highlight_disagreements`，改为把相同的残基显示为点；`colored_dots`，点的背后保留残基颜色；`mark_references`、`reference_fill`、`reference_border_color`、`reference_border_width`，在参考序列行外画一个框；`show_consensus`；`consensus_threshold`，百分比：某列中最常见的残基至少占这个比例时作为一致残基，否则为 `-`；`ignore_gaps`，只统计该位置没有空位的序列；`show_conservation`，按列画出这个比例的曲线；`conservation_colors`，高于 95 % 为绿色，高于 30 % 为橙色，以下为红色。"
+
+#: ../../formats/dataset.md:228
+msgid "Errors"
+msgstr "错误"
+
+#: ../../formats/dataset.md:230
+msgid "When a dataset cannot be read, Biloba says where:"
+msgstr "数据集读不进来时，Biloba 会指出位置："
+
+#: ../../formats/dataset.md:232
+msgid "`Line 2, column 8: ...`: the file is not valid TOML at that spot (often a text value without quotes)."
+msgstr "`Line 2, column 8: ...`：文件在这个位置不是合法的 TOML（常见原因是文本值没加引号）。"
+
+#: ../../formats/dataset.md:234
+msgid "`Line 9: node_size \"big\" for B must be a number above 0`: a cell of the table has a value the column does not accept. The line number counts from the top of the file."
+msgstr "`Line 9: node_size \"big\" for B must be a number above 0`：表中某个单元格的值不被该列接受。行号从文件顶部开始数。"
+
+#: ../../formats/dataset.md:236
+msgid "`[[dataset.node]] name must be text in quotes`, `[[dataset.node]] sep must be text`: a setting has the wrong kind of value."
+msgstr "`[[dataset.node]] name must be text in quotes`、`[[dataset.node]] sep must be text`：某个设置的值类型不对。"
+
+#: ../../formats/dataset.md:239
+msgid "Older dataset files"
+msgstr "旧版数据集文件"
+
+#: ../../formats/dataset.md:241
+msgid "Older Biloba versions wrote the header row as `#id ...`. Datasets inside projects are upgraded when the project is opened; a dataset file with such a header is refused with a message saying to remove the `#`. Files in the older `[<type>.config.<section>]` / `[<type>.data]` layout are not read."
+msgstr "旧版 Biloba 把表头行写成 `#id ...`。项目里的数据集在打开项目时会自动升级；带这种表头的数据集文件会被拒绝，并提示去掉 `#`。更早的 `[<type>.config.<section>]` / `[<type>.data]` 结构的文件不再读取。"
+

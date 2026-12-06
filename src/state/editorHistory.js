@@ -37,19 +37,11 @@ function restoreFile(present, snapshot, fileId) {
   }
   if (!inserted) treeTabs.push(...restoredTabs);
   const fields = Object.fromEntries(editorFields.map((field) => [field, snapshot[field]]));
-  const restored = reconcileFileEditorState(
+  return reconcileFileEditorState(
     present,
     { ...present, ...fields, treeTabs, activeTreeId: snapshot.activeTreeId },
     { restore: false }
   );
-  // The file's other trees go back to their stored edits from the same moment.
-  const treeEditorStates = { ...restored.treeEditorStates };
-  for (const tab of restoredTabs) {
-    if (tab.id === snapshot.activeTreeId) continue;
-    if (snapshot.treeEditorStates?.[tab.id]) treeEditorStates[tab.id] = snapshot.treeEditorStates[tab.id];
-    else delete treeEditorStates[tab.id];
-  }
-  return { ...restored, treeEditorStates };
 }
 
 /**

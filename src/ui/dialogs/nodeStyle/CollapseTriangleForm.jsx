@@ -10,10 +10,12 @@ import { CircleHelp } from "lucide-react";
 import { FloatingStyleColorPicker } from "../../ColorPicker.jsx";
 import { colorToHex } from "../../../utils/color.js";
 import { useNodeStyleDialogContext } from "../NodeStyleDialogContext.js";
+import { useLanguage } from "../../../i18n.jsx";
 
 // Text and colors of a collapsed clade's triangle.
 export function CollapseTriangleForm() {
   const { dialog, draft, onDraftChange } = useNodeStyleDialogContext();
+  const { t } = useLanguage();
   return (
     <div className="collapse-triangle-form">
       <Form.Item label={
@@ -22,7 +24,7 @@ export function CollapseTriangleForm() {
           <Popover
             trigger="click"
             placement="top"
-            content={<div className="clade-name-help">Saved beside the node label in Newick as <code>{'[&CladeName="XXX"]'}</code>. Shown as the clade description when this node is collapsed.</div>}
+            content={<div className="clade-name-help">{t("The name of this internal node, saved as its label in Newick (with a support value: INT1[&support=90]). Shown as the clade description when this node is collapsed.")}</div>}
           >
             <button type="button" className="clade-name-help-button" aria-label="About Clade name" onClick={(event) => { event.preventDefault(); event.stopPropagation(); }}>
               <CircleHelp size={13} />

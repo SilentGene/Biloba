@@ -42,8 +42,8 @@ export function coloredRangeFromDraft(node, draft = {}, id = crypto.randomUUID()
   return { id, label, color, fillOpacity, borderOpacity, borderWidth, showBorder, borderColor, roundedCorner, showLabel, edgeAlignedLabel, labelFontSize, rangeScope, nodeIds: [node.id] };
 }
 
-export function coloredRangeDatasetRow(range) {
-  const targetId = range?.nodeIds?.[0];
+// targetId: the dataset id naming the range's node (cladeRowTargetId), else its node id.
+export function coloredRangeDatasetRow(range, targetId = range?.nodeIds?.[0]) {
   if (!range || !targetId) return null;
   return {
     id: targetId,
@@ -62,8 +62,8 @@ export function coloredRangeDatasetRow(range) {
   };
 }
 
-export function manualColoredRangeDatasetFromRange(range, id = crypto.randomUUID()) {
-  const row = coloredRangeDatasetRow(range);
+export function manualColoredRangeDatasetFromRange(range, id = crypto.randomUUID(), targetId = undefined) {
+  const row = coloredRangeDatasetRow(range, targetId);
   if (!row) return null;
   return {
     id,
@@ -89,8 +89,8 @@ export function isManualColoredRangeDataset(dataset) {
   );
 }
 
-export function appendManualColoredRangeDataset(dataset, range) {
-  const next = manualColoredRangeDatasetFromRange(range, dataset?.id);
+export function appendManualColoredRangeDataset(dataset, range, targetId = undefined) {
+  const next = manualColoredRangeDatasetFromRange(range, dataset?.id, targetId);
   if (!next) return null;
   const rows = [...(dataset?.rows || []), ...next.rows];
   return {
@@ -101,6 +101,18 @@ export function appendManualColoredRangeDataset(dataset, range) {
     rows,
     items: rows.length
   };
+}
+
+/**
+ * A colored_range dataset with one more row: a copy of row `rowIndex` naming another node, placed
+ * after it ("Add to colored range" on the canvas). Null when the row is missing or already names it.
+ */
+export function withColoredRangeRowForNode(dataset, rowIndex, targetId) {
+  const row = dataset?.rows?.[rowIndex];
+  if (!row || !targetId) return null;
+  if (dataset.rows.some((item) => item.label === row.label && String(item.id) === String(targetId))) return null;
+  const rows = [...dataset.rows.slice(0, rowIndex + 1), { ...row, id: targetId }, ...dataset.rows.slice(rowIndex + 1)];
+  return { ...dataset, sourceContent: null, rows, items: rows.length };
 }
 
 export function coloredStripConfigFromDraft(draft = {}) {
@@ -339,12 +351,6 @@ export function leafLabelStylesFromRows(rows, datasetId, tree, settings = {}) {
   return styles;
 }
 
-/** Whether a stored label style is a tip's own (hand-made or from the manual dataset) style. */
-function isOwnTipStyle(style, nodeIds, manualDatasetId) {
-  return nodeIds.has(style.nodeId) && style.scope === "node" && (style.kind || "tip") === "tip"
-    && (!style.sourceDatasetId || style.sourceDatasetId === manualDatasetId);
-}
-
 // Applies row edits ({ node, row } - row null removes the tip's row) to the manual leaf label
 // dataset (created when missing). Rows of the same tip (or clade) are replaced; drops
 // sourceContent so the dataset's TOML is rebuilt from its rows.
@@ -390,46 +396,79 @@ export function upsertManualLeafLabelDataset(dataset, node, row, id = crypto.ran
 }
 
 /**
- * The editor state with row edits applied to the manual leaf label dataset, and the dataset's label
- * styles worked out again (they are not saved in project files; opening a project matches the rows
- * to the trees afresh).
- * @param {any} present The editor snapshot's datasets and labelStyles.
+ * The editor state with row edits applied to the manual leaf label dataset. Its label styles are
+ * not stored: they are matched from the rows as the tree is shown (datasets/effects.js).
+ * @param {any} present The editor snapshot (its datasets).
  * @param {{ node: any, row: any }[]} edits
- * @param {{ tree: any, settings?: any, dropOwnStyles?: boolean, datasetId?: any }} options
- *   datasetId: the id for the dataset when it has to be created.
- *   dropOwnStyles: the edit sets the tips' whole label look, so their hand-made styles go.
+ * @param {{ datasetId?: any }} [options] datasetId: the id for the dataset when it has to be created.
  */
-export function withManualLeafLabelEdits(present, edits, { tree, settings = {}, dropOwnStyles = false, datasetId = undefined }) {
+export function withManualLeafLabelEdits(present, edits, { datasetId = undefined } = {}) {
   const current = present.datasets.find(isManualLeafLabelDataset);
   const dataset = applyManualLeafLabelEdits(current, edits, datasetId);
   if (!dataset) return present;
-  const own = leafLabelStylesFromRows(edits.flatMap(({ row }) => (row ? [row] : [])), dataset.id, tree, settings);
-  const affected = new Set([...own.map((style) => style.nodeId), ...edits.filter(({ row, node }) => !row && node).map(({ node }) => node.id)]);
-  const kept = present.labelStyles.filter((style) => (
-    style.sourceDatasetId !== dataset.id && !(dropOwnStyles && isOwnTipStyle(style, affected, dataset.id))
-  ));
-  return {
-    ...present,
-    datasets: current ? present.datasets.map((item) => (item.id === current.id ? dataset : item)) : [...present.datasets, dataset],
-    labelStyles: [...kept, ...leafLabelStylesFromRows(dataset.rows, dataset.id, tree, settings).map((style) => ({ ...style, id: crypto.randomUUID() }))]
-  };
+  const datasets = current ? present.datasets.map((item) => (item.id === current.id ? dataset : item)) : [...present.datasets, dataset];
+  return { ...present, datasets };
 }
 
-// The label styles with one "Leaf Label" / "Leaf labels" dialog draft in place of the current
-// hand-made and manual-dataset styles of the tips it names, as applying the draft would leave them.
-// A clade draft keeps the tips' hand-made styles (only a tip's own dialog replaces them).
-export function labelStylesWithLeafLabelDraft(labelStyles, node, draft, settings = {}, manualDatasetId = null, tree = null) {
-  if (!node) return labelStyles;
-  const isClade = node.children?.length > 0 && tree;
-  const row = leafLabelRowFromDraft(node, draft, settings, isClade ? cladeRowTargetId(tree, node) : undefined);
-  const styles = isClade
-    ? leafLabelStylesFromRows([row], "draft-leaf-label", tree, settings)
-    : [leafLabelStyleFromRow(row, node.id, manualDatasetId || "draft-leaf-label", settings)].filter(Boolean);
-  const affected = new Set(styles.map((style) => style.nodeId));
-  affected.add(node.id);
-  const rest = labelStyles.filter((item) => !(
-    isOwnTipStyle(item, affected, manualDatasetId)
-    && (!isClade || (manualDatasetId && item.sourceDatasetId === manualDatasetId))
-  ));
-  return [...rest, ...styles.map((style, index) => ({ ...style, id: `draft-leaf-label-${index}` }))];
+export const manualNodeSymbolDatasetName = "Manual node symbols";
+
+export const manualBranchStyleDatasetName = "Manual branch styles";
+
+// The manual datasets the node dialogs write rows to, by kind.
+const manualRowDatasets = {
+  node: { type: "NODE", name: manualNodeSymbolDatasetName, flag: "manualNodeSymbols" },
+  branch: { type: "BRANCH", name: manualBranchStyleDatasetName, flag: "manualBranchStyles" }
+};
+
+const manualRowEffectKeys = {
+  node: ["size", "shape", "fillColor", "borderColor", "borderWidth", "labelFontSize", "labelColor", "labelFontStyle", "labelOffsetX", "labelOffsetY"],
+  branch: ["color", "lineStyle", "width", "triangleFill", "triangleBorderColor", "triangleBorderWidth"]
+};
+
+export function isManualNodeSymbolDataset(dataset) {
+  return dataset?.type === "NODE" && (dataset.manualNodeSymbols === true || dataset.name === manualNodeSymbolDatasetName);
+}
+
+export function isManualBranchStyleDataset(dataset) {
+  return dataset?.type === "BRANCH" && (dataset.manualBranchStyles === true || dataset.name === manualBranchStyleDatasetName);
+}
+
+/**
+ * The datasets with one row of the "Manual node symbols" (kind "node") or "Manual branch styles"
+ * (kind "branch") dataset changed, the dataset created when missing. The row naming `target` with
+ * this scope gets the values of `patch` (undefined removes a value); a row left with nothing
+ * set is removed. Returns the same array when nothing changes.
+ * @param {any[]} datasets
+ * @param {"node" | "branch"} kind
+ * @param {string} target The row id (a tip name, "first tip|last tip", ...).
+ * @param {"node" | "clade"} scope
+ * @param {Record<string, any>} patch
+ * @param {string} [id] The id for the dataset when it has to be created.
+ */
+export function withManualStyleRow(datasets, kind, target, scope, patch, id = crypto.randomUUID()) {
+  const spec = manualRowDatasets[kind];
+  const isManual = kind === "node" ? isManualNodeSymbolDataset : isManualBranchStyleDataset;
+  const current = datasets.find(isManual);
+  const rows = [...(current?.rows || [])];
+  const index = rows.findIndex((row) => String(row.id) === String(target) && (row.scope || "node") === scope);
+  const merged = { ...(index >= 0 ? rows[index] : { id: target }), ...patch, scope };
+  for (const key of Object.keys(merged)) if (merged[key] === undefined) delete merged[key];
+  const keep = manualRowEffectKeys[kind].some((key) => merged[key] !== undefined);
+  if (index >= 0) {
+    if (keep) rows[index] = merged;
+    else rows.splice(index, 1);
+  } else if (keep) {
+    rows.push(merged);
+  } else {
+    return datasets;
+  }
+  if (!current) {
+    return [...datasets, {
+      id, name: spec.name, type: spec.type, color: datasetTypeColor(spec.type), enabled: true, [spec.flag]: true,
+      items: rows.length, rows, config: { general: { name: spec.name } }
+    }];
+  }
+  // A new edit should be visible, so a switched-off dataset is switched back on.
+  const dataset = { ...current, sourceContent: null, enabled: true, rows, items: rows.length };
+  return datasets.map((item) => (item === current ? dataset : item));
 }

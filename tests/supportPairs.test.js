@@ -43,9 +43,10 @@ test("label ranges are collected per source", () => {
   assert.deepEqual(collectNodeLabelRange(cachedNewickTree("((A,B)90,C);"), "sh-alrt").values, []);
 });
 
-test("support values in square brackets after the branch length become node labels", async () => {
+test("support values in square brackets after the branch length are read as support", async () => {
   const { parseNewick } = await import("../src/io/newick.js");
   const tree = parseNewick("((A:1,B:1):0.5[100],(C:1,D:1):0.25[76.5/88]);");
-  assert.deepEqual(tree.children.map((child) => child.name), ["100", "76.5/88"]);
+  assert.deepEqual(tree.children.map((child) => child.support), ["100", "76.5/88"]);
+  assert.deepEqual(tree.children.map((child) => child.name), ["", ""]);
   assert.deepEqual(tree.children.map((child) => child.length), [0.5, 0.25]);
 });

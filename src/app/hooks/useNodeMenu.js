@@ -7,7 +7,7 @@ export function useNodeMenu({
   addNodeToColoredRange, cladeAnnotations, coloredStripDraftMemoryRef, effectiveLabelStyles = [], newick, setCollapsedNodeIds,
   setRotatedNodeIds, setStatus, setStyleDialog, settings, treeSource, updateActiveTreeNewick
 }) {
-  function handleNodeMenuAction(action, node) {
+  async function handleNodeMenuAction(action, node) {
     if (!node) return;
     if (action?.type === "text-only") {
       setStyleDialog({ type: "text-only", node, scope: "node", kind: action.kind,
@@ -45,7 +45,10 @@ export function useNodeMenu({
     if (action === "reroot") {
       try {
         const nextNewick = rerootNewickAtNodeId(newick, node.id);
-        updateActiveTreeNewick(nextNewick, `${treeSource} (rerooted)`, { rooted: true });
+        if (!(await updateActiveTreeNewick(nextNewick, `${treeSource} (rerooted)`, { rooted: true }))) {
+          setStatus("Rerooting cancelled");
+          return;
+        }
         setStatus(`Rerooted tree at ${node.name || node.id}`);
       } catch (error) {
         setStatus(`Could not reroot at ${node.name || node.id}: ${error.message}`);
@@ -56,7 +59,10 @@ export function useNodeMenu({
     if (action === "prune") {
       try {
         const nextNewick = pruneNewickAtNodeId(newick, node.id);
-        updateActiveTreeNewick(nextNewick, `${treeSource} (pruned)`);
+        if (!(await updateActiveTreeNewick(nextNewick, `${treeSource} (pruned)`))) {
+          setStatus("Pruning cancelled");
+          return;
+        }
         setStatus(`Pruned subtree ${node.name || node.id}`);
       } catch (error) {
         setStatus(`Could not prune ${node.name || node.id}: ${error.message}`);

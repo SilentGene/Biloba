@@ -12,3 +12,7 @@ Thumbs.db
 .DS_Store
 
 legacy/
+
+# Sphinx build output and its local virtual env
+docs/_build/
+docs/.venv/

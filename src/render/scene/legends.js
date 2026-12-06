@@ -42,14 +42,16 @@ export function createLegendDrawing({ createLine, createText, legendGroup, legen
         strokeWidth: legend.showBorder ? legend.borderWidth : 0
       });
       legendGroup.addChild(background);
-      const titleBaseline = legend.y + metrics.padding + legend.titleSize;
-      legendGroup.addChild(createText(legend.title, [legend.x + metrics.padding, titleBaseline], {
-        fillColor: legend.titleColor,
-        fontSize: legend.titleSize,
-        fontWeight: "bold"
-      }));
+      if (legend.showTitle) {
+        const titleBaseline = legend.y + metrics.padding + legend.titleSize;
+        legendGroup.addChild(createText(legend.title, [legend.x + metrics.padding, titleBaseline], {
+          fillColor: legend.titleColor,
+          fontSize: legend.titleSize,
+          fontWeight: "bold"
+        }));
+      }
       const dividerY = legend.y + metrics.padding + metrics.titleHeight + 2;
-      if (legend.showDivider) {
+      if (legend.showTitle && legend.showDivider) {
         const divider = createLine(
           [legend.x + metrics.padding, dividerY],
           [legend.x + metrics.width - metrics.padding, dividerY],

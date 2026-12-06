@@ -54,10 +54,7 @@ export function useDatasetList({ datasets, setDatasets, setSelectedDataset, setS
       return {
         ...present,
         datasets: nextDatasets,
-        selectedDataset: present.selectedDataset === datasetId ? nextDatasets[0]?.id || null : present.selectedDataset,
-        labelStyles: present.labelStyles.filter((style) => style.sourceDatasetId !== datasetId),
-        nodeStyles: present.nodeStyles.filter((style) => style.sourceDatasetId !== datasetId),
-        coloredRanges: present.coloredRanges.filter((range) => range.sourceDatasetId !== datasetId)
+        selectedDataset: present.selectedDataset === datasetId ? nextDatasets[0]?.id || null : present.selectedDataset
       };
     });
     const dataset = datasets.find((item) => item.id === datasetId);

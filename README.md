@@ -31,6 +31,38 @@ npm install
 | `npm run build` | Build the front end into `dist/` |
 | `npm run tauri:build` | Build installable desktop packages |
 
+## Web version (GitHub Pages)
+
+The front end also runs in a plain browser, so Biloba can be published as a static site on GitHub Pages. The workflow `.github/workflows/pages.yml` runs the tests, builds the web version and the documentation into `dist/` and deploys it on every push to `main` (or by hand from the Actions tab).
+
+To turn it on, open the repository's **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. The site is then served at:
+
+| Address | What |
+|---|---|
+| `https://<owner>.github.io/<repo>/` | The web version |
+| `https://<owner>.github.io/<repo>/docs/` | Documentation (English) |
+| `https://<owner>.github.io/<repo>/docs/zh_CN/` | Documentation (Simplified Chinese) |
+
+`base: "./"` in `vite.config.js` keeps asset paths relative, so the app works under that sub-path.
+
+The web version is the same app with these differences:
+
+- Files are opened and saved through the browser. In Chrome and Edge, Ctrl+S writes back to a file you opened or saved before; in other browsers saving downloads a copy.
+- Files can still be dragged onto the window. GitHub storage needs the desktop app.
+- Everything still runs locally in the browser: trees and datasets are not uploaded anywhere.
+
+## Documentation
+
+The documentation is a [Sphinx](https://www.sphinx-doc.org) site in `docs/`, written in Markdown (MyST), in English with a Simplified Chinese translation. To build it:
+
+```bash
+python -m venv docs/.venv
+docs/.venv/Scripts/pip install -r docs/requirements.txt   # bin/pip on macOS and Linux
+docs/.venv/Scripts/python docs/build.py
+```
+
+Then open `docs/_build/html/index.html` (Chinese: `docs/_build/html/zh_CN/`). GitHub Pages publishes it under `/docs/` (see above). How to update translations is in `docs/README.md`.
+
 ## Project layout
 
 ```
@@ -55,7 +87,8 @@ src/
   i18n.jsx              Language switching; translations live in translations.tsv
 src-tauri/              Rust side of the desktop app (file reading and writing)
 tests/                  Unit tests
-docs/dataset_examples   Example dataset files
+docs/                   Documentation (Sphinx) and file format specs
+examples/datasets/      Example dataset files
 ```
 
 ## Dataset files
@@ -78,7 +111,7 @@ ASW-3	0	0.0147
 
 - The first line of the table that does not start with `#` is the header. It must have an `id` column (any case: `id`, `ID`, `Id`).
 - Every line starting with `#` is ignored.
-- See `docs/dataset_examples/` for every dataset type, and `docs/formats/dataset.md` for every column and setting.
+- See `examples/datasets/` for every dataset type, and `docs/formats/dataset.md` for every column and setting.
 
 Projects saved by older versions, where the header was written as `#id ...`, are upgraded automatically when opened.
 

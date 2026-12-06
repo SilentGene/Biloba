@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef } from "react";
 import { annotationsFromNewick, normalizeCladeAnnotations } from "../../cladeAnnotations.js";
 import { groupTreeFiles } from "../../treeFiles.js";
 import { resolveStateUpdate } from "../../state/editorState.js";
+import { cachedNewickTree } from "../../io/newick.js";
+import { nodeIdsFromRefs, refsWithIdChanges } from "../../state/nodeSets.js";
 
-// The active file and tree tab, and their names and paths.
-export function useActiveTree({ activeTreeId, treeTabs, updateEditor }) {
+// The active file and tree tab, their names and paths, and the nodes collapsed or rotated in it.
+export function useActiveTree({ activeTreeId, collapsedNodes, rotatedNodes, treeTabs, updateEditor }) {
   const activeTree = treeTabs.find((item) => item.id === activeTreeId) || null;
 
   const fileTabs = useMemo(() => groupTreeFiles(treeTabs), [treeTabs]);
@@ -29,14 +31,26 @@ export function useActiveTree({ activeTreeId, treeTabs, updateEditor }) {
 
   const newick = activeTree?.newick || "";
 
+  // The file's collapsed / rotated nodes (named by tips) as node ids of this tree.
+  const parsedTree = useMemo(() => {
+    try {
+      return newick ? cachedNewickTree(newick) : null;
+    } catch {
+      return null;
+    }
+  }, [newick]);
+  const collapsedNodeIds = useMemo(() => nodeIdsFromRefs(parsedTree, collapsedNodes), [collapsedNodes, parsedTree]);
+  const rotatedNodeIds = useMemo(() => nodeIdsFromRefs(parsedTree, rotatedNodes), [parsedTree, rotatedNodes]);
+  const nodeSetSetter = (field) => (update) => updateEditor((present) => {
+    const before = nodeIdsFromRefs(parsedTree, present[field]);
+    const after = resolveStateUpdate(update, before);
+    return { ...present, [field]: refsWithIdChanges(parsedTree, present[field], before, after) };
+  });
+  const setCollapsedNodeIds = nodeSetSetter("collapsedNodes");
+  const setRotatedNodeIds = nodeSetSetter("rotatedNodes");
+
   const cladeAnnotations = useMemo(() => normalizeCladeAnnotations(activeTree?.cladeAnnotations ?? annotationsFromNewick(newick)), [activeTree?.cladeAnnotations, newick]);
 
-  const setCladeAnnotations = (update) => updateEditor((present) => ({
-    ...present,
-    treeTabs: present.treeTabs.map((tab) => tab.id === present.activeTreeId
-      ? { ...tab, cladeAnnotations: normalizeCladeAnnotations(resolveStateUpdate(update, cladeAnnotations)) }
-      : tab)
-  }));
 
   const treeName = activeTree?.name || "No tree open";
 
@@ -46,8 +60,8 @@ export function useActiveTree({ activeTreeId, treeTabs, updateEditor }) {
 
 
   return {
-    activeFile, activeFileId, activeTree, cladeAnnotations, currentFileName, currentFileTrees,
-    fileTabs, hasActiveTree, newick, selectedTreeByFileRef, setCladeAnnotations, treeName,
-    treeSource
+    activeFile, activeFileId, activeTree, cladeAnnotations, collapsedNodeIds, currentFileName, currentFileTrees,
+    fileTabs, hasActiveTree, newick, rotatedNodeIds, selectedTreeByFileRef, setCollapsedNodeIds,
+    setRotatedNodeIds, treeName, treeSource
   };
 }

@@ -60,6 +60,7 @@ export function normalizeLegend(legend = {}, index = 0) {
   return {
     id: String(legend.id || crypto.randomUUID()),
     title: String(legend.title || `Legend ${index + 1}`),
+    showTitle: legend.showTitle !== false,
     x: Number.isFinite(Number(legend.x)) ? Number(legend.x) : LEGEND_DEFAULT_X,
     y: Number.isFinite(Number(legend.y)) ? Number(legend.y) : LEGEND_DEFAULT_Y + index * 140,
     showBorder: legend.showBorder === true,
@@ -84,16 +85,17 @@ export function normalizeLegends(legends = []) {
 export function legendDimensions(legend) {
   const normalized = normalizeLegend(legend);
   const padding = 12;
-  const titleWidth = normalized.title.length * normalized.titleSize * 0.58;
+  const titleWidth = normalized.showTitle ? normalized.title.length * normalized.titleSize * 0.58 : 0;
   const entryWidth = normalized.entries.reduce((max, entry) => Math.max(max, entry.label.length * normalized.textSize * 0.56), 0);
   const width = Math.max(112, titleWidth + padding * 2, normalized.symbolSize + 12 + entryWidth + padding * 2);
-  const titleHeight = normalized.titleSize * 1.25;
+  // A hidden title takes no room, and the divider under it is not drawn.
+  const titleHeight = normalized.showTitle ? normalized.titleSize * 1.25 : 0;
   const itemHeight = Math.max(normalized.symbolSize, normalized.textSize * 1.2);
   const rowHeight = normalized.symbolSize + normalized.categoryGap;
   const entriesHeight = normalized.entries.length
     ? itemHeight + Math.max(0, normalized.entries.length - 1) * rowHeight
     : 0;
-  const dividerGap = normalized.showDivider ? 10 : 5;
+  const dividerGap = !normalized.showTitle ? 0 : normalized.showDivider ? 10 : 5;
   return { width, height: padding * 2 + titleHeight + dividerGap + entriesHeight, padding, titleHeight, itemHeight, rowHeight, dividerGap };
 }
 

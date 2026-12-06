@@ -6,13 +6,14 @@ import {
   SquareArrowRight
 } from "lucide-react";
 import { DropdownTool, ToolButton } from "../../ui/toolbar/controls.jsx";
-import { exportFormats, importFormats, saveFormats } from "../../io/formats.js";
+import { exportFormats, gitHubOpenItem, gitHubSaveItem, importFormats, saveFormats } from "../../io/formats.js";
 import { useAppContext } from "../AppContext.js";
 
 // Open, recent files, save, save as and export.
 export function FileTools() {
   const {
     exportAs,
+    gitHubAvailable,
     hasActiveTree,
     openFilesAs,
     openMenu,
@@ -30,7 +31,7 @@ export function FileTools() {
         label="Open"
         open={openMenu === "open"}
         onToggle={() => setOpenMenu((value) => (value === "open" ? null : "open"))}
-        items={importFormats}
+        items={gitHubAvailable ? [...importFormats, gitHubOpenItem] : importFormats}
         onSelect={openFilesAs}
       />
       <DropdownTool
@@ -50,7 +51,7 @@ export function FileTools() {
         label="Save As"
         open={openMenu === "save-as"}
         onToggle={() => setOpenMenu((value) => (value === "save-as" ? null : "save-as"))}
-        items={saveFormats}
+        items={gitHubAvailable ? [...saveFormats, gitHubSaveItem] : saveFormats}
         onSelect={saveAs}
         disabled={!hasActiveTree}
       />

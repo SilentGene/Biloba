@@ -10,17 +10,18 @@ export function TreeCanvasHost() {
     cladeAnnotations,
     deleteLegend,
     displayTree,
+    effectiveLabelStyles,
     effectiveNodeStyles,
     handleNodeMenuAction,
     importPayloads,
     legends,
     liveColoredRanges,
-    liveLabelStyles,
     liveVisualDatasets,
     readDroppedFiles,
     selectedTipSearchId,
     tipSearchHighlightStore,
     canvasScaleStore,
+    canvasViewportStore,
     setSelectedLegendId,
     setSettings,
     setStatus,
@@ -39,7 +40,7 @@ export function TreeCanvasHost() {
       settings={settings}
       coloredRanges={liveColoredRanges}
       branchStyles={branchStyles}
-      labelStyles={liveLabelStyles}
+      labelStyles={effectiveLabelStyles}
       nodeStyles={effectiveNodeStyles}
       cladeAnnotations={cladeAnnotations}
       legends={legends}
@@ -48,7 +49,9 @@ export function TreeCanvasHost() {
       showAllTipLabels={settings.sampleTipLabels === false}
       zoom={1}
       isRooted={activeTree.rooted === true}
+      viewKey={activeTree.id}
       onViewportChange={canvasScaleStore.set}
+      onViewportMove={canvasViewportStore.set}
       onDatasetDrop={async (files) => {
         const payloads = await readDroppedFiles(files);
         await importPayloads(payloads);

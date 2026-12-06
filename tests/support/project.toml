@@ -4,6 +4,9 @@ First line
 Second line
 '''
 
+[trees]
+"Fixture tree" = '[&R] ((Alpha:0.1,Beta:0.2)[&support=95]:0.3,(Gamma:0.15,(Delta:0.05,Epsilon:0.07)DE_clade[&support=88]:0.2)[&support=70]:0.1);'
+
 [view]
 layout = "radial"
 label_color = "#123456"
@@ -21,32 +24,13 @@ border_color = "#000000"
 border_width = 1
 size = 4
 
-[trees]
-"Fixture tree" = '((Alpha:0.1,Beta:0.2)95:0.3,(Gamma:0.15,(Delta:0.05,Epsilon:0.07)88:0.2)70:0.1);'
-
-[annotations."Fixture tree"]
-source = "fixture.nwk"
-rooted = true
+[edits]
 collapsed = [ [ "Delta", "Epsilon" ] ]
 rotated = [ [ "Alpha", "Beta" ] ]
-colored_ranges = [
-  { id = "r1", label = "Range one", color = "#00aa00", fill_opacity = 0.16, border_opacity = 0.42, border_width = 0.8, show_border = true, rounded_corner = true, show_label = true, edge_aligned_label = false, label_font_size = 10, range_scope = "clade", nodes = [ [ "Alpha", "Beta" ], [ "Gamma" ] ] },
-]
-branch_styles = [
-  { node = [ "Gamma", "Epsilon" ], id = "b1", scope = "clade", color = "#aa0000", line_style = "dashed", width_factor = 2 },
-]
-label_styles = [
-  { node = [ "Beta" ], id = "l1", scope = "node", kind = "tip", color = "#0000ff", text = "Beta renamed", has_text_override = true, bold = true },
-]
-node_styles = [
-  { node = [ "Alpha", "Epsilon" ], id = "n1", scope = "node", shape = "circle", fill_color = "#ffcc00", size = 5 },
-]
-clade_names = [
-  { node = [ "Delta", "Epsilon" ], text = "DE clade", font_size = 12, color = "#333333", bold = false, italic = false, offset_x = 12, offset_y = 0 },
-]
 
-[legends.Legend]
-id = "leg1"
+[[legends]]
+name = "Legend"
+show_name = true
 x = 24
 y = 72
 show_border = false
@@ -60,9 +44,11 @@ title_size = 20
 text_size = 16
 symbol_size = 16
 category_gap = 7
-entries = [
-  { id = "e1", label = "one", shape = "circle", fill_color = "#000000", stroke_color = "#4a554b", stroke_width = 1 },
-]
+sep = "\t"
+data = """
+label	shape	fill_color	stroke_color	stroke_width
+one	circle	#000000	#4a554b	1
+"""
 
 [[dataset.heatmap]]
 name = "Abundance"
@@ -71,4 +57,39 @@ data = """
 id	S1	S2
 Alpha	1	2
 Beta	3	4
+"""
+
+[[dataset.colored_range]]
+name = "Manual colored ranges"
+sep = "\t"
+data = """
+id	range_label	rounded_corner	scope	color	fill_opacity	border_opacity	border_width	show_border	border_color	show_label	label_font_size	rotate_label
+Alpha|Beta	Range one			#00aa00								
+Gamma	Range one			#00aa00								
+"""
+
+[[dataset.branch]]
+name = "Manual branch styles"
+sep = "\t"
+data = """
+id	color	line_style	width	scope	triangle_fill	triangle_border_color	triangle_border_width
+Gamma|Epsilon	#aa0000	dashed	2	clade			
+Delta|Epsilon					#ffeeaa		
+"""
+
+[[dataset.leaf_label]]
+name = "Manual leaf labels"
+sep = "\t"
+data = """
+id	font_size	font_style	font_color	background_color	new_label
+Beta		Bold	#0000ff		Beta renamed
+"""
+
+[[dataset.node]]
+name = "Manual node symbols"
+sep = "\t"
+data = """
+id	node_size	shape	fill	border_color	border_width	scope	label_font_size	label_color	label_font_style	label_offset_x	label_offset_y
+Alpha|Epsilon	5	circle	#ffcc00			node					
+Delta|Epsilon						node	12				
 """

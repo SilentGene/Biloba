@@ -4,7 +4,7 @@ import { isManualLeafLabelDataset, leafLabelTextRow, manualLeafLabelRowForTip, w
 import { collectLeaves } from "../../model/tree.js";
 
 // The find-and-replace popover for leaf labels.
-export function useReplaceLabels({ openMenu, setOpenMenu, setStatus, settings, tipSearchOptions, tree, updateEditor }) {
+export function useReplaceLabels({ openMenu, setOpenMenu, setStatus, tipSearchOptions, tree, updateEditor }) {
   const [replaceDraft, setReplaceDraft] = useState({ find: "", replacement: "", regex: false });
 
   const [replaceCursorId, setReplaceCursorId] = useState(null);
@@ -82,7 +82,7 @@ export function useReplaceLabels({ openMenu, setOpenMenu, setStatus, settings, t
         const text = replaceLabelText(target.label, pattern, replaceDraft.replacement);
         return [{ node, row: leafLabelTextRow(node, manualLeafLabelRowForTip(manual, node), text) }];
       });
-      return withManualLeafLabelEdits(present, edits, { tree, settings });
+      return withManualLeafLabelEdits(present, edits);
     });
   }
 

@@ -163,6 +163,7 @@ export function LegendGroupEditor({ legend, onUpdate, onDelete }) {
       </div>
       <div className="appearance-form">
         <AppearanceControlRow label="Title"><Input value={legend.title} onChange={(event) => patchLegend({ title: event.target.value })} /></AppearanceControlRow>
+        <AppearanceControlRow label="Show title"><Checkbox checked={legend.showTitle} onChange={(event) => patchLegend({ showTitle: event.target.checked })}>Show</Checkbox></AppearanceControlRow>
         <AppearanceControlRow label="Position">
           <Space.Compact block>
             <span className="compact-prefix">X</span>

@@ -1,14 +1,13 @@
 // Style rules: "every tip whose name contains Ref: bold, red, star symbol", edited in the Style
 // rules window. A rule's label styles are kept as a row of a leaf_label dataset (Label style rules)
 // and its symbol as a row of a node dataset (Symbol style rules); both rows have the rule's tip
-// name pattern as id. Unlike other datasets, which are matched once when they are loaded, the two
-// rules datasets are matched again whenever the tree or the rules change, so they also style tips
-// of other trees, rerooted trees and newly opened trees.
+// name pattern as id. Like the other datasets (effects.js) they are matched whenever the tree or
+// the rules change and never stored, but they rank above other datasets (orderStylesWithRules).
 
 import { buildTreeIndexes, collectLeaves } from "../model/tree.js";
 import { colorToHex } from "../utils/color.js";
 import { datasetTypeColor, nodeDatasetShapeMap } from "./parse.js";
-import { isManualLeafLabelDataset, leafLabelStyleFromRow } from "./manual.js";
+import { isManualLeafLabelDataset, isManualNodeSymbolDataset, leafLabelStyleFromRow } from "./manual.js";
 import { labelPatternToken, parseLabelPattern, resolveDatasetLeafTargets, resolveDatasetNodeTargets } from "./matching.js";
 
 export const labelRulesDatasetName = "Label style rules";
@@ -84,7 +83,7 @@ function ruleSources(datasets, isRules, draftRows, draftId) {
     if (!dataset.enabled && !isDraft) return;
     sources.push({ id: dataset.id, rows: isDraft ? draftRows : dataset.rows || [], defaults: dataset.config?.node || {} });
   });
-  if (first && draftRows?.length) sources.push({ id: draftId, rows: draftRows });
+  if (first && draftRows?.length) sources.push({ id: draftId, rows: draftRows, defaults: {} });
   return sources.filter((source) => source.rows.length);
 }
 
@@ -129,19 +128,20 @@ export function liveRuleEffects({ datasets, tree, settings, draft = null }) {
  * The styles in effect, in the order the canvas merges them (later wins): styles from other
  * datasets, then the rules, then styles made by hand on one node (including the Manual leaf
  * labels dataset's), so a hand-made style beats a rule and a rule beats an imported dataset.
- * @param {any[]} stored The tree's stored styles, already without switched-off datasets'.
+ * @param {any[]} stored The datasets' styles (datasetEffects) and the tree's stored hand-made ones.
  * @param {any[]} rules From liveRuleEffects.
  * @param {Set<string>} manualDatasetIds Datasets whose styles count as made by hand.
  */
 export function orderStylesWithRules(stored, rules, manualDatasetIds = new Set()) {
-  if (!rules.length) return stored;
   const isHandMade = (style) => !style.sourceDatasetId || manualDatasetIds.has(style.sourceDatasetId);
   return [...stored.filter((style) => !isHandMade(style)), ...rules, ...stored.filter(isHandMade)];
 }
 
 /** Ids of the datasets whose styles count as made by hand (see orderStylesWithRules). */
 export function manualStyleDatasetIds(datasets) {
-  return new Set(datasets.filter(isManualLeafLabelDataset).map((dataset) => dataset.id));
+  return new Set(datasets
+    .filter((dataset) => isManualLeafLabelDataset(dataset) || isManualNodeSymbolDataset(dataset))
+    .map((dataset) => dataset.id));
 }
 
 // ---------------------------------------------------------------- the rules window

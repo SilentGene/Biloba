@@ -10,12 +10,16 @@ import { defaultSettings } from "../../model/settings.js";
 import { cachedNewickTree, newickSummary } from "../../io/newick.js";
 import { datasetShownInLayout } from "../../datasets/tracks.js";
 import { liveRuleEffects, manualStyleDatasetIds, orderStylesWithRules } from "../../datasets/labelRules.js";
+import { datasetEffects, styleDatasetTypes } from "../../datasets/effects.js";
+import { normalizeCladeAnnotations } from "../../cladeAnnotations.js";
 
 // The parsed tree and everything derived from it (statistics, label ranges, styles in effect).
 // styleRulesDraft: { labelRows, symbolRows } of the open Style rules window, shown instead of the saved rules.
+// styleDatasets: the datasets with an open node style dialog's draft applied, styling the tree instead
+// of `datasets` (which stay what the dataset list and inspector show).
 export function useTreeData({
-  activeTree, collapsedNodeIds, coloredRanges, datasets, labelStyles, newick, nodeStyles,
-  rotatedNodeIds, selectedDataset, settings, styleRulesDraft = null, treeTabs
+  activeTree, cladeAnnotations, collapsedNodeIds, datasets, newick, rotatedNodeIds, selectedDataset,
+  settings, styleDatasets = null, styleRulesDraft = null, treeTabs
 }) {
   const { tree, treeError } = useMemo(() => {
     if (!activeTree) return { tree: null, treeError: null };
@@ -72,41 +76,56 @@ export function useTreeData({
 
   const visualDatasets = useMemo(() => datasets.filter((dataset) => (
     dataset.enabled
-      && !["LEAF_LABEL", "NODE", "COLORED_RANGE"].includes(dataset.type)
+      && !styleDatasetTypes.includes(dataset.type)
       && datasetShownInLayout(dataset, settings.layout)
   )), [datasets, settings.layout]);
 
   const { labelColor, labelSize } = settings;
 
+  const stylingDatasets = styleDatasets || datasets;
+
   // Style rules and the node symbol / branch columns of leaf_label datasets, matched to this tree.
   const liveEffects = useMemo(
-    () => liveRuleEffects({ datasets, tree, settings: { labelColor, labelSize }, draft: styleRulesDraft }),
-    [datasets, labelColor, labelSize, styleRulesDraft, tree]
+    () => liveRuleEffects({ datasets: stylingDatasets, tree, settings: { labelColor, labelSize }, draft: styleRulesDraft }),
+    [stylingDatasets, labelColor, labelSize, styleRulesDraft, tree]
   );
 
-  const manualDatasetIds = useMemo(() => manualStyleDatasetIds(datasets), [datasets]);
+  // The styles leaf_label, node, branch and colored_range datasets give this tree (never stored).
+  const datasetStyles = useMemo(
+    () => datasetEffects({ datasets: stylingDatasets, tree, settings: { labelColor, labelSize } }),
+    [stylingDatasets, labelColor, labelSize, tree]
+  );
 
-  const effectiveLabelStyles = useMemo(() => {
-    const enabledDatasetIds = new Set(datasets.filter((dataset) => dataset.enabled).map((dataset) => dataset.id));
-    const stored = labelStyles.filter((style) => !style.sourceDatasetId || enabledDatasetIds.has(style.sourceDatasetId));
-    return orderStylesWithRules(stored, liveEffects.labelStyles, manualDatasetIds);
-  }, [datasets, labelStyles, liveEffects, manualDatasetIds]);
+  const manualDatasetIds = useMemo(() => manualStyleDatasetIds(stylingDatasets), [stylingDatasets]);
 
-  const effectiveNodeStyles = useMemo(() => {
-    const enabledDatasetIds = new Set(datasets.filter((dataset) => dataset.enabled).map((dataset) => dataset.id));
-    const stored = nodeStyles.filter((style) => !style.sourceDatasetId || enabledDatasetIds.has(style.sourceDatasetId));
-    return orderStylesWithRules(stored, liveEffects.nodeStyles, manualDatasetIds);
-  }, [datasets, liveEffects, manualDatasetIds, nodeStyles]);
+  // Every style comes from a dataset; the manual datasets (the node dialogs' edits) rank last.
+  const effectiveLabelStyles = useMemo(
+    () => orderStylesWithRules(datasetStyles.labelStyles, liveEffects.labelStyles, manualDatasetIds),
+    [datasetStyles, liveEffects, manualDatasetIds]
+  );
 
+  const effectiveNodeStyles = useMemo(
+    () => orderStylesWithRules(datasetStyles.nodeStyles, liveEffects.nodeStyles, manualDatasetIds),
+    [datasetStyles, liveEffects, manualDatasetIds]
+  );
 
-  const effectiveColoredRanges = useMemo(() => {
-    const enabledDatasetIds = new Set(datasets.filter((dataset) => dataset.enabled).map((dataset) => dataset.id));
-    return coloredRanges.filter((range) => !range.sourceDatasetId || enabledDatasetIds.has(range.sourceDatasetId));
-  }, [coloredRanges, datasets]);
+  const effectiveBranchStyles = datasetStyles.branchStyles;
+
+  const effectiveColoredRanges = datasetStyles.coloredRanges;
+
+  // Clade names are the tree's internal node names; their look and their collapsed triangle's come
+  // from node and branch datasets.
+  const effectiveCladeAnnotations = useMemo(() => {
+    const items = new Map((cladeAnnotations || []).map(({ nodeId, cladeKey, text }) => [nodeId, { nodeId, cladeKey, text }]));
+    datasetStyles.cladeStyles.forEach((style) => {
+      items.set(style.nodeId, { ...(items.get(style.nodeId) || { text: "" }), ...style });
+    });
+    return normalizeCladeAnnotations([...items.values()]);
+  }, [cladeAnnotations, datasetStyles]);
 
   return {
-    branchStats, displayTree, effectiveColoredRanges, effectiveLabelStyles,
-    effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges, selected, tree, treeError, treeStats,
+    branchStats, displayTree, effectiveBranchStyles, effectiveCladeAnnotations, effectiveColoredRanges,
+    effectiveLabelStyles, effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges, selected, tree, treeError, treeStats,
     treeSummaryById, visualDatasets
   };
 }

@@ -1,0 +1,5 @@
+# The GitHub App Biloba signs in with (docs/development/github-storage.md). Both values are public:
+# the device flow needs no client secret. Leave them empty to build without GitHub storage.
+[env]
+BILOBA_GITHUB_CLIENT_ID = "Iv23liL38E8xbFEeN2pM"
+BILOBA_GITHUB_APP_SLUG = "biloba-trees"

@@ -58,6 +58,11 @@ export const defaultTipLabelSize = 12;
 export const defaultBranchLabelSize = 10;
 
 export const defaultSettings = {
+  // Where the tree was shown when the project was saved: the pan offset in canvas pixels (as the
+  // legends' x and y) and the zoom. null: fit the tree to the canvas when it is opened.
+  treeX: null,
+  treeY: null,
+  treeZoom: null,
   layout: "rectangular",
   layoutScaleX: 1,
   layoutScaleY: 1,

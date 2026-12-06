@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   isManualLeafLabelDataset,
-  labelStylesWithLeafLabelDraft,
   leafLabelDraftForTip,
   leafLabelRowFromDraft,
   leafLabelStyleFromRow,
@@ -101,22 +100,6 @@ test("the dialog opens with the tip's current style, and applying it unchanged k
   assert.equal(leafLabelRowFromDraft(tipA, noBackground, settings).backgroundColor, undefined);
 });
 
-test("the live preview puts the draft in place of the tip's own styles only", () => {
-  const styles = [
-    { id: "a", nodeId: tipA.id, scope: "node", kind: "tip", color: "#00ff00" },
-    { id: "b", nodeId: tipA.id, scope: "node", kind: "tip", color: "#0000ff", sourceDatasetId: "manual" },
-    { id: "c", nodeId: tipA.id, scope: "node", kind: "tip", italic: true, sourceDatasetId: "imported" },
-    { id: "d", nodeId: tipB.id, scope: "node", kind: "tip", color: "#123456" }
-  ];
-  const preview = labelStylesWithLeafLabelDraft(styles, tipA, { ...draft, color: "#ff0000" }, settings, "manual");
-  assert.deepEqual(preview.slice(0, 2).map((style) => style.id), ["c", "d"]);
-  assert.equal(preview.length, 3);
-  assert.equal(preview[2].nodeId, tipA.id);
-  assert.equal(preview[2].color, "#ff0000");
-  assert.equal(preview[2].bold, true);
-  assert.equal(labelStylesWithLeafLabelDraft(styles, null, draft, settings), styles);
-});
-
 // ---- clade rows, text-only rows and the project file
 
 import { cachedNewickTree } from "../src/io/newick.js";
@@ -129,11 +112,14 @@ import {
   manualLeafLabelRowForTip,
   withManualLeafLabelEdits
 } from "../src/datasets/manual.js";
+import { datasetEffects } from "../src/datasets/effects.js";
 
 const newick = "((A:1,B:1):1,(C:1,D:1):1);";
 const parsed = cachedNewickTree(newick);
 const tipNamed = (name) => collectLeaves(parsed).find((leaf) => leaf.name === name);
 const emptyEditor = { datasets: [], labelStyles: [] };
+// The label styles the editor's datasets give the tree (they are not stored).
+const shownStyles = (editor, tree = parsed) => datasetEffects({ datasets: editor.datasets, tree, settings }).labelStyles;
 
 test("a clade dialog writes one row for the clade and styles every tip below it", () => {
   const clade = parsed.children[0];
@@ -143,55 +129,45 @@ test("a clade dialog writes one row for the clade and styles every tip below it"
   assert.equal(row.id, "A|B");
   assert.equal(row.hasNewLabel, true);
 
-  const next = withManualLeafLabelEdits(emptyEditor, [{ node: clade, row }], { tree: parsed, settings });
+  const next = withManualLeafLabelEdits(emptyEditor, [{ node: clade, row }]);
   assert.equal(next.datasets.length, 1);
   assert.equal(next.datasets[0].rows.length, 1);
-  assert.deepEqual(next.labelStyles.map((style) => style.nodeId).sort(), [tipNamed("A").id, tipNamed("B").id].sort());
-  assert.ok(next.labelStyles.every((style) => style.sourceDatasetId === next.datasets[0].id && style.color === "#ff0000"));
+  assert.deepEqual(shownStyles(next).map((style) => style.nodeId).sort(), [tipNamed("A").id, tipNamed("B").id].sort());
+  assert.ok(shownStyles(next).every((style) => style.sourceDatasetId === next.datasets[0].id && style.color === "#ff0000"));
 });
 
 test("text-only edits keep the tip's other manual styling and can be undone by restoring the name", () => {
   const tip = tipNamed("C");
-  const styled = withManualLeafLabelEdits(emptyEditor, [{ node: tip, row: leafLabelRowFromDraft(tip, draft, settings) }], { tree: parsed, settings });
+  const styled = withManualLeafLabelEdits(emptyEditor, [{ node: tip, row: leafLabelRowFromDraft(tip, draft, settings) }]);
   const existing = manualLeafLabelRowForTip(styled.datasets[0], tip);
   const renamed = leafLabelTextRow(tip, existing, "Cee");
   assert.equal(renamed.fontColor, "#ff0000");
   assert.equal(renamed.newLabel, "Cee");
-  const next = withManualLeafLabelEdits(styled, [{ node: tip, row: renamed }], { tree: parsed, settings });
+  const next = withManualLeafLabelEdits(styled, [{ node: tip, row: renamed }]);
   assert.equal(next.datasets[0].rows.length, 1);
-  assert.equal(next.labelStyles.length, 1);
-  assert.equal(next.labelStyles[0].text, "Cee");
+  assert.equal(shownStyles(next).length, 1);
+  assert.equal(shownStyles(next)[0].text, "Cee");
 
   assert.equal(leafLabelTextRow(tip, null, "C"), null, "no label change and no styling leaves no row");
-  const removed = withManualLeafLabelEdits(next, [{ node: tip, row: null }], { tree: parsed, settings });
+  const removed = withManualLeafLabelEdits(next, [{ node: tip, row: null }]);
   assert.equal(removed.datasets[0].rows.length, 0);
-  assert.equal(removed.labelStyles.length, 0);
-});
-
-test("the live preview of a clade dialog styles the clade's tips", () => {
-  const clade = parsed.children[1];
-  const preview = labelStylesWithLeafLabelDraft([], clade, draft, settings, null, parsed);
-  assert.deepEqual(preview.map((style) => style.nodeId).sort(), [tipNamed("C").id, tipNamed("D").id].sort());
+  assert.equal(shownStyles(removed).length, 0);
 });
 
 test("project files do not store the manual dataset's styles, and rebuild them from its rows", () => {
   const clade = parsed.children[0];
   const tip = tipNamed("D");
-  let editor = withManualLeafLabelEdits(emptyEditor, [{ node: clade, row: leafLabelRowFromDraft(clade, draft, settings, "A|B") }], { tree: parsed, settings });
-  editor = withManualLeafLabelEdits(editor, [{ node: tip, row: leafLabelRowFromDraft(tip, { ...draft, text: "Dee" }, settings) }], { tree: parsed, settings });
-  assert.equal(editor.labelStyles.length, 3);
+  let editor = withManualLeafLabelEdits(emptyEditor, [{ node: clade, row: leafLabelRowFromDraft(clade, draft, settings, "A|B") }]);
+  editor = withManualLeafLabelEdits(editor, [{ node: tip, row: leafLabelRowFromDraft(tip, { ...draft, text: "Dee" }, settings) }]);
+  assert.equal(shownStyles(editor).length, 3);
   const project = {
-    trees: [{
-      name: "t", source: "t.nwk", rooted: true, newick,
-      collapsedNodeIds: [], rotatedNodeIds: [], coloredRanges: [], branchStyles: [], nodeStyles: [], cladeAnnotations: [],
-      labelStyles: editor.labelStyles
-    }],
+    trees: [{ name: "t", rooted: true, newick }],
     activeTree: 0, settings: {}, datasets: editor.datasets, legends: [], notes: ""
   };
   const toml = projectToToml(project);
   assert.ok(!toml.includes("label_styles"), "no label_styles list");
   const read = readProjectToml(toml);
-  const styles = read.trees[0].labelStyles;
+  const styles = shownStyles(read);
   assert.equal(styles.length, 3);
   const byName = (name) => styles.find((style) => style.nodeId === tipNamed(name).id);
   assert.equal(byName("A").color, "#ff0000");

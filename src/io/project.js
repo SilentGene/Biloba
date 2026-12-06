@@ -7,25 +7,6 @@ import { datasetRootOf } from "../datasets/toml.js";
 import { datasetRowsForEditor } from "../datasets/editing.js";
 import { resolveDatasetLeafTargets, resolveDatasetNodeTargets } from "../datasets/matching.js";
 
-export function datasetStyleEntriesForProject(items = [], datasets = []) {
-  const datasetIndexById = new Map(datasets.map((dataset, index) => [dataset.id, index]));
-  return items.map((item) => {
-    if (!item?.sourceDatasetId) return item;
-    const { sourceDatasetId, ...rest } = item;
-    const sourceDatasetIndex = datasetIndexById.get(sourceDatasetId);
-    return sourceDatasetIndex === undefined ? rest : { ...rest, sourceDatasetIndex };
-  });
-}
-
-export function restoreDatasetStyleEntries(items = [], datasets = []) {
-  return items.map((item) => {
-    if (!item || !Number.isInteger(item.sourceDatasetIndex)) return item;
-    const { sourceDatasetIndex, ...rest } = item;
-    const dataset = datasets[sourceDatasetIndex];
-    return dataset ? { ...rest, sourceDatasetId: dataset.id } : rest;
-  });
-}
-
 // A dataset stored in a project: the text of its [[dataset.<type>]] table. parseText is the same
 // text moved down to its line in the project file, so errors name file lines.
 export function datasetFromProjectContent(content, datasetIndex, parseText = content) {
@@ -55,6 +36,9 @@ function withoutEnabledLine(content) {
 }
 
 export const projectViewSettingFields = [
+  ["x", "treeX"],
+  ["y", "treeY"],
+  ["zoom", "treeZoom"],
   ["layout", "layout"],
   ["layout_scale_x", "layoutScaleX"],
   ["layout_scale_y", "layoutScaleY"],
@@ -127,8 +111,8 @@ export function viewSettingsFromValues(values = {}) {
   return settings;
 }
 
-export function matchedDatasetRowsForProject(dataset, tree, effects = {}) {
-  const rows = datasetRowsForEditor(dataset, effects);
+export function matchedDatasetRowsForProject(dataset, tree) {
+  const rows = datasetRowsForEditor(dataset);
   if (!tree || !rows.length) return [];
   const leaves = collectLeaves(tree);
   const indexes = buildTreeIndexes(tree);

@@ -1,0 +1,50 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 14:17+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../user-guide/installation.md:1
+msgid "Installation"
+msgstr "安装"
+
+#: ../../user-guide/installation.md:3
+msgid "Desktop app"
+msgstr "桌面版"
+
+#: ../../user-guide/installation.md:5
+#, python-brace-format
+msgid "Build the installable package for your system with `npm run tauri:build` (see [Building from source](#building-from-source)). The desktop app reads and writes files directly and can store projects in a GitHub repository (see {doc}`../development/github-storage`)."
+msgstr "用 `npm run tauri:build` 为你的系统构建安装包（见[从源码构建](#building-from-source)）。桌面版直接读写文件，也可以把项目保存到 GitHub 仓库（见 {doc}`../development/github-storage`）。"
+
+#: ../../user-guide/installation.md:9
+msgid "Web version"
+msgstr "网页版"
+
+#: ../../user-guide/installation.md:11
+msgid "The same app also runs in a browser (see the README's *Web version (GitHub Pages)* section). Files are opened and saved through the browser; GitHub storage needs the desktop app."
+msgstr "同一个应用也能在浏览器里运行（见 README 的 *Web version (GitHub Pages)* 一节）。文件通过浏览器打开和保存；GitHub 存储需要桌面版。"
+
+#: ../../user-guide/installation.md:14
+msgid "Building from source"
+msgstr "从源码构建"
+
+#: ../../user-guide/installation.md:16
+msgid "You need Node.js 24 and, for the desktop app, the [Tauri prerequisites](https://tauri.app/start/prerequisites/) (Rust toolchain)."
+msgstr "你需要 Node.js 24；构建桌面版还需要 [Tauri 的前置依赖](https://tauri.app/start/prerequisites/)（Rust 工具链）。"
+

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { editorHistoryReducer, editorStateEqual, sameValue } from "../src/state/editorState.js";
 import { historyForActiveFile } from "../src/state/editorHistory.js";
+import { normalizeLegends } from "../src/model/legends.js";
 
 function snapshot(overrides = {}) {
   return {
@@ -45,11 +46,9 @@ test("editorStateEqual sees copies as equal and real changes as changes", () => 
 });
 
 test("editorStateEqual ignores differences that normalizing removes", () => {
-  const a = snapshot({ coloredRanges: [{ id: "r1", label: "R", nodeIds: ["n-1"] }] });
-  const normalizedLooking = snapshot({
-    coloredRanges: [{ id: "r1", label: "R", nodeIds: ["n-1"], color: "#d79a27" }]
-  });
-  assert.equal(editorStateEqual(a, normalizedLooking), true);
+  const legends = [{ id: "l1", title: "Legend", entries: [] }];
+  const a = snapshot({ legends });
+  assert.equal(editorStateEqual(a, snapshot({ legends: normalizeLegends(legends) })), true);
 });
 
 test("an edit that changes nothing adds no undo step", () => {

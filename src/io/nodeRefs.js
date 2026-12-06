@@ -53,7 +53,7 @@ export function createNodeRefs(root) {
     node.children.forEach(tips);
   })(root);
 
-  return {
+  const api = {
     /**
      * @param {string} nodeId
      * @returns {NodeRef}
@@ -76,6 +76,20 @@ export function createNodeRefs(root) {
       return lcaForTips(a, b, parentById)?.id || null;
     },
     /**
+     * Like fromRef, but a node named by two tips only when it is the clade those tips name here:
+     * the node found has the same two tips as its own first and last tip (either order). So a
+     * reference made in one tree is not taken to mean a larger clade of another tree.
+     * @param {unknown} ref
+     * @returns {string | null}
+     */
+    fromRefExact(ref) {
+      const id = api.fromRef(ref);
+      if (!id || !Array.isArray(ref) || ref.length < 2) return id;
+      const own = refById.get(id);
+      if (!own || own.length !== 2) return null;
+      return (own[0] === ref[0] && own[1] === ref[1]) || (own[0] === ref[1] && own[1] === ref[0]) ? id : null;
+    },
+    /**
      * How a dataset row names the node: a tip name, "first|last", or the internal id.
      * @param {string} nodeId
      */
@@ -85,4 +99,5 @@ export function createNodeRefs(root) {
       return ref.join("|");
     }
   };
+  return api;
 }

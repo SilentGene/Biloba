@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { countDroppedEdits, describeDroppedEdits } from "../src/state/droppedEdits.js";
 
-const empty = { collapsedNodeIds: new Set(), rotatedNodeIds: new Set(), coloredRanges: [], branchStyles: [], labelStyles: [], nodeStyles: [] };
+const empty = { collapsedNodeIds: new Set(), rotatedNodeIds: new Set() };
 
-test("counts only what was lost", () => {
-  const before = { ...empty, collapsedNodeIds: new Set(["n-1", "n-2"]), coloredRanges: [{}, {}], labelStyles: [{}, {}, {}] };
-  const after = { ...empty, coloredRanges: [{}, {}], labelStyles: [{}] };
-  assert.deepEqual(countDroppedEdits(before, after), { collapsed: 2, rotated: 0, coloredRanges: 0, branchStyles: 0, labelStyles: 2, nodeStyles: 0 });
+test("counts only what is no longer shown", () => {
+  const before = { ...empty, collapsedNodeIds: new Set(["n-1", "n-2"]), rotatedNodeIds: new Set(["n-3"]) };
+  const after = { ...empty, rotatedNodeIds: new Set(["n-4"]) };
+  assert.deepEqual(countDroppedEdits(before, after), { collapsed: 2, rotated: 0 });
 });
 
 test("nothing lost means no message", () => {
@@ -17,10 +17,10 @@ test("nothing lost means no message", () => {
 test("messages read naturally for one and many", () => {
   assert.equal(
     describeDroppedEdits({ collapsed: 1 }),
-    "1 collapsed clade could not be carried over to the changed tree and was removed. Undo brings it back."
+    "1 collapsed clade is not in the changed tree any more. Undo brings the tree back."
   );
   assert.equal(
-    describeDroppedEdits({ collapsed: 2, coloredRanges: 1, nodeStyles: 3 }),
-    "2 collapsed clades, 1 colored range and 3 node styles could not be carried over to the changed tree and were removed. Undo brings them back."
+    describeDroppedEdits({ collapsed: 2, rotated: 1 }),
+    "2 collapsed clades and 1 rotated node are not in the changed tree any more. Undo brings the tree back."
   );
 });

@@ -1,0 +1,12 @@
+{% if language_links %}
+<div class="sidebar-tree biloba-languages">
+  <p class="caption" role="heading"><span class="caption-text">Language · 语言</span></p>
+  <ul>
+    {% for link in language_links %}
+    <li class="toctree-l1{% if link.current %} current-page{% endif %}">
+      <a class="reference{% if link.current %} current{% endif %}" href="{{ link.url }}" hreflang="{{ link.code|replace('_', '-') }}">{{ link.label }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

@@ -4140,3 +4140,163 @@ textarea {
   font-size: 12px;
   white-space: pre;
 }
+
+/* GitHub open/save dialog */
+.github-dialog {
+  display: grid;
+  gap: 12px;
+  color: #213229;
+}
+
+.github-dialog p {
+  margin: 0;
+  color: #576458;
+}
+
+.github-dialog-center {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.github-dialog-muted {
+  color: #7a867b;
+  font-size: 12px;
+}
+
+.github-device-code {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.github-device-code code {
+  padding: 6px 14px;
+  border: 1px solid var(--brand-green-border);
+  border-radius: 6px;
+  background: var(--brand-green-softer);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  user-select: all;
+}
+
+.github-dialog-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.github-dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.github-dialog-repo {
+  width: 100%;
+}
+
+.github-repo-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.github-dialog-path {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.github-dialog-path button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-green);
+  cursor: pointer;
+  font: inherit;
+}
+
+.github-dialog-path button:hover {
+  text-decoration: underline;
+}
+
+.github-file-list {
+  display: grid;
+  align-content: start;
+  height: 280px;
+  overflow-y: auto;
+  border: 1px solid #dfe5df;
+  border-radius: 6px;
+}
+
+.github-file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-bottom: 1px solid #eef1ee;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+}
+
+.github-file-row > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.github-file-row:hover,
+.github-file-row.selected {
+  background: var(--brand-green-soft);
+}
+
+.github-file-row:disabled {
+  cursor: progress;
+}
+
+.github-file-empty {
+  padding: 16px 10px;
+}
+
+.github-save-row {
+  display: flex;
+  gap: 8px;
+}
+
+.github-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.github-dialog-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.github-dialog-path .github-new-folder {
+  margin-left: auto;
+  padding-inline: 4px;
+}
+
+.github-folder-draft {
+  cursor: default;
+}
+
+.github-folder-draft .ant-input {
+  flex: 1;
+}
+
+.github-dialog-path > span {
+  white-space: pre-wrap;
+}

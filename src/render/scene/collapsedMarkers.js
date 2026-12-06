@@ -29,11 +29,12 @@ export function createCollapsedMarkerDrawing({
     if (!mark(`marker:${node.id}`, () => drawCollapsedTriangle(node))) return;
     const description = collapsedDescriptionGeometry(node);
     if (description) {
-      const { annotation, point } = description;
+      const { annotation, justification, point, rotation } = description;
       const text = drawText(annotation.text, point, {
         fillColor: annotation.color, fontSize: annotation.fontSize,
         fontWeight: annotation.bold ? "bold" : "normal",
-        fontStyle: annotation.italic ? "italic" : "normal"
+        fontStyle: annotation.italic ? "italic" : "normal",
+        justification, rotation
       });
       text.onMouseDown = (event) => {
         if (event.event?.button === 2) {

@@ -11,6 +11,7 @@ import { AboutDialog } from "./dialogs/AboutDialog.jsx";
 import { DatasetGuideDialog } from "./dialogs/DatasetGuideDialog.jsx";
 import { PruneDialog } from "./dialogs/PruneDialog.jsx";
 import { TreeTaskDialog } from "./dialogs/TreeTaskDialog.jsx";
+import { GitHubDialog } from "./dialogs/GitHubDialog.jsx";
 import { AppContext } from "./AppContext.js";
 import { useEditorStore } from "./hooks/useEditorStore.js";
 import { useAppUi } from "./hooks/useAppUi.js";
@@ -24,7 +25,6 @@ import { useRecentFiles } from "./hooks/useRecentFiles.js";
 import { useReplaceLabels } from "./hooks/useReplaceLabels.js";
 import { useTreeTabs } from "./hooks/useTreeTabs.jsx";
 import { useDatasetMatching } from "./hooks/useDatasetMatching.js";
-import { useNodeDatasets } from "./hooks/useNodeDatasets.js";
 import { useDatasetList } from "./hooks/useDatasetList.js";
 import { useDatasetConfig } from "./hooks/useDatasetConfig.jsx";
 import { useDatasetSourceEditor } from "./hooks/useDatasetSourceEditor.js";
@@ -32,10 +32,11 @@ import { useImportFiles } from "./hooks/useImportFiles.js";
 import { useOpenFiles } from "./hooks/useOpenFiles.js";
 import { useSaveProject } from "./hooks/useSaveProject.js";
 import { useSaveFile } from "./hooks/useSaveFile.js";
+import { useGitHubStorage } from "./hooks/useGitHubStorage.js";
 import { useExport } from "./hooks/useExport.js";
 import { useCloseConfirmation } from "./hooks/useCloseConfirmation.js";
-import { useTreeEditing } from "./hooks/useTreeEditing.js";
-import { useStyleDialog } from "./hooks/useStyleDialog.js";
+import { useTreeEditing } from "./hooks/useTreeEditing.jsx";
+import { useStyleDialog, useStyleDialogLiveItems } from "./hooks/useStyleDialog.js";
 import { useStyleDrafts } from "./hooks/useStyleDrafts.js";
 import { useNodeMenu } from "./hooks/useNodeMenu.js";
 import { useShortcuts } from "./hooks/useShortcuts.js";
@@ -45,15 +46,13 @@ import { StyleRulesWindow } from "./layout/StyleRulesWindow.jsx";
 
 export function App() {
   const {
-    activeHistory, activeTreeId, branchStyles, collapsedNodeIds, coloredRanges, datasets,
-    dispatchEditor, editorState, labelStyles, legends, nodeStyles, notes, redoEditor,
-    replaceEditorState, replaceEditorUpdate, rotatedNodeIds, selectedDataset, setBranchStyles,
-    setCollapsedNodeIds, setColoredRanges, setDatasets, setLabelStyles, setLegends, setNodeStyles,
-    setNotes, setRotatedNodeIds, setSelectedDataset, setSettings, settings, t, treeTabs, undoEditor,
-    updateEditor
+    activeHistory, activeTreeId, collapsedNodes, datasets, dispatchEditor, editorState, legends,
+    notes, redoEditor, replaceEditorState, replaceEditorUpdate, rotatedNodes, selectedDataset,
+    setDatasets, setLegends, setNotes, setSelectedDataset, setSettings, settings, t, treeTabs,
+    undoEditor, updateEditor
   } = useEditorStore();
   const {
-    aboutOpen, appVersion, canvasScaleStore, datasetGuideOpen, openMenu, setAboutOpen,
+    aboutOpen, appVersion, canvasScaleStore, canvasViewportStore, datasetGuideOpen, openMenu, setAboutOpen,
     setDatasetGuideOpen, setOpenMenu, setStatus, status, svgRef, toggleFullscreen, toolbarRef
   } = useAppUi();
   const {
@@ -61,20 +60,24 @@ export function App() {
     setCanvasAlert, showCanvasError, showCanvasWarning, showDatasetSuccess
   } = useCanvasAlerts();
   const {
-    activeFile, activeFileId, activeTree, cladeAnnotations, currentFileName, currentFileTrees,
-    fileTabs, hasActiveTree, newick, selectedTreeByFileRef, setCladeAnnotations, treeSource
-  } = useActiveTree({ activeTreeId, treeTabs, updateEditor });
+    activeFile, activeFileId, activeTree, cladeAnnotations, collapsedNodeIds, currentFileName, currentFileTrees,
+    fileTabs, hasActiveTree, newick, rotatedNodeIds, selectedTreeByFileRef, setCollapsedNodeIds,
+    setRotatedNodeIds, treeSource
+  } = useActiveTree({ activeTreeId, collapsedNodes, rotatedNodes, treeTabs, updateEditor });
   const {
     addStyleRule, applyStyleRules, closeStyleRules, moveStyleRule, openStyleRules, removeStyleRule,
     styleRules, styleRulesDraft, styleRulesOpen, updateStyleRule
   } = useStyleRules({ activeFileId, datasets, setStatus, updateEditor });
   const {
-    branchStats, displayTree, effectiveColoredRanges, effectiveLabelStyles,
-    effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges, selected, tree,
-    treeError, treeStats, treeSummaryById, visualDatasets
+    coloredStripDraftMemoryRef, previewCladeAnnotations, previewDatasets, setStyleDialog, styleDialog
+  } = useStyleDialog({ cladeAnnotations, datasets, newick, settings });
+  const {
+    branchStats, displayTree, effectiveBranchStyles, effectiveCladeAnnotations, effectiveColoredRanges,
+    effectiveLabelStyles, effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges,
+    selected, tree, treeError, treeStats, treeSummaryById, visualDatasets
   } = useTreeData({
-    activeTree, collapsedNodeIds, coloredRanges, datasets, labelStyles, newick,
-    nodeStyles, rotatedNodeIds, selectedDataset, settings, styleRulesDraft, treeTabs
+    activeTree, cladeAnnotations: previewCladeAnnotations || cladeAnnotations, collapsedNodeIds, datasets, newick,
+    rotatedNodeIds, selectedDataset, settings, styleDatasets: previewDatasets, styleRulesDraft, treeTabs
   });
   useAutoSettings({ displayTree, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges, setSettings, settings });
   const {
@@ -90,39 +93,39 @@ export function App() {
     closeReplacePopover, isReplacePopoverClosing, replaceAllTipLabels, replaceDraft,
     replaceNextTipLabel, replacePopoverVisible, setReplaceCursorId, setReplaceDraft,
     toggleReplacePopover
-  } = useReplaceLabels({ openMenu, setOpenMenu, setStatus, settings, tipSearchOptions, tree, updateEditor });
+  } = useReplaceLabels({ openMenu, setOpenMenu, setStatus, tipSearchOptions, tree, updateEditor });
   const { addTreeTabs, closeTreeTab, showTipLabelSamplingWarning } = useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, treeTabs, updateEditor });
-  const { applyLeafLabelDataset, resolveNodeDatasetTargets, summarizeDatasetMatches } = useDatasetMatching({ setLabelStyles, settings, tree });
-  const { applyColoredRangeDataset, applyNodeDataset } = useNodeDatasets({ resolveNodeDatasetTargets, setColoredRanges, setNodeStyles, tree });
+  const { summarizeDatasetMatches } = useDatasetMatching({ tree });
   const {
     datasetDropTarget, deleteDataset, draggedDatasetId, finishDatasetDrag, moveDataset,
     moveDatasetByOffset, panelScrollRequest, selectDatasetForEditing, setDatasetDropTarget,
     setDraggedDatasetId, toggleDatasetVisibility
   } = useDatasetList({ datasets, setDatasets, setSelectedDataset, setStatus, updateEditor });
   const { datasetElementModeById, setDatasetElementModeById, updateDatasetConfig } = useDatasetConfig({
-    applyColoredRangeDataset, applyNodeDataset, coloredRanges, datasets, labelStyles, nodeStyles, setStatus, tree,
-    updateEditor
+    datasets, setStatus, updateEditor
   });
   const {
     applyDatasetEditor, datasetEditor, openDatasetEditor, setDatasetEditor, setUnmatchedRowsDialog,
     unmatchedRowsDialog
   } = useDatasetSourceEditor({
-    applyColoredRangeDataset, applyLeafLabelDataset, applyNodeDataset, coloredRanges, datasets,
-    labelStyles, nodeStyles, selected, setSelectedDataset, setStatus, tree, updateEditor
+    datasets, selected, setSelectedDataset, setStatus, tree, updateEditor
   });
   const { importPayloads } = useImportFiles({
-    addTreeTabs, applyColoredRangeDataset, applyLeafLabelDataset, applyNodeDataset, datasets,
+    addTreeTabs, datasets,
     rememberRecentFile, replaceEditorState, setDatasets, setSelectedDataset, setStatus,
     showDatasetSuccess, showTipLabelSamplingWarning, summarizeDatasetMatches, tree
   });
-  const { onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openRecentFile, readDroppedFiles } = useOpenFiles({ importPayloads, setOpenMenu, setStatus, showCanvasError });
-  const { saveNexusProject, saveProject, savingTreeIds, withTreeSaving } = useSaveProject({
-    activeTree, currentFileTrees, dispatchEditor, editorState, rememberRecentFile, setStatus
+  const { saveNexusProject, saveProject, saveProjectToGitHub, savingTreeIds, withTreeSaving } = useSaveProject({
+    activeTree, canvasViewportStore, currentFileTrees, dispatchEditor, editorState, rememberRecentFile, setStatus
   });
+  const {
+    gitHubAvailable, gitHubDialog, openFromGitHub, openGitHubDialog, saveToGitHub, setGitHubDialog
+  } = useGitHubStorage({ importPayloads, saveProjectToGitHub, setOpenMenu, setStatus });
+  const { onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openRecentFile, readDroppedFiles } = useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError });
   const { saveAs, saveCurrentFile } = useSaveFile({
-    activeTree, cladeAnnotations, currentFileTrees, dispatchEditor, editorState, labelStyles, newick,
+    activeTree, cladeAnnotations, currentFileTrees, dispatchEditor, editorState, effectiveLabelStyles, newick,
     rememberRecentFile, rotatedNodeIds, saveNexusProject, saveProject, setOpenMenu, setStatus,
-    showCanvasError, treeStats, withTreeSaving
+    showCanvasError, treeStats, withTreeSaving, openGitHubDialog
   });
   const { exportAs } = useExport({ activeTree, setOpenMenu, setStatus, svgRef });
   const { closeRequest, confirmCloseWithoutSaving, requestCloseTreeTab, saveThenClose, setCloseRequest } = useCloseConfirmation({
@@ -133,22 +136,21 @@ export function App() {
     cancelTreeTask, openPruneDialog, pruneActiveTree, pruneDialog, pruneDraft, rerootActiveTree,
     setPruneDialog, setPruneDraft, treeTask, updateActiveTreeNewick
   } = useTreeEditing({
-    activeTree, branchStyles, collapsedNodeIds, coloredRanges, labelStyles, newick, nodeStyles,
-    rotatedNodeIds, setOpenMenu, setStatus, showCanvasWarning, treeSource, treeStats, updateEditor
+    activeTree, collapsedNodes, datasets, newick, rotatedNodes,
+    setOpenMenu, setStatus, showCanvasWarning, t, treeSource, treeStats, updateEditor
+  });
+  const { liveColoredRanges, liveVisualDatasets } = useStyleDialogLiveItems({
+    datasets, effectiveColoredRanges, settings, styleDialog, visualDatasets
   });
   const {
-    coloredStripDraftMemoryRef, liveColoredRanges, liveLabelStyles, liveVisualDatasets, setStyleDialog, styleDialog
-  } = useStyleDialog({ datasets, effectiveColoredRanges, effectiveLabelStyles, settings, tree, visualDatasets });
-  const {
-    addNodeToColoredRange, applyBranchDraft, applyColoredStripDraft, applyLabelDraft, applyNodeDraft,
-    applyRangeDraft
+    addNodeToColoredRange, applyBranchDraft, applyCladeTextDraft, applyColoredStripDraft, applyLabelDraft,
+    applyNodeDraft, applyRangeDraft
   } = useStyleDrafts({
-    coloredRanges, coloredStripDraftMemoryRef, datasets, setBranchStyles, setColoredRanges,
-    setDatasets, setNodeStyles, setSelectedDataset, setStatus, setStyleDialog,
-    settings, styleDialog, tree, updateEditor
+    coloredStripDraftMemoryRef, datasets, effectiveColoredRanges, setDatasets, setSelectedDataset,
+    setStatus, setStyleDialog, settings, styleDialog, tree, updateEditor
   });
   const { handleNodeMenuAction } = useNodeMenu({
-    addNodeToColoredRange, cladeAnnotations, coloredStripDraftMemoryRef, effectiveLabelStyles, newick, setCollapsedNodeIds,
+    addNodeToColoredRange, cladeAnnotations: effectiveCladeAnnotations, coloredStripDraftMemoryRef, effectiveLabelStyles, newick, setCollapsedNodeIds,
     setRotatedNodeIds, setStatus, setStyleDialog, settings, treeSource, updateActiveTreeNewick
   });
   useShortcuts({ activeTreeId, openFilesAs, requestCloseTreeTab, saveCurrentFile, saveProject, toggleFullscreen });
@@ -161,15 +163,16 @@ export function App() {
   const appContext = {
     aboutOpen, activeFile, activeHistory, activeTree, activeTreeId, addInferredLegend,
     addManualLegend, alignLegends, appVersion, applyBranchDraft, applyColoredStripDraft,
-    applyDatasetEditor, applyLabelDraft, applyNodeDraft, applyRangeDraft, branchStats, branchStyles,
+    applyCladeTextDraft, applyDatasetEditor, applyLabelDraft, applyNodeDraft, applyRangeDraft, branchStats,
+    branchStyles: effectiveBranchStyles,
     addStyleRule, applyStyleRules, closeStyleRules, moveStyleRule,
     openStyleRules, removeStyleRule, styleRules, styleRulesOpen, tree, updateStyleRule,
-    cancelTreeTask, canvasAlert, datasetGuideOpen, setDatasetGuideOpen, canvasScaleStore, chooseTipSearchResult, cladeAnnotations, clearCanvasAlertTimer,
+    cancelTreeTask, canvasAlert, datasetGuideOpen, setDatasetGuideOpen, canvasScaleStore, canvasViewportStore, chooseTipSearchResult, cladeAnnotations: effectiveCladeAnnotations, clearCanvasAlertTimer,
     closeReplacePopover, closeRequest, confirmCloseWithoutSaving, currentFileName, currentFileTrees,
     datasetDropTarget, datasetEditor, datasetElementModeById, datasets, deleteDataset, deleteLegend,
     dismissCanvasAlert, displayTree, draggedDatasetId, effectiveLabelStyles, effectiveNodeStyles,
-    exportAs, fileTabs, finishDatasetDrag, handleNodeMenuAction, hasActiveTree, importPayloads,
-    isReplacePopoverClosing, legends, liveColoredRanges, liveLabelStyles, liveVisualDatasets, moveDataset,
+    exportAs, fileTabs, gitHubAvailable, gitHubDialog, openFromGitHub, saveToGitHub, setGitHubDialog, finishDatasetDrag, handleNodeMenuAction, hasActiveTree, importPayloads,
+    isReplacePopoverClosing, legends, liveColoredRanges, liveVisualDatasets, moveDataset,
     moveDatasetByOffset, nodeLabelRange, nodeLabelRanges, notes, openDatasetEditor, openDatasetFiles,
     openFiles, openFilesAs, openMenu, openPruneDialog, openRecentFile, panelScrollRequest,
     pruneActiveTree, pruneDialog, pruneDraft, readDroppedFiles, recentMenuItems, redoEditor,
@@ -177,7 +180,7 @@ export function App() {
     requestCloseTreeTab, rerootActiveTree, saveAs, saveCurrentFile, saveThenClose, savingTreeIds,
     scheduleCanvasAlertDismiss, selectDatasetForEditing, selected, selectedDataset, selectedLegendId,
     selectedTipSearch, selectedTipSearchId, selectedTreeByFileRef, setAboutOpen,
-    setCladeAnnotations, setCloseRequest, setDatasetDropTarget, setDatasetEditor,
+    setCloseRequest, setDatasetDropTarget, setDatasetEditor,
     setDatasetElementModeById, setDraggedDatasetId, setNotes, setOpenMenu, setPruneDialog,
     setPruneDraft, setReplaceCursorId, setReplaceDraft, setSelectedDataset, setSelectedLegendId,
     setSelectedTipSearchId, setSettings, setStatus, setStyleDialog,
@@ -210,6 +213,7 @@ export function App() {
       <DatasetGuideDialog />
       <PruneDialog />
       <TreeTaskDialog />
+      <GitHubDialog />
     </AppContext.Provider>
   );
 }

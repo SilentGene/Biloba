@@ -5,14 +5,14 @@ import {
 } from "../../io/newick.js";
 import { datasetFileParts, datasetTypeColor, describeDataset } from "../../datasets/parse.js";
 import { inferImportFormat } from "../../io/formats.js";
-import { isStyleRulesDataset } from "../../datasets/labelRules.js";
+import { styleDatasetTypes } from "../../datasets/effects.js";
 import { mergeSettings } from "../../model/settings.js";
 import { readProjectNexus, readProjectToml } from "../../io/projectFile.js";
 import { editorTabsFromProject } from "../../state/projectEditor.js";
 
 // Turning opened files into tree tabs, projects and datasets.
 export function useImportFiles({
-  addTreeTabs, applyColoredRangeDataset, applyLeafLabelDataset, applyNodeDataset, datasets,
+  addTreeTabs, datasets,
   rememberRecentFile, replaceEditorState, setDatasets, setSelectedDataset, setStatus,
   showDatasetSuccess, showTipLabelSamplingWarning, summarizeDatasetMatches, tree
 }) {
@@ -21,17 +21,16 @@ export function useImportFiles({
       const format = inferImportFormat(file, selectedFormat);
       if (format === "toml" || format === "biloba-nexus") {
         const project = format === "toml" ? readProjectToml(file.content) : readProjectNexus(file.content);
-        const { activeEditor, activeTreeId, tabs, treeEditorStates } = editorTabsFromProject(project, file, format);
+        const { activeTreeId, edits, tabs } = editorTabsFromProject(project, file, format);
         replaceEditorState((present) => ({
           treeTabs: [...present.treeTabs, ...tabs],
           activeTreeId,
           settings: mergeSettings(project.settings),
           datasets: project.datasets,
           selectedDataset: project.datasets[0]?.id || null,
-          ...activeEditor,
+          ...edits,
           legends: project.legends,
-          notes: project.notes,
-          treeEditorStates
+          notes: project.notes
         }));
         rememberRecentFile(file, format, { nodeCount: totalTreeTabNodes(tabs), leafCount: totalTreeTabLeaves(tabs) });
         const treeCount = tabs.length === 1 ? "" : ` (${tabs.length} trees)`;
@@ -57,30 +56,18 @@ export function useImportFiles({
             ...info
           };
           dataset.color = dataset.color || datasetTypeColor(dataset.type, datasets.length + partIndex);
-          let appliedResult = null;
-          if (dataset.type === "LEAF_LABEL" || dataset.type === "NODE" || dataset.type === "COLORED_RANGE") {
-            if (!tree) {
-              setStatus(`Open a tree before applying ${dataset.type} dataset ${file.name}`);
-              continue;
-            }
-            // The style rules datasets are matched live (see datasets/labelRules.js), never stored.
-            const store = !isStyleRulesDataset(dataset);
-            appliedResult = dataset.type === "LEAF_LABEL"
-              ? applyLeafLabelDataset(dataset.rows || [], dataset.id, store)
-              : dataset.type === "NODE"
-                ? applyNodeDataset(dataset.rows || [], dataset.id, store, dataset.config)
-                : applyColoredRangeDataset(dataset.rows || [], dataset.id, true, dataset.config);
-            if (dataset.type === "LEAF_LABEL") dataset.affectedTips = appliedResult.affectedTips;
-            if (dataset.type === "NODE") dataset.affectedNodes = appliedResult.affectedNodes;
-            if (dataset.type === "COLORED_RANGE") dataset.affectedRanges = appliedResult.affectedRanges;
-          } else {
-            setStatus(`Imported ${info.type} dataset ${file.name}`);
+          // Their rows are matched to every tree of the file as it is shown (datasets/effects.js).
+          const stylesTree = styleDatasetTypes.includes(dataset.type);
+          if (stylesTree && !tree) {
+            setStatus(`Open a tree before applying ${dataset.type} dataset ${file.name}`);
+            continue;
           }
-          const matchSummary = summarizeDatasetMatches(dataset, appliedResult);
+          if (!stylesTree) setStatus(`Imported ${info.type} dataset ${file.name}`);
+          const matchSummary = summarizeDatasetMatches(dataset);
           dataset.matched = matchSummary.matched;
           dataset.skipped = matchSummary.unmatched;
           dataset.unmatchedRows = matchSummary.unmatchedRows;
-          if (appliedResult) {
+          if (stylesTree) {
             setStatus(`Applied ${dataset.type} dataset ${file.name}: ${matchSummary.matched}/${matchSummary.total} rules matched${matchSummary.unmatched ? `, ${matchSummary.unmatched} skipped` : ""}`);
           }
           setDatasets((items) => [...items, dataset]);

@@ -5,8 +5,7 @@ import { reconcileFileEditorState } from "../src/fileEditorState.js";
 function editor(datasets = []) {
   return {
     settings: { layout: "rectangular" }, datasets, selectedDataset: datasets[0]?.id || null,
-    collapsedNodeIds: new Set(), rotatedNodeIds: new Set(), coloredRanges: [],
-    branchStyles: [], labelStyles: [], nodeStyles: [], legends: [], notes: ""
+    collapsedNodes: [], rotatedNodes: [], legends: [], notes: ""
   };
 }
 
@@ -17,8 +16,7 @@ const treeB = { id: "b1", fileId: "b" };
 test("opening another project and switching back preserves each file's datasets and appearance", () => {
   const original = {
     treeTabs: [treeA], activeTreeId: "a1", ...editor([{ id: "da", enabled: false }]),
-    settings: { layout: "circular" }, labelStyles: [{ sourceDatasetId: "da", color: "red" }],
-    collapsedNodeIds: new Set(["node-a"]), legends: [{ id: "legend-a" }], notes: "A notes"
+    settings: { layout: "circular" }, collapsedNodes: [["A", "B"]], legends: [{ id: "legend-a" }], notes: "A notes"
   };
   const opened = reconcileFileEditorState(original, {
     treeTabs: [treeA, treeB], activeTreeId: "b1", ...editor([{ id: "db", enabled: true }])
@@ -26,7 +24,7 @@ test("opening another project and switching back preserves each file's datasets 
   assert.deepEqual(opened.datasets.map((dataset) => dataset.id), ["db"]);
   const editedB = reconcileFileEditorState(opened, { ...opened, datasets: [{ id: "db-edited" }], notes: "B notes" });
   const returnedA = reconcileFileEditorState(editedB, { ...editedB, activeTreeId: "a1" });
-  for (const field of ["datasets", "settings", "labelStyles", "collapsedNodeIds", "legends", "notes", "selectedDataset"]) {
+  for (const field of ["datasets", "settings", "collapsedNodes", "legends", "notes", "selectedDataset"]) {
     assert.deepEqual(returnedA[field], original[field]);
   }
   const returnedB = reconcileFileEditorState(returnedA, { ...returnedA, activeTreeId: "b1" });
@@ -70,55 +68,30 @@ test("restoring history snapshots restores datasets without later edits changing
   assert.deepEqual(afterUndoAndSwitch.datasets, [{ id: "db" }]);
 });
 
-test("trees in the same file keep their own node edits but share datasets and settings", () => {
+test("the trees of a file share its edits: collapsed and rotated nodes are named by tips", () => {
   const start = { treeTabs: [treeA, treeA2], activeTreeId: "a1", ...editor([{ id: "da" }]) };
   const editedA1 = reconcileFileEditorState(start, {
-    ...start, labelStyles: [{ nodeId: "n-2", text: "RENAMED" }], collapsedNodeIds: new Set(["n-5"]), settings: { layout: "circular" }
+    ...start, collapsedNodes: [["C", "D"]], rotatedNodes: [["A", "B"]], settings: { layout: "circular" }
   });
   const onA2 = reconcileFileEditorState(editedA1, { ...editedA1, activeTreeId: "a2" });
-  assert.deepEqual(onA2.labelStyles, []);
-  assert.deepEqual([...onA2.collapsedNodeIds], []);
+  assert.deepEqual(onA2.collapsedNodes, [["C", "D"]]);
+  assert.deepEqual(onA2.rotatedNodes, [["A", "B"]]);
   assert.deepEqual(onA2.settings, { layout: "circular" });
   assert.deepEqual(onA2.datasets, [{ id: "da" }]);
-
-  const editedA2 = reconcileFileEditorState(onA2, { ...onA2, rotatedNodeIds: new Set(["n-1"]) });
-  const backOnA1 = reconcileFileEditorState(editedA2, { ...editedA2, activeTreeId: "a1" });
-  assert.deepEqual(backOnA1.labelStyles, [{ nodeId: "n-2", text: "RENAMED" }]);
-  assert.deepEqual([...backOnA1.rotatedNodeIds], []);
-  assert.deepEqual([...backOnA1.treeEditorStates.a2.rotatedNodeIds], ["n-1"]);
 });
 
-test("each tree's edits survive switching to another file and back", () => {
-  const start = { treeTabs: [treeA, treeA2, treeB], activeTreeId: "a2", ...editor(), labelStyles: [{ nodeId: "n-1", text: "x" }] };
-  const onB = reconcileFileEditorState(start, { ...start, activeTreeId: "b1" });
-  const backOnA2 = reconcileFileEditorState(onB, { ...onB, activeTreeId: "a2" });
-  assert.deepEqual(backOnA2.labelStyles, [{ nodeId: "n-1", text: "x" }]);
-  const onA1 = reconcileFileEditorState(backOnA2, { ...backOnA2, activeTreeId: "a1" });
-  assert.deepEqual(onA1.labelStyles, []);
+test("a file's edits survive switching to another file and back", () => {
+  const start = { treeTabs: [treeA, treeA2, treeB], activeTreeId: "a2", ...editor(), collapsedNodes: [["A", "B"]] };
+  const onB = reconcileFileEditorState(start, { ...start, activeTreeId: "b1", ...editor() });
+  assert.deepEqual(onB.collapsedNodes, []);
+  const backOnA1 = reconcileFileEditorState(onB, { ...onB, activeTreeId: "a1" });
+  assert.deepEqual(backOnA1.collapsedNodes, [["A", "B"]]);
 });
 
 test("with restore off, the given fields win (used by undo)", () => {
-  const start = { treeTabs: [treeA, treeA2], activeTreeId: "a1", ...editor(), labelStyles: [{ nodeId: "n-1", text: "after" }] };
-  const onA2 = reconcileFileEditorState(start, { ...start, activeTreeId: "a2" });
-  const undone = reconcileFileEditorState(onA2, { ...onA2, activeTreeId: "a1", labelStyles: [] }, { restore: false });
-  assert.deepEqual(undone.labelStyles, []);
-  assert.deepEqual(undone.treeEditorStates.a1.labelStyles, []);
-});
-
-test("trees added together keep the edits they bring, and existing trees keep theirs", () => {
-  const original = { treeTabs: [treeA], activeTreeId: "a1", ...editor(), collapsedNodeIds: new Set(["a-node"]) };
-  const c1 = { id: "c1", fileId: "c" };
-  const c2 = { id: "c2", fileId: "c" };
-  const opened = reconcileFileEditorState(original, {
-    treeTabs: [treeA, c1, c2], activeTreeId: "c1", ...editor(), collapsedNodeIds: new Set(["c1-node"]),
-    treeEditorStates: {
-      c2: { ...editor(), collapsedNodeIds: new Set(["c2-node"]) },
-      a1: { ...editor(), collapsedNodeIds: new Set(["should-not-replace"]) }
-    }
-  });
-  assert.deepEqual([...opened.collapsedNodeIds], ["c1-node"]);
-  const second = reconcileFileEditorState(opened, { ...opened, activeTreeId: "c2" });
-  assert.deepEqual([...second.collapsedNodeIds], ["c2-node"]);
-  const backToA = reconcileFileEditorState(second, { ...second, activeTreeId: "a1" });
-  assert.deepEqual([...backToA.collapsedNodeIds], ["a-node"]);
+  const start = { treeTabs: [treeA, treeB], activeTreeId: "a1", ...editor(), collapsedNodes: [["A", "B"]] };
+  const onB = reconcileFileEditorState(start, { ...start, activeTreeId: "b1", ...editor() });
+  const undone = reconcileFileEditorState(onB, { ...onB, activeTreeId: "a1", collapsedNodes: [] }, { restore: false });
+  assert.deepEqual(undone.collapsedNodes, []);
+  assert.deepEqual(undone.fileEditorStates.a.collapsedNodes, []);
 });

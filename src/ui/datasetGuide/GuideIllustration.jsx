@@ -43,6 +43,13 @@ const drawings = {
       <path d="M52 50 l2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#ffbf00" stroke="#000" strokeWidth="0.8" />
     </>
   ),
+  branch: () => (
+    <>
+      <BaseTree />
+      <path d="M24 28 H44 M44 18 V38 M44 18 H92 M44 38 H84" stroke="#d62728" strokeWidth="2.8" fill="none" />
+      <path d="M52 78 H80" stroke="#1f77b4" strokeWidth="1.6" strokeDasharray="4 3" fill="none" />
+    </>
+  ),
   colored_range: () => (
     <>
       <rect x="40" y="10" width="118" height="36" rx="5" fill="#356638" fillOpacity="0.16" stroke="#356638" strokeOpacity="0.42" />

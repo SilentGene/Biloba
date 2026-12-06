@@ -1,0 +1,169 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-06 14:17+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../development/github-storage.md:1
+msgid "Storing projects in a private GitHub repository"
+msgstr "在 GitHub 私有仓库中存储项目"
+
+#: ../../development/github-storage.md:3
+msgid "The Biloba desktop app can save project files (`.biloba.toml`) to the user's **own** GitHub repository and open trees and projects from it. No Biloba server is involved."
+msgstr "Biloba 桌面版可以把项目文件（`.biloba.toml`）保存到用户**自己**的 GitHub 仓库，也可以从仓库打开树和项目文件。整个过程不经过任何 Biloba 服务器。"
+
+#: ../../development/github-storage.md:5
+msgid "What the user does"
+msgstr "用户的操作"
+
+#: ../../development/github-storage.md:7
+msgid "Click **Open → GitHub…** or **Save As → GitHub…**."
+msgstr "点 **打开 → GitHub…** 或 **另存为 → GitHub…**。"
+
+#: ../../development/github-storage.md:8
+msgid "The first time, click **Sign in with GitHub**. Biloba shows an 8-character code; click **Copy code and open GitHub**, paste the code in the browser and authorize."
+msgstr "第一次使用时点 **使用 GitHub 登录**。Biloba 会显示一个 8 位代码；点 **复制代码并打开 GitHub**，在浏览器里粘贴代码并授权。"
+
+#: ../../development/github-storage.md:9
+msgid "Click **Choose repositories** and install the Biloba App on a repository on GitHub (a private one is recommended), then go back to Biloba and click **Refresh**."
+msgstr "点 **选择仓库**，在 GitHub 上把 Biloba App 安装到一个仓库（建议用私有仓库），然后回到 Biloba 点 **刷新**。"
+
+#: ../../development/github-storage.md:10
+msgid "Pick a repository and a folder, then open a file, or type a file name to save."
+msgstr "选择仓库和文件夹，然后打开文件，或者输入文件名保存。"
+
+#: ../../development/github-storage.md:12
+msgid "After that:"
+msgstr "之后："
+
+#: ../../development/github-storage.md:13
+msgid "A file opened from GitHub is saved back to the same file with Ctrl+S. Every save is a commit in the repository, so Git keeps the version history."
+msgstr "从 GitHub 打开的文件按 Ctrl+S 会存回原文件。每次保存都是仓库里的一次提交，版本历史由 Git 保留。"
+
+#: ../../development/github-storage.md:14
+msgid "These files also appear under **Recent**, with addresses like `github:owner/repo/path/file.toml`."
+msgstr "这些文件也会出现在 **最近** 里，地址形如 `github:owner/repo/path/file.toml`。"
+
+#: ../../development/github-storage.md:15
+msgid "If the file was changed elsewhere (another computer, the GitHub website) after it was opened, saving is refused so that those changes are not overwritten. Use Save As to keep a separate copy."
+msgstr "如果文件在打开之后被别处（另一台电脑、GitHub 网站）改过，保存会被拒绝，以免覆盖那些修改。这时请用“另存为”保存一份副本。"
+
+#: ../../development/github-storage.md:17
+msgid "For developers: registering the GitHub App (once)"
+msgstr "开发者：注册 GitHub App（只需一次）"
+
+#: ../../development/github-storage.md:19
+msgid "GitHub → Settings → Developer settings → GitHub Apps → **New GitHub App**."
+msgstr "GitHub → Settings → Developer settings → GitHub Apps → **New GitHub App**。"
+
+#: ../../development/github-storage.md:20
+msgid "Fill in:"
+msgstr "填写："
+
+#: ../../development/github-storage.md:21
+msgid "**GitHub App name**: for example `Biloba Trees` (this gives a slug such as `biloba-trees`)."
+msgstr "**GitHub App name**：例如 `Biloba Trees`（会生成 slug，如 `biloba-trees`）。"
+
+#: ../../development/github-storage.md:22
+msgid "**Homepage URL**: the project's home page."
+msgstr "**Homepage URL**：项目主页。"
+
+#: ../../development/github-storage.md:23
+msgid "**Callback URL**: leave empty."
+msgstr "**Callback URL**：留空。"
+
+#: ../../development/github-storage.md:24
+msgid "Untick **Expire user authorization tokens**. When ticked, tokens expire after 8 hours and refreshing them needs the client secret, which a desktop app cannot keep. Unticked, users sign in only once."
+msgstr "取消勾选 **Expire user authorization tokens**。勾选时令牌 8 小时后过期，刷新令牌需要 client secret，而桌面应用无法保存 secret。不勾选时用户只需登录一次。"
+
+#: ../../development/github-storage.md:25
+msgid "Tick **Enable Device Flow**."
+msgstr "勾选 **Enable Device Flow**。"
+
+#: ../../development/github-storage.md:26
+msgid "**Webhook**: untick Active."
+msgstr "**Webhook**：取消勾选 Active。"
+
+#: ../../development/github-storage.md:27
+msgid "**Repository permissions → Contents**: Read and write (Metadata: Read-only is added automatically). No other permissions are needed."
+msgstr "**Repository permissions → Contents**：Read and write（Metadata: Read-only 会自动加上）。不需要其他权限。"
+
+#: ../../development/github-storage.md:28
+msgid "**Where can this GitHub App be installed?**: Any account."
+msgstr "**Where can this GitHub App be installed?**：Any account。"
+
+#: ../../development/github-storage.md:29
+msgid "After creating it, copy the **Client ID** (like `Iv23li…`) from the App's page."
+msgstr "创建后，在 App 页面复制 **Client ID**（形如 `Iv23li…`）。"
+
+#: ../../development/github-storage.md:30
+msgid "Put the Client ID and the slug into `src-tauri/.cargo/config.toml`:"
+msgstr "把 Client ID 和 slug 填进 `src-tauri/.cargo/config.toml`："
+
+#: ../../development/github-storage.md:38
+msgid "Both values are public and can be committed. They are compiled into the program (`option_env!`), so after changing them run `npm run dev` / `npm run tauri:build` again. If they are empty, the GitHub menu items still appear, but the dialog says this build has no GitHub sign-in."
+msgstr "这两个值都是公开的，可以提交到仓库。它们在编译时写进程序（`option_env!`），改了以后重新运行 `npm run dev` / `npm run tauri:build` 即可。留空时 GitHub 菜单项仍会出现，但对话框会提示这个版本没有 GitHub 登录。"
+
+#: ../../development/github-storage.md:40
+msgid "Implementation"
+msgstr "实现"
+
+#: ../../development/github-storage.md:42
+msgid "`src-tauri/src/github.rs`: device-flow sign-in, token storage (`keyring`, the system credential store: Windows Credential Manager / macOS Keychain / Linux Secret Service), and listing, reading and writing through the GitHub Contents API. **The token stays on the Rust side; the web page never sees it.** Repository names and paths are checked on the Rust side before they go into a URL."
+msgstr "`src-tauri/src/github.rs`：设备码登录、令牌保存（`keyring`，即系统凭据库：Windows 凭据管理器 / macOS 钥匙串 / Linux Secret Service），以及通过 GitHub Contents API 列目录、读取和写入。**令牌只留在 Rust 端，网页拿不到**。仓库名和路径在 Rust 端校验后才会拼进 URL。"
+
+#: ../../development/github-storage.md:43
+msgid "`src/githubStorage.js`: calls these commands from the front end and remembers the version (blob sha) of every opened file for conflict detection."
+msgstr "`src/githubStorage.js`：在前端调用这些命令，并记住每个已打开文件的版本（blob sha），用于冲突检测。"
+
+#: ../../development/github-storage.md:44
+msgid "`src/desktopApi.js`: `readFiles` / `writeTextFile` / `saveProject` send `github:` paths to GitHub, so Recent and Ctrl+S need no special handling."
+msgstr "`src/desktopApi.js`：`readFiles` / `writeTextFile` / `saveProject` 遇到 `github:` 路径时转给 GitHub，所以“最近”列表和 Ctrl+S 不需要特别处理。"
+
+#: ../../development/github-storage.md:45
+msgid "`src/io/githubPaths.js`: parses `github:` paths (unit tested)."
+msgstr "`src/io/githubPaths.js`：解析 `github:` 路径（有单元测试）。"
+
+#: ../../development/github-storage.md:46
+msgid "`src/app/hooks/useGitHubStorage.js` + `src/app/dialogs/GitHubDialog.jsx`: the dialog."
+msgstr "`src/app/hooks/useGitHubStorage.js` + `src/app/dialogs/GitHubDialog.jsx`：对话框。"
+
+#: ../../development/github-storage.md:47
+msgid "The browser version (`npm run dev:vite`, GitHub Pages) does not have this feature, because GitHub's sign-in endpoints do not allow cross-origin calls from a browser."
+msgstr "浏览器版（`npm run dev:vite`、GitHub Pages）没有这项功能，因为 GitHub 的登录接口不允许浏览器跨域调用。"
+
+#: ../../development/github-storage.md:49
+msgid "Limits"
+msgstr "限制"
+
+#: ../../development/github-storage.md:51
+msgid "At most 100 MB per file (files over 1 MB are read through the Git blob API)."
+msgstr "单个文件最大 100 MB（超过 1 MB 的文件通过 Git blob 接口读取）。"
+
+#: ../../development/github-storage.md:52
+msgid "At most 5,000 GitHub API requests per user per hour."
+msgstr "每个用户每小时最多 5,000 次 GitHub API 请求。"
+
+#: ../../development/github-storage.md:53
+msgid "Access to GitHub from mainland China can be unreliable; Gitee or WebDAV could be added later behind the same interface as `githubStorage.js`."
+msgstr "在中国大陆访问 GitHub 可能不稳定；以后可以按 `githubStorage.js` 的同一套接口再加 Gitee 或 WebDAV。"
+
+#: ../../development/github-storage.md:54
+msgid "Building on Linux needs `libdbus-1-dev` (the Secret Service backend of `keyring`)."
+msgstr "在 Linux 上编译需要 `libdbus-1-dev`（`keyring` 的 Secret Service 后端）。"
+

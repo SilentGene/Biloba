@@ -1,17 +1,15 @@
 import { NodeStyleDialog } from "../../ui/dialogs/NodeStyleDialog.jsx";
-import { cladeKeyForNode } from "../../cladeAnnotations.js";
 import { useAppContext } from "../AppContext.js";
 
 // Connects the node style dialog to the app's style actions.
 export function NodeStyleDialogHost() {
   const {
     applyBranchDraft,
+    applyCladeTextDraft,
     applyColoredStripDraft,
     applyLabelDraft,
     applyNodeDraft,
     applyRangeDraft,
-    setCladeAnnotations,
-    setStatus,
     setStyleDialog,
     styleDialog
   } = useAppContext();
@@ -25,14 +23,7 @@ export function NodeStyleDialogHost() {
       onApplyBranch={applyBranchDraft}
       onApplyLabel={applyLabelDraft}
       onApplyNode={applyNodeDraft}
-      onApplyCladeText={(draft) => {
-        setCladeAnnotations((items) => [
-          ...items.filter((item) => item.nodeId !== styleDialog.node.id),
-          { ...draft, nodeId: styleDialog.node.id, cladeKey: cladeKeyForNode(styleDialog.node) }
-        ]);
-        setStyleDialog(null);
-        setStatus("Updated collapsed triangle");
-      }}
+      onApplyCladeText={applyCladeTextDraft}
     />
   );
 }

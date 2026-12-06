@@ -1,5 +1,4 @@
 import { createEditorHistoryReducer } from "./editorHistory.js";
-import { normalizeBranchStyles, normalizeColoredRanges, normalizeLabelStyles, normalizeNodeStyles } from "../model/styles.js";
 import { normalizeLegends } from "../model/legends.js";
 
 export function resolveStateUpdate(update, current) {
@@ -37,10 +36,6 @@ export function sameValue(a, b) {
 
 // Lists that count as unchanged when they only differ before normalizing (defaults filled in).
 const normalizers = {
-  coloredRanges: normalizeColoredRanges,
-  branchStyles: normalizeBranchStyles,
-  labelStyles: normalizeLabelStyles,
-  nodeStyles: normalizeNodeStyles,
   legends: normalizeLegends
 };
 

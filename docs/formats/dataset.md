@@ -1,8 +1,8 @@
 # Biloba dataset files
 
-A dataset adds information to a tree: label styles, node symbols, colored ranges, colored strips,
+A dataset adds information to a tree: label styles, node symbols, branch styles, colored ranges, colored strips,
 heatmaps, bar charts, binary traits or sequence alignments. Dataset files are [TOML](https://toml.io) (`.toml`) and can
-be written by hand or with any spreadsheet plus a text editor. `docs/dataset_examples/` has one
+be written by hand or with any spreadsheet plus a text editor. `examples/datasets/` has one
 example for every type.
 
 ## Layout
@@ -69,8 +69,9 @@ labels changed by `new_label`. Upper and lower case must match, unless `_I` is a
 `CONTAINS_I==ref` also matches `Ref` and `REF`, `REGEX_I==^ref` ignores case in the expression. An
 empty pattern text or an invalid regular expression matches nothing.
 
-Only `leaf_label`, `node`, `colored_range` and `colored_strip` accept all of these (leaf labels
-and strips use every tip in the clade; node symbols and ranges use the clade's node).
+Only `leaf_label`, `node`, `branch`, `colored_range` and `colored_strip` accept all of these (leaf
+labels and strips use every tip in the clade; node symbols, branch styles and ranges use the clade's
+node).
 `heatmap`, `bar` and `binary` rows must name one tip exactly (upper/lower case does not matter);
 so must the sequence names of an `MSA`, which may also match by their first word.
 
@@ -91,14 +92,46 @@ Columns: `node_size` (number above 0), `shape` (`Circle`, `Triangle`, `Star`, `R
 The same six names can also be given once as settings of the dataset; they apply to every row that
 leaves its own column empty. A row's own value wins.
 
+Optional columns for the node's name: `label_font_size`, `label_color`, `label_font_style`
+(`Normal`, `Bold`, `Italic` or `Bold-Italic`), `label_offset_x`, `label_offset_y` (pixels). An
+internal node's name is its clade name (the node's label in the Newick text), shown beside its
+triangle when the clade is collapsed. A row with only these columns draws no symbol.
+
+The node dialogs on the canvas write symbols and the look of clade names into a `node` dataset
+named `Manual node symbols`, one row per node and scope; their rows win over the style rules.
+
+### `branch`: branch styles
+
+Columns: `color`, `line_style` (`solid`, `dashed` or `dotted`), `width` (a multiple of the tree's
+branch width, above 0), `scope` (`node`: the branch leading to this node; `clade`: that branch and
+every branch below it). The same four names can also be given once as settings of the dataset; they
+apply to every row that leaves its own column empty.
+
+Optional columns for a collapsed clade's triangle: `triangle_fill`, `triangle_border_color`,
+`triangle_border_width` (pixels, 0 or more). A row with only these columns styles no branch.
+
+```toml
+[[dataset.branch]]
+name = "Lineages"
+sep = "\t"
+data = """
+id	color	line_style	width	scope
+GCA_001234|GCA_005678	#d62728	solid	2	clade
+GCA_009999	#1f77b4	dashed		node
+"""
+```
+
+The branch dialog on the canvas, and the triangle colors of the collapsed-clade dialog, write into a
+`branch` dataset named `Manual branch styles`.
+
 ### Style rules
 
-The Style rules button at the right end of the toolbar edits rules such as "every tip whose name
+The Style Editor button at the right end of the toolbar edits rules such as "every tip whose name
 contains `Ref`: bold, red, star symbol". They are kept as two ordinary datasets, saved with the
 project: the label styles as a `leaf_label` dataset named `Label style rules`, the symbols as a
-`node` dataset named `Symbol style rules`, one row per rule with the rule's pattern as `id`. Unlike
-other datasets, which are matched once when they are loaded, these two are matched again whenever
-the tree changes (other trees of the file, rerooting, pruning), and a rule matching no tip is kept.
+`node` dataset named `Symbol style rules`, one row per rule with the rule's pattern as `id`. Like
+all datasets they are matched again whenever the tree changes (other trees of the file, rerooting,
+pruning), and a rule matching no tip is kept.
 Lower rows win over higher ones. Styles set on one tip by hand win over rules, and rules win over
 other datasets.
 

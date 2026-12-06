@@ -6,7 +6,7 @@
 
 // Settings of each dataset type: every key Biloba reads from a [[dataset.<type>]] table besides
 // name, sep and data, with its default. Must match the code that reads them (datasets/config.js,
-// datasets/tracks.js, datasets/msa.js, render/scene/, app/hooks/useNodeDatasets.js).
+// datasets/tracks.js, datasets/msa.js, render/scene/, datasets/effects.js).
 const enAttach = ["attach_to_labels", "true draws the track right behind each tip label instead of in the aligned column after the longest label (rectangular layout only; no column names or background). Default false."];
 const enMargin = ["margin_left", "Empty space before the track, in multiples of the gap between tracks (for example 0.5). Default 0."];
 const enColumnLabels = (what) => [
@@ -25,6 +25,12 @@ const enSettings = {
     ["border_color", "Border color. Used by every row that leaves its own empty."],
     ["border_width", "Border width, 0 or more. Used by every row that leaves its own empty."],
     ["scope", "node (only that node) or clade (that node and every node below it). Used by every row that leaves its own empty. Default node."]
+  ],
+  branch: [
+    ["color", "Branch color. Used by every row that leaves its own empty."],
+    ["line_style", "solid, dashed or dotted. Used by every row that leaves its own empty."],
+    ["width", "Line width as a multiple of the tree's branch width (2 = twice as thick). Used by every row that leaves its own empty."],
+    ["scope", "node (only the branch leading to that node) or clade (that branch and every branch below it). Used by every row that leaves its own empty. Default node."]
   ],
   colored_range: [
     ["scope", "Where ranges are drawn: Label (behind the tip labels), Clade (the clade's branches and labels) or Full (out to the edge of the tracks). Default Clade."],
@@ -157,6 +163,12 @@ const zhCNSettings = {
     ["border_width", "边框宽度，0 或以上。所有没有写这一列的行都用它。"],
     ["scope", "node（只有这个节点）或 clade（这个节点及其下所有节点）。所有没有写这一列的行都用它。默认 node。"]
   ],
+  branch: [
+    ["color", "分支颜色。所有没有写这一列的行都用它。"],
+    ["line_style", "solid、dashed 或 dotted。所有没有写这一列的行都用它。"],
+    ["width", "线宽，是树的分支宽度的倍数（2 = 两倍粗）。所有没有写这一列的行都用它。"],
+    ["scope", "node（只有通向这个节点的分支）或 clade（这条分支及其下所有分支）。所有没有写这一列的行都用它。默认 node。"]
+  ],
   colored_range: [
     ["scope", "色块画在哪里：Label（只在末端标签后面）、Clade（覆盖 clade 的分支和标签）或 Full（一直延伸到轨道外缘）。默认 Clade。"],
     ["color", "色块颜色。默认 #d79a27。"],
@@ -287,6 +299,12 @@ const zhTWSettings = {
     ["border_color", "框線顏色。所有沒有寫這一欄的行都用它。"],
     ["border_width", "框線寬度，0 或以上。所有沒有寫這一欄的行都用它。"],
     ["scope", "node（只有這個節點）或 clade（這個節點及其下所有節點）。所有沒有寫這一欄的行都用它。預設 node。"]
+  ],
+  branch: [
+    ["color", "分支顏色。所有沒有寫這一欄的行都用它。"],
+    ["line_style", "solid、dashed 或 dotted。所有沒有寫這一欄的行都用它。"],
+    ["width", "線寬，是樹的分支寬度的倍數（2 = 兩倍粗）。所有沒有寫這一欄的行都用它。"],
+    ["scope", "node（只有通向這個節點的分支）或 clade（這條分支及其下所有分支）。所有沒有寫這一欄的行都用它。預設 node。"]
   ],
   colored_range: [
     ["scope", "色塊畫在哪裡：Label（只在末端標籤後方）、Clade（涵蓋 clade 的分支和標籤）或 Full（一直延伸到軌道外緣）。預設 Clade。"],
@@ -439,14 +457,14 @@ const en = {
     head: ["id", "Means", "Used by"],
     rows: [
       ["GCA_001234", "The tip with this name (upper/lower case does not matter for heatmap, bar and binary).", "All types"],
-      ["TipA|TipB", "The clade whose closest common ancestor joins the two tips. Leaf label and colored strip use all tips in it; node and colored range use the ancestor node.", "Leaf label, node, colored range, colored strip"],
-      ["CONTAINS==GCA", "Every tip whose name contains GCA.", "Leaf label, node, colored range, colored strip"],
-      ["NOT_CONTAINS==GCA", "Every tip whose name does not contain GCA.", "Leaf label, node, colored range, colored strip"],
-      ["STARTS_WITH==GCA / ENDS_WITH==_ref", "Every tip whose name starts / ends with the text.", "Leaf label, node, colored range, colored strip"],
-      ["EQUALS==GCA_001234", "The tip named exactly so.", "Leaf label, node, colored range, colored strip"],
-      ["REGEX==^GC[AF]_[0-9]+", "Every tip whose name matches the regular expression (JavaScript syntax).", "Leaf label, node, colored range, colored strip"],
-      ["CONTAINS_I==ref", "_I before == ignores upper/lower case (works with every pattern above). Patterns compare with the names in the tree file, not with changed labels.", "Leaf label, node, colored range, colored strip"],
-      ["n-150", "Biloba's own number for a node (leaf label and colored strip use the tips below it). Only fits the exact same tree text; prefer TipA|TipB.", "Leaf label, node, colored range, colored strip"],
+      ["TipA|TipB", "The clade whose closest common ancestor joins the two tips. Leaf label and colored strip use all tips in it; node, branch and colored range use the ancestor node.", "Leaf label, node, branch, colored range, colored strip"],
+      ["CONTAINS==GCA", "Every tip whose name contains GCA.", "Leaf label, node, branch, colored range, colored strip"],
+      ["NOT_CONTAINS==GCA", "Every tip whose name does not contain GCA.", "Leaf label, node, branch, colored range, colored strip"],
+      ["STARTS_WITH==GCA / ENDS_WITH==_ref", "Every tip whose name starts / ends with the text.", "Leaf label, node, branch, colored range, colored strip"],
+      ["EQUALS==GCA_001234", "The tip named exactly so.", "Leaf label, node, branch, colored range, colored strip"],
+      ["REGEX==^GC[AF]_[0-9]+", "Every tip whose name matches the regular expression (JavaScript syntax).", "Leaf label, node, branch, colored range, colored strip"],
+      ["CONTAINS_I==ref", "_I before == ignores upper/lower case (works with every pattern above). Patterns compare with the names in the tree file, not with changed labels.", "Leaf label, node, branch, colored range, colored strip"],
+      ["n-150", "Biloba's own number for a node (leaf label and colored strip use the tips below it). Only fits the exact same tree text; prefer TipA|TipB.", "Leaf label, node, branch, colored range, colored strip"],
     ],
     note: "Heatmap, bar, binary and sequence alignment rows must name a single tip exactly.",
   },
@@ -473,8 +491,26 @@ const en = {
         ["border_color", "Outline color."],
         ["border_width", "Outline width, 0 or more."],
         ["scope", "node (only this node) or clade (this node and every node below it)."],
+        ["label_font_size", "Size of the node's name. An internal node's name is its clade name, shown beside its triangle when the clade is collapsed."],
+        ["label_color", "Color of the name."],
+        ["label_font_style", "Normal, Bold, Italic or Bold-Italic."],
+        ["label_offset_x / label_offset_y", "Moves the name sideways / up and down, in pixels."],
       ],
       settings: enSettings.node,
+    },
+    branch: {
+      name: "Branch style",
+      summary: "Color, dash or thicken branches, for example to mark a lineage. Also sets how a collapsed clade's triangle looks.",
+      columns: [
+        ["color", "Branch color."],
+        ["line_style", "solid, dashed or dotted."],
+        ["width", "Line width as a multiple of the tree's branch width."],
+        ["scope", "node (only the branch leading to this node) or clade (that branch and every branch below it)."],
+        ["triangle_fill", "Fill color of the triangle drawn when this clade is collapsed."],
+        ["triangle_border_color", "Outline color of that triangle."],
+        ["triangle_border_width", "Outline width of that triangle in pixels, 0 or more."],
+      ],
+      settings: enSettings.branch,
     },
     colored_range: {
       name: "Colored range",
@@ -584,14 +620,14 @@ const zhCN = {
     head: ["id", "含义", "适用于"],
     rows: [
       ["GCA_001234", "名称为此的末端（热图、柱状图、二值数据集不区分大小写）。", "所有类型"],
-      ["TipA|TipB", "这两个末端的最近共同祖先所代表的 clade。末端标签和色带作用于其中所有末端；节点符号和色块作用于这个祖先节点。", "末端标签、节点符号、色块、色带"],
-      ["CONTAINS==GCA", "名称包含 GCA 的所有末端。", "末端标签、节点符号、色块、色带"],
-      ["NOT_CONTAINS==GCA", "名称不包含 GCA 的所有末端。", "末端标签、节点符号、色块、色带"],
-      ["STARTS_WITH==GCA / ENDS_WITH==_ref", "名称以这段文字开头 / 结尾的所有末端。", "末端标签、节点符号、色块、色带"],
-      ["EQUALS==GCA_001234", "名称完全相同的末端。", "末端标签、节点符号、色块、色带"],
-      ["REGEX==^GC[AF]_[0-9]+", "名称符合这个正则表达式（JavaScript 语法）的所有末端。", "末端标签、节点符号、色块、色带"],
-      ["CONTAINS_I==ref", "在 == 前加 _I 表示不区分大小写（以上每种写法都可用）。匹配的是树文件里的原始名称，不是改过的标签。", "末端标签、节点符号、色块、色带"],
-      ["n-150", "Biloba 内部的节点编号（末端标签和色带作用于其下的末端）。只适用于完全相同的树文本；尽量用 TipA|TipB。", "末端标签、节点符号、色块、色带"],
+      ["TipA|TipB", "这两个末端的最近共同祖先所代表的 clade。末端标签和色带作用于其中所有末端；节点符号、分支样式和色块作用于这个祖先节点。", "末端标签、节点符号、分支样式、色块、色带"],
+      ["CONTAINS==GCA", "名称包含 GCA 的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
+      ["NOT_CONTAINS==GCA", "名称不包含 GCA 的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
+      ["STARTS_WITH==GCA / ENDS_WITH==_ref", "名称以这段文字开头 / 结尾的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
+      ["EQUALS==GCA_001234", "名称完全相同的末端。", "末端标签、节点符号、分支样式、色块、色带"],
+      ["REGEX==^GC[AF]_[0-9]+", "名称符合这个正则表达式（JavaScript 语法）的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
+      ["CONTAINS_I==ref", "在 == 前加 _I 表示不区分大小写（以上每种写法都可用）。匹配的是树文件里的原始名称，不是改过的标签。", "末端标签、节点符号、分支样式、色块、色带"],
+      ["n-150", "Biloba 内部的节点编号（末端标签和色带作用于其下的末端）。只适用于完全相同的树文本；尽量用 TipA|TipB。", "末端标签、节点符号、分支样式、色块、色带"],
     ],
     note: "热图、柱状图、二值和序列比对数据集的每一行必须准确写出一个末端名称。",
   },
@@ -618,8 +654,26 @@ const zhCN = {
         ["border_color", "边框颜色。"],
         ["border_width", "边框宽度，0 或以上。"],
         ["scope", "node（只有这个节点）或 clade（这个节点及其下所有节点）。"],
+        ["label_font_size", "节点名称的大小。内部节点的名称就是它的 clade 名，clade 折叠时显示在三角形旁。"],
+        ["label_color", "名称颜色。"],
+        ["label_font_style", "Normal、Bold、Italic 或 Bold-Italic。"],
+        ["label_offset_x / label_offset_y", "名称的水平 / 垂直位移（像素）。"],
       ],
       settings: zhCNSettings.node,
+    },
+    branch: {
+      name: "分支样式",
+      summary: "给分支换颜色、改成虚线或加粗，例如标出一个谱系；也设定折叠 clade 的三角形样式。",
+      columns: [
+        ["color", "分支颜色。"],
+        ["line_style", "solid、dashed 或 dotted。"],
+        ["width", "线宽，是树的分支宽度的倍数。"],
+        ["scope", "node（只有通向这个节点的分支）或 clade（这条分支及其下所有分支）。"],
+        ["triangle_fill", "这个 clade 折叠时所画三角形的填充色。"],
+        ["triangle_border_color", "三角形的边框颜色。"],
+        ["triangle_border_width", "三角形的边框宽度（像素），0 或以上。"],
+      ],
+      settings: zhCNSettings.branch,
     },
     colored_range: {
       name: "色块",
@@ -731,20 +785,21 @@ const zhTW = {
     head: ["id", "含義", "適用於"],
     rows: [
       ["GCA_001234", "名稱為此的末端（熱圖、長條圖、二值資料集不分大小寫）。", "所有類型"],
-      ["TipA|TipB", "這兩個末端的最近共同祖先所代表的 clade。末端標籤和色帶作用於其中所有末端；節點符號和色塊作用於這個祖先節點。", "末端標籤、節點符號、色塊、色帶"],
-      ["CONTAINS==GCA", "名稱包含 GCA 的所有末端。", "末端標籤、節點符號、色塊、色帶"],
-      ["NOT_CONTAINS==GCA", "名稱不包含 GCA 的所有末端。", "末端標籤、節點符號、色塊、色帶"],
-      ["STARTS_WITH==GCA / ENDS_WITH==_ref", "名稱以這段文字開頭 / 結尾的所有末端。", "末端標籤、節點符號、色塊、色帶"],
-      ["EQUALS==GCA_001234", "名稱完全相同的末端。", "末端標籤、節點符號、色塊、色帶"],
-      ["REGEX==^GC[AF]_[0-9]+", "名稱符合這個正規表示式（JavaScript 語法）的所有末端。", "末端標籤、節點符號、色塊、色帶"],
-      ["CONTAINS_I==ref", "在 == 前加 _I 表示不分大小寫（以上每種寫法都可用）。比對的是樹檔案裡的原始名稱，不是改過的標籤。", "末端標籤、節點符號、色塊、色帶"],
-      ["n-150", "Biloba 內部的節點編號（末端標籤和色帶作用於其下的末端）。只適用於完全相同的樹文字；盡量用 TipA|TipB。", "末端標籤、節點符號、色塊、色帶"],
+      ["TipA|TipB", "這兩個末端的最近共同祖先所代表的 clade。末端標籤和色帶作用於其中所有末端；節點符號、分支樣式和色塊作用於這個祖先節點。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
+      ["CONTAINS==GCA", "名稱包含 GCA 的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
+      ["NOT_CONTAINS==GCA", "名稱不包含 GCA 的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
+      ["STARTS_WITH==GCA / ENDS_WITH==_ref", "名稱以這段文字開頭 / 結尾的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
+      ["EQUALS==GCA_001234", "名稱完全相同的末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
+      ["REGEX==^GC[AF]_[0-9]+", "名稱符合這個正規表示式（JavaScript 語法）的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
+      ["CONTAINS_I==ref", "在 == 前加 _I 表示不分大小寫（以上每種寫法都可用）。比對的是樹檔案裡的原始名稱，不是改過的標籤。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
+      ["n-150", "Biloba 內部的節點編號（末端標籤和色帶作用於其下的末端）。只適用於完全相同的樹文字；盡量用 TipA|TipB。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
     ],
     note: "熱圖、長條圖、二值和序列比對資料集的每一列必須準確寫出一個末端名稱。",
   },
   types: {
     leaf_label: { ...zhCN.types.leaf_label, settings: zhTWSettings.leaf_label, name: "末端標籤", summary: "改變末端標籤的樣子：顏色、背景、大小、粗體/斜體，或替換文字。", columns: [["font_size", "標籤大小，大於 0 的數字。"], ["font_style", "Normal、Bold、Italic 或 Bold-Italic。"], ["font_color", "文字顏色，例如 #d62728。"], ["background_color", "標籤背景色。"], ["new_label", "用來取代末端名稱顯示的文字。"]] },
-    node: { ...zhCN.types.node, settings: zhTWSettings.node, name: "節點符號", summary: "在末端或內部節點上畫符號，例如標出重要的基因組或支持度高的 clade。", columns: [["node_size", "符號大小，大於 0 的數字。"], ["shape", "Circle、Triangle、Star 或 Rectangle。"], ["fill", "填色。"], ["border_color", "框線顏色。"], ["border_width", "框線寬度，0 或以上。"], ["scope", "node（只有這個節點）或 clade（這個節點及其下所有節點）。"]] },
+    node: { ...zhCN.types.node, settings: zhTWSettings.node, name: "節點符號", summary: "在末端或內部節點上畫符號，例如標出重要的基因組或支持度高的 clade。", columns: [["node_size", "符號大小，大於 0 的數字。"], ["shape", "Circle、Triangle、Star 或 Rectangle。"], ["fill", "填色。"], ["border_color", "框線顏色。"], ["border_width", "框線寬度，0 或以上。"], ["scope", "node（只有這個節點）或 clade（這個節點及其下所有節點）。"], ["label_font_size", "節點名稱的大小。內部節點的名稱就是它的 clade 名，clade 摺疊時顯示在三角形旁。"], ["label_color", "名稱顏色。"], ["label_font_style", "Normal、Bold、Italic 或 Bold-Italic。"], ["label_offset_x / label_offset_y", "名稱的水平 / 垂直位移（像素）。"]] },
+    branch: { ...zhCN.types.branch, settings: zhTWSettings.branch, name: "分支樣式", summary: "為分支換顏色、改成虛線或加粗，例如標出一個譜系；也設定摺疊 clade 的三角形樣式。", columns: [["color", "分支顏色。"], ["line_style", "solid、dashed 或 dotted。"], ["width", "線寬，是樹的分支寬度的倍數。"], ["scope", "node（只有通向這個節點的分支）或 clade（這條分支及其下所有分支）。"], ["triangle_fill", "這個 clade 摺疊時所畫三角形的填色。"], ["triangle_border_color", "三角形的框線顏色。"], ["triangle_border_width", "三角形的框線寬度（像素），0 或以上。"]] },
     colored_range: { ...zhCN.types.colored_range, settings: zhTWSettings.colored_range, name: "色塊", summary: "為 clade 的區域加底色，並可寫上名稱，用來標出目、科等分組。", columns: [["range_label", "寫在色塊上的名稱（預設用 id）。"], ["scope", "Label（只在末端標籤後方）、Clade（涵蓋 clade 的分支和標籤）或 Full（一直延伸到軌道外緣）。"], ["color", "色塊顏色。"], ["fill_opacity / border_opacity", "0 到 1。"], ["border_width", "框線寬度。"], ["show_border / border_color", "是否畫框線，以及框線顏色（預設與色塊顏色相同）。"], ["rounded_corner", "TRUE 或 FALSE。"], ["show_label / label_font_size / rotate_label", "是否顯示名稱以及名稱的樣式。"], ["空白儲存格", "使用上面同名設定的值（沒寫則用預設值）。"]] },
     colored_strip: { ...zhCN.types.colored_strip, settings: zhTWSettings.colored_strip, name: "色帶", summary: "在末端標籤旁畫色帶、線條或括號，標出一組末端（棲地、分類、群集），可附文字。", columns: [["strip_label", "寫在色帶旁的文字。"], ["color", "色帶顏色。"], ["strip_style, strip_width, …", "上面的設定項也可以作為欄，逐列單獨指定。"]] },
     heatmap: { ...zhCN.types.heatmap, settings: zhTWSettings.heatmap, name: "熱圖", summary: "在末端旁畫一排彩色格子，每欄是一個樣本或變數，顏色表示數值大小。", columns: [["id", "末端名稱。"], ["其他任意欄", "熱圖的一欄；儲存格是數字。不是數字的內容（空白、NA）畫成缺失值。"]] },
@@ -787,7 +842,7 @@ const withSep = (guide, language) => ({
 
 const guides = { en: withSep(en, "en"), "zh-CN": withSep(zhCN, "zh-CN"), "zh-TW": withSep(zhTW, "zh-TW") };
 
-export const guideTypeOrder = ["leaf_label", "node", "colored_range", "colored_strip", "heatmap", "bar", "binary", "MSA"];
+export const guideTypeOrder = ["leaf_label", "node", "branch", "colored_range", "colored_strip", "heatmap", "bar", "binary", "MSA"];
 
 // First cells of the data format tables that describe rows or columns instead of naming them. They are
 // found by their English text: every language lists the same entries in the same order.

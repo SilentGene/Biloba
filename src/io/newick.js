@@ -1,7 +1,7 @@
-import { read, writeNewick } from "phylojs";
+import { read } from "phylojs";
 import { collectTree, countLeaves } from "../model/tree.js";
 import { newickProblem } from "./newickCheck.js";
-import { readAnnotatedNewick as readNewick } from "../cladeAnnotations.js";
+import { nodeSupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
 
 /**
  * Parse Newick text into Biloba's tree shape (children ladderised).
@@ -9,7 +9,7 @@ import { readAnnotatedNewick as readNewick } from "../cladeAnnotations.js";
  * @returns {import("../model/types.js").TreeNode}
  */
 export function parseNewick(source) {
-  const phyloTree = readNewick(source.trim());
+  const phyloTree = readNewick(withoutRootingComment(source));
   phyloTree.ladderise();
   return normalizePhyloNode(phyloTree.root);
 }
@@ -58,12 +58,28 @@ export function newickSummary(source) {
   return summary;
 }
 
+const rootingComment = /^\s*\[&([RU])\]\s*/i;
+
+// The Newick text without a leading [&R] / [&U] (rooted / unrooted), which phylojs cannot read.
+export function withoutRootingComment(source) {
+  return String(source ?? "").trim().replace(rootingComment, "");
+}
+
+/**
+ * The Newick text starting with [&R] (rooted) or [&U] (unrooted), replacing any such mark it had.
+ * @param {string} source
+ * @param {boolean} rooted
+ */
+export function withRootingComment(source, rooted) {
+  return `[&${rooted ? "R" : "U"}] ${withoutRootingComment(source)}`;
+}
+
 export function inferNewickRooted(source) {
   const text = String(source || "").trim();
   if (/^\[&R\]/i.test(text)) return true;
   if (/^\[&U\]/i.test(text)) return false;
   try {
-    return readNewick(text).root.children.length === 2;
+    return readNewick(withoutRootingComment(text)).root.children.length === 2;
   } catch {
     return false;
   }
@@ -147,7 +163,7 @@ export function convertTreeFileToTabs(file, format) {
       fileName: file.name,
       filePath: file.path,
       fileFormat: format,
-      newick: treeSource,
+      newick: withoutRootingComment(treeSource),
       rooted: inferNewickRooted(treeSource)
     }));
   }
@@ -161,7 +177,7 @@ export function convertTreeFileToTabs(file, format) {
     fileName: file.name,
     filePath: file.path,
     fileFormat: format,
-    newick: checkedNewick(writeNewick(phyloTree), treeLabel(index, trees.length)),
+    newick: checkedNewick(writeNewickTree(phyloTree), treeLabel(index, trees.length)),
     rooted: phyloTree.root.children.length === 2
   }));
 }
@@ -196,6 +212,7 @@ export function normalizePhyloNode(node) {
     name: node.label || "",
     length: Number.isFinite(node.branchLength) ? node.branchLength : 0,
     annotation: node.annotation || {},
+    support: nodeSupport(node),
     children: node.children.map(normalizePhyloNode)
   };
 }
@@ -207,7 +224,7 @@ export function rerootNewickAtNodeId(source, normalizedNodeId) {
   const targetNode = phyloTree.getNode(nodeId);
   if (!targetNode) throw new Error("Node not found");
   phyloTree.reroot(targetNode);
-  return writeNewick(phyloTree);
+  return writeNewickTree(phyloTree);
 }
 
 export function pruneNewickAtNodeId(source, normalizedNodeId) {
@@ -245,5 +262,5 @@ export function pruneNewickAtNodeId(source, normalizedNodeId) {
   }
   phyloTree.clearCaches();
   phyloTree.reassignNodeIDs();
-  return writeNewick(phyloTree);
+  return writeNewickTree(phyloTree);
 }

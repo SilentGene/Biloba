@@ -1,3 +1,5 @@
+mod github;
+
 use serde::Serialize;
 use std::{fs, path::Path};
 
@@ -89,7 +91,16 @@ pub fn run() {
     .invoke_handler(tauri::generate_handler![
       read_file_payloads,
       write_text_file,
-      write_binary_file
+      write_binary_file,
+      github::github_status,
+      github::github_device_start,
+      github::github_device_poll,
+      github::github_sign_out,
+      github::github_open_page,
+      github::github_repositories,
+      github::github_list,
+      github::github_read,
+      github::github_write
     ])
     .run(tauri::generate_context!())
     .expect("error while running tauri application");

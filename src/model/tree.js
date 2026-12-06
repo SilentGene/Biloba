@@ -168,20 +168,23 @@ export function parseSupportPair(label) {
 
 /**
  * The text a branch label shows for a support source ("bootstrap", "sh-alrt" or "original").
- * @param {{ name?: string }} node
+ * The support value is the node's own (a numeric label or a [&support=…] attribute); a node
+ * without one shows its name, as before.
+ * @param {{ name?: string, support?: string }} node
  * @param {string} source
  */
 export function supportLabelText(node, source) {
   const name = node.name || "";
   if (source === "original") return name;
-  const pair = parseSupportPair(name);
+  const value = node.support ?? name;
+  const pair = parseSupportPair(value);
   if (source === "sh-alrt") return pair ? pair.shAlrt : "";
-  return pair ? pair.bootstrap : name;
+  return pair ? pair.bootstrap : value;
 }
 
 export function nodeLabelNumericValue(node, source) {
   if (source === "branch-length") return Number.isFinite(node.length) ? node.length : null;
-  if (source === "sh-alrt" && !parseSupportPair(node.name)) return null;
+  if (source === "sh-alrt" && !parseSupportPair(node.support ?? node.name)) return null;
   if (source === "bootstrap" || source === "sh-alrt") {
     const numeric = Number(supportLabelText(node, source));
     return Number.isFinite(numeric) ? numeric : null;

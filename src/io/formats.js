@@ -23,6 +23,10 @@ export const saveFormats = [
   { id: "biloba-nexus", label: "NEXUS", hint: "Project file with a private BILOBA block" }
 ];
 
+// Added to the Open and Save As menus in the desktop app.
+export const gitHubOpenItem = { id: "github", label: "GitHub…", hint: "From your own GitHub repository" };
+export const gitHubSaveItem = { id: "github", label: "GitHub…", hint: "Project file in your own GitHub repository" };
+
 export function hasBilobaNexusBlock(content) {
   return /\bbegin\s+biloba\s*;/i.test(contentWithoutByteOrderMark(content));
 }

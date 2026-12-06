@@ -5,7 +5,7 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["dist/**", "docs/**", "legacy/**", "src-tauri/**", "node_modules/**", ".claude/**"]
+    ignores: ["dist/**", "docs/_build/**", "docs/.venv/**", "legacy/**", "src-tauri/**", "node_modules/**", ".claude/**"]
   },
   js.configs.recommended,
   {
@@ -30,7 +30,7 @@ export default [
     }
   },
   {
-    files: ["tests/**/*.js", "eslint.config.js", "vite.config.js"],
+    files: ["tests/**/*.js", "mcp/**/*.js", "eslint.config.js", "vite.config.js"],
     languageOptions: { globals: { ...globals.node } }
   }
 ];

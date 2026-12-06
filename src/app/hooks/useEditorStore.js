@@ -2,7 +2,6 @@ import { useReducer } from "react";
 import { createDefaultSettings } from "../../model/settings.js";
 import { editorHistoryReducer, resolveStateUpdate } from "../../state/editorState.js";
 import { historyForActiveFile } from "../../state/editorHistory.js";
-import { normalizeBranchStyles, normalizeColoredRanges, normalizeLabelStyles, normalizeNodeStyles } from "../../model/styles.js";
 import { normalizeLegends } from "../../model/legends.js";
 import { useLanguage } from "../../i18n.jsx";
 
@@ -17,12 +16,8 @@ export function useEditorStore() {
       settings: createDefaultSettings(),
       datasets: [],
       selectedDataset: null,
-      collapsedNodeIds: new Set(),
-      rotatedNodeIds: new Set(),
-      coloredRanges: [],
-      branchStyles: [],
-      labelStyles: [],
-      nodeStyles: [],
+      collapsedNodes: [],
+      rotatedNodes: [],
       legends: [],
       notes: ""
     },
@@ -35,12 +30,8 @@ export function useEditorStore() {
     settings,
     datasets,
     selectedDataset,
-    collapsedNodeIds,
-    rotatedNodeIds,
-    coloredRanges,
-    branchStyles,
-    labelStyles,
-    nodeStyles,
+    collapsedNodes,
+    rotatedNodes,
     legends,
     notes
   } = editorState.present;
@@ -69,16 +60,10 @@ export function useEditorStore() {
       settings: patch.settings || createDefaultSettings(),
       datasets: patch.datasets || [],
       selectedDataset: patch.selectedDataset || patch.datasets?.[0]?.id || null,
-      collapsedNodeIds: patch.collapsedNodeIds || new Set(),
-      rotatedNodeIds: patch.rotatedNodeIds || new Set(),
-      coloredRanges: normalizeColoredRanges(patch.coloredRanges || []),
-      branchStyles: normalizeBranchStyles(patch.branchStyles || []),
-      labelStyles: normalizeLabelStyles(patch.labelStyles || []),
-      nodeStyles: normalizeNodeStyles(patch.nodeStyles || []),
+      collapsedNodes: patch.collapsedNodes || [],
+      rotatedNodes: patch.rotatedNodes || [],
       legends: normalizeLegends(patch.legends || []),
-      notes: patch.notes || "",
-      // Edits of the other trees a patch adds (a multi-tree project).
-      treeEditorStates: patch.treeEditorStates || {}
+      notes: patch.notes || ""
     };
   });
 
@@ -91,36 +76,6 @@ export function useEditorStore() {
     type: "set",
     update: (present) => ({ ...present, selectedDataset: resolveStateUpdate(update, present.selectedDataset) }),
     preserveDirty: true
-  });
-
-  const setCollapsedNodeIds = (update) => dispatchEditor({
-    type: "set",
-    update: (present) => ({ ...present, collapsedNodeIds: resolveStateUpdate(update, present.collapsedNodeIds) })
-  });
-
-  const setRotatedNodeIds = (update) => dispatchEditor({
-    type: "set",
-    update: (present) => ({ ...present, rotatedNodeIds: resolveStateUpdate(update, present.rotatedNodeIds) })
-  });
-
-  const setColoredRanges = (update) => dispatchEditor({
-    type: "set",
-    update: (present) => ({ ...present, coloredRanges: resolveStateUpdate(update, present.coloredRanges) })
-  });
-
-  const setBranchStyles = (update) => dispatchEditor({
-    type: "set",
-    update: (present) => ({ ...present, branchStyles: resolveStateUpdate(update, present.branchStyles) })
-  });
-
-  const setLabelStyles = (update) => dispatchEditor({
-    type: "set",
-    update: (present) => ({ ...present, labelStyles: resolveStateUpdate(update, present.labelStyles) })
-  });
-
-  const setNodeStyles = (update) => dispatchEditor({
-    type: "set",
-    update: (present) => ({ ...present, nodeStyles: resolveStateUpdate(update, present.nodeStyles) })
   });
 
   const setLegends = (update) => dispatchEditor({
@@ -138,11 +93,9 @@ export function useEditorStore() {
   const redoEditor = () => dispatchEditor({ type: "redo" });
 
   return {
-    activeHistory, activeTreeId, branchStyles, collapsedNodeIds, coloredRanges, datasets,
-    dispatchEditor, editorState, labelStyles, legends, nodeStyles, notes, redoEditor,
-    replaceEditorState, replaceEditorUpdate, rotatedNodeIds, selectedDataset, setBranchStyles,
-    setCollapsedNodeIds, setColoredRanges, setDatasets, setLabelStyles, setLegends, setNodeStyles,
-    setNotes, setRotatedNodeIds, setSelectedDataset, setSettings, settings, t, treeTabs, undoEditor,
-    updateEditor
+    activeHistory, activeTreeId, collapsedNodes, datasets, dispatchEditor, editorState, legends,
+    notes, redoEditor, replaceEditorState, replaceEditorUpdate, rotatedNodes, selectedDataset,
+    setDatasets, setLegends, setNotes, setSelectedDataset, setSettings, settings, t, treeTabs,
+    undoEditor, updateEditor
   };
 }

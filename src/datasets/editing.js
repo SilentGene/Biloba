@@ -1,6 +1,12 @@
-import { datasetConfigSections, datasetRootByType } from "./parse.js";
+import { parse as parseTomlText } from "smol-toml";
+import { datasetConfigSections, datasetRootByType, describeDataset, isBilobaDataset } from "./parse.js";
 import { tomlTextBlock } from "./toml.js";
 import { alignedFastaText } from "./msa.js";
+import { contentWithoutByteOrderMark } from "./table.js";
+import { datasetMatchSummary, styleDatasetTypes } from "./effects.js";
+
+const nodeNameKeys = ["labelFontSize", "labelColor", "labelFontStyle", "labelOffsetX", "labelOffsetY"];
+const triangleKeys = ["triangleFill", "triangleBorderColor", "triangleBorderWidth"];
 
 export function editableTomlValue(value) {
   if (Array.isArray(value)) return `[${value.map(editableTomlValue).join(", ")}]`;
@@ -39,55 +45,15 @@ export function editableConfigLines(root, config = {}) {
   return [`name = ${editableTomlValue(name ?? "")}`, ...[...values].map(([key, value]) => `${key} = ${editableTomlValue(value)}`)];
 }
 
-export function datasetRowsForEditor(dataset, effects = {}, rowsOverride) {
-  if (Array.isArray(rowsOverride)) return rowsOverride;
-  if (dataset.rows?.length) return dataset.rows;
-  if (dataset.type === "LEAF_LABEL") {
-    return (effects.labelStyles || []).filter((style) => style.sourceDatasetId === dataset.id).map((style) => ({
-      id: style.nodeId,
-      fontSize: style.size,
-      fontStyle: style.bold ? (style.italic ? "Bold-Italic" : "Bold") : style.italic ? "Italic" : undefined,
-      fontColor: style.color,
-      backgroundColor: style.background,
-      newLabel: style.hasTextOverride ? style.text : undefined
-    }));
-  }
-  if (dataset.type === "NODE") {
-    return (effects.nodeStyles || []).filter((style) => style.sourceDatasetId === dataset.id).map((style) => ({
-      id: style.nodeId,
-      size: style.size,
-      shape: style.shape,
-      fillColor: style.fillColor,
-      borderColor: style.borderColor,
-      borderWidth: style.borderWidth,
-      scope: style.scope
-    }));
-  }
-  if (dataset.type === "COLORED_RANGE") {
-    return (effects.coloredRanges || []).filter((range) => range.sourceDatasetId === dataset.id).map((range) => ({
-      id: range.nodeIds?.[0],
-      label: range.label,
-      roundedCorner: range.roundedCorner,
-      rangeScope: range.rangeScope,
-      color: range.color,
-      fillOpacity: range.fillOpacity,
-      borderOpacity: range.borderOpacity,
-      borderWidth: range.borderWidth,
-      showBorder: range.showBorder,
-      borderColor: range.borderColor,
-      showLabel: range.showLabel,
-      labelFontSize: range.labelFontSize,
-      edgeAlignedLabel: range.edgeAlignedLabel
-    }));
-  }
-  return [];
+export function datasetRowsForEditor(dataset, rowsOverride) {
+  return Array.isArray(rowsOverride) ? rowsOverride : dataset.rows || [];
 }
 
-export function datasetEditableText(dataset, effects = {}, rowsOverride) {
+export function datasetEditableText(dataset, rowsOverride) {
   if (rowsOverride === undefined && dataset.sourceContent) return dataset.sourceContent;
   const root = datasetRootByType[dataset.type];
   if (!root) return String(dataset.rawContent || "");
-  const rows = datasetRowsForEditor(dataset, effects, rowsOverride);
+  const rows = datasetRowsForEditor(dataset, rowsOverride);
   const config = {
     ...(dataset.config || {}),
     general: {
@@ -106,6 +72,19 @@ export function datasetEditableText(dataset, effects = {}, rowsOverride) {
   } else if (dataset.type === "NODE") {
     headers = ["id", "node_size", "shape", "fill", "border_color", "border_width", "scope"];
     values = rows.map((row) => [row.id || row.tipNode, row.size, row.shape, row.fillColor, row.borderColor, row.borderWidth, row.scope]);
+    // The label_* columns (the look of a node's name) only when a row uses them.
+    if (rows.some((row) => nodeNameKeys.some((key) => row[key] !== undefined))) {
+      headers = [...headers, "label_font_size", "label_color", "label_font_style", "label_offset_x", "label_offset_y"];
+      values = values.map((cells, index) => [...cells, ...nodeNameKeys.map((key) => rows[index][key])]);
+    }
+  } else if (dataset.type === "BRANCH") {
+    headers = ["id", "color", "line_style", "width", "scope"];
+    values = rows.map((row) => [row.id, row.color, row.lineStyle, row.width, row.scope]);
+    // The triangle_* columns (a collapsed clade's triangle) only when a row uses them.
+    if (rows.some((row) => triangleKeys.some((key) => row[key] !== undefined))) {
+      headers = [...headers, "triangle_fill", "triangle_border_color", "triangle_border_width"];
+      values = values.map((cells, index) => [...cells, ...triangleKeys.map((key) => rows[index][key])]);
+    }
   } else if (dataset.type === "COLORED_RANGE") {
     headers = ["id", "range_label", "rounded_corner", "scope", "color", "fill_opacity", "border_opacity", "border_width", "show_border", "border_color", "show_label", "label_font_size", "rotate_label"];
     values = rows.map((row) => [row.id, row.label, row.roundedCorner, row.rangeScope, row.color, row.fillOpacity, row.borderOpacity, row.borderWidth, row.showBorder, row.borderColor, row.showLabel, row.labelFontSize, row.edgeAlignedLabel]);
@@ -121,4 +100,36 @@ export function datasetEditableText(dataset, effects = {}, rowsOverride) {
   }
   const table = [headers.join("\t"), ...values.map((row) => row.map(editableDatasetCell).join("\t"))].join("\n");
   return [`[[dataset.${root}]]`, ...editableConfigLines(root, config), `sep = "\\t"`, `data = ${tomlTextBlock(table)}`].join("\n") + "\n";
+}
+
+/**
+ * A dataset after its TOML text was edited (the Dataset source editor, automation): the text is
+ * checked and read again, the dataset keeps its id and whether it is shown. Throws when the text
+ * is not a Biloba dataset, changes its type, or styles the tree while no tree is open.
+ * @param {any} current The dataset as it is.
+ * @param {string} text The new text: one [[dataset.<type>]] table.
+ * @param {any} tree The shown tree, for counting matched rows (null when none is open).
+ * @returns {{ dataset: any, match: { total: number, matched: number, unmatched: number, unmatchedRows: any[] } | null }}
+ */
+export function datasetWithEditedText(current, text, tree) {
+  parseTomlText(text);
+  if (!isBilobaDataset(text)) throw new Error("The text does not contain a supported Biloba Dataset TOML section");
+  const info = describeDataset(text);
+  if (info.type !== current.type) throw new Error(`Dataset type cannot be changed from ${current.type} to ${info.type}`);
+  const stylesTree = styleDatasetTypes.includes(info.type);
+  if (stylesTree && !tree) throw new Error(`Open a tree before applying a ${info.type} dataset`);
+  const match = stylesTree ? datasetMatchSummary(info, tree) : null;
+  const dataset = {
+    ...current,
+    ...info,
+    id: current.id,
+    name: info.name || current.name,
+    enabled: current.enabled,
+    sourceContent: contentWithoutByteOrderMark(text),
+    matched: match?.matched ?? info.items,
+    skipped: match?.unmatched ?? 0
+  };
+  if (info.type !== "COLORED_RANGE") delete dataset.manualColoredRanges;
+  if (info.type !== "COLORED_STRIP") delete dataset.manualColoredStrips;
+  return { dataset, match };
 }

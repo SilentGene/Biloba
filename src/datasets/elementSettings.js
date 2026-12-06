@@ -12,6 +12,16 @@ export const nodeElementSettings = {
   }
 };
 
+// Branch style dataset: setting -> [row key, label, converts the setting's value to the row's].
+export const branchElementSettings = {
+  branch: {
+    color: ["color", "color"],
+    line_style: ["lineStyle", "line style", (value) => String(value).toLowerCase()],
+    width: ["width", "width", (value) => Number(value)],
+    scope: ["scope", "scope", (value) => String(value).toLowerCase()]
+  }
+};
+
 export const coloredRangeElementSettings = {
   range: {
     scope: ["rangeScope", "scope"],
@@ -54,8 +64,9 @@ export function datasetElementSetting(dataset, section, key) {
     const [rowKey, label] = coloredRangeElementSettings[section]?.[key] || [];
     return rowKey ? { rowKey, label } : null;
   }
-  if (dataset.type === "NODE") {
-    const [rowKey, label, convert] = nodeElementSettings[section]?.[key] || [];
+  if (dataset.type === "NODE" || dataset.type === "BRANCH") {
+    const settings = dataset.type === "NODE" ? nodeElementSettings : branchElementSettings;
+    const [rowKey, label, convert] = settings[section]?.[key] || [];
     return rowKey ? { rowKey, label, convert } : null;
   }
   if (dataset.type === "COLORED_STRIP") {

@@ -1,0 +1,49 @@
+"""Build the Biloba documentation in every language, or refresh the .po files.
+
+    python docs/build.py              # English into _build/html, others into _build/html/<code>
+    python docs/build.py --out DIR    # the same into DIR (GitHub Pages builds into dist/docs)
+    python docs/build.py --update     # re-extract English text and update locale/*/LC_MESSAGES/*.po
+
+Run it with the Python that has docs/requirements.txt installed.
+"""
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+DOCS = Path(__file__).resolve().parent
+BUILD = DOCS / "_build"
+LANGUAGES = ["zh_CN"]  # besides English; keep in step with doc_languages in conf.py
+
+
+def run(*args):
+    print("+", " ".join(str(a) for a in args), flush=True)
+    subprocess.run([str(a) for a in args], check=True)
+
+
+def update_po():
+    run(sys.executable, "-m", "sphinx", "-b", "gettext", DOCS, BUILD / "gettext")
+    for code in LANGUAGES:
+        run(sys.executable, "-m", "sphinx_intl", "update",
+            "-p", BUILD / "gettext", "-d", DOCS / "locale", "-l", code)
+
+
+def build_html(out):
+    # Each language keeps its doctrees apart, so the builds do not reuse each other's.
+    run(sys.executable, "-m", "sphinx", "-W", "-b", "html",
+        "-d", BUILD / "doctrees" / "en", DOCS, out)
+    for code in LANGUAGES:
+        run(sys.executable, "-m", "sphinx", "-W", "-b", "html", "-D", f"language={code}",
+            "-d", BUILD / "doctrees" / code, DOCS, out / code)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Build the Biloba documentation.")
+    parser.add_argument("--update", action="store_true", help="update the .po files instead of building")
+    parser.add_argument("--out", type=Path, default=BUILD / "html", help="output folder (default: docs/_build/html)")
+    args = parser.parse_args()
+    if args.update:
+        update_po()
+    else:
+        build_html(args.out.resolve())

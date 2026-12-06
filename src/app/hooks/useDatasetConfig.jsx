@@ -3,16 +3,10 @@ import { useState } from "react";
 import { barColorPalette, binaryColorPalette } from "../../datasets/config.js";
 import { datasetEditableText } from "../../datasets/editing.js";
 import { datasetElementSetting, setDatasetElementSetting } from "../../datasets/elementSettings.js";
-import { normalizeColoredRanges } from "../../model/styles.js";
-import { upsertScopedStyle } from "../../model/labelReplace.js";
-import { isStyleRulesDataset } from "../../datasets/labelRules.js";
 import { readSkipDatasetElementWarning, writeSkipDatasetElementWarning } from "../../state/preferences.js";
 
 // Changing a dataset's settings from the panel.
-export function useDatasetConfig({
-  applyColoredRangeDataset, applyNodeDataset, coloredRanges, datasets, labelStyles, nodeStyles, setStatus, tree,
-  updateEditor
-}) {
+export function useDatasetConfig({ datasets, setStatus, updateEditor }) {
   const [datasetElementModeById, setDatasetElementModeById] = useState({});
 
   const [skipDatasetElementWarning, setSkipDatasetElementWarning] = useState(readSkipDatasetElementWarning);
@@ -53,27 +47,12 @@ export function useDatasetConfig({
       };
       const nextDataset = {
         ...nextDatasetBase,
-        sourceContent: datasetEditableText(nextDatasetBase, { labelStyles, nodeStyles, coloredRanges })
+        sourceContent: datasetEditableText(nextDatasetBase)
       };
-      const rangeResult = current.type === "COLORED_RANGE" && tree
-        ? applyColoredRangeDataset(nextRows || [], current.id, false, nextConfig)
-        : null;
-      // A node dataset's own symbol settings are the defaults of its rows: match it again.
-      const symbolResult = current.type === "NODE" && section === "node" && tree && !isStyleRulesDataset(current)
-        ? applyNodeDataset(nextRows || [], current.id, false, nextConfig)
-        : null;
+      // The rows are matched to the tree afresh (datasets/effects.js), so new defaults show at once.
       updateEditor((present) => ({
         ...present,
-        nodeStyles: symbolResult
-          ? symbolResult.styles.reduce((items, style) => upsertScopedStyle(items, style), present.nodeStyles.filter((style) => style.sourceDatasetId !== datasetId))
-          : present.nodeStyles,
-        datasets: present.datasets.map((dataset) => dataset.id === datasetId ? nextDataset : dataset),
-        coloredRanges: rangeResult
-          ? [
-              ...present.coloredRanges.filter((range) => range.sourceDatasetId !== datasetId),
-              ...normalizeColoredRanges(rangeResult.ranges)
-            ]
-          : present.coloredRanges
+        datasets: present.datasets.map((dataset) => dataset.id === datasetId ? nextDataset : dataset)
       }));
       setStatus(`Updated dataset ${nextName}`);
     };

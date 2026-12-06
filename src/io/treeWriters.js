@@ -1,15 +1,15 @@
-import { writeNewick } from "phylojs";
-import { annotationsFromNewick, applyCladeAnnotations, readAnnotatedNewick as readNewick, writeNodeAnnotations } from "../cladeAnnotations.js";
+import { annotationsFromNewick, applyCladeAnnotations } from "../cladeAnnotations.js";
+import { nodeSupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
 
 export function quoteNexusName(value) {
   const name = String(value || "Biloba_tree").trim() || "Biloba_tree";
   return `'${name.replace(/'/g, "''")}'`;
 }
 
-// phylojs writes one tree per Nexus file; this keeps every tree of a multi-tree file.
+// Every tree of a file in one Nexus trees block (also used for a single tree).
 export function writeMultiTreeNexus(namedTrees) {
   const lines = namedTrees.map(({ name, phyloTree }) => {
-    const newickText = writeNewick(phyloTree, writeNodeAnnotations).trim().replace(/;$/, "");
+    const newickText = writeNewickTree(phyloTree).replace(/;$/, "");
     return `\ttree ${quoteNexusName(name)} = [&R] ${newickText};`;
   });
   return `#NEXUS\n\nbegin trees;\n${lines.join("\n")}\nend;`;
@@ -62,8 +62,10 @@ export function treeWithSaveableEdits(source, labelStyles = [], rotatedNodeIds =
 export function treeToPhyloXml(phyloTree) {
   const cladeXml = (node, indent = "    ") => {
     const children = [];
-    if (node.label !== undefined) children.push(`${indent}  <name>${xmlEscape(node.label)}</name>`);
+    const support = nodeSupport(node);
+    if (node.label !== undefined && node.label !== support) children.push(`${indent}  <name>${xmlEscape(node.label)}</name>`);
     if (Number.isFinite(node.branchLength)) children.push(`${indent}  <branch_length>${node.branchLength}</branch_length>`);
+    if (support !== undefined && Number.isFinite(Number(support))) children.push(`${indent}  <confidence type="support">${support}</confidence>`);
     node.children.forEach((child) => children.push(cladeXml(child, `${indent}  `)));
     return `${indent}<clade>\n${children.join("\n")}\n${indent}</clade>`;
   };
@@ -75,7 +77,8 @@ export function treeToNeXml(phyloTree) {
   const edges = [];
   const walk = (node, parent = null) => {
     const id = `n${node.id}`;
-    nodes.push(`      <node id="${id}"${parent ? "" : ' root="true"'}${node.label === undefined ? "" : ` label="${xmlEscape(node.label)}"`}/>`);
+    const label = node.label ?? nodeSupport(node);
+    nodes.push(`      <node id="${id}"${parent ? "" : ' root="true"'}${label === undefined ? "" : ` label="${xmlEscape(label)}"`}/>`);
     if (parent) {
       const length = Number.isFinite(node.branchLength) ? ` length="${node.branchLength}"` : "";
       edges.push(`      <edge id="e${edges.length}" source="n${parent.id}" target="${id}"${length}/>`);
@@ -90,9 +93,10 @@ export function treeToPhyJson(phyloTree) {
   const taxa = [];
   const root = (node) => {
     const value = { id: `n${node.id}` };
-    if (node.label !== undefined) {
+    const label = node.label ?? nodeSupport(node);
+    if (label !== undefined) {
       value.taxon = `t${node.id}`;
-      taxa.push({ id: value.taxon, name: node.label });
+      taxa.push({ id: value.taxon, name: label });
     }
     if (Number.isFinite(node.branchLength)) value.branch_length = node.branchLength;
     if (node.children.length) value.children = node.children.map(root);
