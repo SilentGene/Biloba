@@ -4,7 +4,7 @@ Biloba can be operated by an AI assistant such as Claude Code or Claude Desktop 
 
 There are two ways to connect:
 
-| | Live connection | Offline server |
+| | Live connection | Standalone server |
 |---|---|---|
 | What it operates | The running desktop app: you see every change | Its own copy in memory, without a window |
 | How it starts | Preferences → **AI connection** in the desktop app | `npm run mcp` in the Biloba source folder |
@@ -38,7 +38,7 @@ Both offer the same 32 tools and the same resources.
    }
    ```
 
-   Clients that can only start a program and talk to it over stdio can use the [offline server](#offline-server) instead.
+   Clients that can only start a program and talk to it over stdio can use the [standalone server](#standalone-server) instead.
 
 The connection stays on while the app runs and is switched on again at the next start. Every change the assistant makes appears at once, the status bar shows which tool made it (for example "AI connection: style_nodes"), and each tool call is one undo step: Ctrl+Z undoes it like your own edits.
 
@@ -50,9 +50,9 @@ The connection stays on while the app runs and is switched on again at the next 
 - Files are read and written only at absolute paths, and only file types the app writes itself (trees, projects, datasets, SVG, PNG, JPG, PDF).
 - The port can be changed in the dialog if 52718 is taken.
 
-## Offline server
+## Standalone server
 
-The offline server runs without the app window. It needs the Biloba source folder with its packages installed (`npm install`):
+The standalone server runs without the app window. It needs the Biloba source folder with its packages installed (`npm install`):
 
 ```powershell
 npm run mcp
@@ -163,11 +163,11 @@ Things to ask the assistant once Biloba is connected:
 | `src/automation/tools.js` | The MCP tool definitions (names, descriptions, JSON schemas) |
 | `src/automation/imageCommands.js` | `screenshot` and `export_image`, for any host that can draw |
 | `src/automation/mcpProtocol.js` | JSON-RPC handling for the live connection |
-| `src/app/hooks/useAutomationBridge.js` | The live connection's page side; also the render mode the offline server uses |
+| `src/app/hooks/useAutomationBridge.js` | The live connection's page side; also the render mode the standalone server uses |
 | `src/app/dialogs/McpDialog.jsx` | The AI connection dialog |
 | `src-tauri/src/mcp.rs` | The HTTP endpoint: address, `Host`/`Origin` and token checks; hands messages to the page |
-| `mcp/server.js` | The offline server (MCP SDK, stdio): file access, resources |
-| `mcp/renderer.js` | Offline drawing: serves the app page with Vite and opens it in a headless browser |
+| `mcp/server.js` | The standalone server (MCP SDK, stdio): file access, resources |
+| `mcp/renderer.js` | Drawing for the standalone server: serves the app page with Vite and opens it in a headless browser |
 
 The commands work on the editor state the app uses, with the same reducers and helpers as the app's own hooks, so the assistant's edits follow the same rules as the user's: datasets are matched live, nodes are saved by tip names, and the undo history is the app's.
 

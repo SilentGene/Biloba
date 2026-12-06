@@ -86,7 +86,7 @@ test("browsers are looked for in the usual places, BILOBA_BROWSER first", () => 
 // Draws with a real headless browser and Vite: slow, and needs Edge or Chrome, so only on request
 // (BILOBA_RENDER_TEST=1 npm test).
 const renderTest = process.env.BILOBA_RENDER_TEST === "1" && browserCandidates().some((candidate) => existsSync(candidate));
-test("the offline renderer draws a state with the app's own code", { skip: !renderTest && "set BILOBA_RENDER_TEST=1", timeout: 180000 }, async () => {
+test("the standalone renderer draws a state with the app's own code", { skip: !renderTest && "set BILOBA_RENDER_TEST=1", timeout: 180000 }, async () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const renderer = createRenderer({ root, log: () => {} });
   const output = await fs.mkdtemp(path.join(os.tmpdir(), "biloba-render-test-"));

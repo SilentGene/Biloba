@@ -11,11 +11,11 @@ import { runTreeTask } from "../../workers/treeTaskClient.js";
 
 // The AI connection (Preferences → AI connection): the live MCP endpoint of the desktop app
 // (src-tauri/src/mcp.rs) hands each JSON-RPC message to this hook, which runs it with the same
-// automation commands as the offline server (src/automation/) on the app's own editor state.
+// automation commands as the standalone server (src/automation/) on the app's own editor state.
 // Edits show at once and are undone with Ctrl+Z like the user's own.
-// Opened with ?render (by the offline server, mcp/renderer.js, in a headless browser), the page
+// Opened with ?render (by the standalone server, mcp/renderer.js, in a headless browser), the page
 // instead offers window.bilobaRender.image(state, options): it draws the given editor state and
-// returns it as an image, so offline screenshots and exports are drawn by the app's own code.
+// returns it as an image, so the standalone server's screenshots and exports are drawn by the app's own code.
 
 const storageKey = "biloba.mcp";
 export const defaultMcpPort = 52718;
@@ -101,7 +101,7 @@ export function useAutomationBridge({ appVersion, dispatchEditor, editorState, s
 
   const tools = useMemo(() => [...automationTools, ...imageTools], []);
 
-  // Render mode (see the top): draw a state handed over by the offline server.
+  // Render mode (see the top): draw a state handed over by the standalone server.
   useEffect(() => {
     if (!renderMode) return undefined;
     window.bilobaRender = {

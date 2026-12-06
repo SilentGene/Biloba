@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Biloba's offline MCP server: lets an AI client (Claude Code, Claude Desktop, …) open, annotate
+// Biloba's standalone MCP server: lets an AI client (Claude Code, Claude Desktop, …) open, annotate
 // and save trees with the same code the app uses (src/automation/), without the app running.
 // It talks MCP over stdio; the editor state lives in memory for as long as the server runs.
 //

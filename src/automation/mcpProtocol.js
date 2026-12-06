@@ -1,5 +1,5 @@
 // MCP over JSON-RPC for the app's live endpoint (src-tauri/src/mcp.rs carries the messages; the
-// offline server, mcp/server.js, uses the MCP SDK instead). Handles one message (or a batch) and
+// standalone server, mcp/server.js, uses the MCP SDK instead). Handles one message (or a batch) and
 // returns the reply object, or null for notifications.
 
 import { AutomationError } from "./targets.js";

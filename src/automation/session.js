@@ -1,5 +1,5 @@
 // An automation session: runs commands (./commands.js) on an editor state with its undo history
-// (state/editorHistory.js). The offline MCP server keeps that state in memory; in the app the
+// (state/editorHistory.js). The standalone MCP server keeps that state in memory; in the app the
 // session works on the app's own store (useAutomationBridge), so edits show at once and are undone
 // with Ctrl+Z like the user's own.
 
@@ -26,7 +26,7 @@ export function emptyEditorHistoryState() {
   };
 }
 
-/** A store kept in memory (the offline server, tests). */
+/** A store kept in memory (the standalone server, tests). */
 export function memoryEditorStore(initial = emptyEditorHistoryState()) {
   let state = initial;
   return {

@@ -5,7 +5,7 @@
 <h1 align="center">Biloba</h1>
 
 <p align="center">
-  <b>View, annotate and publish phylogenetic trees: on your desktop, offline, with AI help when you want it.</b>
+  <b>View, annotate and export phylogenetic trees on Windows, macOS, Linux or in your browser, with a built-in MCP server for AI assistants.</b>
 </p>
 
 <p align="center">
@@ -13,17 +13,15 @@
   <a href="https://silentgene.github.io/Biloba/docs/"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-2f6f9f"></a>
   <a href="#-features"><img alt="Platforms: Windows, macOS, Linux, Web" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Web-4c7a34"></a>
   <a href="#-ai-assistants-mcp"><img alt="MCP server built in" src="https://img.shields.io/badge/MCP-built--in-6b4fbb"></a>
-  <img alt="Works offline" src="https://img.shields.io/badge/works-offline-336633">
+  <a href="https://silentgene.github.io/Biloba/"><img alt="Try it in your browser" src="https://img.shields.io/badge/try%20it-in%20your%20browser-336633"></a>
   <a href="https://tauri.app"><img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white"></a>
   <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black"></a>
   <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-5fa04e?logo=nodedotjs&logoColor=white">
   <a href="LICENSE.txt"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
 </p>
 
-**Biloba** is a workbench for viewing and annotating phylogenetic trees, in the spirit of iTOL but running on your own computer.
-
 - **Runs everywhere**: a desktop app for Windows, macOS and Linux, and the same app in a web browser.
-- **Works offline**: trees and data stay on your machine; nothing is uploaded.
+- **Your data stays yours**: trees and datasets are handled on your own computer, never on a server; they leave it only when you save them to your GitHub.
 - **Keeps your work in GitHub if you like**: open and save trees and projects in your own (private) GitHub repository, with every save a commit.
 - **Shows a tree many ways**: several layouts, and annotation with styles, clade names, colored ranges, heatmaps, bar charts, alignments and more.
 - **Lets AI do the clicking**: a built-in MCP server lets assistants such as Claude Code open, annotate, check and export trees for you, while you watch and undo.
@@ -57,8 +55,8 @@ Installers for Windows, macOS and Linux are on the [Releases page](https://githu
 - **Export**: SVG, PNG, JPG and PDF.
 - **Projects**: everything in one readable `.toml` file (or Nexus with the project embedded), with nodes saved by tip names.
 - **GitHub storage**: sign in once, then open and save files in your own repositories; Ctrl+S commits (desktop app).
-- **AI assistants (MCP)**: 32 tools for Claude Code, Claude Desktop and other MCP clients, live in the running app or as an offline server (see [below](#-ai-assistants-mcp)).
-- **Cross-platform and offline**: Windows, macOS and Linux desktop app built with Tauri, plus a web version for GitHub Pages; both run entirely locally.
+- **AI assistants (MCP)**: 32 tools for Claude Code, Claude Desktop and other MCP clients, live in the running app or as a standalone server (see [below](#-ai-assistants-mcp)).
+- **Desktop and web**: Windows, macOS and Linux desktop app built with Tauri, plus a web version on GitHub Pages; both do all the work on your own computer.
 - **Languages**: English, Chinese (simplified and traditional), Japanese, Korean, Spanish, French and German.
 
 ## 📁 Project files
@@ -177,7 +175,7 @@ Biloba offers its operations to AI assistants (Claude Code, Claude Desktop and o
   ```
 
   You see every change the assistant makes, and Ctrl+Z undoes it.
-- **Offline, without the app**: `npm run mcp` starts a stdio server from this source folder, for example `claude mcp add biloba -- node /path/to/Biloba/mcp/server.js`. It keeps its trees in memory until they are saved. For screenshots and image export it draws with the app's own code in a headless Edge, Chrome or Chromium already installed on the computer.
+- **Standalone, without the app**: `npm run mcp` starts a stdio server from this source folder, for example `claude mcp add biloba -- node /path/to/Biloba/mcp/server.js`. It keeps its trees in memory until they are saved. For screenshots and image export it draws with the app's own code in a headless Edge, Chrome or Chromium already installed on the computer.
 
 The tools, the ways to name nodes and the security rules are described in [Connecting AI assistants](https://silentgene.github.io/Biloba/docs/development/mcp.html).
 
@@ -187,7 +185,7 @@ The tools, the ways to name nodes and the security rules are described in [Conne
 
 - [Dataset files](https://silentgene.github.io/Biloba/docs/formats/dataset.html): every dataset type, column and setting.
 - [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html): what a project keeps and how it is written.
-- [Connecting AI assistants (MCP)](https://silentgene.github.io/Biloba/docs/development/mcp.html): the live connection, the offline server and all tools.
+- [Connecting AI assistants (MCP)](https://silentgene.github.io/Biloba/docs/development/mcp.html): the live connection, the standalone server and all tools.
 - [Storing projects in GitHub](https://silentgene.github.io/Biloba/docs/development/github-storage.html): signing in and saving to your own repository.
 
 ## 🌐 Web version
@@ -218,7 +216,7 @@ npm install
 | `npm run check` | Lint, type check, test and build in one go |
 | `npm run build` | Build the front end into `dist/` |
 | `npm run tauri:build` | Build installable desktop packages |
-| `npm run mcp` | Start the offline MCP server (stdio) for AI assistants |
+| `npm run mcp` | Start the standalone MCP server (stdio) for AI assistants |
 
 ## 📜 License
 

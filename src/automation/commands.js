@@ -3,7 +3,7 @@
 // { result } and, when it changes something, an `update` ((present) => present, as the app's
 // updateEditor takes) with `mode` "set" (an edit: one undo step) or "navigate" (opening files,
 // switching trees: no undo step). File access goes through ctx.host, so the same commands run in
-// Node (offline server) and in the app.
+// Node (standalone server) and in the app.
 //
 // Arguments use snake_case, as the MCP tools (src/automation/tools.js) do.
 

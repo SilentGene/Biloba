@@ -4,7 +4,7 @@
 // carries messages: it listens on 127.0.0.1, checks each request (local Host, no browser Origin,
 // the Bearer token), hands the JSON-RPC body to the page as an "mcp-request" event, and answers
 // with what the page sends back through mcp_respond (src/app/hooks/useAutomationBridge.js, which
-// runs the same commands as the offline server, mcp/server.js). Responses are plain JSON (MCP
+// runs the same commands as the standalone server, mcp/server.js). Responses are plain JSON (MCP
 // Streamable HTTP without the optional event stream).
 
 use serde::Serialize;

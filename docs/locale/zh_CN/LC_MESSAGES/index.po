@@ -8,26 +8,26 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:17+1000\n"
+"POT-Creation-Date: 2026-12-07 01:18+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: zh_CN\n"
 "Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../index.md:6
+#: ../../index.md:7
 msgid "User guide"
 msgstr "使用指南"
 
-#: ../../index.md:13
+#: ../../index.md:14
 msgid "File formats"
 msgstr "文件格式"
 
-#: ../../index.md:21
+#: ../../index.md:22
 msgid "Development"
 msgstr "开发"
 
@@ -36,6 +36,17 @@ msgid "Biloba"
 msgstr "Biloba"
 
 #: ../../index.md:3
-msgid "Biloba is a local desktop workbench for viewing and annotating phylogenetic trees. It runs offline; your trees and data never leave your machine."
-msgstr "Biloba 是一个在本地运行的桌面工作台，用来查看和注释系统发育树。它离线运行，你的树和数据不会离开你的电脑。"
+msgid ""
+"Biloba is a workbench for viewing and annotating phylogenetic trees, as a "
+"desktop app for Windows, macOS and Linux and in a web browser. Trees and "
+"datasets are handled on your own computer, never on a server; they leave "
+"it only when you save them to your GitHub repository."
+msgstr ""
+"Biloba 是一个查看和注释系统发育树的工作台，既有 Windows、macOS 和 Linux "
+"桌面版，也能在网页浏览器中使用。树和数据集都在你自己的电脑上处理，从不经过服务器；只有在你把它们保存到自己的 GitHub 仓库时才会离开你的电脑。"
 
+#~ msgid ""
+#~ "Biloba is a local desktop workbench for viewing and annotating "
+#~ "phylogenetic trees. It runs offline; your trees and data never leave your "
+#~ "machine."
+#~ msgstr "Biloba 是一个在本地运行的桌面工作台，用来查看和注释系统发育树。它离线运行，你的树和数据不会离开你的电脑。"

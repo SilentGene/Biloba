@@ -82,7 +82,7 @@ export function McpDialog() {
               <pre>{clientConfig}</pre>
               {copyButton("config", clientConfig)}
             </div>
-            <p className="mcp-dialog-muted">{t("Without the app running, AI clients can use the offline server instead: npm run mcp in the Biloba source folder.")}</p>
+            <p className="mcp-dialog-muted">{t("Without the app running, AI clients can use the standalone server instead: npm run mcp in the Biloba source folder.")}</p>
           </>
         )}
       </div>

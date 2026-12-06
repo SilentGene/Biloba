@@ -1,7 +1,8 @@
 # Biloba
 
-Biloba is a local desktop workbench for viewing and annotating phylogenetic trees. It runs
-offline; your trees and data never leave your machine.
+Biloba is a workbench for viewing and annotating phylogenetic trees, as a desktop app for
+Windows, macOS and Linux and in a web browser. Trees and datasets are handled on your own
+computer, never on a server; they leave it only when you save them to your GitHub repository.
 
 ```{toctree}
 :maxdepth: 2

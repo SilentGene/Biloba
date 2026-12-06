@@ -1,5 +1,5 @@
 // screenshot and export_image (tools.js imageTools) for a host that can draw the tree: the app
-// draws its own canvas (useAutomationBridge); the offline server has the app page draw it in a
+// draws its own canvas (useAutomationBridge); the standalone server has the app page draw it in a
 // headless browser (mcp/renderer.js).
 
 import { imageFormatOfPath, imageFormats } from "../render/imageExport.js";

@@ -1,6 +1,6 @@
-// Drawing for the offline MCP server (screenshot, export_image): the app page itself, served by
+// Drawing for the standalone MCP server (screenshot, export_image): the app page itself, served by
 // Vite from this source folder and opened with ?render in a headless Edge or Chrome that is
-// already installed, draws the session's state (useAutomationBridge, render mode). So offline
+// already installed, draws the session's state (useAutomationBridge, render mode). So these
 // images are drawn by exactly the code the app uses. The browser is driven over the Chrome
 // DevTools Protocol with Node's own WebSocket; it starts on the first image and stops after a
 // few idle minutes.

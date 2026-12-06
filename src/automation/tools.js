@@ -1,6 +1,6 @@
 // The MCP tools (name, description, JSON Schema of the arguments) for the automation commands
 // (./commands.js) and the session's undo, redo and run_commands (./session.js). Shared by the
-// offline server (mcp/server.js) and, later, the app's own MCP endpoint.
+// standalone server (mcp/server.js) and, later, the app's own MCP endpoint.
 
 const node = {
   description: "A node: a tip name; \"first tip|last tip\" or [\"first tip\", \"last tip\"] for the clade the two tips span; a clade name; or an internal id such as \"n-12\" (from get_tree / find_nodes).",
@@ -348,7 +348,7 @@ export const automationTools = [
   }
 ];
 
-// Tools that need the drawing (automation/imageCommands.js): the app draws it, the offline server
+// Tools that need the drawing (automation/imageCommands.js): the app draws it, the standalone server
 // has the app page draw it in a headless browser.
 export const imageTools = [
   {
