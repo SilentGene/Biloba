@@ -142,9 +142,9 @@ export function symbolRulesForRange(range, currentRules = defaultSettings.symbol
 }
 
 export const layoutOptions = [
-  { id: "rectangular", label: "Rectangular", hint: "Horizontal branches", iconSrc: "/layout-icons/Rectangular.svg" },
-  { id: "radial", label: "Circular", hint: "Circular tree", iconSrc: "/layout-icons/Radial.svg" },
-  { id: "unrooted", label: "Unrooted", hint: "Free topology", iconSrc: "/layout-icons/Unrooted.svg" }
+  { id: "rectangular", label: "Rectangular", hint: "Horizontal branches", iconSrc: "./layout-icons/Rectangular.svg" },
+  { id: "radial", label: "Circular", hint: "Circular tree", iconSrc: "./layout-icons/Radial.svg" },
+  { id: "unrooted", label: "Unrooted", hint: "Free topology", iconSrc: "./layout-icons/Unrooted.svg" }
 ];
 
 export const tipLabelSamplingThreshold = 1000;

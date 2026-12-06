@@ -53,6 +53,9 @@ doc_languages = {"en": "English", "zh_CN": "简体中文"}
 html_theme = "furo"
 html_title = f"Biloba {release}"
 html_static_path = ["_static"]
+# The app icon: in the sidebar above the title, and as the browser tab icon.
+html_logo = "_static/logo.png"
+html_favicon = "_static/favicon.png"
 templates_path = ["_templates"]
 html_sidebars = {
     "**": [

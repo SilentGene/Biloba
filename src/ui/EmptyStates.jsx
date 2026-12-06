@@ -37,7 +37,7 @@ export function EmptyWorkspace({ onImportTree, onOpenProject }) {
   return (
     <div className={`empty-workspace ${active ? "dataset-drag-active" : ""}`} {...handlers}>
       <div className="empty-workspace-content">
-        <img className="empty-workspace-logo" src="/logo-360px.png" alt="" />
+        <img className="empty-workspace-logo" src="./logo-360px.png" alt="" />
         <div>
           <h1>Open a tree to begin</h1>
           <p>Import a phylogenetic tree or open an existing Biloba project file</p>

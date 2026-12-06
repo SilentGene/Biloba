@@ -84,12 +84,19 @@ export function DropdownTool({ icon: Icon, iconSrc, label, open, onToggle, items
   );
 }
 
+// Icon paths are relative to the page ("./tool-icons/…") so the app works under a sub-path
+// (GitHub Pages serves it at /Biloba/). A url() in a CSS variable would resolve against the
+// stylesheet in assets/ instead, so the path is made absolute against the page first.
+function pageUrl(src) {
+  return typeof document === "undefined" ? src : new URL(src, document.baseURI).href;
+}
+
 export function MaskedIcon({ className, src }) {
   return (
     <span
       className={`masked-icon ${className}`}
       style={{
-        "--icon-mask": `url("${src}")`
+        "--icon-mask": `url("${pageUrl(src)}")`
       }}
       aria-hidden="true"
     />

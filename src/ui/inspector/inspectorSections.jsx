@@ -19,11 +19,11 @@ export function buildInspectorSections({
   resetTipLabels, selectedLegendId, settings, tipCount, update, updateColor
 }) {
   const sectionIcons = {
-    layout: "/tool-icons/icon-layout.svg",
-    tips: "/tool-icons/icon-title-leaf_text.svg",
-    branch: "/tool-icons/icon-title-branch.svg",
-    "node-labels": "/tool-icons/icon-title-branch_label.svg",
-    "node-symbol": "/tool-icons/icon-title-node_symbol.svg"
+    layout: "./tool-icons/icon-layout.svg",
+    tips: "./tool-icons/icon-title-leaf_text.svg",
+    branch: "./tool-icons/icon-title-branch.svg",
+    "node-labels": "./tool-icons/icon-title-branch_label.svg",
+    "node-symbol": "./tool-icons/icon-title-node_symbol.svg"
   };
 
   const sections = [

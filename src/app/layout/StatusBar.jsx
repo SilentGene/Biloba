@@ -5,6 +5,7 @@ import { useAppContext } from "../AppContext.js";
 export function StatusBar() {
   const {
     branchStats,
+    checkForUpdates,
     openMenu,
     setAboutOpen,
     setDatasetGuideOpen,
@@ -27,6 +28,10 @@ export function StatusBar() {
           onAiConnection={() => {
             setOpenMenu(null);
             setMcpDialogOpen(true);
+          }}
+          onUpdates={() => {
+            setOpenMenu(null);
+            checkForUpdates();
           }}
           onDatasetGuide={() => {
             setOpenMenu(null);

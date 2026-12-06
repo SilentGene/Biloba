@@ -235,4 +235,4 @@ After that, Biloba opens normally.
 
 ...🧙‍♂️🧬
 
-heyu.lin <near> qut.edu.au
+heyu.lin [near] qut.edu.au

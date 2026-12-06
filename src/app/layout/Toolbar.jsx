@@ -25,7 +25,7 @@ export function Toolbar() {
   return (
     <header className={`toolbar window-chrome-${windowChrome}`} ref={toolbarRef} data-tauri-drag-region>
       <div className="toolbar-brand" data-tauri-drag-region>
-        <img className="brand-mark" src="/logo-360px.png" alt="Biloba logo" />
+        <img className="brand-mark" src="./logo-360px.png" alt="Biloba logo" />
         <strong>Biloba</strong>
       </div>
       <span className="toolbar-divider" data-tauri-drag-region />
@@ -57,7 +57,7 @@ export function Toolbar() {
       <div className="toolbar-group overflow-tools">
         <div className="dropdown-tool replace-tool">
           <ToolButton
-            iconSrc="/tool-icons/replace-icon.svg"
+            iconSrc="./tool-icons/replace-icon.svg"
             label="Replace"
             active={openMenu === "replace"}
             onClick={toggleReplacePopover}

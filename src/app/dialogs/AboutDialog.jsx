@@ -13,7 +13,7 @@ function GitHubMark({ size = 16 }) {
 }
 
 export function AboutDialog() {
-  const { aboutOpen, appVersion, setAboutOpen } = useAppContext();
+  const { aboutOpen, appVersion, checkForUpdates, setAboutOpen } = useAppContext();
   const { t } = useLanguage();
   return (
     <Modal
@@ -26,7 +26,7 @@ export function AboutDialog() {
       onCancel={() => setAboutOpen(false)}
     >
       <div className="about-content">
-        <img src="/logo-360px.png" alt="Biloba application icon" />
+        <img src="./logo-360px.png" alt="Biloba application icon" />
         <h2>Biloba</h2>
         <p className="about-platform">{currentPlatformName()} · Version {appVersion}</p>
         <Button
@@ -36,6 +36,17 @@ export function AboutDialog() {
         >
           {t("View on GitHub")}
         </Button>
+        {window.biloba?.updates && (
+          <Button
+            className="about-updates"
+            onClick={() => {
+              setAboutOpen(false);
+              checkForUpdates();
+            }}
+          >
+            {t("Check for Updates")}
+          </Button>
+        )}
         <p className="about-copyright">Copyright © 2025-{currentYear} Heyu Lin. All rights reserved.</p>
       </div>
     </Modal>

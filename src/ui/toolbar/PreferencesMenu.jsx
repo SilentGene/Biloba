@@ -22,7 +22,7 @@ export const preferenceMenuItems = [
   { id: "about", label: "About Biloba", icon: Info }
 ];
 
-export function PreferencesMenu({ open, onToggle, onAbout, onAiConnection, onDatasetGuide }) {
+export function PreferencesMenu({ open, onToggle, onAbout, onAiConnection, onDatasetGuide, onUpdates }) {
   const { language, setLanguage, t } = useLanguage();
 
   return (
@@ -68,6 +68,7 @@ export function PreferencesMenu({ open, onToggle, onAbout, onAiConnection, onDat
               onClick={id === "about" ? onAbout
                 : id === "dataset-guide" ? onDatasetGuide
                   : id === "ai-connection" ? onAiConnection
+                  : id === "updates" ? onUpdates
                     : id === "documentation" ? () => {
                       onToggle();
                       window.biloba?.openProjectPage?.(documentationPage(language));

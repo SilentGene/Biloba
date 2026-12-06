@@ -82,7 +82,7 @@ export function TreeTools() {
       />
       <DropdownTool
         icon={GitFork}
-        iconSrc="/tool-icons/icon-reroot.svg"
+        iconSrc="./tool-icons/icon-reroot.svg"
         label="Reroot"
         open={openMenu === "reroot"}
         onToggle={() => setOpenMenu((value) => (value === "reroot" ? null : "reroot"))}

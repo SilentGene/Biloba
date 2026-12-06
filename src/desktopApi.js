@@ -125,11 +125,41 @@ async function writeTextAnywhere(path, content, github) {
   return path;
 }
 
+// In-app updates (desktop only; the web version is always current). The updater plugin reads
+// latest.json from the newest GitHub release and checks the update's signature against the
+// public key in tauri.conf.json. The found update is kept here until it is installed.
+function appUpdater() {
+  let pending = null;
+  return {
+    // Resolves to { version, notes, date } when a newer version exists, else null.
+    async check() {
+      const { check } = await import("@tauri-apps/plugin-updater");
+      if (pending) await pending.close().catch(() => {});
+      pending = await check();
+      return pending ? { version: pending.version, notes: pending.body || "", date: pending.date || "" } : null;
+    },
+    // Downloads and installs the found update, reporting (downloaded, total) bytes, then restarts.
+    async install(onProgress) {
+      if (!pending) throw new Error("No update to install");
+      const { relaunch } = await import("@tauri-apps/plugin-process");
+      let downloaded = 0;
+      let total = 0;
+      await pending.downloadAndInstall((event) => {
+        if (event.event === "Started") total = event.data.contentLength || 0;
+        else if (event.event === "Progress") downloaded += event.data.chunkLength;
+        onProgress?.(downloaded, total);
+      });
+      await relaunch();
+    }
+  };
+}
+
 function tauriDesktopApi() {
   const github = gitHubStorage();
   return {
     openProjectPage: (page) => invoke("open_project_page", { page }),
     github,
+    updates: appUpdater(),
     openFiles: async (format = "auto") => {
       const selection = await open({
         multiple: true,

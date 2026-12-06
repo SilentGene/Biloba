@@ -13,6 +13,7 @@ import { PruneDialog } from "./dialogs/PruneDialog.jsx";
 import { TreeTaskDialog } from "./dialogs/TreeTaskDialog.jsx";
 import { GitHubDialog } from "./dialogs/GitHubDialog.jsx";
 import { McpDialog } from "./dialogs/McpDialog.jsx";
+import { UpdateDialog } from "./dialogs/UpdateDialog.jsx";
 import { AppContext } from "./AppContext.js";
 import { useEditorStore } from "./hooks/useEditorStore.js";
 import { useAppUi } from "./hooks/useAppUi.js";
@@ -44,6 +45,7 @@ import { useShortcuts } from "./hooks/useShortcuts.js";
 import { useFileSwitchCleanup } from "./hooks/useFileSwitchCleanup.js";
 import { useStyleRules } from "./hooks/useStyleRules.js";
 import { useAutomationBridge } from "./hooks/useAutomationBridge.js";
+import { useAppUpdates } from "./hooks/useAppUpdates.js";
 import { StyleRulesWindow } from "./layout/StyleRulesWindow.jsx";
 
 export function App() {
@@ -165,6 +167,10 @@ export function App() {
     appVersion, dispatchEditor, editorState, setStatus, svgRef, t
   });
 
+  const {
+    checkForUpdates, checkOnStart, installUpdate, noticeHolder, setCheckOnStart, setUpdateDialogOpen, update, updateDialogOpen
+  } = useAppUpdates({ t });
+
   // Everything the layout and dialog components read from the app.
   const appContext = {
     aboutOpen, activeFile, activeHistory, activeTree, activeTreeId, addInferredLegend,
@@ -193,7 +199,9 @@ export function App() {
     setUnmatchedRowsDialog, settings, showCanvasError, status, styleDialog, svgRef, t,
     tipSearchHighlightStore, tipSearchOptions, tipSearchStore, toggleDatasetVisibility, toggleReplacePopover, toolbarRef, treeError,
     treeStats, treeSummaryById, treeTask, undoEditor, unmatchedRowsDialog,
-    updateDatasetConfig, updateEditor, updateLegend
+    updateDatasetConfig, updateEditor, updateLegend,
+    checkForUpdates, checkOnStart, installUpdate, noticeHolder, setCheckOnStart, setUpdateDialogOpen, update,
+    updateDialogOpen
   };
 
   return (
@@ -221,6 +229,7 @@ export function App() {
       <TreeTaskDialog />
       <GitHubDialog />
       <McpDialog />
+      <UpdateDialog />
     </AppContext.Provider>
   );
 }
