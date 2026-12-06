@@ -1,5 +1,46 @@
-// Opening files from dialogs, recent files, and drag and drop.
+import { useEffect } from "react";
+
+let openParamHandled = false;
+
+// `?open=<path>` in the web version opens a file served from the same site, e.g.
+// ?open=examples/showcase/showcase.toml (the README's "Try it online" link).
+// Other origins are refused; the parameter is removed after it is read.
+function sameSiteOpenUrl() {
+  if (typeof window === "undefined" || openParamHandled) return null;
+  const params = new URLSearchParams(window.location.search);
+  const value = params.get("open");
+  if (!value) return null;
+  openParamHandled = true;
+  params.delete("open");
+  const query = params.toString();
+  window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
+  const url = new URL(value, window.location.href);
+  return url.origin === window.location.origin ? url : null;
+}
+
+// Opening files from dialogs, recent files, drag and drop, and the `?open=` link.
 export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError }) {
+
+  useEffect(() => {
+    const url = sameSiteOpenUrl();
+    if (!url) return;
+    const name = decodeURIComponent(url.pathname.split("/").pop() || "file");
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+        return response.text();
+      })
+      // No path: the file is not added to Recent and Ctrl+S asks where to save.
+      .then((content) => importPayloads([{
+        path: "",
+        name,
+        ext: name.includes(".") ? name.slice(name.lastIndexOf(".")).toLowerCase() : "",
+        content
+      }]))
+      .catch((error) => showCanvasError(`Could not open file: ${error.message}`));
+    // Runs once on start; importPayloads changes every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function openFiles() {
     if (!window.biloba) return;

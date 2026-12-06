@@ -33,6 +33,9 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # The showcase project, opened by the README's "Try it online" link
+      # (?open=examples/showcase/showcase.toml).
+      - run: mkdir -p dist/examples/showcase && cp examples/showcase/showcase.toml dist/examples/showcase/
       # The documentation goes into dist/docs after the front end, because
       # vite empties dist/ when it builds.
       - uses: actions/setup-python@v5

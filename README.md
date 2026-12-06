@@ -28,10 +28,22 @@
 - **Shows a tree many ways**: several layouts, and annotation with styles, clade names, colored ranges, heatmaps, bar charts, alignments and more.
 - **Lets AI do the clicking**: a built-in MCP server lets assistants such as Claude Code open, annotate, check and export trees for you, while you watch and undo.
 
+## ⬇️ Download
+
+Installers for Windows, macOS and Linux are on the [Releases page](https://github.com/SilentGene/Biloba/releases/latest). No installation needed for the web version: it runs in your browser, and your files stay on your computer.
+
 <p align="center">
-  <img src="examples/showcase/Biloba_showcase.jpg" alt="Biloba showing a circular GTDB bacterial tree with phylum colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and binary traits" width="100%">
+  <a href="https://github.com/SilentGene/Biloba/releases/latest"><img alt="Download the desktop app" src="https://img.shields.io/badge/%E2%AC%87%20Download-desktop%20app-4c7a34?style=for-the-badge"></a>
+  <a href="https://silentgene.github.io/Biloba/"><img alt="Open the web version" src="https://img.shields.io/badge/%F0%9F%8C%90%20Open-web%20version-2f6f9f?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="https://silentgene.github.io/Biloba/?open=examples/showcase/showcase.toml"><img src="examples/showcase/Biloba_showcase.jpg" alt="Biloba showing a circular GTDB bacterial tree with phylum colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and binary traits" width="100%"></a>
 </p>
 <p align="center"><sub>The GTDB R232 bacterial tree, pruned to 396 species representatives, with phylum branch colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and type material / 16S traits. Open <a href="examples/showcase/showcase.toml"><code>examples/showcase/showcase.toml</code></a> to explore it.</sub></p>
+<p align="center">
+  <a href="https://silentgene.github.io/Biloba/?open=examples/showcase/showcase.toml"><img alt="Try this tree online" src="https://img.shields.io/badge/%E2%96%B6%20Try%20this%20tree%20online-web%20version-2f6f9f?style=for-the-badge"></a>
+</p>
 
 ## ✨ Features
 
@@ -48,6 +60,35 @@
 - **AI assistants (MCP)**: 32 tools for Claude Code, Claude Desktop and other MCP clients, live in the running app or as an offline server (see [below](#-ai-assistants-mcp)).
 - **Cross-platform and offline**: Windows, macOS and Linux desktop app built with Tauri, plus a web version for GitHub Pages; both run entirely locally.
 - **Languages**: English, Chinese (simplified and traditional), Japanese, Korean, Spanish, French and German.
+
+## 📁 Project files
+
+Biloba reads the usual tree formats (Newick, Nexus, phyloXML, NeXML, phyJSON) and saves trees as Newick or Nexus. To keep **everything** about a tree, though, save it as a Biloba project: a plain-text **TOML** file.
+
+A project is built from ready-made blocks, like building bricks: `[trees]` holds the trees, `[view]` how they are drawn, and each `[[dataset.<type>]]` one dataset; there are also blocks for collapsed and rotated nodes, legends and notes. Save your figure as a project, open the file again later, and it comes back exactly as you left it. A minimal project:
+
+```toml
+# Biloba project file
+
+[trees]
+tree_1 = '((A:0.1,B:0.2):0.3,(C:0.15,D:0.25):0.1);'
+
+[view]
+layout = "radial"
+
+[[dataset.heatmap]]
+name = "Completeness (%)"
+sep = "\t"
+data = """
+id	Completeness
+A	99.98
+B	69.79
+C	94.82
+D	87.21
+"""
+```
+
+Nodes are saved by tip names, never by internal ids, so a project still fits its trees if they are re-written in another order. Every block and setting is described in [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html).
 
 ## 🧬 Supported datasets
 
@@ -125,10 +166,6 @@ ASW-3	0	0.0147
 
 Rows name tips by `id`: a tip name, `TipA|TipB` for the clade the two tips span, or a pattern such as `CONTAINS==GCA`. `examples/datasets/` has an example of every type, and the app explains them all under Preferences → Dataset guide.
 
-## 📁 Project files
-
-A Biloba project (`.toml`) keeps all trees of a file with everything done to them: clade names (as internal node names in each tree's Newick), collapsed and rotated nodes, datasets, legends, view settings and notes. Every style is a dataset: the node dialogs on the canvas write into the `Manual …` datasets. Nodes are saved by tip names, so a project still fits its trees if they are re-written in another order. See [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html) in the documentation.
-
 ## 🤖 AI assistants (MCP)
 
 Biloba offers its operations to AI assistants (Claude Code, Claude Desktop and other [MCP](https://modelcontextprotocol.io) clients): opening trees, finding nodes, rerooting and pruning, styling nodes and clades, colored ranges and strips, datasets, legends, view settings, screenshots, image export and saving projects. There are 32 tools in all.
@@ -186,3 +223,18 @@ npm install
 ## 📜 License
 
 GNU Affero General Public License v3.0, see [`LICENSE.txt`](LICENSE.txt).
+
+## 🍎 Notes on installation on macOS
+
+The macOS app is not signed yet, so Gatekeeper may say that Biloba "is damaged" or "cannot be opened". As a workaround, move `Biloba.app` to the Applications folder, then allow it by running this command in the Terminal from that folder:
+
+```bash
+cd /Applications
+xattr -dr com.apple.quarantine Biloba.app
+```
+
+After that, Biloba opens normally.
+
+...🧙‍♂️🧬
+
+heyu.lin <near> qut.edu.au
