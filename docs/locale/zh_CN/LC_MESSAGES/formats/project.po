@@ -100,6 +100,10 @@ msgid "`x`, `y` and `zoom` are where the tree was shown when the project was sav
 msgstr "`x`、`y` 和 `zoom` 记录保存项目时树的显示位置：`x` 和 `y` 是画布像素的平移量，和图例的 `x`、`y` 一样；`zoom` 是缩放比例（1 = 100%）。Biloba 总会写出这三项。打开文件时，每棵树先显示在这个位置；三项不全时则适配画布大小。"
 
 #: ../../formats/project.md:124
+msgid "`show_notes = true` draws the project's `notes` in the canvas's bottom-left corner (and in exports), in dark grey; it is switched on and off next to Notes in the left sidebar. The default is `false`."
+msgstr "`show_notes = true` 会把项目的 `notes` 以深灰色绘制在画布左下角（导出时也包含）；在左侧栏“备注”旁的开关中打开或关闭。默认为 `false`。"
+
+#: ../../formats/project.md:124
 msgid "`[view.branch_label]`"
 msgstr "`[view.branch_label]`"
 

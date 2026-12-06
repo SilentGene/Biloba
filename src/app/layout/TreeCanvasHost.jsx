@@ -17,6 +17,7 @@ export function TreeCanvasHost() {
     legends,
     liveColoredRanges,
     liveVisualDatasets,
+    notes,
     readDroppedFiles,
     selectedTipSearchId,
     tipSearchHighlightStore,
@@ -44,6 +45,7 @@ export function TreeCanvasHost() {
       nodeStyles={effectiveNodeStyles}
       cladeAnnotations={cladeAnnotations}
       legends={legends}
+      notes={settings.showNotes ? notes : ""}
       selectedTipId={selectedTipSearchId}
       searchLeafIds={tipSearchLeafIds}
       showAllTipLabels={settings.sampleTipLabels === false}

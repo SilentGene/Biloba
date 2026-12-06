@@ -44,7 +44,7 @@ fill_color = "#ff0000"
 
 [view.branch_label.rules.2]
 min = 50
-max = 101
+max = 100
 shape = "circle"
 fill_color = "#00aa00"
 
@@ -120,6 +120,10 @@ View settings that differ from Biloba's defaults (`layout`, `branch_width`, `lab
 pan offset in canvas pixels, like a legend's `x` and `y`, and `zoom` is the scale (1 = 100%).
 Biloba always writes them. When the file is opened, each tree is first shown there; without all
 three it is fitted to the canvas.
+
+`show_notes = true` draws the project's `notes` in the canvas's bottom-left corner (and in
+exports), in dark grey; it is switched on and off next to Notes in the left sidebar. The default
+is `false`.
 
 ### `[view.branch_label]`
 

@@ -41,9 +41,10 @@ textarea {
 }
 
 .app {
+  --toolbar-height: 56px;
   height: 100vh;
   display: grid;
-  grid-template-rows: 56px minmax(0, 1fr) 44px;
+  grid-template-rows: var(--toolbar-height) minmax(0, 1fr) 44px;
   grid-template-columns: 286px minmax(620px, 1fr) 348px;
   background: #fbfbfb;
   overflow: hidden;
@@ -127,7 +128,7 @@ textarea {
 }
 
 .sidebar-project button,
-.sidebar-section-title button {
+.sidebar-section-title button:not(.ant-switch) {
   width: 28px;
   height: 28px;
   flex: 0 0 auto;
@@ -141,7 +142,7 @@ textarea {
 }
 
 .sidebar-project button:hover,
-.sidebar-section-title button:hover {
+.sidebar-section-title button:not(.ant-switch):hover {
   background: #eef5ee;
   color: var(--brand-green);
 }
@@ -327,6 +328,10 @@ textarea {
 
 .sidebar-section-title button {
   margin-left: auto;
+}
+
+.sidebar-section-title .notes-canvas-switch.ant-switch-checked {
+  background: var(--brand-green);
 }
 
 .tree-file,
@@ -880,6 +885,91 @@ textarea {
   background: #d7dcd2;
 }
 
+/* Custom title bar: the toolbar is the window's drag region (WindowControls.jsx). */
+.toolbar-brand > * {
+  pointer-events: none;
+}
+
+.toolbar-drag-space {
+  align-self: stretch;
+  flex: 1 1 0;
+  min-width: 24px;
+}
+
+/* Without a native title bar the toolbar gets some room above it. */
+.app:has(> .toolbar.window-chrome-custom, > .toolbar.window-chrome-mac) {
+  --toolbar-height: 66px;
+}
+
+.toolbar.window-chrome-custom,
+.toolbar.window-chrome-mac {
+  padding-top: 10px;
+}
+
+/* The buttons sit in the top-right corner; the tools stop short of them. */
+.toolbar.window-chrome-custom {
+  position: relative;
+  padding-right: 112px;
+}
+
+.toolbar.window-chrome-custom .toolbar-brand {
+  width: auto;
+  padding-right: 8px;
+}
+
+.toolbar.window-chrome-mac {
+  padding-left: 84px;
+}
+
+/* Full height with the toolbar's background, so tools cut off in a narrow
+   window are hidden under it; the buttons themselves are 28px tall. */
+.window-controls {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 1px;
+  display: flex;
+  align-items: flex-start;
+  padding-left: 4px;
+  background: #fbfbfb;
+}
+
+.window-control {
+  width: 36px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: #3d4a40;
+  cursor: default;
+}
+
+.window-control:hover {
+  background: #e8ece5;
+}
+
+.window-control:active {
+  background: #dde3d9;
+}
+
+.window-control.close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+
+.window-control.close:active {
+  background: #b0291b;
+  color: #fff;
+}
+
+.window-control:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: -2px;
+}
+
 .icon-button {
   width: 34px;
   height: 34px;
@@ -971,7 +1061,7 @@ textarea {
 .toolbar-menu {
   position: fixed;
   z-index: 20;
-  top: 58px;
+  top: calc(var(--toolbar-height) + 2px);
   min-width: 174px;
   max-width: min(360px, calc(100vw - 28px));
   display: grid;
@@ -2505,9 +2595,22 @@ textarea {
 }
 
 .about-platform {
-  margin: 8px 0 24px;
+  margin: 8px 0 18px;
   color: #647067;
   font-size: 13px;
+}
+
+.about-github {
+  margin-bottom: 20px;
+}
+
+.about-github .ant-btn-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.about-github .ant-btn-icon svg {
+  display: block;
 }
 
 .about-copyright {

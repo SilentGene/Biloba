@@ -7,6 +7,19 @@ import { gitHubStorage } from "./githubStorage.js";
 import { isGitHubPath } from "./io/githubPaths.js";
 import { base64ToBytes, svgToPdfBytes } from "./render/pdf.js";
 
+// Biloba's own web pages; the desktop side (open_project_page in src-tauri/src/lib.rs)
+// keeps the same list, so the page can only name one of these.
+export const projectPages = {
+  repository: "https://github.com/SilentGene/Biloba",
+  documentation: "https://silentgene.github.io/Biloba/docs/",
+  "documentation-zh": "https://silentgene.github.io/Biloba/docs/zh_CN/"
+};
+
+// The documentation page for an interface language (only English and Simplified Chinese exist).
+export function documentationPage(language) {
+  return language === "zh-CN" ? "documentation-zh" : "documentation";
+}
+
 const importFilters = {
   newick: [{ name: "Newick trees", extensions: ["nwk", "newick", "tree", "treefile", "txt"] }],
   nexus: [{ name: "Nexus trees", extensions: ["nex", "nexus", "trees", "txt"] }],
@@ -115,6 +128,7 @@ async function writeTextAnywhere(path, content, github) {
 function tauriDesktopApi() {
   const github = gitHubStorage();
   return {
+    openProjectPage: (page) => invoke("open_project_page", { page }),
     github,
     openFiles: async (format = "auto") => {
       const selection = await open({
@@ -331,6 +345,9 @@ async function saveBrowserFile(data, { fileName, filters, mimeType = "text/plain
 function browserFileApi() {
   const anyFile = { name: "All files", extensions: ["*"] };
   return {
+    openProjectPage: async (page) => {
+      if (projectPages[page]) window.open(projectPages[page], "_blank", "noopener,noreferrer");
+    },
     openFiles: openBrowserFiles,
     readFiles: readBrowserFiles,
     droppedFilePaths: () => [],

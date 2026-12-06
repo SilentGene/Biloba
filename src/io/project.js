@@ -65,6 +65,7 @@ export const projectViewSettingFields = [
   ["ring_gap", "ringGap"],
   ["show_scale", "showScale"],
   ["scale_bar_value", "scaleBarValue"],
+  ["show_notes", "showNotes"],
   ["show_labels", "showLabels"],
   ["sample_tip_labels", "sampleTipLabels"],
   ["show_bootstrap", "showBootstrap"],

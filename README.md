@@ -1,19 +1,169 @@
-# Biloba
+<p align="center">
+  <img src="public/logo-360px.png" alt="Biloba logo" width="140">
+</p>
 
-Biloba is a local desktop workbench for viewing and annotating phylogenetic trees. It runs offline as a [Tauri](https://tauri.app) app; your trees and data never leave your machine.
+<h1 align="center">Biloba</h1>
 
-## Features
+<p align="center">
+  <b>View, annotate and publish phylogenetic trees: on your desktop, offline, with AI help when you want it.</b>
+</p>
 
-- Open Newick, Nexus, phyloXML, NeXML and phyJSON trees; several trees per file, each in its own tab.
-- Rectangular, slanted, circular and unrooted layouts.
-- Collapse, rotate, prune (Treemmer) and reroot (by hand, or midpoint, MinVAR or MAD).
-- Annotate with datasets: leaf labels, node symbols, colored ranges, colored strips, heatmaps, bar charts and binary traits.
-- Legends, a scale bar, and per-node styling.
-- Export SVG, PNG and PDF; save everything as a Biloba project (`.toml`, or Nexus with an embedded project).
-- Interface in English, Chinese (simplified and traditional), Japanese, Korean, Spanish, French and German.
-- Can be operated by AI assistants such as Claude Code through MCP, in the running app or without it (see below).
+<p align="center">
+  <a href="https://github.com/SilentGene/Biloba/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/SilentGene/Biloba/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://silentgene.github.io/Biloba/docs/"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-2f6f9f"></a>
+  <a href="#-features"><img alt="Platforms: Windows, macOS, Linux, Web" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Web-4c7a34"></a>
+  <a href="#-ai-assistants-mcp"><img alt="MCP server built in" src="https://img.shields.io/badge/MCP-built--in-6b4fbb"></a>
+  <img alt="Works offline" src="https://img.shields.io/badge/works-offline-336633">
+  <a href="https://tauri.app"><img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white"></a>
+  <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black"></a>
+  <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-5fa04e?logo=nodedotjs&logoColor=white">
+  <a href="LICENSE.txt"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
+</p>
 
-## Development
+**Biloba** is a workbench for viewing and annotating phylogenetic trees, in the spirit of iTOL but running on your own computer.
+
+- **Runs everywhere**: a desktop app for Windows, macOS and Linux, and the same app in a web browser.
+- **Works offline**: trees and data stay on your machine; nothing is uploaded.
+- **Keeps your work in GitHub if you like**: open and save trees and projects in your own (private) GitHub repository, with every save a commit.
+- **Shows a tree many ways**: several layouts, and annotation with styles, clade names, colored ranges, heatmaps, bar charts, alignments and more.
+- **Lets AI do the clicking**: a built-in MCP server lets assistants such as Claude Code open, annotate, check and export trees for you, while you watch and undo.
+
+<p align="center">
+  <img src="examples/showcase/Biloba_showcase.jpg" alt="Biloba showing a circular GTDB bacterial tree with phylum colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and binary traits" width="100%">
+</p>
+<p align="center"><sub>The GTDB R232 bacterial tree, pruned to 396 species representatives, with phylum branch colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and type material / 16S traits. Open <a href="examples/showcase/showcase.toml"><code>examples/showcase/showcase.toml</code></a> to explore it.</sub></p>
+
+## ✨ Features
+
+- **Tree formats**: Newick, Nexus, phyloXML, NeXML and phyJSON; several trees per file, each in its own tab.
+- **Layouts**: rectangular, slanted, circular and unrooted.
+- **Tree editing**: collapse, rotate, prune (Treemmer) and reroot (by hand, or midpoint, MinVAR or MAD), with full undo.
+- **Node styling**: label, symbol and branch styles for single nodes or whole clades, clade names, and style rules by tip name pattern.
+- **Datasets**: nine types, from label styles to heatmaps and sequence alignments (see [Supported datasets](#-supported-datasets)). They follow the tree through rerooting and pruning.
+- **Legends and scale bar**: written by hand or inferred from a dataset, placed anywhere on the canvas.
+- **Large trees**: trees with tens of thousands of tips; rerooting and pruning run in the background with progress and cancel.
+- **Export**: SVG, PNG, JPG and PDF.
+- **Projects**: everything in one readable `.toml` file (or Nexus with the project embedded), with nodes saved by tip names.
+- **GitHub storage**: sign in once, then open and save files in your own repositories; Ctrl+S commits (desktop app).
+- **AI assistants (MCP)**: 32 tools for Claude Code, Claude Desktop and other MCP clients, live in the running app or as an offline server (see [below](#-ai-assistants-mcp)).
+- **Cross-platform and offline**: Windows, macOS and Linux desktop app built with Tauri, plus a web version for GitHub Pages; both run entirely locally.
+- **Languages**: English, Chinese (simplified and traditional), Japanese, Korean, Spanish, French and German.
+
+## 🧬 Supported datasets
+
+A dataset adds information to the tree. Click a type for its columns and settings.
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-leaf-label"><img src="docs/_static/datasets/leaf_label.svg" alt="Leaf label dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-leaf-label"><b>Leaf labels</b></a> <code>leaf_label</code><br>
+      <sub>Color, background, size, bold or italic tip labels, or replace their text.</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-node"><img src="docs/_static/datasets/node.svg" alt="Node symbol dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-node"><b>Node symbols</b></a> <code>node</code><br>
+      <sub>Symbols on tips or internal nodes, e.g. to mark key genomes or well-supported clades.</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-branch"><img src="docs/_static/datasets/branch.svg" alt="Branch style dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-branch"><b>Branch styles</b></a> <code>branch</code><br>
+      <sub>Color, dash or thicken branches to mark a lineage; also the look of collapsed clades.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-colored-range"><img src="docs/_static/datasets/colored_range.svg" alt="Colored range dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-colored-range"><b>Colored ranges</b></a> <code>colored_range</code><br>
+      <sub>Shade the area behind a clade and name it, to show orders, families or other groups.</sub>
+    </td>
+    <td align="center">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-colored-strip"><img src="docs/_static/datasets/colored_strip.svg" alt="Colored strip dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-colored-strip"><b>Colored strips</b></a> <code>colored_strip</code><br>
+      <sub>A strip, line or bracket beside the labels marking groups of tips, with optional text.</sub>
+    </td>
+    <td align="center">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-heatmap"><img src="docs/_static/datasets/heatmap.svg" alt="Heatmap dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-heatmap"><b>Heatmaps</b></a> <code>heatmap</code><br>
+      <sub>A grid of cells beside the tips, one column per sample or variable, colored by value.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-bar"><img src="docs/_static/datasets/bar.svg" alt="Bar chart dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-bar"><b>Bar charts</b></a> <code>bar</code><br>
+      <sub>Bars beside the tips for values such as genome size or quality, single or stacked.</sub>
+    </td>
+    <td align="center">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-binary"><img src="docs/_static/datasets/binary.svg" alt="Binary trait dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-binary"><b>Binary traits</b></a> <code>binary</code><br>
+      <sub>One symbol per trait: filled when present, outlined when absent. Good for genes or traits.</sub>
+    </td>
+    <td align="center">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-msa"><img src="docs/_static/datasets/MSA.svg" alt="Sequence alignment dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-msa"><b>Sequence alignments</b></a> <code>MSA</code><br>
+      <sub>An alignment beside the tips, colored by residue, with consensus and conservation.</sub>
+    </td>
+  </tr>
+</table>
+
+Dataset files are plain TOML. Each dataset is one `[[dataset.<type>]]` table with its name, its settings, the column separator and the data table; one file may hold several:
+
+```toml
+[[dataset.heatmap]]
+name = "Relative abundance (%)"
+color_min = "#fce74e"
+color_max = "#430351"
+sep = "\t"
+data = """
+id	Sample_A	Sample_B
+Seamount-1	0	0.0298
+# lines starting with # are ignored
+ASW-3	0	0.0147
+"""
+```
+
+Rows name tips by `id`: a tip name, `TipA|TipB` for the clade the two tips span, or a pattern such as `CONTAINS==GCA`. `examples/datasets/` has an example of every type, and the app explains them all under Preferences → Dataset guide.
+
+## 📁 Project files
+
+A Biloba project (`.toml`) keeps all trees of a file with everything done to them: clade names (as internal node names in each tree's Newick), collapsed and rotated nodes, datasets, legends, view settings and notes. Every style is a dataset: the node dialogs on the canvas write into the `Manual …` datasets. Nodes are saved by tip names, so a project still fits its trees if they are re-written in another order. See [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html) in the documentation.
+
+## 🤖 AI assistants (MCP)
+
+Biloba offers its operations to AI assistants (Claude Code, Claude Desktop and other [MCP](https://modelcontextprotocol.io) clients): opening trees, finding nodes, rerooting and pruning, styling nodes and clades, colored ranges and strips, datasets, legends, view settings, screenshots, image export and saving projects. There are 32 tools in all.
+
+- **Live, in the desktop app**: Preferences → **AI connection** → switch on **Allow AI connections**. The app then listens on `http://127.0.0.1:52718/mcp` (only on this computer, with a token), and the dialog shows the command to register it, for example:
+
+  ```bash
+  claude mcp add --transport http biloba http://127.0.0.1:52718/mcp --header "Authorization: Bearer <token>"
+  ```
+
+  You see every change the assistant makes, and Ctrl+Z undoes it.
+- **Offline, without the app**: `npm run mcp` starts a stdio server from this source folder, for example `claude mcp add biloba -- node /path/to/Biloba/mcp/server.js`. It keeps its trees in memory until they are saved. For screenshots and image export it draws with the app's own code in a headless Edge, Chrome or Chromium already installed on the computer.
+
+The tools, the ways to name nodes and the security rules are described in [Connecting AI assistants](https://silentgene.github.io/Biloba/docs/development/mcp.html).
+
+## 📖 Documentation
+
+**[Read the documentation](https://silentgene.github.io/Biloba/docs/)** ([简体中文](https://silentgene.github.io/Biloba/docs/zh_CN/)). It covers:
+
+- [Dataset files](https://silentgene.github.io/Biloba/docs/formats/dataset.html): every dataset type, column and setting.
+- [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html): what a project keeps and how it is written.
+- [Connecting AI assistants (MCP)](https://silentgene.github.io/Biloba/docs/development/mcp.html): the live connection, the offline server and all tools.
+- [Storing projects in GitHub](https://silentgene.github.io/Biloba/docs/development/github-storage.html): signing in and saving to your own repository.
+
+## 🌐 Web version
+
+The same app runs in a plain browser at **[silentgene.github.io/Biloba](https://silentgene.github.io/Biloba/)**, with these differences:
+
+- Files are opened and saved through the browser. In Chrome and Edge, Ctrl+S writes back to a file you opened or saved before; in other browsers saving downloads a copy.
+- Files can still be dragged onto the window. GitHub storage and the AI connection need the desktop app.
+- Everything still runs locally in the browser: trees and datasets are not uploaded anywhere.
+
+The workflow `.github/workflows/pages.yml` builds the web version and the documentation and deploys them to GitHub Pages on every push to `main`. To turn it on in a fork, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+
+## 🛠️ Development
 
 You need Node.js 24 and, for the desktop app, the [Tauri prerequisites](https://tauri.app/start/prerequisites/) (Rust toolchain).
 
@@ -33,111 +183,6 @@ npm install
 | `npm run tauri:build` | Build installable desktop packages |
 | `npm run mcp` | Start the offline MCP server (stdio) for AI assistants |
 
-## AI assistants (MCP)
+## 📜 License
 
-Biloba offers its operations to AI assistants (Claude Code, Claude Desktop and other [MCP](https://modelcontextprotocol.io) clients): opening trees, finding nodes, rerooting and pruning, styling nodes and clades, colored ranges and strips, datasets, legends, view settings, screenshots, image export and saving projects. There are 32 tools in all.
-
-- **Live, in the desktop app**: Preferences → **AI connection** → switch on **Allow AI connections**. The app then listens on `http://127.0.0.1:52718/mcp` (only on this computer, with a token), and the dialog shows the command to register it, for example:
-
-  ```bash
-  claude mcp add --transport http biloba http://127.0.0.1:52718/mcp --header "Authorization: Bearer <token>"
-  ```
-
-  You see every change the assistant makes, and Ctrl+Z undoes it.
-- **Offline, without the app**: `npm run mcp` starts a stdio server from this source folder, for example `claude mcp add biloba -- node /path/to/Biloba/mcp/server.js`. It keeps its trees in memory until they are saved. For screenshots and image export it draws with the app's own code in a headless Edge, Chrome or Chromium already installed on the computer.
-
-The tools, the ways to name nodes, the security rules and the code are described in `docs/development/mcp.md`.
-
-## Web version (GitHub Pages)
-
-The front end also runs in a plain browser, so Biloba can be published as a static site on GitHub Pages. The workflow `.github/workflows/pages.yml` runs the tests, builds the web version and the documentation into `dist/` and deploys it on every push to `main` (or by hand from the Actions tab).
-
-To turn it on, open the repository's **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**. The site is then served at:
-
-| Address | What |
-|---|---|
-| `https://<owner>.github.io/<repo>/` | The web version |
-| `https://<owner>.github.io/<repo>/docs/` | Documentation (English) |
-| `https://<owner>.github.io/<repo>/docs/zh_CN/` | Documentation (Simplified Chinese) |
-
-`base: "./"` in `vite.config.js` keeps asset paths relative, so the app works under that sub-path.
-
-The web version is the same app with these differences:
-
-- Files are opened and saved through the browser. In Chrome and Edge, Ctrl+S writes back to a file you opened or saved before; in other browsers saving downloads a copy.
-- Files can still be dragged onto the window. GitHub storage and the AI connection need the desktop app.
-- Everything still runs locally in the browser: trees and datasets are not uploaded anywhere.
-
-## Documentation
-
-The documentation is a [Sphinx](https://www.sphinx-doc.org) site in `docs/`, written in Markdown (MyST), in English with a Simplified Chinese translation. To build it:
-
-```bash
-python -m venv docs/.venv
-docs/.venv/Scripts/pip install -r docs/requirements.txt   # bin/pip on macOS and Linux
-docs/.venv/Scripts/python docs/build.py
-```
-
-Then open `docs/_build/html/index.html` (Chinese: `docs/_build/html/zh_CN/`). GitHub Pages publishes it under `/docs/` (see above). How to update translations is in `docs/README.md`.
-
-## Project layout
-
-```
-src/
-  main.jsx              Entry point
-  app/                  The application: App.jsx wires hooks and provides AppContext
-    hooks/              App logic by job (editor store, files, datasets, styles, ...)
-    layout/             Toolbar, sidebar, workspace, status bar, panel host
-    dialogs/            App dialogs (close confirmation, prune, TOML editor, about, ...)
-  ui/canvas/            Tree canvas: TreeCanvas.jsx, its hooks/ and overlays/
-  ui/inspector/         Right-side panel: sections, dataset editor, legends
-  ui/dialogs/           Node style dialog and its forms
-  render/scene/         Drawing the tree scene with paper.js, by element and dataset type
-  render/               Symbols, rasterising for PNG/JPG export
-  layout/               Circular and unrooted layout geometry
-  model/                Tree helpers, styles, settings, legends, node matching, types
-  io/                   Reading and writing trees and projects
-  datasets/             Dataset parsing, matching, editing and track geometry
-  state/                Undo history, editor state helpers, preferences
-  rerooting.js          Midpoint, MinVAR and MAD rerooting
-  pruning.js            Treemmer pruning
-  automation/           Commands and MCP tool definitions for AI assistants
-  i18n.jsx              Language switching; translations live in translations.tsv
-src-tauri/              Rust side of the desktop app (files, GitHub storage, MCP endpoint)
-mcp/                    Offline MCP server and its headless renderer
-tests/                  Unit tests
-docs/                   Documentation (Sphinx) and file format specs
-examples/datasets/      Example dataset files
-```
-
-## Dataset files
-
-A dataset adds information to a tree: label styles, node symbols, branch styles, colored ranges, colored strips, heatmaps, bar charts, binary traits or sequence alignments. Dataset files are TOML; each dataset is one `[[dataset.<type>]]` table with its name, its settings, the column separator and the data table:
-
-```toml
-[[dataset.heatmap]]
-name = "Relative abundance (%)"
-color_min = "#fce74e"
-color_max = "#430351"
-sep = "\t"
-data = """
-id	Sample_A	Sample_B
-Seamount-1	0	0.0298
-# lines starting with # are ignored
-ASW-3	0	0.0147
-"""
-```
-
-- The first line of the table that does not start with `#` is the header. It must have an `id` column (any case: `id`, `ID`, `Id`).
-- An `id` is a tip name, `TipA|TipB` for the clade the two tips span, or a tip name pattern such as `CONTAINS==GCA` or `REGEX==^GC[AF]_`.
-- `sep` is `"\t"` (tab), `","`, `";"` or `'\s'` (any run of spaces and tabs, the default).
-- One file may hold several datasets, one table after the other.
-- See `examples/datasets/` for every type, and `docs/formats/dataset.md` for every column and setting. The same is explained in the app under Preferences → Dataset guide.
-
-## Project files
-
-A Biloba project (`.toml`) keeps all trees of a file with everything done to them: clade names (as internal node names in each tree's Newick), collapsed and rotated nodes, datasets, legends, view settings and notes. Every style is a dataset: the node dialogs on the canvas write into the `Manual …` datasets. Nodes are saved by tip names, so a project still fits its trees if they are re-written in another order. See `docs/formats/project.md`.
-
-## License
-
-GNU Affero General Public License v3.0, see `LICENSE.txt`.
+GNU Affero General Public License v3.0, see [`LICENSE.txt`](LICENSE.txt).

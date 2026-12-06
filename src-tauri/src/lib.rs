@@ -56,6 +56,18 @@ fn write_binary_file(path: String, bytes: Vec<u8>) -> Result<(), String> {
   fs::write(&path, bytes).map_err(|error| format!("Could not write {path}: {error}"))
 }
 
+// Opens only Biloba's own web pages in the user's browser; the page cannot choose another address.
+#[tauri::command]
+fn open_project_page(page: String) -> Result<(), String> {
+  let url = match page.as_str() {
+    "repository" => "https://github.com/SilentGene/Biloba",
+    "documentation" => "https://silentgene.github.io/Biloba/docs/",
+    "documentation-zh" => "https://silentgene.github.io/Biloba/docs/zh_CN/",
+    _ => return Err(format!("Unknown page: {page}")),
+  };
+  tauri_plugin_opener::open_url(url, None::<&str>).map_err(|error| format!("Could not open the browser: {error}"))
+}
+
 fn read_file_payload(path: String) -> Result<FilePayload, String> {
   let content = fs::read_to_string(&path).map_err(|error| format!("Could not read {path}: {error}"))?;
   let file_path = Path::new(&path);
@@ -94,6 +106,7 @@ pub fn run() {
       read_file_payloads,
       write_text_file,
       write_binary_file,
+      open_project_page,
       github::github_status,
       github::github_device_start,
       github::github_device_poll,

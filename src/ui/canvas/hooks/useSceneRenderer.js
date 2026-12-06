@@ -24,6 +24,7 @@ import { drawCladeHighlight, drawColoredRanges } from "../../../render/scene/cla
 import { createLeafLabelDrawing, drawTreeLabels } from "../../../render/scene/drawTreeLabels.js";
 import { createHoverLayer, createSceneRecorder } from "../../../render/scene/hoverLayer.js";
 import { drawScaleBar } from "../../../render/scene/scaleBar.js";
+import { drawNotes } from "../../../render/scene/notes.js";
 import { createScenePainter } from "../../../render/scene/painter.js";
 
 const noHover = { highlightedIds: null, highlightedLeafIds: new Set(), hoveredNodeId: null, hoveredTriangleMeta: null };
@@ -41,7 +42,7 @@ export function useSceneRenderer({
   getExportBounds, highlightedIds, highlightedLeafIds, hoveredNodeId, hoveredScaleBar,
   hoveredTriangleMeta, incomingBranchOneThirdPoint, isRectangular, isRooted, isUnrooted, labelRadius,
   labelStyleForNode, labelStyles, leafGap, leafLabelGeometry, leafLabelTargets, leaves, legends,
-  links, maxDistance, nodeLabelValue, nodeMeta, nodeStyles, nodeSymbolStyle, nodes, onNodeMenuAction,
+  links, maxDistance, nodeLabelValue, nodeMeta, nodeStyles, nodeSymbolStyle, nodes, notes = "", onNodeMenuAction,
   outer, positions, radialDirection, radialInner, radialLayoutScale, radialOuter, rectAlignedLabelX,
   rectDatasetStartX, rectHeight, rectLabelX, rectLeft, rectPoint, rectTop, rectWidth,
   rectangularAncestorBranch, refEl, scaleBarLength, scaleBarValue, scaleMenu, searchLeafIds = noSearch,
@@ -254,6 +255,9 @@ export function useSceneRenderer({
 
     drawLegends();
 
+    // Over the tree like the legends, in the canvas's bottom-left corner.
+    const notesItem = settings.showNotes ? drawNotes({ createText, notes, viewHeight }) : null;
+
     if (contentRotation) {
       contentGroup.rotate(contentRotation, new scope.Point(cx, cy));
     }
@@ -380,10 +384,22 @@ export function useSceneRenderer({
       return svg.replace(/(<svg\b[^>]*>)/, `$1${background}`);
     }
 
+    // The export area also takes in the notes, drawn at the canvas's bottom-left corner.
+    function withNotesBounds(bounds) {
+      if (!notesItem) return bounds;
+      const margin = 32;
+      const notesBounds = notesItem.bounds;
+      const minX = Math.min(bounds.minX, notesBounds.left - margin);
+      const minY = Math.min(bounds.minY, notesBounds.top - margin);
+      const maxX = Math.max(bounds.minX + bounds.width, notesBounds.right + margin);
+      const maxY = Math.max(bounds.minY + bounds.height, notesBounds.bottom + margin);
+      return { minX, minY, width: maxX - minX, height: maxY - minY };
+    }
+
     // Exports never include the hover or search highlight.
     function exportFullSvg() {
       const latest = latestRef.current;
-      const bounds = latest.getExportBounds();
+      const bounds = withNotesBounds(latest.getExportBounds());
       const search = appliedSearch;
       const hover = appliedHover;
       applySearch({ searchLeafIds: noSearch });
@@ -433,7 +449,7 @@ export function useSceneRenderer({
       painter.dispose();
       scope.remove();
     };
-  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft]);
+  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft]);
 
   useEffect(() => {
     sceneRef.current?.viewChanged(latestRef.current);

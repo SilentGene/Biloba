@@ -80,11 +80,13 @@ explanations, with a drawing of each type, are in the app under Preferences → 
 
 ## Types
 
+(dataset-leaf-label)=
 ### `leaf_label`: label styles
 
 Columns: `font_size` (number above 0), `font_style` (`Normal`, `Bold`, `Italic` or `Bold-Italic`),
 `font_color`, `background_color`, `new_label` (replaces the label text).
 
+(dataset-node)=
 ### `node`: node symbols
 
 Columns: `node_size` (number above 0), `shape` (`Circle`, `Triangle`, `Star`, `Rectangle`, ...),
@@ -100,6 +102,7 @@ triangle when the clade is collapsed. A row with only these columns draws no sym
 The node dialogs on the canvas write symbols and the look of clade names into a `node` dataset
 named `Manual node symbols`, one row per node and scope; their rows win over the style rules.
 
+(dataset-branch)=
 ### `branch`: branch styles
 
 Columns: `color`, `line_style` (`solid`, `dashed` or `dotted`), `width` (a multiple of the tree's
@@ -135,6 +138,7 @@ pruning), and a rule matching no tip is kept.
 Lower rows win over higher ones. Styles set on one tip by hand win over rules, and rules win over
 other datasets.
 
+(dataset-colored-range)=
 ### `colored_range`: colored ranges behind clades
 
 Columns: `range_label`, `rounded_corner`, `scope` (`Label`, `Clade` or `Full`), `color`,
@@ -144,6 +148,7 @@ Settings (used for every row that leaves the column of the same name empty): `sc
 `fill_opacity`, `border_opacity`, `border_width`, `show_border`, `border_color`, `rounded_corner`, `show_label`, `label_font_size`,
 `rotate_label`.
 
+(dataset-colored-strip)=
 ### `colored_strip`: a strip next to the labels
 
 Columns: `strip_label`, `color`, and optionally per-row overrides of the settings below.
@@ -153,6 +158,7 @@ Settings: `strip_style` (`box`, `line`, `square bracket`, `extended square brack
 `label_color`, `label_color_auto`, `label_position` (`inside` or `outside`), `label_rotation`,
 `label_shift`.
 
+(dataset-heatmap)=
 ### `heatmap`
 
 Every column after `id` is one heatmap column; cells are numbers (anything else is shown as missing).
@@ -166,6 +172,7 @@ layout, relative to the text running along the arc), `colname_distance` (pixels 
 the heatmap, default 8) and `colname_shift` (pixels along the heatmap edge: sideways in the
 rectangular layout, outward along the radius in the circular layout, default 0).
 
+(dataset-bar)=
 ### `bar`: bar charts
 
 Every column after `id` is one bar; cells are numbers.
@@ -176,6 +183,7 @@ Settings: `bar_style` (`stacked`, `grouped`, `percent-stacked` or `faceted`), `m
 `outside-bottom`), `value_rotation`, `value_shift`, `round_values`, and for the title above the
 chart `show_labels`, `label_font_size`, `label_color`, `label_rotation`, `label_shift`.
 
+(dataset-binary)=
 ### `binary`: binary traits
 
 Every column after `id` is one trait: `1` a filled symbol, `0` an outline, `-1` no symbol.
@@ -183,6 +191,7 @@ Settings: `margin_left`, `attach_to_labels`, `shape` (a list used in turn), `siz
 `border_width`, `color_palette` (a list), and for the column names `show_labels`,
 `label_font_size`, `label_color`, `label_rotation`, `label_shift`.
 
+(dataset-msa)=
 ### `MSA`: multiple sequence alignments
 
 `data` holds aligned sequences in FASTA form instead of a table, so there is no `sep`:

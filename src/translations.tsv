@@ -319,3 +319,8 @@ Only programs on this computer that know the token can connect; web pages cannot
 Claude Code	Claude Code	Claude Code	Claude Code	Claude Code	Claude Code	Claude Code	Claude Code
 Other MCP clients	其他 MCP 客户端	其他 MCP 用戶端	その他の MCP クライアント	기타 MCP 클라이언트	Otros clientes MCP	Autres clients MCP	Andere MCP-Clients
 Without the app running, AI clients can use the offline server instead: npm run mcp in the Biloba source folder.	不运行应用时，AI 客户端可改用离线服务：在 Biloba 源代码文件夹中运行 npm run mcp。	不執行應用程式時，AI 用戶端可改用離線服務：在 Biloba 原始碼資料夾中執行 npm run mcp。	アプリを起動していないときは、AI クライアントはオフラインサーバーを使えます：Biloba のソースフォルダーで npm run mcp を実行します。	앱을 실행하지 않을 때는 AI 클라이언트가 오프라인 서버를 사용할 수 있습니다. Biloba 소스 폴더에서 npm run mcp를 실행하세요.	Sin la aplicación abierta, los clientes de IA pueden usar el servidor sin conexión: npm run mcp en la carpeta del código de Biloba.	Sans l’application, les clients IA peuvent utiliser le serveur hors ligne : npm run mcp dans le dossier source de Biloba.	Ohne laufende App können KI-Clients den Offline-Server nutzen: npm run mcp im Biloba-Quellordner.
+Minimize	最小化	最小化	最小化	최소화	Minimizar	Réduire	Minimieren
+Maximize	最大化	最大化	最大化	최대화	Maximizar	Agrandir	Maximieren
+Restore	向下还原	還原	元に戻す (縮小)	이전 크기로 복원	Restaurar	Restaurer	Wiederherstellen
+View on GitHub	在 GitHub 上查看	在 GitHub 上檢視	GitHub で見る	GitHub에서 보기	Ver en GitHub	Voir sur GitHub	Auf GitHub ansehen
+Show notes on the canvas	在画板上显示备注	在畫板上顯示備註	キャンバスにメモを表示	캔버스에 메모 표시	Mostrar notas en el lienzo	Afficher les notes sur le canevas	Notizen auf der Zeichenfläche anzeigen

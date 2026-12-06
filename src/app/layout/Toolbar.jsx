@@ -4,6 +4,7 @@ import { pruneModes } from "../appInfo.js";
 import { FileTools } from "./FileTools.jsx";
 import { TreeTools } from "./TreeTools.jsx";
 import { useAppContext } from "../AppContext.js";
+import { WindowControls, windowChrome } from "./WindowControls.jsx";
 
 // The top toolbar: files, undo, zoom and tree tools.
 export function Toolbar() {
@@ -22,14 +23,14 @@ export function Toolbar() {
     undoEditor
   } = useAppContext();
   return (
-    <header className="toolbar" ref={toolbarRef}>
-      <div className="toolbar-brand">
+    <header className={`toolbar window-chrome-${windowChrome}`} ref={toolbarRef} data-tauri-drag-region>
+      <div className="toolbar-brand" data-tauri-drag-region>
         <img className="brand-mark" src="/logo-360px.png" alt="Biloba logo" />
         <strong>Biloba</strong>
       </div>
-      <span className="toolbar-divider" />
+      <span className="toolbar-divider" data-tauri-drag-region />
       <FileTools />
-      <span className="toolbar-divider" />
+      <span className="toolbar-divider" data-tauri-drag-region />
       <div className="toolbar-group">
         <ToolButton
           icon={RotateCcw}
@@ -50,9 +51,9 @@ export function Toolbar() {
           disabled={!hasActiveTree || !activeHistory.future.length}
         />
       </div>
-      <span className="toolbar-divider" />
+      <span className="toolbar-divider" data-tauri-drag-region />
       <TreeTools />
-      <span className="toolbar-divider" />
+      <span className="toolbar-divider" data-tauri-drag-region />
       <div className="toolbar-group overflow-tools">
         <div className="dropdown-tool replace-tool">
           <ToolButton
@@ -73,7 +74,7 @@ export function Toolbar() {
           disabled={!hasActiveTree}
         />
       </div>
-      <span className="toolbar-divider" />
+      <span className="toolbar-divider" data-tauri-drag-region />
       <div className="toolbar-group style-rules-tool">
         <ToolButton
           icon={Paintbrush}
@@ -83,6 +84,8 @@ export function Toolbar() {
           disabled={!hasActiveTree}
         />
       </div>
+      <div className="toolbar-drag-space" data-tauri-drag-region />
+      <WindowControls />
     </header>
   );
 }

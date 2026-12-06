@@ -1,3 +1,4 @@
+import { Switch } from "antd";
 import { ChevronDown } from "lucide-react";
 import { TipSearch } from "./TipSearch.jsx";
 import { TreeList } from "./TreeList.jsx";
@@ -6,7 +7,7 @@ import { useAppContext } from "../AppContext.js";
 
 // The left sidebar: project, leaf search, trees, datasets and notes.
 export function Sidebar() {
-  const { currentFileName, notes, setNotes } = useAppContext();
+  const { currentFileName, notes, setNotes, setSettings, settings, t } = useAppContext();
   return (
     <aside className="sidebar">
       <div className="sidebar-project">
@@ -22,6 +23,14 @@ export function Sidebar() {
         <div className="sidebar-section-title">
           <ChevronDown size={14} />
           <h2>Notes</h2>
+          <Switch
+            className="notes-canvas-switch"
+            size="small"
+            checked={Boolean(settings.showNotes)}
+            title={t("Show notes on the canvas")}
+            aria-label={t("Show notes on the canvas")}
+            onChange={(showNotes) => setSettings((value) => ({ ...value, showNotes }))}
+          />
         </div>
         <textarea
           className="notes-editor"

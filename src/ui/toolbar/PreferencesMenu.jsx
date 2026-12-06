@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { IconButton } from "./controls.jsx";
 import { languageOptions, useLanguage } from "../../i18n.jsx";
+import { documentationPage } from "../../desktopApi.js";
 
 export const preferenceMenuItems = [
   { id: "documentation", label: "Documentation", icon: BookOpen },
@@ -64,7 +65,14 @@ export function PreferencesMenu({ open, onToggle, onAbout, onAiConnection, onDat
               key={id}
               type="button"
               role="menuitem"
-              onClick={id === "about" ? onAbout : id === "dataset-guide" ? onDatasetGuide : id === "ai-connection" ? onAiConnection : undefined}
+              onClick={id === "about" ? onAbout
+                : id === "dataset-guide" ? onDatasetGuide
+                  : id === "ai-connection" ? onAiConnection
+                    : id === "documentation" ? () => {
+                      onToggle();
+                      window.biloba?.openProjectPage?.(documentationPage(language));
+                    }
+                      : undefined}
             >
               <Icon size={16} aria-hidden="true" />
               <span>{t(label)}</span>

@@ -90,6 +90,8 @@ export const defaultSettings = {
   leafSorting: "sorted",
   ringGap: 13,
   showScale: true,
+  // Draw the project notes in the canvas's bottom-left corner (Notes switch in the left sidebar).
+  showNotes: false,
   scaleBarValue: null,
   showLabels: true,
   // Above tipLabelSamplingThreshold tips, show only every n-th tip label (see tipLabelSamplingInfo).
