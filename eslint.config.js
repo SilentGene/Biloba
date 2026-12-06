@@ -30,7 +30,7 @@ export default [
     }
   },
   {
-    files: ["tests/**/*.js", "mcp/**/*.js", "eslint.config.js", "vite.config.js"],
+    files: ["tests/**/*.js", "mcp/**/*.js", "scripts/**/*.js", "eslint.config.js", "vite.config.js"],
     languageOptions: { globals: { ...globals.node } }
   }
 ];

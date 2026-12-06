@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Biloba",
-  "version": "0.6.1",
+  "version": "../package.json",
   "identifier": "com.biloba.desktop",
   "build": {
     "frontendDist": "../dist",
