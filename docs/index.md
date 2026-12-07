@@ -21,7 +21,7 @@ formats/project
 
 ```{toctree}
 :maxdepth: 2
-:caption: Development
+:caption: Advanced usage
 
 development/mcp
 development/github-storage

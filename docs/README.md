@@ -24,7 +24,7 @@ publishes them with the web version: `https://<owner>.github.io/<repo>/docs/` an
 - `index.md`: the start page and table of contents. Add new pages to a toctree here.
 - `user-guide/`: how to use Biloba.
 - `formats/`: dataset and project file specifications.
-- `development/`: notes for developers.
+- `development/`: advanced usage (shown as "Advanced usage" in the sidebar).
 - `locale/zh_CN/LC_MESSAGES/`: Chinese translations, one `.po` file per page.
 - `conf.py`: configuration; `doc_languages` lists the languages in the sidebar switch.
 - `_templates/sidebar/languages.html`: the language switch.
@@ -36,6 +36,11 @@ publishes them with the web version: `https://<owner>.github.io/<repo>/docs/` an
 2. Run `docs/.venv/Scripts/python docs/build.py --update`. This re-extracts the English text and
    updates every `.po` file: new paragraphs get an empty `msgstr`, changed ones are marked
    `#, fuzzy`.
+   It first rewrites `formats/dataset.md` from the in-app dataset guide
+   (`node scripts/dataset-docs.js`) and fills that page's Chinese from the guide's Simplified
+   Chinese text (the sections written in the script carry their Chinese there too), so the
+   dataset page needs no hand translation. Do not edit `formats/dataset.md` by hand: change
+   `src/ui/datasetGuide/` or the script instead.
 3. Fill in the empty `msgstr` entries, update the fuzzy ones and remove their `#, fuzzy` line
    (fuzzy entries are not used). Keep inline code, links and `**bold**` as they are; in Chinese
    text put the closing `**` before a full-width punctuation mark, not after it, or the bold is

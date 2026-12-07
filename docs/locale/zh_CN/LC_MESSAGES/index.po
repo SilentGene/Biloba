@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 22:22+1000\n"
+"POT-Creation-Date: 2026-12-07 23:02+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -28,8 +28,8 @@ msgid "File formats"
 msgstr "文件格式"
 
 #: ../../index.md:22
-msgid "Development"
-msgstr "开发"
+msgid "Advanced usage"
+msgstr "进阶用法"
 
 #: ../../index.md:1
 msgid "Biloba"
@@ -61,11 +61,4 @@ msgid ""
 msgstr ""
 "Biloba（读作 /baɪˈloʊbə/，近似“百-楼-巴”）这个名字来自银杏的学名 *Ginkgo "
 "biloba*。银杏起源于中国，是地球上最古老的树种之一：它的谱系最早可追溯至数亿年前，被称为“活化石”。用一棵家族历史如此悠久的古树来命名一个绘制生命之树的工具，再合适不过。"
-
-#~ msgid ""
-#~ "Biloba is a local desktop workbench "
-#~ "for viewing and annotating phylogenetic "
-#~ "trees. It runs offline; your trees "
-#~ "and data never leave your machine."
-#~ msgstr "Biloba 是一个在本地运行的桌面工作台，用来查看和注释系统发育树。它离线运行，你的树和数据不会离开你的电脑。"
 

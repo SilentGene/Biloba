@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:17+1000\n"
+"POT-Creation-Date: 2026-12-07 23:02+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -28,23 +28,215 @@ msgid "Desktop app"
 msgstr "桌面版"
 
 #: ../../user-guide/installation.md:5
-#, python-brace-format
-msgid "Build the installable package for your system with `npm run tauri:build` (see [Building from source](#building-from-source)). The desktop app reads and writes files directly and can store projects in a GitHub repository (see {doc}`../development/github-storage`)."
-msgstr "用 `npm run tauri:build` 为你的系统构建安装包（见[从源码构建](#building-from-source)）。桌面版直接读写文件，也可以把项目保存到 GitHub 仓库（见 {doc}`../development/github-storage`）。"
+msgid ""
+"Every Biloba release is built by GitHub Actions into ready-to-install "
+"packages for Windows, macOS and Linux. Download the one for your system "
+"from the [Releases "
+"page](https://github.com/SilentGene/Biloba/releases/latest) (under "
+"*Assets*) and install it as usual; nothing has to be built."
+msgstr ""
+"Biloba 的每个版本都由 GitHub Actions 自动打包成 Windows、macOS 和 Linux 的安装包。从 "
+"[Releases "
+"页面](https://github.com/SilentGene/Biloba/releases/latest)（*Assets* "
+"下）下载适合你系统的文件，像平常一样安装即可，不需要自己构建。"
 
-#: ../../user-guide/installation.md:9
+#: ../../user-guide/installation.md:10
+msgid "File name ends with"
+msgstr "文件名结尾"
+
+#: ../../user-guide/installation.md:10
+msgid "System"
+msgstr "系统"
+
+#: ../../user-guide/installation.md:10
+msgid "How to install"
+msgstr "安装方法"
+
+#: ../../user-guide/installation.md:10
+msgid "`_x64-setup.exe`"
+msgstr "`_x64-setup.exe`"
+
+#: ../../user-guide/installation.md:12 ../../user-guide/installation.md:13
+msgid "Windows 10/11 (64-bit)"
+msgstr "Windows 10/11（64 位）"
+
+#: ../../user-guide/installation.md:12
+msgid "Recommended for Windows. Double-click and follow the installer."
+msgstr "Windows 推荐使用。双击后按安装程序的提示操作。"
+
+#: ../../user-guide/installation.md:12
+msgid "`_x64_en-US.msi`"
+msgstr "`_x64_en-US.msi`"
+
+#: ../../user-guide/installation.md:13
+msgid ""
+"The same app as a Windows Installer package, for example for installing "
+"on many computers."
+msgstr "同一个应用的 Windows Installer 安装包，适合例如在多台电脑上批量安装。"
+
+#: ../../user-guide/installation.md:13
+msgid "`_aarch64.dmg`"
+msgstr "`_aarch64.dmg`"
+
+#: ../../user-guide/installation.md:14
+msgid "macOS on Apple silicon (M1, M2, M3, M4, …)"
+msgstr "Apple 芯片（M1、M2、M3、M4 等）的 macOS"
+
+#: ../../user-guide/installation.md:14
+msgid "Open it and drag Biloba into Applications; see [macOS](#macos) below."
+msgstr "打开后把 Biloba 拖进“应用程序”；见下面的 [macOS](#macos)。"
+
+#: ../../user-guide/installation.md:14
+msgid "`_x64.dmg`"
+msgstr "`_x64.dmg`"
+
+#: ../../user-guide/installation.md:15
+msgid "macOS on an Intel processor"
+msgstr "Intel 处理器的 macOS"
+
+#: ../../user-guide/installation.md:15
+msgid "As above."
+msgstr "同上。"
+
+#: ../../user-guide/installation.md:15
+msgid "`_amd64.deb`"
+msgstr "`_amd64.deb`"
+
+#: ../../user-guide/installation.md:16
+msgid "Debian, Ubuntu, Linux Mint and other Debian-based Linux"
+msgstr "Debian、Ubuntu、Linux Mint 等基于 Debian 的 Linux"
+
+#: ../../user-guide/installation.md:16
+msgid "`sudo apt install ./Biloba_<version>_amd64.deb`"
+msgstr "`sudo apt install ./Biloba_<version>_amd64.deb`"
+
+#: ../../user-guide/installation.md:16
+msgid "`.x86_64.rpm`"
+msgstr "`.x86_64.rpm`"
+
+#: ../../user-guide/installation.md:17
+msgid "Fedora, RHEL, openSUSE and other RPM-based Linux"
+msgstr "Fedora、RHEL、openSUSE 等基于 RPM 的 Linux"
+
+#: ../../user-guide/installation.md:17
+msgid "`sudo dnf install ./Biloba-<version>-1.x86_64.rpm`"
+msgstr "`sudo dnf install ./Biloba-<version>-1.x86_64.rpm`"
+
+#: ../../user-guide/installation.md:17
+msgid "`_amd64.AppImage`"
+msgstr "`_amd64.AppImage`"
+
+#: ../../user-guide/installation.md:18
+msgid "Any 64-bit Linux"
+msgstr "任意 64 位 Linux"
+
+#: ../../user-guide/installation.md:18
+msgid "No installation: `chmod +x Biloba_<version>_amd64.AppImage`, then run it."
+msgstr "无需安装：先执行 `chmod +x Biloba_<version>_amd64.AppImage`，然后直接运行。"
+
+#: ../../user-guide/installation.md:20
+msgid ""
+"Not sure which Mac you have? Apple menu → About This Mac: *Chip: Apple "
+"M…* means Apple silicon, *Processor: Intel* means Intel."
+msgstr ""
+"不确定自己的 Mac 是哪种？打开苹果菜单 → 关于本机：显示 *芯片：Apple M…* 的是 Apple 芯片，显示 *处理器：Intel* "
+"的是 Intel。"
+
+#: ../../user-guide/installation.md:23
+msgid ""
+"The other files of a release (`.sig`, `.app.tar.gz` and `latest.json`) "
+"are used by the app's own updater; you do not need to download them."
+msgstr "发布页里的其他文件（`.sig`、`.app.tar.gz` 和 `latest.json`）供应用内的自动更新使用，不需要下载。"
+
+#: ../../user-guide/installation.md:26
+#, python-brace-format
+msgid ""
+"The desktop app reads and writes files directly and can store projects in"
+" a GitHub repository (see {doc}`../development/github-storage`)."
+msgstr "桌面版直接读写文件，也可以把项目保存到 GitHub 仓库（见 {doc}`../development/github-storage`）。"
+
+#: ../../user-guide/installation.md:29
+msgid "macOS"
+msgstr "macOS"
+
+#: ../../user-guide/installation.md:31
+msgid ""
+"Biloba is not signed with an Apple Developer certificate, so macOS blocks"
+" it the first time it is opened, with a message such as *\"Biloba\" is "
+"damaged and can't be opened* or *Apple could not verify \"Biloba\" is "
+"free of malware*. The app is fine; macOS only refuses apps that were not "
+"notarized by Apple. To open it:"
+msgstr ""
+"Biloba 没有使用 Apple 开发者证书签名，所以第一次打开时 macOS 会阻止它，并提示 *“Biloba”已损坏，无法打开* 或 "
+"*Apple 无法验证“Biloba”是否包含恶意软件*。应用本身没有问题，只是 macOS 会拒绝没有经过 Apple 公证的应用。打开方法："
+
+#: ../../user-guide/installation.md:36
+msgid "Open the `.dmg` and drag **Biloba** into the **Applications** folder."
+msgstr "打开 `.dmg`，把 **Biloba** 拖进 **应用程序** 文件夹。"
+
+#: ../../user-guide/installation.md:37
+msgid "Open **Terminal** (Applications → Utilities) and run:"
+msgstr "打开 **终端**（应用程序 → 实用工具），运行："
+
+#: ../../user-guide/installation.md:43
+msgid ""
+"This removes the \"downloaded from the internet\" mark that makes macOS "
+"block the app."
+msgstr "这会去掉“从互联网下载”的标记，macOS 正是因为这个标记才阻止应用。"
+
+#: ../../user-guide/installation.md:44
+msgid ""
+"Open Biloba from Applications as usual. This is needed once for each "
+"`.dmg` you install."
+msgstr "像平常一样从“应用程序”打开 Biloba。每次用 `.dmg` 安装后需要这样做一次。"
+
+#: ../../user-guide/installation.md:46
+msgid ""
+"Without Terminal: try to open Biloba once, close the message, then go to "
+"System Settings → Privacy & Security, scroll down to the note about "
+"Biloba and click **Open Anyway**, then confirm with your password. If "
+"macOS says the app is *damaged*, only the Terminal command helps."
+msgstr ""
+"不用终端的方法：先尝试打开一次 Biloba，关掉提示，然后进入 系统设置 → 隐私与安全性，向下滚动到关于 Biloba 的提示，点击 "
+"**仍要打开**，再输入密码确认。如果 macOS 提示应用 *已损坏*，则只能用上面的终端命令。"
+
+#: ../../user-guide/installation.md:50
+msgid "Windows"
+msgstr "Windows"
+
+#: ../../user-guide/installation.md:52
+msgid ""
+"The Windows installers are not signed either. If Windows shows *Windows "
+"protected your PC*, click **More info**, then **Run anyway**."
+msgstr ""
+"Windows 安装包同样没有签名。如果 Windows 提示 *Windows 已保护你的电脑*，点击 **更多信息**，再点击 "
+"**仍要运行**。"
+
+#: ../../user-guide/installation.md:55
+msgid "Updates"
+msgstr "更新"
+
+#: ../../user-guide/installation.md:57
+msgid ""
+"The desktop app checks for a newer version a few seconds after it starts "
+"and shows a small notice when one exists; Preferences → Check for Updates"
+" checks again. Updates are downloaded and installed from inside the app, "
+"and Biloba restarts when it is done."
+msgstr ""
+"桌面版启动几秒后会检查是否有新版本，有新版本时显示一个小提示；也可以通过 偏好设置 → Check for Updates "
+"再次检查。更新在应用内下载和安装，完成后 Biloba 会自动重启。"
+
+#: ../../user-guide/installation.md:61
 msgid "Web version"
 msgstr "网页版"
 
-#: ../../user-guide/installation.md:11
-msgid "The same app also runs in a browser (see the README's *Web version (GitHub Pages)* section). Files are opened and saved through the browser; GitHub storage needs the desktop app."
-msgstr "同一个应用也能在浏览器里运行（见 README 的 *Web version (GitHub Pages)* 一节）。文件通过浏览器打开和保存；GitHub 存储需要桌面版。"
-
-#: ../../user-guide/installation.md:14
-msgid "Building from source"
-msgstr "从源码构建"
-
-#: ../../user-guide/installation.md:16
-msgid "You need Node.js 24 and, for the desktop app, the [Tauri prerequisites](https://tauri.app/start/prerequisites/) (Rust toolchain)."
-msgstr "你需要 Node.js 24；构建桌面版还需要 [Tauri 的前置依赖](https://tauri.app/start/prerequisites/)（Rust 工具链）。"
+#: ../../user-guide/installation.md:63
+msgid ""
+"The same app also runs in a browser, with nothing to install: "
+"[silentgene.github.io/Biloba](https://silentgene.github.io/Biloba/). "
+"Trees and datasets are handled on your own computer; files are opened and"
+" saved through the browser. GitHub storage needs the desktop app."
+msgstr ""
+"同一个应用也能在浏览器里运行，无需安装：[silentgene.github.io/Biloba](https://silentgene.github.io/Biloba/)。树和数据集都在你自己的电脑上处理；文件通过浏览器打开和保存。GitHub"
+" 存储需要桌面版。"
 
