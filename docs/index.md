@@ -26,3 +26,10 @@ formats/project
 development/mcp
 development/github-storage
 ```
+
+## Why "Biloba"?
+
+The name Biloba (/baɪˈloʊbə/, "bye-LOH-buh") comes from *Ginkgo biloba*, the scientific name of the ginkgo tree. The ginkgo
+originated in China and is one of the oldest tree species on Earth: its lineage can be traced
+back hundreds of millions of years, and it is often called a "living fossil". An old tree with
+a long family history seemed a fitting name for a tool that draws trees of life.
