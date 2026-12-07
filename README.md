@@ -5,6 +5,14 @@
 <h1 align="center">Biloba</h1>
 
 <p align="center">
+  <a href="README.md"><b>English</b></a> ·
+  <a href="README.zh-CN.md">中文</a> ·
+  <a href="https://silentgene.github.io/Biloba/docs/">Documentation</a> ·
+  <a href="https://silentgene.github.io/Biloba/">Web version</a> ·
+  <a href="https://github.com/SilentGene/Biloba/issues">Feedback</a>
+</p>
+
+<p align="center">
   <b>View, annotate and export phylogenetic trees on Windows, macOS, Linux or in your browser, with a built-in MCP server for AI assistants.</b>
 </p>
 
@@ -17,7 +25,7 @@
   <a href="https://tauri.app"><img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white"></a>
   <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black"></a>
   <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-5fa04e?logo=nodedotjs&logoColor=white">
-  <a href="LICENSE.txt"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
 </p>
 
 - **Runs everywhere**: a desktop app for Windows, macOS and Linux, and the same app in a web browser.
@@ -181,7 +189,7 @@ The tools, the ways to name nodes and the security rules are described in [Conne
 
 ## 📖 Documentation
 
-**[Read the documentation](https://silentgene.github.io/Biloba/docs/)** ([简体中文](https://silentgene.github.io/Biloba/docs/zh_CN/)). It covers:
+**[Read the documentation](https://silentgene.github.io/Biloba/docs/)**. It covers:
 
 - [Dataset files](https://silentgene.github.io/Biloba/docs/formats/dataset.html): every dataset type, column and setting.
 - [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html): what a project keeps and how it is written.
@@ -220,7 +228,7 @@ npm install
 
 ## 📜 License
 
-GNU Affero General Public License v3.0, see [`LICENSE.txt`](LICENSE.txt).
+GNU Affero General Public License v3.0, see [`LICENSE`](LICENSE).
 
 ## 🍎 Notes on installation on macOS
 
