@@ -241,6 +241,14 @@ xattr -dr com.apple.quarantine Biloba.app
 
 之后 Biloba 就能正常打开了。
 
+## 💬 交流群
+
+欢迎大家加入 Biloba 微信群，反馈问题、提出建议、交流使用经验！用微信扫描下方二维码添加我的企业微信，备注“Biloba”，即可被拉入群聊。
+
+<p align="center">
+  <img src="docs/_static/wechat-qr.jpg" alt="作者的企业微信二维码" width="220">
+</p>
+
 ...🧙‍♂️🧬
 
 heyu.lin [near] qut.edu.au
