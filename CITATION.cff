@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+- family-names: "Lin"
+  given-names: "Heyu"
+  orcid: "https://orcid.org/0000-0003-2162-7649"
+title: "Biloba"
+abstract: "An offline desktop viewer and annotator for phylogenetic trees."
+# version and date-released are set by scripts/sync-version.js when `npm version` runs.
+version: "0.6.1"
+date-released: 2026-12-07
+license: AGPL-3.0-only
+url: "https://github.com/SilentGene/Biloba"
+repository-code: "https://github.com/SilentGene/Biloba"
