@@ -1,5 +1,6 @@
 # Builds the desktop installers when a version tag is pushed (`npm version x.y.z`, then
 # `git push --follow-tags`) and attaches them to a draft GitHub Release to review and publish.
+# A last job writes latest.json for in-app updates.
 name: Release
 
 on:
@@ -51,8 +52,7 @@ jobs:
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Signs the in-app update packages (bundle.createUpdaterArtifacts); tauri-action then
-          # uploads latest.json, which the app's updater reads. The key has no password.
+          # Signs the in-app update packages (bundle.createUpdaterArtifacts). The key has no password.
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         with:
@@ -61,4 +61,30 @@ jobs:
           releaseBody: See the assets below to download and install this version.
           releaseDraft: true
           prerelease: false
+          # latest.json is written once by the next job: jobs that each updated it clashed
+          # when two finished at the same moment.
+          includeUpdaterJson: false
           args: ${{ matrix.args }}
+
+  # latest.json, read by the app's updater, from the signatures every build job uploaded.
+  updater-json:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Write and upload latest.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir signatures
+          gh release download "$TAG" --pattern "*.sig" --dir signatures
+          gh release view "$TAG" --json body --jq .body > notes.txt
+          node scripts/updater-json.js "$TAG" signatures notes.txt > latest.json
+          cat latest.json
+          gh release upload "$TAG" latest.json --clobber
