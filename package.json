@@ -1,6 +1,6 @@
 {
   "name": "biloba",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "A local desktop workbench for viewing and annotating phylogenetic trees, built with Tauri.",
   "license": "AGPL-3.0-only",
   "private": true,
