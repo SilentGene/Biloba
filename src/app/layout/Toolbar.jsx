@@ -1,29 +1,34 @@
-import { Paintbrush, RotateCcw, RotateCw, Scissors } from "lucide-react";
-import { DropdownTool, ToolButton } from "../../ui/toolbar/controls.jsx";
-import { pruneModes } from "../appInfo.js";
+import { RotateCcw, RotateCw } from "lucide-react";
+import { ToolButton } from "../../ui/toolbar/controls.jsx";
 import { FileTools } from "./FileTools.jsx";
 import { TreeTools } from "./TreeTools.jsx";
+import { ToolbarTool } from "./ToolbarTool.jsx";
+import { MoreTools } from "./MoreTools.jsx";
 import { useAppContext } from "../AppContext.js";
+import { useToolbarTools } from "../hooks/useToolbarTools.js";
+import { useToolbarOverflow } from "../hooks/useToolbarOverflow.js";
 import { WindowControls, windowChrome } from "./WindowControls.jsx";
-import { translateOptions, useLanguage } from "../../i18n.jsx";
+import { useLanguage } from "../../i18n.jsx";
 
-// The top toolbar: files, undo, zoom and tree tools.
+// The top toolbar: files, undo, zoom and tree tools. Tools right of the zoom controls that do
+// not fit in the window go, from the right, into the More menu (useToolbarOverflow).
 export function Toolbar() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const {
     activeHistory,
     hasActiveTree,
-    openMenu,
-    openPruneDialog,
-    openStyleRules,
     redoEditor,
-    setOpenMenu,
     setStatus,
-    styleRulesOpen,
-    toggleReplacePopover,
     toolbarRef,
     undoEditor
   } = useAppContext();
+  const tools = useToolbarTools();
+  const hiddenCount = useToolbarOverflow(toolbarRef, tools.map((tool) => tool.key), language);
+  const shown = tools.slice(0, tools.length - hiddenCount);
+  const hidden = tools.slice(tools.length - hiddenCount);
+  const shownIn = (group) => shown.filter((tool) => tool.group === group);
+  const editTools = shownIn("edit");
+  const styleTools = shownIn("style");
   return (
     <header className={`toolbar window-chrome-${windowChrome}`} ref={toolbarRef} data-tauri-drag-region>
       <div className="toolbar-brand" data-tauri-drag-region>
@@ -54,38 +59,31 @@ export function Toolbar() {
         />
       </div>
       <span className="toolbar-divider" data-tauri-drag-region />
-      <TreeTools />
-      <span className="toolbar-divider" data-tauri-drag-region />
-      <div className="toolbar-group overflow-tools">
-        <div className="dropdown-tool replace-tool">
-          <ToolButton
-            iconSrc="./tool-icons/replace-icon.svg"
-            label={t("Replace")}
-            active={openMenu === "replace"}
-            onClick={toggleReplacePopover}
-            disabled={!hasActiveTree}
-          />
-        </div>
-        <DropdownTool
-          icon={Scissors}
-          label={t("Reduce")}
-          open={openMenu === "prune"}
-          onToggle={() => setOpenMenu((value) => (value === "prune" ? null : "prune"))}
-          items={translateOptions(pruneModes, t)}
-          onSelect={openPruneDialog}
-          disabled={!hasActiveTree}
-        />
-      </div>
-      <span className="toolbar-divider" data-tauri-drag-region />
-      <div className="toolbar-group style-rules-tool">
-        <ToolButton
-          icon={Paintbrush}
-          label={t("Style Editor")}
-          active={styleRulesOpen}
-          onClick={() => openStyleRules()}
-          disabled={!hasActiveTree}
-        />
-      </div>
+      <TreeTools tools={shownIn("tree")} />
+      {editTools.length > 0 && (
+        <>
+          <span className="toolbar-divider" data-tauri-drag-region />
+          <div className="toolbar-group overflow-tools">
+            {editTools.map((tool) => <ToolbarTool key={tool.key} tool={tool} />)}
+          </div>
+        </>
+      )}
+      {styleTools.length > 0 && (
+        <>
+          <span className="toolbar-divider" data-tauri-drag-region />
+          <div className="toolbar-group style-rules-tool">
+            {styleTools.map((tool) => <ToolbarTool key={tool.key} tool={tool} />)}
+          </div>
+        </>
+      )}
+      {hidden.length > 0 && (
+        <>
+          <span className="toolbar-divider" data-tauri-drag-region />
+          <div className="toolbar-group">
+            <MoreTools tools={hidden} />
+          </div>
+        </>
+      )}
       <div className="toolbar-drag-space" data-tauri-drag-region />
       <WindowControls />
     </header>

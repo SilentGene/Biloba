@@ -18,3 +18,18 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # The documentation in every language, as pages.yml builds it for GitHub Pages. Sphinx warnings
+  # are errors (docs/build.py), so a broken reference or a page left out of the table of contents
+  # fails here, not only when main is deployed.
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: docs/requirements.txt
+      - run: pip install -r docs/requirements.txt
+      - run: python docs/build.py

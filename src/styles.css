@@ -984,9 +984,9 @@ textarea {
 
 .tool-button {
   min-width: 50px;
-  height: 48px;
+  min-height: 48px;
   display: grid;
-  grid-template-rows: 21px 18px;
+  grid-template-rows: 21px auto;
   align-content: center;
   justify-items: center;
   gap: 2px;
@@ -1015,6 +1015,7 @@ textarea {
 
 .tool-label {
   max-width: 72px;
+  min-height: 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1024,12 +1025,15 @@ textarea {
   line-height: 1.5;
 }
 
+/* Labels are never cut off: a translation too long for one line wraps onto a second one,
+   so the buttons keep their width. */
 .tool-label-text {
   min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
 }
+
 
 .tool-chevron {
   flex: 0 0 auto;
@@ -1211,6 +1215,70 @@ textarea {
 
 .toolbar-menu-remove:hover {
   color: #bf3f35;
+}
+
+/* More menu (MoreTools.jsx): the tools that do not fit in the toolbar. The button is near the
+   right edge of the window, so the menu is aligned to the right instead of to the button. */
+.toolbar-menu.more-menu {
+  right: 14px;
+  width: min(300px, calc(100vw - 28px));
+  max-height: calc(100vh - var(--toolbar-height) - 16px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.more-menu > *,
+.more-menu .toolbar-menu-item-main > span:last-child {
+  min-width: 0;
+}
+
+/* Hints wrap instead of ending in an ellipsis. */
+.more-menu .menu-item-hint {
+  white-space: normal;
+}
+
+.more-menu-group + .more-menu-action,
+.more-menu-action + .more-menu-group,
+.more-menu-group + .more-menu-group {
+  margin-top: 4px;
+  border-top: 1px solid #eef1ea;
+  padding-top: 4px;
+}
+
+.more-menu-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 2px;
+  color: #687365;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.more-menu-heading .menu-item-icon,
+.more-menu-heading .more-menu-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+.more-menu-choice {
+  padding-left: 36px;
+}
+
+.more-menu-icon {
+  flex: 0 0 22px;
+  stroke-width: 1.8;
+}
+
+.more-menu-action.active {
+  background: var(--brand-green-soft);
+}
+
+.more-menu .toolbar-menu-item:disabled {
+  color: #9aa396;
+  background: transparent;
+  cursor: default;
 }
 
 .toolbar-menu-empty {
