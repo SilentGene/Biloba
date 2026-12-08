@@ -28,7 +28,9 @@ export function useCanvasViewState({ legends }) {
 
   const [viewport, setViewport] = useState({ scale: 1, x: 0, y: 0 });
 
-  const [viewSize, setViewSize] = useState({ width: CANVAS_WIDTH, height: CANVAS_HEIGHT });
+  // `measured` turns true once the canvas's real size is known; nothing is drawn before that, so a
+  // large window does not first show the tree fitted to the default size.
+  const [viewSize, setViewSize] = useState({ width: CANVAS_WIDTH, height: CANVAS_HEIGHT, measured: false });
 
   const [hoveredNodeId, setHoveredNodeId] = useState(null);
 
@@ -57,6 +59,8 @@ export function useCanvasViewState({ legends }) {
   const viewWidth = viewSize.width;
 
   const viewHeight = viewSize.height;
+
+  const viewSizeMeasured = viewSize.measured;
 
   const focusedLegend = legends.find((legend) => legend.id === focusedLegendId) || null;
 
@@ -125,6 +129,6 @@ export function useCanvasViewState({ legends }) {
     setActiveNodeSubmenu, setDatasetDragActive, setFocusedLegendId, setHoveredLeafId,
     setHoveredLegendId, setHoveredNodeId, setHoveredScaleBar, setNodeMenu, setNodeMenuPosition,
     setScaleMenu, setTooltip, setTooltipPosition, setViewSize, setViewport, tooltip, tooltipPosition,
-    tooltipRef, viewHeight, viewSize, viewWidth, viewport
+    tooltipRef, viewHeight, viewSize, viewSizeMeasured, viewWidth, viewport
   };
 }

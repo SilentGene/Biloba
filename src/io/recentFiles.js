@@ -1,4 +1,5 @@
 import { inferImportFormat } from "./formats.js";
+import { t } from "../i18nCore.js";
 
 export const recentFilesStorageKey = "biloba.recentFiles";
 
@@ -39,12 +40,12 @@ export function writeRecentFiles(items) {
 }
 
 export function formatLeafCount(count) {
-  return Number.isFinite(count) ? `Leaves: ${count.toLocaleString()}` : "Leaves: unknown";
+  return Number.isFinite(count) ? t("Leaves: {count}", { count: count.toLocaleString() }) : t("Leaves: unknown");
 }
 
 export function formatRecentOpenedDate(value) {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Unknown date";
+  if (Number.isNaN(date.getTime())) return t("Unknown date");
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");

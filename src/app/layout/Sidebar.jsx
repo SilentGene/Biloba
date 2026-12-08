@@ -12,7 +12,7 @@ export function Sidebar() {
     <aside className="sidebar">
       <div className="sidebar-project">
         <div>
-          <strong>Project</strong>
+          <strong>{t("Project")}</strong>
           <span>{currentFileName || "untitled.toml"}</span>
         </div>
       </div>
@@ -22,7 +22,7 @@ export function Sidebar() {
       <section className="sidebar-section sidebar-section--notes">
         <div className="sidebar-section-title">
           <ChevronDown size={14} />
-          <h2>Notes</h2>
+          <h2>{t("Notes")}</h2>
           <Switch
             className="notes-canvas-switch"
             size="small"
@@ -35,7 +35,7 @@ export function Sidebar() {
         <textarea
           className="notes-editor"
           value={notes}
-          placeholder="Write project notes..."
+          placeholder={t("Write project notes...")}
           rows={3}
           onChange={(event) => setNotes(event.target.value)}
         />

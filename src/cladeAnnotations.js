@@ -56,7 +56,8 @@ export function cladeKeyForNode(node) {
 export function annotationsFromNewick(source) {
   if (!source) return [];
   const tree = parseNewickTree(source);
-  const index = cladeIndex(tree.root);
+  // Keys of every clade are costly on big trees and needed only when some node has a name.
+  let index = null;
   const items = [];
   const pending = [tree.root];
   while (pending.length) {
@@ -65,6 +66,7 @@ export function annotationsFromNewick(source) {
     const text = nodeName(node);
     if (text) {
       const nodeId = `n-${node.id}`;
+      index ??= cladeIndex(tree.root);
       items.push({ nodeId, cladeKey: index.byId.get(nodeId), text });
     }
     for (let child = node.children.length - 1; child >= 0; child -= 1) pending.push(node.children[child]);

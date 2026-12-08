@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { DropOverlay } from "../DropOverlay.jsx";
 import { LegendSelectionFrame } from "./overlays/LegendSelectionFrame.jsx";
 import { ScaleBarMenu } from "./overlays/ScaleBarMenu.jsx";
@@ -21,6 +22,7 @@ import { useHitTesting } from "./hooks/useHitTesting.js";
 import { usePointerInteraction } from "./hooks/usePointerInteraction.js";
 import { useCanvasMenus } from "./hooks/useCanvasMenus.js";
 import { useSceneRenderer } from "./hooks/useSceneRenderer.js";
+import { useLanguage } from "../../i18n.jsx";
 
 export function TreeCanvas({
   cladeAnnotations = [],
@@ -51,6 +53,7 @@ export function TreeCanvas({
   onLegendSelect,
   onLegendDelete
 }) {
+  const { t } = useLanguage();
   const {
     activeNodeSubmenu, canvasRef, canvasWrapRef, dragDepthRef, focusedLegend, focusedLegendMetrics,
     focusedTipIdRef, hoveredLeafId, hoveredLegendId, hoveredNodeId, hoveredScaleBar,
@@ -59,7 +62,7 @@ export function TreeCanvas({
     setActiveNodeSubmenu, setDatasetDragActive, setFocusedLegendId, setHoveredLeafId,
     setHoveredLegendId, setHoveredNodeId, setHoveredScaleBar, setNodeMenu, setNodeMenuPosition,
     setScaleMenu, setTooltip, setTooltipPosition, setViewSize, setViewport, tooltip, tooltipPosition,
-    tooltipRef, viewHeight, viewSize, viewWidth, viewport
+    tooltipRef, viewHeight, viewSize, viewSizeMeasured, viewWidth, viewport
   } = useCanvasViewState({ legends });
 
   const {
@@ -134,11 +137,11 @@ export function TreeCanvas({
     rotateBoardPoint, settings, viewHeight, viewWidth
   });
 
-  const { canvasPoint, fitViewport, getExportBounds, screenToWorld, zoomViewport } = useViewportFitting({
+  const { canvasPoint, fitViewport, getExportBounds, screenToWorld, shownViewport, zoomViewport } = useViewportFitting({
     autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
     focusedTipIdRef, getContentBounds, incomingLinkByChildId, isRectangular, isUnrooted, leafLabelTargets,
     legends, nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
-    setViewport, settings, showScale, viewHeight, viewKey, viewWidth, viewport
+    setViewport, settings, showScale, viewHeight, viewKey, viewSizeMeasured, viewWidth, viewport
   });
 
   const { hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt } = useHitTesting({
@@ -152,6 +155,18 @@ export function TreeCanvas({
     setActiveNodeSubmenu, setFocusedLegendId, setHoveredLeafId, setHoveredLegendId, setHoveredNodeId,
     setHoveredScaleBar, setNodeMenu, setScaleMenu, setTooltip, setViewport, viewport, zoomViewport
   });
+
+  // React's onWheel listener is passive, so preventDefault() would be ignored (and logged);
+  // bind the wheel handler natively instead, always calling the latest one.
+  const wheelHandlerRef = useRef(onWheel);
+  wheelHandlerRef.current = onWheel;
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+    const handleWheel = (event) => wheelHandlerRef.current(event);
+    canvas.addEventListener("wheel", handleWheel, { passive: false });
+    return () => canvas.removeEventListener("wheel", handleWheel);
+  }, [canvasRef]);
 
   const {
     applyScaleBarDraft, chooseNodeMenuAction, copyNodeMenuText, onCanvasDragEnter, onCanvasDragLeave,
@@ -173,7 +188,8 @@ export function TreeCanvas({
     rectLeft, rectPoint, rectTop, rectWidth, rectangularAncestorBranch, refEl, scaleBarLength,
     scaleBarValue, scaleMenu, searchLeafIds, selectedTipId, selectedTipIds, setViewport, settings,
     shouldDrawNodeLabel, showScale, transformAroundCenter, tree, unrootedScale, viewHeight,
-    viewWidth, viewport, visibleLabelEvery, zoom, zoomViewport
+    // Where the view is going when a fit is pending, so the new scene is painted there at once.
+    viewSizeMeasured, viewWidth, viewport: shownViewport, visibleLabelEvery, zoom, zoomViewport
   });
 
   const canvasContext = {
@@ -226,8 +242,7 @@ export function TreeCanvas({
             height={viewHeight}
             className="tree-canvas"
             data-paper-hidpi="on"
-            aria-label="Phylogenetic tree visualization"
-            onWheel={onWheel}
+            aria-label={t("Phylogenetic tree visualization")}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
@@ -246,8 +261,8 @@ export function TreeCanvas({
           )}
           <DropOverlay
             active={isDatasetDragActive}
-            title="Drop dataset to apply"
-            hint="Leaf label style files and tree datasets are accepted here"
+            title={t("Drop dataset to apply")}
+            hint={t("Leaf label style files and tree datasets are accepted here")}
           />
           {tooltipMeta && tooltip && (
             <NodeTooltip />

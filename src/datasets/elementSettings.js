@@ -1,61 +1,62 @@
+import { msg } from "../i18nCore.js";
 import { nodeDatasetShapeMap } from "./parse.js";
 
 // Node symbol dataset: setting -> [row key, label, converts the setting's value to the row's].
 export const nodeElementSettings = {
   node: {
-    node_size: ["size", "size"],
-    shape: ["shape", "shape", (value) => nodeDatasetShapeMap.get(String(value).toLowerCase())],
-    fill: ["fillColor", "fill"],
-    border_color: ["borderColor", "border color"],
-    border_width: ["borderWidth", "border width"],
-    scope: ["scope", "scope", (value) => String(value).toLowerCase()]
+    node_size: ["size", msg("size")],
+    shape: ["shape", msg("shape"), (value) => nodeDatasetShapeMap.get(String(value).toLowerCase())],
+    fill: ["fillColor", msg("fill")],
+    border_color: ["borderColor", msg("border color")],
+    border_width: ["borderWidth", msg("border width")],
+    scope: ["scope", msg("scope"), (value) => String(value).toLowerCase()]
   }
 };
 
 // Branch style dataset: setting -> [row key, label, converts the setting's value to the row's].
 export const branchElementSettings = {
   branch: {
-    color: ["color", "color"],
-    line_style: ["lineStyle", "line style", (value) => String(value).toLowerCase()],
-    width: ["width", "width", (value) => Number(value)],
-    scope: ["scope", "scope", (value) => String(value).toLowerCase()]
+    color: ["color", msg("color")],
+    line_style: ["lineStyle", msg("line style"), (value) => String(value).toLowerCase()],
+    width: ["width", msg("width"), (value) => Number(value)],
+    scope: ["scope", msg("scope"), (value) => String(value).toLowerCase()]
   }
 };
 
 export const coloredRangeElementSettings = {
   range: {
-    scope: ["rangeScope", "scope"],
-    color: ["color", "color"],
-    rounded_corner: ["roundedCorner", "rounded corners"],
-    fill_opacity: ["fillOpacity", "fill opacity"],
-    border_opacity: ["borderOpacity", "border opacity"],
-    border_width: ["borderWidth", "border width"],
-    show_border: ["showBorder", "show border"],
-    border_color: ["borderColor", "border color"]
+    scope: ["rangeScope", msg("scope")],
+    color: ["color", msg("color")],
+    rounded_corner: ["roundedCorner", msg("rounded corners")],
+    fill_opacity: ["fillOpacity", msg("fill opacity")],
+    border_opacity: ["borderOpacity", msg("border opacity")],
+    border_width: ["borderWidth", msg("border width")],
+    show_border: ["showBorder", msg("show border")],
+    border_color: ["borderColor", msg("border color")]
   },
   label: {
-    show_label: ["showLabel", "show labels"],
-    label_font_size: ["labelFontSize", "label font size"],
-    rotate_label: ["edgeAlignedLabel", "label alignment"]
+    show_label: ["showLabel", msg("show labels")],
+    label_font_size: ["labelFontSize", msg("label font size")],
+    rotate_label: ["edgeAlignedLabel", msg("label alignment")]
   }
 };
 
 export const coloredStripElementSettings = {
-  general: { strip_style: "style", start_position: "start position" },
+  general: { strip_style: msg("style"), start_position: msg("start position") },
   strip: {
-    strip_width: "width",
-    box_border_width: "box border width",
-    box_border_color: "box border color",
-    line_width: "line width"
+    strip_width: msg("width"),
+    box_border_width: msg("box border width"),
+    box_border_color: msg("box border color"),
+    line_width: msg("line width")
   },
   label: {
-    show_labels: "show labels",
-    label_font_size: "label font size",
-    label_color: "label color",
-    label_color_auto: "automatic label color",
-    label_position: "label position",
-    label_rotation: "label rotation",
-    label_shift: "label shift"
+    show_labels: msg("show labels"),
+    label_font_size: msg("label font size"),
+    label_color: msg("label color"),
+    label_color_auto: msg("automatic label color"),
+    label_position: msg("label position"),
+    label_rotation: msg("label rotation"),
+    label_shift: msg("label shift")
   }
 };
 

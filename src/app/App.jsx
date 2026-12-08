@@ -98,7 +98,7 @@ export function App() {
     replaceNextTipLabel, replacePopoverVisible, setReplaceCursorId, setReplaceDraft,
     toggleReplacePopover
   } = useReplaceLabels({ openMenu, setOpenMenu, setStatus, tipSearchOptions, tree, updateEditor });
-  const { addTreeTabs, closeTreeTab, showTipLabelSamplingWarning } = useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, treeTabs, updateEditor });
+  const { addTreeTabs, closeTreeTab, showDuplicateTipWarning, showTipLabelSamplingWarning } = useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, treeTabs, updateEditor });
   const { summarizeDatasetMatches } = useDatasetMatching({ tree });
   const {
     datasetDropTarget, deleteDataset, draggedDatasetId, finishDatasetDrag, moveDataset,
@@ -117,7 +117,7 @@ export function App() {
   const { importPayloads } = useImportFiles({
     addTreeTabs, datasets,
     rememberRecentFile, replaceEditorState, setDatasets, setSelectedDataset, setStatus,
-    showDatasetSuccess, showTipLabelSamplingWarning, summarizeDatasetMatches, tree
+    showDatasetSuccess, showDuplicateTipWarning, showTipLabelSamplingWarning, summarizeDatasetMatches, tree
   });
   const { saveNexusProject, saveProject, saveProjectToGitHub, savingTreeIds, withTreeSaving } = useSaveProject({
     activeTree, canvasViewportStore, currentFileTrees, dispatchEditor, editorState, rememberRecentFile, setStatus
@@ -157,7 +157,20 @@ export function App() {
     addNodeToColoredRange, cladeAnnotations: effectiveCladeAnnotations, coloredStripDraftMemoryRef, effectiveLabelStyles, newick, setCollapsedNodeIds,
     setRotatedNodeIds, setStatus, setStyleDialog, settings, treeSource, updateActiveTreeNewick
   });
-  useShortcuts({ activeTreeId, openFilesAs, requestCloseTreeTab, saveCurrentFile, saveProject, toggleFullscreen });
+  useShortcuts({
+    activeTreeId,
+    canRedo: Boolean(activeTreeId && activeHistory.future.length),
+    canUndo: Boolean(activeTreeId && activeHistory.past.length),
+    onRedo: () => {
+      redoEditor();
+      setStatus(t("Redid adjustment"));
+    },
+    onUndo: () => {
+      undoEditor();
+      setStatus(t("Undid last adjustment"));
+    },
+    openFilesAs, requestCloseTreeTab, saveCurrentFile, saveProject, toggleFullscreen
+  });
   useFileSwitchCleanup({
     activeFileId, setCanvasAlert, setDatasetDropTarget, setDatasetEditor, setDraggedDatasetId,
     setStyleDialog, setUnmatchedRowsDialog

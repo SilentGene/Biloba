@@ -6,6 +6,7 @@ import { installNativeFileDrop } from "./nativeFileDrop.js";
 import { gitHubStorage } from "./githubStorage.js";
 import { isGitHubPath } from "./io/githubPaths.js";
 import { base64ToBytes, svgToPdfBytes } from "./render/pdf.js";
+import { msg, t } from "./i18nCore.js";
 
 // Biloba's own web pages; the desktop side (open_project_page in src-tauri/src/lib.rs)
 // keeps the same list, so the page can only name one of these.
@@ -21,18 +22,18 @@ export function documentationPage(language) {
 }
 
 const importFilters = {
-  newick: [{ name: "Newick trees", extensions: ["nwk", "newick", "tree", "treefile", "txt"] }],
-  nexus: [{ name: "Nexus trees", extensions: ["nex", "nexus", "trees", "txt"] }],
-  phyloxml: [{ name: "phyloXML trees", extensions: ["phyloxml", "xml"] }],
-  nexml: [{ name: "NeXML trees", extensions: ["nexml", "xml"] }],
-  phyjson: [{ name: "phyJSON trees", extensions: ["json"] }],
-  project: [{ name: "Biloba project", extensions: ["toml", "biloba"] }],
-  dataset: [{ name: "Biloba dataset", extensions: ["toml"] }]
+  newick: [{ name: msg("Newick trees"), extensions: ["nwk", "newick", "tree", "treefile", "txt"] }],
+  nexus: [{ name: msg("Nexus trees"), extensions: ["nex", "nexus", "trees", "txt"] }],
+  phyloxml: [{ name: msg("phyloXML trees"), extensions: ["phyloxml", "xml"] }],
+  nexml: [{ name: msg("NeXML trees"), extensions: ["nexml", "xml"] }],
+  phyjson: [{ name: msg("phyJSON trees"), extensions: ["json"] }],
+  project: [{ name: msg("Biloba project"), extensions: ["toml", "biloba"] }],
+  dataset: [{ name: msg("Biloba dataset"), extensions: ["toml"] }]
 };
 
 const allImportFilters = [
   {
-    name: "Biloba supported files",
+    name: msg("Biloba supported files"),
     extensions: ["nwk", "newick", "tree", "treefile", "nex", "nexus", "phyloxml", "nexml", "xml", "json", "toml", "biloba", "txt"]
   }
 ];
@@ -42,10 +43,10 @@ function isTauriRuntime() {
 }
 
 function filtersFor(format) {
-  const filters = importFilters[format] || allImportFilters;
+  const filters = (importFilters[format] || allImportFilters).map((filter) => ({ ...filter, name: t(filter.name) }));
   return format === "dataset"
     ? filters
-    : [...filters, { name: "All files", extensions: ["*"] }];
+    : [...filters, { name: t("All files"), extensions: ["*"] }];
 }
 
 function normalizePaths(selection) {
@@ -140,7 +141,7 @@ function appUpdater() {
     },
     // Downloads and installs the found update, reporting (downloaded, total) bytes, then restarts.
     async install(onProgress) {
-      if (!pending) throw new Error("No update to install");
+      if (!pending) throw new Error(t("No update to install"));
       const { relaunch } = await import("@tauri-apps/plugin-process");
       let downloaded = 0;
       let total = 0;
@@ -180,8 +181,8 @@ function tauriDesktopApi() {
       const path = targetPath || await save({
         defaultPath: await defaultSavePath(fileName),
         filters: [
-          { name: "Biloba project", extensions: ["toml", "biloba"] },
-          { name: "All files", extensions: ["*"] }
+          { name: t("Biloba project"), extensions: ["toml", "biloba"] },
+          { name: t("All files"), extensions: ["*"] }
         ]
       });
       if (!path) return null;
@@ -191,8 +192,8 @@ function tauriDesktopApi() {
       const path = await save({
         defaultPath: fileName,
         filters: [
-          { name: "Biloba Nexus project", extensions: ["nex", "nexus"] },
-          { name: "All files", extensions: ["*"] }
+          { name: t("Biloba Nexus project"), extensions: ["nex", "nexus"] },
+          { name: t("All files"), extensions: ["*"] }
         ]
       });
       if (!path) return null;
@@ -203,8 +204,8 @@ function tauriDesktopApi() {
       const path = await save({
         defaultPath: fileName,
         filters: [
-          { name: "Newick tree", extensions: ["nwk", "newick", "tree"] },
-          { name: "All files", extensions: ["*"] }
+          { name: t("Newick tree"), extensions: ["nwk", "newick", "tree"] },
+          { name: t("All files"), extensions: ["*"] }
         ]
       });
       if (!path) return null;
@@ -215,8 +216,8 @@ function tauriDesktopApi() {
       const path = await save({
         defaultPath: fileName,
         filters: [
-          { name: "SVG image", extensions: ["svg"] },
-          { name: "All files", extensions: ["*"] }
+          { name: t("SVG image"), extensions: ["svg"] },
+          { name: t("All files"), extensions: ["*"] }
         ]
       });
       if (!path) return null;
@@ -228,8 +229,8 @@ function tauriDesktopApi() {
       const path = await save({
         defaultPath: fileName || `biloba-export.${extension}`,
         filters: [
-          { name: `${extension.toUpperCase()} image`, extensions: [extension] },
-          { name: "All files", extensions: ["*"] }
+          { name: t("{format} image", { format: extension.toUpperCase() }), extensions: [extension] },
+          { name: t("All files"), extensions: ["*"] }
         ]
       });
       if (!path) return null;
@@ -255,8 +256,8 @@ function tauriDesktopApi() {
       const path = await save({
         defaultPath: fileName,
         filters: [
-          { name: "PDF document", extensions: ["pdf"] },
-          { name: "All files", extensions: ["*"] }
+          { name: t("PDF document"), extensions: ["pdf"] },
+          { name: t("All files"), extensions: ["*"] }
         ]
       });
       if (!path) return null;
@@ -314,7 +315,7 @@ async function openBrowserFiles(format = "auto") {
 async function readBrowserFiles(paths) {
   return Promise.all(paths.map(async (path) => {
     const handle = browserHandles.get(path);
-    if (!handle) throw new Error(`${path} is no longer open in this browser tab; open it again`);
+    if (!handle) throw new Error(t("{path} is no longer open in this browser tab; open it again", { path }));
     return browserFilePayload(await handle.getFile());
   }));
 }
@@ -373,7 +374,7 @@ async function saveBrowserFile(data, { fileName, filters, mimeType = "text/plain
 }
 
 function browserFileApi() {
-  const anyFile = { name: "All files", extensions: ["*"] };
+  const anyFile = { name: t("All files"), extensions: ["*"] };
   return {
     openProjectPage: async (page) => {
       if (projectPages[page]) window.open(projectPages[page], "_blank", "noopener,noreferrer");
@@ -385,20 +386,20 @@ function browserFileApi() {
     saveProject: (content, targetPath = null, fileName = "untitled.biloba.toml") => saveBrowserFile(content, {
       fileName,
       targetPath,
-      filters: [{ name: "Biloba project", extensions: ["toml", "biloba"] }]
+      filters: [{ name: t("Biloba project"), extensions: ["toml", "biloba"] }]
     }),
     exportNexusProject: (content, fileName = "untitled.biloba.nex") => saveBrowserFile(content, {
       fileName,
-      filters: [{ name: "Biloba Nexus project", extensions: ["nex", "nexus"] }]
+      filters: [{ name: t("Biloba Nexus project"), extensions: ["nex", "nexus"] }]
     }),
     exportNewick: (content, fileName = "biloba-export.nwk") => saveBrowserFile(content, {
       fileName,
-      filters: [{ name: "Newick tree", extensions: ["nwk", "newick", "tree"] }]
+      filters: [{ name: t("Newick tree"), extensions: ["nwk", "newick", "tree"] }]
     }),
     exportSvg: (content, fileName = "biloba-export.svg") => saveBrowserFile(content, {
       fileName,
       mimeType: "image/svg+xml",
-      filters: [{ name: "SVG image", extensions: ["svg"] }]
+      filters: [{ name: t("SVG image"), extensions: ["svg"] }]
     }),
     exportImage: (dataUrl, format, fileName = null) => {
       const extension = format === "jpg" ? "jpg" : "png";
@@ -406,12 +407,12 @@ function browserFileApi() {
       return saveBrowserFile(new Blob([dataUrlToBytes(dataUrl)], { type: mimeType }), {
         fileName: fileName || `biloba-export.${extension}`,
         mimeType,
-        filters: [{ name: `${extension.toUpperCase()} image`, extensions: [extension] }]
+        filters: [{ name: t("{format} image", { format: extension.toUpperCase() }), extensions: [extension] }]
       });
     },
     exportPdf: (svgContent, fileName = "biloba-export.pdf") => saveBrowserFile(
       async () => new Blob([await svgToPdfBytes(svgContent)], { type: "application/pdf" }),
-      { fileName, mimeType: "application/pdf", filters: [{ name: "PDF document", extensions: ["pdf"] }] }
+      { fileName, mimeType: "application/pdf", filters: [{ name: t("PDF document"), extensions: ["pdf"] }] }
     )
   };
 }

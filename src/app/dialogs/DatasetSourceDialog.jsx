@@ -18,11 +18,11 @@ export function DatasetSourceDialog() {
     <>
       <Modal
         className="dataset-editor-modal"
-        title={datasetEditor ? `Edit Dataset: ${datasetEditor.type}` : "Edit Dataset"}
+        title={datasetEditor ? t("Edit Dataset: {type}", { type: datasetEditor.type }) : t("Edit Dataset")}
         open={Boolean(datasetEditor)}
         width={860}
-        okText="Apply changes"
-        cancelText="Cancel"
+        okText={t("Apply changes")}
+        cancelText={t("Cancel")}
         onOk={applyDatasetEditor}
         onCancel={() => setDatasetEditor(null)}
         modalRender={(modal) => <DraggableModalFrame resetKey={datasetEditor?.id}>{modal}</DraggableModalFrame>}

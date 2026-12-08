@@ -1,4 +1,5 @@
 import { escapeRegExp } from "../utils/text.js";
+import { t } from "../i18nCore.js";
 
 // Replace the style for the same node, scope, kind and source; keep everything else.
 export function upsertScopedStyle(items, style) {
@@ -16,11 +17,11 @@ export function upsertScopedStyle(items, style) {
 
 // Returns { pattern } or { error } for the find text (plain text unless regex is on).
 export function buildReplacePattern({ find, regex }, replaceAll = false) {
-  if (!find) return { error: "Enter a label value to replace" };
+  if (!find) return { error: t("Enter a label value to replace") };
   try {
     return { pattern: new RegExp(regex ? find : escapeRegExp(find), replaceAll ? "g" : "") };
   } catch (error) {
-    return { error: `Invalid regular expression: ${error.message}` };
+    return { error: t("Invalid regular expression: {message}", { message: error.message }) };
   }
 }
 

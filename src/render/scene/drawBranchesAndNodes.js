@@ -1,4 +1,5 @@
 import { drawSymbol } from "../symbols.js";
+import { rememberLineBounds } from "./itemBounds.js";
 import { styleLineDash } from "../../model/styles.js";
 
 // Branches, the highlighted ancestor path, and node symbols. Each branch and symbol can be drawn
@@ -24,19 +25,21 @@ export function createBranchAndNodeDrawing({
     }
     const start = new scope.Point(link.x1, link.y1);
     const child = new scope.Point(link.x2, link.y2);
+    // Not inserted until addContent places it (see primitives.js).
     let path;
     if (link.hasArc) {
-      path = new scope.Path();
+      path = new scope.Path({ insert: false });
       (link.arcPoints || [[link.x1, link.y1]]).forEach((point) => path.add(new scope.Point(point)));
       path.add(child);
     } else {
-      path = new scope.Path.Line(start, child);
+      path = new scope.Path({ segments: [start, child], insert: false });
     }
     path.strokeColor = selected ? "#d92d20" : highlighted ? "#d07b2c" : branchColor;
     path.strokeWidth = selected ? branchWidth + 2 : highlighted ? branchWidth + 1.2 : branchWidth;
     path.strokeCap = "round";
     path.dashArray = selected || highlighted ? undefined : branchDash;
     path.opacity = selected || highlighted ? 1 : 0.92;
+    if (!link.hasArc) rememberLineBounds(path, [link.x1, link.y1], [link.x2, link.y2], path.strokeWidth);
     addContent(path);
   }
 

@@ -4,16 +4,15 @@ Documentation	文档	文件	ドキュメント	문서	Documentación	Documentati
 Language	语言	語言	言語	언어	Idioma	Langue	Sprache
 Check for Updates	检查更新	檢查更新	更新を確認	업데이트 확인	Buscar actualizaciones	Rechercher les mises à jour	Nach Updates suchen
 About Biloba	关于 Biloba	關於 Biloba	Biloba について	Biloba 정보	Acerca de Biloba	À propos de Biloba	Über Biloba
-Back	返回	返回	戻る	뒤로	Atrás	Retour	Zurück
 Open	打开	開啟	開く	열기	Abrir	Ouvrir	Öffnen
 Recent	最近	最近	最近使った項目	최근 항목	Recientes	Récents	Zuletzt verwendet
 Save	保存	儲存	保存	저장	Guardar	Enregistrer	Speichern
-Save As	另存为						
+Save As	另存为	另存新檔	別名で保存	다른 이름으로 저장	Guardar como	Enregistrer sous	Speichern unter
 Export	导出	匯出	書き出し	내보내기	Exportar	Exporter	Exportieren
 Undo	撤销	復原	元に戻す	실행 취소	Deshacer	Annuler	Rückgängig
 Redo	重做	重做	やり直す	다시 실행	Rehacer	Rétablir	Wiederholen
 Replace	替换	取代	置換	바꾸기	Reemplazar	Remplacer	Ersetzen
-Topology	树形						
+Topology	树形	樹形	トポロジー	토폴로지	Topología	Topologie	Topologie
 Zoom out	缩小	縮小	縮小	축소	Alejar	Dézoomer	Verkleinern
 Zoom in	放大	放大	拡大	확대	Acercar	Zoomer	Vergrößern
 Fit	适应窗口	符合視窗	全体表示	화면 맞춤	Ajustar	Ajuster	Einpassen
@@ -28,100 +27,79 @@ Rectangular	矩形	矩形	矩形	직사각형	Rectangular	Rectangulaire	Rechteck
 Unrooted	无根	無根	無根	무근	Sin raíz	Non enraciné	Ungewurzelt
 Rotate	旋转	旋轉	回転	회전	Girar	Pivoter	Drehen
 Reroot	重新定根	重新定根	再ルート化	루트 재설정	Cambiar raíz	Réenraciner	Neu verwurzeln
-Prune	修剪	修剪	剪定	가지치기	Podar	Élaguer	Beschneiden
 Reduce	精简	精簡	削減	축소	Reducir	Réduire	Reduzieren
-Search	搜索	搜尋	検索	검색	Buscar	Rechercher	Suchen
-Appearance	外观	外觀	外観	모양	Apariencia	Apparence	Darstellung
-Dataset	数据集	資料集	データセット	데이터 세트	Conjunto de datos	Jeu de données	Datensatz
-Dataset Editor	编辑数据集						
 Legend	图例	圖例	凡例	범례	Leyenda	Légende	Legende
 Notes	备注	備註	メモ	메모	Notas	Notes	Notizen
-NOTES	备注	備註
-Project	项目						
-Trees	树						
-TREES	树						
+Project	项目	專案	プロジェクト	프로젝트	Proyecto	Projet	Projekt
+Trees	树	樹	ツリー	트리	Árboles	Arbres	Bäume
 Datasets	数据集	資料集	データセット	데이터셋	Conjuntos de datos	Jeux de données	Datensätze
-DATASETS	数据集	資料集	データセット	데이터셋	Conjuntos de datos	Jeux de données	Datensätze
-No trees imported	未导入树						
-No datasets imported	未导入数据集						
-Import dataset	导入数据集						
-Write project notes...	添加项目备注……						
-Open another tree	打开另一棵树						
-Open a tree to begin	打开一个树文件						
-Import a phylogenetic tree or open an existing Biloba project file	导入系统发育树，或打开 Biloba 项目文件						
+No trees imported	未导入树	未匯入樹	ツリーが読み込まれていません	가져온 트리가 없습니다	No se ha importado ningún árbol	Aucun arbre importé	Keine Bäume importiert
+No datasets imported	未导入数据集	未匯入資料集	データセットが読み込まれていません	가져온 데이터셋이 없습니다	No se ha importado ningún conjunto de datos	Aucun jeu de données importé	Keine Datensätze importiert
+Import dataset	导入数据集	匯入資料集	データセットを読み込む	데이터셋 가져오기	Importar conjunto de datos	Importer un jeu de données	Datensatz importieren
+Write project notes...	添加项目备注……	新增專案備註……	プロジェクトのメモを書く…	프로젝트 메모 작성...	Escribir notas del proyecto...	Écrire des notes de projet...	Projektnotizen schreiben...
+Open another tree	打开另一棵树	開啟另一棵樹	別のツリーを開く	다른 트리 열기	Abrir otro árbol	Ouvrir un autre arbre	Anderen Baum öffnen
+Open a tree to begin	打开一个树文件	開啟一個樹檔案	ツリーを開いて始めましょう	트리를 열어 시작하세요	Abra un árbol para empezar	Ouvrez un arbre pour commencer	Öffnen Sie einen Baum, um zu beginnen
+Import a phylogenetic tree or open an existing Biloba project file	导入系统发育树，或打开 Biloba 项目文件	匯入系統發生樹，或開啟 Biloba 專案檔案	系統樹を読み込むか、既存の Biloba プロジェクトファイルを開いてください	계통수를 가져오거나 기존 Biloba 프로젝트 파일을 여세요	Importe un árbol filogenético o abra un proyecto de Biloba existente	Importez un arbre phylogénétique ou ouvrez un projet Biloba existant	Importieren Sie einen phylogenetischen Baum oder öffnen Sie ein vorhandenes Biloba-Projekt
 Import phylogenetic tree	导入系统发育树	匯入系統發育樹	系統樹をインポート	계통수 가져오기	Importar árbol filogenético	Importer un arbre phylogénétique	Phylogenetischen Baum importieren
 Open Biloba Project (.toml)	打开 Biloba 项目 (.toml)	開啟 Biloba 專案 (.toml)	Biloba プロジェクトを開く (.toml)	Biloba 프로젝트 열기 (.toml)	Abrir proyecto Biloba (.toml)	Ouvrir un projet Biloba (.toml)	Biloba-Projekt öffnen (.toml)
-Start by importing a phylogenetic tree	导入系统发育树						
 No tree open	未打开树文件	未開啟樹檔案	ツリーが開かれていません	열린 트리 없음	No hay ningún árbol abierto	Aucun arbre ouvert	Kein Baum geöffnet
 Tree information	树信息	樹資訊	ツリー情報	트리 정보	Información del árbol	Informations sur l’arbre	Bauminformationen
 Tips: {value}	末端：{value}	葉端：{value}	末端：{value}	말단: {value}	Puntas: {value}	Feuilles : {value}	Blätter: {value}
 Nodes: {value}	节点：{value}	節點：{value}	ノード：{value}	노드: {value}	Nodos: {value}	Nœuds : {value}	Knoten: {value}
 Max depth: {value}	最大深度：{value}	最大深度：{value}	最大深度：{value}	최대 깊이: {value}	Profundidad máxima: {value}	Profondeur max. : {value}	Max. Tiefe: {value}
 Mean branch length: {value}	平均枝长：{value}	平均枝長：{value}	平均枝長：{value}	평균 가지 길이: {value}	Longitud media de rama: {value}	Longueur moyenne des branches : {value}	Mittlere Astlänge: {value}
-Ready for Newick, Nexus, phyloXML, or Biloba project files	可打开 Newick、Nexus、phyloXML 或 Biloba 项目文件	可開啟 Newick、Nexus、phyloXML 或 Biloba 專案檔案	Newick、Nexus、phyloXML、Biloba プロジェクトを開けます				
+Ready for Newick, Nexus, phyloXML, or Biloba project files	可打开 Newick、Nexus、phyloXML 或 Biloba 项目文件	可開啟 Newick、Nexus、phyloXML 或 Biloba 專案檔案	Newick、Nexus、phyloXML、Biloba プロジェクトを開けます	Newick, Nexus, phyloXML 또는 Biloba 프로젝트 파일을 열 수 있습니다	Listo para archivos Newick, Nexus, phyloXML o proyectos de Biloba	Prêt pour les fichiers Newick, Nexus, phyloXML ou les projets Biloba	Bereit für Newick-, Nexus-, phyloXML- oder Biloba-Projektdateien
 Apply	应用	套用	適用	적용	Aplicar	Appliquer	Anwenden
 Cancel	取消	取消	キャンセル	취소	Cancelar	Annuler	Abbrechen
-Delete	删除	刪除	削除	삭제	Eliminar	Supprimer	Löschen
-Add	添加	新增	追加	추가	Añadir	Ajouter	Hinzufügen
-Reset	重置	重設	リセット	초기화	Restablecer	Réinitialiser	Zurücksetzen
 Auto	自动	自動	自動	자동	Automático	Auto	Automatisch
 Off	关闭	關閉	オフ	끔	Desactivado	Désactivé	Aus
 Close	关闭	關閉	閉じる	닫기	Cerrar	Fermer	Schließen
-Edit	编辑	編輯	編集	편집	Editar	Modifier	Bearbeiten
 Name	名称	名稱	名前	이름	Nombre	Nom	Name
 Color	颜色	顏色	色	색상	Color	Couleur	Farbe
 Size	大小	大小	サイズ	크기	Tamaño	Taille	Größe
-Line width	线宽						
-Dashed line	虚线						
-Leaf sorting	末端排序						
-Reverse sorted	反向排序						
-Not sorted	不排序						
-Branch	分支	分支	枝				
-Tip Labels	末端标签	葉端標籤	末端ラベル				
-LEAF TEXT	末端文字						
-Node Labels	节点标签	節點標籤	ノードラベル				
-Branch Label	分支标签						
-Node Symbol	节点符号	節點符號	ノード記号				
-Background	背景	背景	背景				
-General	常规	一般	一般				
-Scaling factor	缩放系数						
-Rotation	旋转角度						
-Use branch lengths	使用枝长						
-Invert tree	反转树						
-Align tips	末端对齐						
-Font	字体						
-Shift	偏移						
-Sorted	排序						
-Bootstrap	自举值						
-Text	文字						
-Border	边框						
-Show Leaf symbol	显示末端节点符号						
-Show Internal symbol	显示内部节点符号						
-Reset Layout	重置布局						
-Reset Leaf Text	重置末端文本						
-Reset Branch	重置分支						
-Reset Branch Label	重置分支标签						
-Reset Node Symbol	重置节点符号						
-Drop dataset to apply	拖放数据集以应用						
-Leaf label style files and tree datasets are accepted here	此处支持末端标签样式和树数据集文件						
-Phylogenetic tree visualization	系统发育树可视化						
-Scale value	比例尺数值						
-Structure editing	树形编辑						
-Style editing	样式编辑						
-Source	来源						
-Style	样式						
-Display range	显示范围						
-Fill	填充						
-Node ID	节点ID						
-Branch length	枝长						
-Search leaf names...	搜索末端文字……						
-Shape	形状						
-Tip labels are being sampled	末端标签正在抽样显示	末端標籤正在抽樣顯示
-This tree contains {total} tip labels. Biloba is showing about {shown} labels in the current layout to keep rendering responsive. You can try showing all labels, but rendering may be slower. All tips and branches are still present.	此树包含 {total} 个末端标签。为保持渲染流畅，Biloba 在当前布局中约显示 {shown} 个标签。您可以尝试显示全部标签，但渲染可能变慢。所有末端和分支仍然完整存在。	此樹包含 {total} 個末端標籤。為保持渲染流暢，Biloba 在目前配置中約顯示 {shown} 個標籤。您可以嘗試顯示全部標籤，但渲染可能變慢。所有末端和分支仍然完整存在。
-Some loaded trees contain many tip labels. Biloba is sampling labels to keep rendering responsive. You can try showing all labels, but rendering may be slower. All tips and branches are still present.	部分载入的树包含大量末端标签。为保持渲染流畅，Biloba 正在抽样显示标签。您可以尝试显示全部标签，但渲染可能变慢。所有末端和分支仍然完整存在。	部分載入的樹包含大量末端標籤。為保持渲染流暢，Biloba 正在抽樣顯示標籤。您可以嘗試顯示全部標籤，但渲染可能變慢。所有末端和分支仍然完整存在。
-about {value} labels shown	约显示 {value} 个标签	約顯示 {value} 個標籤
-Show all tip labels	显示全部末端标签	顯示全部末端標籤
-Keep sampled labels	保持抽样显示	保持抽樣顯示
+Line width	线宽	線寬	線の幅	선 너비	Grosor de línea	Épaisseur de trait	Linienbreite
+Leaf sorting	末端排序	末端排序	末端の並べ替え	말단 정렬	Orden de hojas	Tri des feuilles	Blattsortierung
+Reverse sorted	反向排序	反向排序	逆順	역순 정렬	Orden inverso	Ordre inverse	Umgekehrt sortiert
+Not sorted	不排序	不排序	並べ替えなし	정렬 안 함	Sin ordenar	Non trié	Nicht sortiert
+Branch	分支	分支	枝	가지	Rama	Branche	Ast
+Leaf Text	末端文字	末端文字	末端テキスト	말단 텍스트	Texto de hojas	Texte des feuilles	Blatttext
+Branch Label	分支标签	分支標籤	枝ラベル	가지 레이블	Etiqueta de rama	Étiquette de branche	Astbeschriftung
+Node Symbol	节点符号	節點符號	ノード記号	노드 기호	Símbolo de nodo	Symbole de nœud	Knotensymbol
+Background	背景	背景	背景	배경	Fondo	Arrière-plan	Hintergrund
+General	常规	一般	一般	일반	General	Général	Allgemein
+Scaling factor	缩放系数	縮放係數	拡大率	배율	Factor de escala	Facteur d’échelle	Skalierungsfaktor
+Rotation	旋转角度	旋轉角度	回転角度	회전	Rotación	Rotation	Drehung
+Use branch lengths	使用枝长	使用枝長	枝長を使う	가지 길이 사용	Usar longitudes de rama	Utiliser les longueurs de branche	Astlängen verwenden
+Invert tree	反转树	反轉樹	ツリーを反転	트리 뒤집기	Invertir árbol	Inverser l’arbre	Baum umkehren
+Align tips	末端对齐	末端對齊	末端を揃える	말단 정렬	Alinear hojas	Aligner les feuilles	Blätter ausrichten
+Font	字体	字型	フォント	글꼴	Fuente	Police	Schrift
+Shift	偏移	偏移	ずらし	이동	Desplazamiento	Décalage	Versatz
+Sorted	排序	排序	並べ替え	정렬	Ordenado	Trié	Sortiert
+Bootstrap	自举值	自展值	ブートストラップ	부트스트랩	Bootstrap	Bootstrap	Bootstrap
+Text	文字	文字	テキスト	텍스트	Texto	Texte	Text
+Border	边框	邊框	枠線	테두리	Borde	Bordure	Rahmen
+Show Leaf symbol	显示末端节点符号	顯示末端節點符號	末端ノード記号を表示	말단 노드 기호 표시	Mostrar símbolo de hoja	Afficher le symbole des feuilles	Blattsymbol anzeigen
+Show Internal symbol	显示内部节点符号	顯示內部節點符號	内部ノード記号を表示	내부 노드 기호 표시	Mostrar símbolo interno	Afficher le symbole des nœuds internes	Symbol innerer Knoten anzeigen
+Drop dataset to apply	拖放数据集以应用	拖放資料集以套用	データセットをドロップして適用	데이터셋을 놓아 적용	Suelte un conjunto de datos para aplicarlo	Déposez un jeu de données pour l’appliquer	Datensatz zum Anwenden ablegen
+Leaf label style files and tree datasets are accepted here	此处支持末端标签样式和树数据集文件	此處支援末端標籤樣式和樹資料集檔案	末端ラベルのスタイルファイルとツリーのデータセットをここにドロップできます	말단 레이블 스타일 파일과 트리 데이터셋을 여기에 놓을 수 있습니다	Aquí se aceptan archivos de estilo de etiquetas y conjuntos de datos del árbol	Les fichiers de style d’étiquettes et les jeux de données de l’arbre sont acceptés ici	Hier werden Stildateien für Blattbeschriftungen und Datensätze zum Baum angenommen
+Phylogenetic tree visualization	系统发育树可视化	系統發生樹視覺化	系統樹の可視化	계통수 시각화	Visualización de árboles filogenéticos	Visualisation d’arbres phylogénétiques	Visualisierung phylogenetischer Bäume
+Scale value	比例尺数值	比例尺數值	スケールの値	축척 값	Valor de escala	Valeur de l’échelle	Maßstabswert
+Structure editing	树形编辑	樹形編輯	構造の編集	구조 편집	Edición de estructura	Modification de la structure	Struktur bearbeiten
+Style editing	样式编辑	樣式編輯	スタイルの編集	스타일 편집	Edición de estilo	Modification du style	Stil bearbeiten
+Source	来源	來源	ソース	소스	Fuente	Source	Quelle
+Style	样式	樣式	スタイル	스타일	Estilo	Style	Stil
+Display range	显示范围	顯示範圍	表示範囲	표시 범위	Rango mostrado	Plage affichée	Anzeigebereich
+Fill	填充	填色	塗り	채우기	Relleno	Remplissage	Füllung
+Node ID	节点ID	節點 ID	ノード ID	노드 ID	ID de nodo	ID du nœud	Knoten-ID
+Branch length	枝长	枝長	枝長	가지 길이	Longitud de rama	Longueur de branche	Astlänge
+Search leaf names...	搜索末端文字……	搜尋末端文字……	末端名を検索…	말단 이름 검색...	Buscar nombres de hojas...	Rechercher des noms de feuilles...	Blattnamen suchen...
+Shape	形状	形狀	形	모양	Forma	Forme	Form
+Tip labels are being sampled	末端标签正在抽样显示	末端標籤正在抽樣顯示	末端ラベルを間引いて表示しています	말단 레이블을 일부만 표시하고 있습니다	Se muestra una muestra de las etiquetas de hojas	Les étiquettes des feuilles sont échantillonnées	Blattbeschriftungen werden nur teilweise angezeigt
+This tree contains {total} tip labels. Biloba is showing about {shown} labels in the current layout to keep rendering responsive. You can try showing all labels, but rendering may be slower. All tips and branches are still present.	此树包含 {total} 个末端标签。为保持渲染流畅，Biloba 在当前布局中约显示 {shown} 个标签。您可以尝试显示全部标签，但渲染可能变慢。所有末端和分支仍然完整存在。	此樹包含 {total} 個末端標籤。為保持渲染流暢，Biloba 在目前配置中約顯示 {shown} 個標籤。您可以嘗試顯示全部標籤，但渲染可能變慢。所有末端和分支仍然完整存在。	このツリーには {total} 個の末端ラベルがあります。描画を軽く保つため、現在のレイアウトでは約 {shown} 個のラベルを表示しています。すべて表示することもできますが、描画が遅くなる場合があります。末端と枝はすべて残っています。	이 트리에는 말단 레이블이 {total}개 있습니다. 렌더링 속도를 유지하기 위해 현재 레이아웃에서 약 {shown}개만 표시합니다. 모든 레이블을 표시할 수도 있지만 렌더링이 느려질 수 있습니다. 모든 말단과 가지는 그대로 있습니다.	Este árbol tiene {total} etiquetas de hojas. Para que el dibujo siga siendo fluido, Biloba muestra unas {shown} etiquetas en el diseño actual. Puede mostrarlas todas, pero el dibujo puede ser más lento. Todas las hojas y ramas siguen presentes.	Cet arbre contient {total} étiquettes de feuilles. Pour garder un affichage fluide, Biloba en montre environ {shown} dans la disposition actuelle. Vous pouvez toutes les afficher, mais l’affichage peut ralentir. Toutes les feuilles et branches sont toujours présentes.	Dieser Baum hat {total} Blattbeschriftungen. Damit das Zeichnen flüssig bleibt, zeigt Biloba im aktuellen Layout etwa {shown} davon. Sie können alle anzeigen, aber das Zeichnen kann langsamer werden. Alle Blätter und Äste sind weiterhin vorhanden.
+Some loaded trees contain many tip labels. Biloba is sampling labels to keep rendering responsive. You can try showing all labels, but rendering may be slower. All tips and branches are still present.	部分载入的树包含大量末端标签。为保持渲染流畅，Biloba 正在抽样显示标签。您可以尝试显示全部标签，但渲染可能变慢。所有末端和分支仍然完整存在。	部分載入的樹包含大量末端標籤。為保持渲染流暢，Biloba 正在抽樣顯示標籤。您可以嘗試顯示全部標籤，但渲染可能變慢。所有末端和分支仍然完整存在。	読み込んだツリーの一部には末端ラベルが多数あります。描画を軽く保つため、ラベルを間引いて表示しています。すべて表示することもできますが、描画が遅くなる場合があります。末端と枝はすべて残っています。	불러온 트리 중 일부에 말단 레이블이 많습니다. 렌더링 속도를 유지하기 위해 레이블을 일부만 표시합니다. 모든 레이블을 표시할 수도 있지만 렌더링이 느려질 수 있습니다. 모든 말단과 가지는 그대로 있습니다.	Algunos árboles cargados tienen muchas etiquetas de hojas. Biloba muestra solo una parte para que el dibujo siga siendo fluido. Puede mostrarlas todas, pero el dibujo puede ser más lento. Todas las hojas y ramas siguen presentes.	Certains arbres chargés contiennent beaucoup d’étiquettes de feuilles. Biloba n’en affiche qu’une partie pour garder un affichage fluide. Vous pouvez toutes les afficher, mais l’affichage peut ralentir. Toutes les feuilles et branches sont toujours présentes.	Einige geladene Bäume haben sehr viele Blattbeschriftungen. Damit das Zeichnen flüssig bleibt, zeigt Biloba nur einen Teil davon. Sie können alle anzeigen, aber das Zeichnen kann langsamer werden. Alle Blätter und Äste sind weiterhin vorhanden.
+about {value} labels shown	约显示 {value} 个标签	約顯示 {value} 個標籤	約 {value} 個のラベルを表示	약 {value}개 레이블 표시	se muestran unas {value} etiquetas	environ {value} étiquettes affichées	etwa {value} Beschriftungen angezeigt
+Show all tip labels	显示全部末端标签	顯示全部末端標籤	すべての末端ラベルを表示	모든 말단 레이블 표시	Mostrar todas las etiquetas	Afficher toutes les étiquettes	Alle Blattbeschriftungen anzeigen
+Keep sampled labels	保持抽样显示	保持抽樣顯示	間引いたままにする	일부만 표시 유지	Mantener la muestra	Garder l’échantillon	Auswahl beibehalten
 Preset	预设	預設	プリセット	프리셋	Preajuste	Préréglage	Voreinstellung
 Custom	自定义	自訂	カスタム	사용자 지정	Personalizado	Personnalisé	Benutzerdefiniert
 Position on branch	分支上的位置	分支上的位置	枝上の位置	가지 위 위치	Posición en la rama	Position sur la branche	Position auf dem Ast
@@ -148,7 +126,7 @@ Height factor	高度系数	高度係數	高さ係数	높이 배율	Factor de alt
 Size factor	大小系数	大小係數	サイズ係数	크기 배율	Factor de tamaño	Facteur de taille	Größenfaktor
 Spacing factor	间距系数	間距係數	間隔係数	간격 배율	Factor de espaciado	Facteur d'espacement	Abstandsfaktor
 Clockwise	顺时针	順時針	時計回り	시계 방향	Sentido horario	Sens horaire	Im Uhrzeigersinn
-You can switch this at any time with Sample labels under Leaf Text.	之后可随时在“末端文字”中通过“抽样显示标签”切换。	之後可隨時在「Leaf Text」中透過「抽樣顯示標籤」切換。	この設定は「Leaf Text」の「ラベルを間引いて表示」でいつでも切り替えられます。	이 설정은 'Leaf Text'의 '레이블 샘플링 표시'에서 언제든지 바꿀 수 있습니다.	Puede cambiarlo en cualquier momento con «Mostrar muestra de etiquetas» en Leaf Text.	Vous pouvez changer cela à tout moment avec « Échantillonner les étiquettes » dans Leaf Text.	Sie können dies jederzeit unter Leaf Text mit „Beschriftungen ausdünnen“ umschalten.
+You can switch this at any time with Sample labels under Leaf Text.	之后可随时在“末端文字”中通过“抽样显示标签”切换。	之後可隨時在「末端文字」中透過「抽樣顯示標籤」切換。	この設定は「末端テキスト」の「ラベルを間引いて表示」でいつでも切り替えられます。	이 설정은 '말단 텍스트'의 '레이블 샘플링 표시'에서 언제든지 바꿀 수 있습니다.	Puede cambiarlo en cualquier momento con «Mostrar muestra de etiquetas» en Texto de hojas.	Vous pouvez changer cela à tout moment avec « Échantillonner les étiquettes » dans Texte des feuilles.	Sie können dies jederzeit unter Blatttext mit „Beschriftungen ausdünnen“ umschalten.
 Sample labels	抽样显示标签	抽樣顯示標籤	ラベルを間引いて表示	레이블 샘플링 표시	Mostrar muestra de etiquetas	Échantillonner les étiquettes	Beschriftungen ausdünnen
 Trees with more than 1,000 tips show only some tip labels, to keep drawing fast. Turn off to show every label.	末端超过 1,000 个的树只显示部分末端标签，以保持绘制流畅。关闭后显示全部标签。	末端超過 1,000 個的樹只顯示部分末端標籤，以保持繪製流暢。關閉後顯示全部標籤。	末端が 1,000 を超えるツリーでは、描画を速く保つため一部のラベルだけを表示します。オフにするとすべて表示します。	말단이 1,000개를 넘는 트리는 그리기 속도를 위해 일부 레이블만 표시합니다. 끄면 모든 레이블을 표시합니다.	Los árboles con más de 1.000 hojas muestran solo algunas etiquetas para dibujar con rapidez. Desactívelo para ver todas.	Les arbres de plus de 1 000 feuilles n’affichent qu’une partie des étiquettes pour rester rapides. Désactivez pour toutes les afficher.	Bäume mit mehr als 1.000 Blättern zeigen nur einen Teil der Beschriftungen, damit das Zeichnen schnell bleibt. Ausschalten, um alle zu zeigen.
 Dataset guide	数据集使用说明	資料集使用說明	データセットガイド	데이터셋 안내	Guía de datasets	Guide des jeux de données	Datensatz-Anleitung
@@ -202,8 +180,6 @@ Applied {value} style rules	已应用 {value} 条样式规则	已套用 {value} 
 Removed the style rules	已移除样式规则	已移除樣式規則	スタイルルールを削除しました	스타일 규칙을 제거했습니다	Se quitaron las reglas de estilo	Règles de style supprimées	Stilregeln entfernt
 Width	宽度	寬度	幅	너비	Ancho	Largeur	Breite
 Border width (empty: unchanged)	边框宽度（留空：不变）	框線寬度（留空：不變）	枠線の幅（空欄: 変更なし）	테두리 두께 (비우면 변경 안 함)	Grosor del borde (vacío: sin cambios)	Épaisseur de bordure (vide : inchangée)	Randbreite (leer: unverändert)
-Label style rules	标签样式规则	標籤樣式規則	ラベルのスタイルルール	레이블 스타일 규칙	Reglas de estilo de etiquetas	Règles de style des étiquettes	Stilregeln für Beschriftungen
-Symbol style rules	符号样式规则	符號樣式規則	シンボルのスタイルルール	기호 스타일 규칙	Reglas de estilo de símbolos	Règles de style des symboles	Stilregeln für Symbole
 Binary threshold	二值阈值	二值閾值	二値しきい値	이진 임계값	Umbral binario	Seuil binaire	Binärschwelle
 Shows each cell as 1 when its value is above the threshold and 0 otherwise, so the heatmap only tells which values pass it. Turn off to show the values themselves.	数值大于阈值的格子显示为 1，其余显示为 0，热图只表示哪些值超过了阈值。取消勾选即按原始数值显示。	數值大於閾值的格子顯示為 1，其餘顯示為 0，熱圖只表示哪些值超過了閾值。取消勾選即按原始數值顯示。	値がしきい値を超えるセルを 1、それ以外を 0 として表示し、しきい値を超えたかどうかだけを示します。オフにすると元の値を表示します。	값이 임계값보다 큰 셀은 1, 나머지는 0으로 표시하여 임계값을 넘는지만 보여 줍니다. 끄면 원래 값을 표시합니다.	Muestra cada celda como 1 si su valor supera el umbral y 0 si no, de modo que el mapa de calor solo indica qué valores lo superan. Desactívelo para mostrar los valores reales.	Affiche chaque cellule à 1 si sa valeur dépasse le seuil et à 0 sinon : la carte de chaleur indique seulement quelles valeurs le dépassent. Désactivez-le pour afficher les valeurs elles-mêmes.	Zeigt jede Zelle als 1, wenn ihr Wert über der Schwelle liegt, sonst als 0 – die Heatmap zeigt dann nur, welche Werte sie überschreiten. Ausschalten, um die Werte selbst zu zeigen.
 Alignments are shown only in the Rectangular layout	序列比对仅在矩形布局中显示	序列比對僅在矩形版面中顯示	アラインメントは矩形レイアウトでのみ表示されます	정렬은 직사각형 레이아웃에서만 표시됩니다	Los alineamientos solo se muestran en el diseño rectangular	Les alignements ne s'affichent que dans la disposition rectangulaire	Alignments werden nur im rechteckigen Layout angezeigt
@@ -240,11 +216,10 @@ Consensus threshold	一致序列阈值	一致序列閾值	コンセンサス閾�
 Ignore gaps	忽略空位	忽略空位	ギャップを無視	갭 무시	Ignorar huecos	Ignorer les lacunes	Lücken ignorieren
 Show conservation graph	显示保守性图	顯示保守性圖	保存度グラフを表示	보존도 그래프 표시	Mostrar gráfico de conservación	Afficher le graphique de conservation	Konservierungsgrafik anzeigen
 Color graph by conservation	按保守程度为图着色	依保守程度為圖著色	保存度でグラフを色分け	보존도에 따라 그래프 색칠	Colorear el gráfico según la conservación	Colorer le graphique selon la conservation	Grafik nach Konservierung färben
-Distance	距离	距離					
+Distance	距离	距離	距離	거리	Distancia	Distance	Abstand
 Show Border	显示边框	顯示邊框	枠線を表示	테두리 표시	Mostrar borde	Afficher la bordure	Rahmen anzeigen
 Show border	显示边框	顯示邊框	枠線を表示	테두리 표시	Mostrar borde	Afficher la bordure	Rahmen anzeigen
 Show whitespace	显示空白符	顯示空白符	空白文字を表示	공백 문자 표시	Mostrar espacios en blanco	Afficher les espaces	Leerzeichen anzeigen
-Data	数据	資料	データ	데이터	Datos	Données	Daten
 {rows} rows × {columns} columns	{rows} 行 × {columns} 列	{rows} 列 × {columns} 欄	{rows} 行 × {columns} 列	{rows}행 × {columns}열	{rows} filas × {columns} columnas	{rows} lignes × {columns} colonnes	{rows} Zeilen × {columns} Spalten
 Show {count} more rows	再显示 {count} 行	再顯示 {count} 列	さらに {count} 行を表示	{count}행 더 보기	Mostrar {count} filas más	Afficher {count} lignes de plus	{count} weitere Zeilen anzeigen
 Preview data	预览数据	預覽資料	データをプレビュー	데이터 미리보기	Vista previa de datos	Aperçu des données	Datenvorschau
@@ -336,3 +311,526 @@ Install and restart	安装并重启	安裝並重新啟動	インストールし�
 Don't check for updates automatically	不再自动检查更新	不再自動檢查更新	更新を自動で確認しない	업데이트 자동 확인 안 함	No buscar actualizaciones automáticamente	Ne pas rechercher les mises à jour automatiquement	Nicht automatisch nach Updates suchen
 Biloba {version} is available	Biloba {version} 已发布	Biloba {version} 已發布	Biloba {version} が利用可能です	Biloba {version} 사용 가능	Biloba {version} está disponible	Biloba {version} est disponible	Biloba {version} ist verfügbar
 Click here, or open Preferences → Check for Updates, to install it.	点击此处，或打开 偏好设置 → 检查更新 进行安装。	點擊此處，或開啟 偏好設定 → 檢查更新 進行安裝。	ここをクリックするか、設定 → 更新を確認 からインストールします。	여기를 클릭하거나 환경설정 → 업데이트 확인에서 설치하세요.	Haga clic aquí o abra Preferencias → Buscar actualizaciones para instalarla.	Cliquez ici ou ouvrez Préférences → Rechercher les mises à jour pour l’installer.	Hier klicken oder Einstellungen → Nach Updates suchen öffnen, um es zu installieren.
+Current tree: {count} tips. At least 3 tips will be retained.	当前树：{count} 个末端。至少保留 3 个末端。	目前的樹：{count} 個葉端。至少保留 3 個葉端。	現在のツリー：{count} 個の末端。少なくとも 3 個の末端が残ります。	현재 트리: 말단 {count}개. 최소 3개의 말단이 유지됩니다.	Árbol actual: {count} puntas. Se conservarán al menos 3 puntas.	Arbre actuel : {count} feuilles. Au moins 3 feuilles seront conservées.	Aktueller Baum: {count} Blätter. Mindestens 3 Blätter bleiben erhalten.
+Tree length to retain (%)	保留的树长（%）	保留的樹長（%）	残すツリー長（%）	유지할 트리 길이(%)	Longitud del árbol a conservar (%)	Longueur d’arbre à conserver (%)	Zu behaltende Baumlänge (%)
+Keep tips	保留末端数	保留葉端數	残す末端数	유지할 말단 수	Puntas a conservar	Feuilles à conserver	Zu behaltende Blätter
+Random seed (optional)	随机种子（可选）	隨機種子（可選）	乱数シード（任意）	난수 시드(선택)	Semilla aleatoria (opcional)	Graine aléatoire (facultative)	Zufallsstartwert (optional)
+Different each time	每次不同	每次不同	毎回異なる	매번 다름	Distinta cada vez	Différente à chaque fois	Jedes Mal anders
+Treemmer drops one tip of each closest pair at random. Enter a seed to get the same result every time.	Treemmer 会在每对最近的末端中随机去掉一个。填写种子后每次结果相同。	Treemmer 會在每對最近的葉端中隨機去掉一個。填寫種子後每次結果相同。	Treemmer は最も近い末端の組からランダムに 1 つを削除します。シードを入力すると毎回同じ結果になります。	Treemmer는 가장 가까운 말단 쌍마다 하나를 무작위로 제거합니다. 시드를 입력하면 매번 같은 결과가 나옵니다.	Treemmer elimina al azar una punta de cada par más cercano. Introduce una semilla para obtener siempre el mismo resultado.	Treemmer supprime au hasard une feuille de chaque paire la plus proche. Saisissez une graine pour obtenir toujours le même résultat.	Treemmer entfernt zufällig ein Blatt jedes nächsten Paares. Geben Sie einen Startwert ein, um jedes Mal dasselbe Ergebnis zu erhalten.
+Some tips have the same name	有些末端重名	有些葉端名稱相同	同じ名前の末端があります	이름이 같은 말단이 있습니다	Algunas puntas tienen el mismo nombre	Certaines feuilles portent le même nom	Einige Blätter haben denselben Namen
+A dataset row that names one of these tips styles only one of them, and edits to them are saved by node number. Give each tip its own name in the tree file to style them separately.	数据集中写这些名称的行只会作用于其中一个末端，对它们的修改按节点编号保存。如需分别设置样式，请在树文件中给每个末端起不同的名字。	資料集中寫這些名稱的列只會作用於其中一個葉端，對它們的修改按節點編號儲存。如需分別設定樣式，請在樹檔案中給每個葉端取不同的名字。	これらの名前を指定するデータセットの行は、そのうち 1 つの末端にしか適用されず、編集はノード番号で保存されます。個別にスタイルを付けるには、ツリーファイルで各末端に別々の名前を付けてください。	이 이름을 지정하는 데이터셋 행은 그중 하나의 말단에만 적용되며, 편집 내용은 노드 번호로 저장됩니다. 따로 스타일을 지정하려면 트리 파일에서 각 말단에 서로 다른 이름을 지정하세요.	Una fila de conjunto de datos que nombra una de estas puntas solo da estilo a una de ellas, y sus cambios se guardan por número de nodo. Da a cada punta su propio nombre en el archivo del árbol para darles estilo por separado.	Une ligne de jeu de données qui nomme l’une de ces feuilles ne met en forme qu’une seule d’entre elles, et leurs modifications sont enregistrées par numéro de nœud. Donnez à chaque feuille son propre nom dans le fichier de l’arbre pour les mettre en forme séparément.	Eine Datensatzzeile, die eines dieser Blätter nennt, gestaltet nur eines davon, und Änderungen daran werden nach Knotennummer gespeichert. Geben Sie jedem Blatt in der Baumdatei einen eigenen Namen, um sie getrennt zu gestalten.
+and {count} more	等另外 {count} 个	等另外 {count} 個	ほか {count} 件	외 {count}개	y {count} más	et {count} de plus	und {count} weitere
+Redid adjustment	已重做调整	已重做調整	調整をやり直しました	조정을 다시 실행했습니다	Ajuste rehecho	Ajustement rétabli	Anpassung wiederhergestellt
+Undid last adjustment	已撤销上一步调整	已復原上一步調整	直前の調整を元に戻しました	마지막 조정을 취소했습니다	Último ajuste deshecho	Dernier ajustement annulé	Letzte Anpassung rückgängig gemacht
+By tip count	按末端数	依末端數	末端の数で	말단 수 기준	Por número de hojas	Par nombre de feuilles	Nach Blattanzahl
+Keep an exact number of tips	保留确定数量的末端	保留確定數量的末端	指定した数の末端を残す	정해진 수의 말단만 남깁니다	Conserva un número exacto de hojas	Garde un nombre exact de feuilles	Behält eine genaue Anzahl von Blättern
+By tree length	按树长	依樹長	ツリー長で	트리 길이 기준	Por longitud del árbol	Par longueur de l’arbre	Nach Baumlänge
+Keep a percentage of the original total branch length	保留原始总枝长的一定百分比	保留原始總枝長的一定百分比	元の枝長合計の割合を残す	원래 전체 가지 길이의 일정 비율을 남깁니다	Conserva un porcentaje de la longitud total de ramas original	Garde un pourcentage de la longueur totale des branches d’origine	Behält einen Prozentsatz der ursprünglichen Gesamtastlänge
+Unknown platform	未知平台	未知平台	不明なプラットフォーム	알 수 없는 플랫폼	Plataforma desconocida	Plateforme inconnue	Unbekannte Plattform
+Biloba application icon	Biloba 应用图标	Biloba 應用程式圖示	Biloba のアプリアイコン	Biloba 앱 아이콘	Icono de la aplicación Biloba	Icône de l’application Biloba	Biloba-App-Symbol
+Quit with unsaved changes?	有未保存的修改，仍要退出吗？	有未儲存的修改，仍要結束嗎？	保存していない変更があります。終了しますか？	저장하지 않은 변경 사항이 있습니다. 종료할까요?	¿Salir con cambios sin guardar?	Quitter avec des modifications non enregistrées ?	Mit ungespeicherten Änderungen beenden?
+Save changes before closing?	关闭前保存修改吗？	關閉前儲存修改嗎？	閉じる前に変更を保存しますか？	닫기 전에 변경 사항을 저장할까요?	¿Guardar los cambios antes de cerrar?	Enregistrer les modifications avant de fermer ?	Änderungen vor dem Schließen speichern?
+Quit without saving	不保存并退出	不儲存並結束	保存せずに終了	저장하지 않고 종료	Salir sin guardar	Quitter sans enregistrer	Ohne Speichern beenden
+Don't save	不保存	不儲存	保存しない	저장 안 함	No guardar	Ne pas enregistrer	Nicht speichern
+These files have changes that are not saved:	以下文件有未保存的修改：	以下檔案有未儲存的修改：	次のファイルに保存されていない変更があります:	다음 파일에 저장하지 않은 변경 사항이 있습니다:	Estos archivos tienen cambios sin guardar:	Ces fichiers ont des modifications non enregistrées :	Diese Dateien haben ungespeicherte Änderungen:
+Edit Dataset: {type}	编辑数据集：{type}	編輯資料集：{type}	データセットを編集: {type}	데이터셋 편집: {type}	Editar conjunto de datos: {type}	Modifier le jeu de données : {type}	Datensatz bearbeiten: {type}
+Edit Dataset	编辑数据集	編輯資料集	データセットを編集	데이터셋 편집	Editar conjunto de datos	Modifier le jeu de données	Datensatz bearbeiten
+Apply changes	应用修改	套用修改	変更を適用	변경 사항 적용	Aplicar cambios	Appliquer les modifications	Änderungen anwenden
+Unknown error	未知错误	未知錯誤	不明なエラー	알 수 없는 오류	Error desconocido	Erreur inconnue	Unbekannter Fehler
+Working	处理中	處理中	処理中	처리 중	Procesando	Traitement en cours	In Arbeit
+Unmatched rows in “{name}”	“{name}”中未匹配的行	「{name}」中未比對的列	「{name}」の一致しなかった行	“{name}”에서 일치하지 않은 행	Filas sin coincidencia en «{name}»	Lignes sans correspondance dans « {name} »	Nicht zugeordnete Zeilen in „{name}“
+Unmatched dataset rows	未匹配的数据集行	未比對的資料集列	一致しなかったデータセットの行	일치하지 않은 데이터셋 행	Filas del conjunto de datos sin coincidencia	Lignes du jeu de données sans correspondance	Nicht zugeordnete Datensatzzeilen
+Could not toggle full screen: {message}	无法切换全屏：{message}	無法切換全螢幕：{message}	全画面表示を切り替えられません: {message}	전체 화면을 전환할 수 없습니다: {message}	No se pudo cambiar a pantalla completa: {message}	Impossible de basculer en plein écran : {message}	Vollbild konnte nicht umgeschaltet werden: {message}
+Updated dataset {name}	已更新数据集 {name}	已更新資料集 {name}	データセット {name} を更新しました	데이터셋 {name}을(를) 업데이트했습니다	Conjunto de datos {name} actualizado	Jeu de données {name} mis à jour	Datensatz {name} aktualisiert
+Apply setting to all dataset elements?	将设置应用到数据集的所有元素吗？	將設定套用到資料集的所有元素嗎？	データセットのすべての要素に設定を適用しますか？	데이터셋의 모든 요소에 설정을 적용할까요?	¿Aplicar el ajuste a todos los elementos del conjunto de datos?	Appliquer le réglage à tous les éléments du jeu de données ?	Einstellung auf alle Elemente des Datensatzes anwenden?
+Changing {setting} will replace that setting for all {count} elements in {name}. Continue?	修改{setting}会替换 {name} 中全部 {count} 个元素的这项设置。是否继续？	修改{setting}會取代 {name} 中全部 {count} 個元素的這項設定。是否繼續？	{setting}を変更すると、{name} の {count} 個すべての要素のこの設定が置き換わります。続けますか？	{setting}을(를) 바꾸면 {name}의 요소 {count}개 모두의 이 설정이 바뀝니다. 계속할까요?	Cambiar {setting} reemplazará ese ajuste en los {count} elementos de {name}. ¿Continuar?	Modifier {setting} remplacera ce réglage pour les {count} éléments de {name}. Continuer ?	Wenn Sie {setting} ändern, wird diese Einstellung für alle {count} Elemente in {name} ersetzt. Fortfahren?
+Don't ask again	不再询问	不再詢問	次回から確認しない	다시 묻지 않기	No volver a preguntar	Ne plus demander	Nicht mehr fragen
+Apply to all	全部应用	全部套用	すべてに適用	모두 적용	Aplicar a todos	Appliquer à tous	Auf alle anwenden
+Hidden dataset {name}	已隐藏数据集 {name}	已隱藏資料集 {name}	データセット {name} を非表示にしました	데이터셋 {name}을(를) 숨겼습니다	Conjunto de datos {name} oculto	Jeu de données {name} masqué	Datensatz {name} ausgeblendet
+Shown dataset {name}	已显示数据集 {name}	已顯示資料集 {name}	データセット {name} を表示しました	데이터셋 {name}을(를) 표시했습니다	Conjunto de datos {name} visible	Jeu de données {name} affiché	Datensatz {name} eingeblendet
+Moved {name} after {target}	已将 {name} 移到 {target} 之后	已將 {name} 移到 {target} 之後	{name} を {target} の後ろに移動しました	{name}을(를) {target} 뒤로 옮겼습니다	{name} movido después de {target}	{name} déplacé après {target}	{name} hinter {target} verschoben
+Moved {name} before {target}	已将 {name} 移到 {target} 之前	已將 {name} 移到 {target} 之前	{name} を {target} の前に移動しました	{name}을(를) {target} 앞으로 옮겼습니다	{name} movido antes de {target}	{name} déplacé avant {target}	{name} vor {target} verschoben
+Deleted dataset {name}	已删除数据集 {name}	已刪除資料集 {name}	データセット {name} を削除しました	데이터셋 {name}을(를) 삭제했습니다	Conjunto de datos {name} eliminado	Jeu de données {name} supprimé	Datensatz {name} gelöscht
+Applied dataset changes to {name}: {matched}/{total} rules matched	已将修改应用到 {name}：{matched}/{total} 条规则匹配	已將修改套用到 {name}：{matched}/{total} 條規則比對成功	{name} に変更を適用しました: {matched}/{total} 件のルールが一致	{name}에 변경 사항을 적용했습니다: 규칙 {matched}/{total}개 일치	Cambios aplicados a {name}: {matched}/{total} reglas coinciden	Modifications appliquées à {name} : {matched}/{total} règles correspondent	Änderungen auf {name} angewendet: {matched}/{total} Regeln zugeordnet
+Applied dataset changes to {name}	已将修改应用到 {name}	已將修改套用到 {name}	{name} に変更を適用しました	{name}에 변경 사항을 적용했습니다	Cambios aplicados a {name}	Modifications appliquées à {name}	Änderungen auf {name} angewendet
+Dataset applied with unmatched IDs	数据集已应用，但有未匹配的 ID	資料集已套用，但有未比對的 ID	データセットを適用しましたが、一致しない ID があります	데이터셋을 적용했지만 일치하지 않는 ID가 있습니다	Conjunto de datos aplicado con ID sin coincidencia	Jeu de données appliqué avec des ID sans correspondance	Datensatz angewendet, einige IDs ohne Zuordnung
+1 row could not be matched to the current tree.	有 1 行无法匹配到当前的树。	有 1 列無法比對到目前的樹。	1 行が現在のツリーと一致しませんでした。	1개 행을 현재 트리와 일치시킬 수 없습니다.	1 fila no coincide con el árbol actual.	1 ligne ne correspond pas à l’arbre actuel.	1 Zeile konnte dem aktuellen Baum nicht zugeordnet werden.
+{count} rows could not be matched to the current tree.	有 {count} 行无法匹配到当前的树。	有 {count} 列無法比對到目前的樹。	{count} 行が現在のツリーと一致しませんでした。	{count}개 행을 현재 트리와 일치시킬 수 없습니다.	{count} filas no coinciden con el árbol actual.	{count} lignes ne correspondent pas à l’arbre actuel.	{count} Zeilen konnten dem aktuellen Baum nicht zugeordnet werden.
+OK	确定	確定	OK	확인	Aceptar	OK	OK
+Exported SVG {saved}	已导出 SVG {saved}	已匯出 SVG {saved}	SVG を書き出しました: {saved}	SVG를 내보냈습니다: {saved}	SVG exportado: {saved}	SVG exporté : {saved}	SVG exportiert: {saved}
+Exported {format} {saved}	已导出 {format} {saved}	已匯出 {format} {saved}	{format} を書き出しました: {saved}	{format}을(를) 내보냈습니다: {saved}	{format} exportado: {saved}	{format} exporté : {saved}	{format} exportiert: {saved}
+Could not prepare the tree for PDF export	无法为 PDF 导出准备树	無法為 PDF 匯出準備樹	PDF 書き出し用にツリーを準備できません	PDF 내보내기용 트리를 준비할 수 없습니다	No se pudo preparar el árbol para exportar a PDF	Impossible de préparer l’arbre pour l’export PDF	Der Baum konnte nicht für den PDF-Export vorbereitet werden
+Exported PDF {saved}	已导出 PDF {saved}	已匯出 PDF {saved}	PDF を書き出しました: {saved}	PDF를 내보냈습니다: {saved}	PDF exportado: {saved}	PDF exporté : {saved}	PDF exportiert: {saved}
+Could not export PDF: {message}	无法导出 PDF：{message}	無法匯出 PDF：{message}	PDF を書き出せません: {message}	PDF를 내보낼 수 없습니다: {message}	No se pudo exportar el PDF: {message}	Impossible d’exporter le PDF : {message}	PDF konnte nicht exportiert werden: {message}
+Opening {path}	正在打开 {path}	正在開啟 {path}	{path} を開いています	{path} 여는 중	Abriendo {path}	Ouverture de {path}	{path} wird geöffnet
+Restored project from {name}	已从 {name} 恢复项目	已從 {name} 還原專案	{name} からプロジェクトを復元しました	{name}에서 프로젝트를 복원했습니다	Proyecto restaurado desde {name}	Projet restauré depuis {name}	Projekt aus {name} wiederhergestellt
+Restored project from {name} ({count} trees)	已从 {name} 恢复项目（{count} 棵树）	已從 {name} 還原專案（{count} 棵樹）	{name} からプロジェクトを復元しました（{count} 本のツリー）	{name}에서 프로젝트를 복원했습니다(트리 {count}개)	Proyecto restaurado desde {name} ({count} árboles)	Projet restauré depuis {name} ({count} arbres)	Projekt aus {name} wiederhergestellt ({count} Bäume)
+Loaded 1 {format} tree from {name}	已从 {name} 载入 1 棵 {format} 树	已從 {name} 載入 1 棵 {format} 樹	{name} から {format} ツリーを 1 本読み込みました	{name}에서 {format} 트리 1개를 불러왔습니다	Cargado 1 árbol {format} desde {name}	1 arbre {format} chargé depuis {name}	1 {format}-Baum aus {name} geladen
+Loaded {count} {format} trees from {name}	已从 {name} 载入 {count} 棵 {format} 树	已從 {name} 載入 {count} 棵 {format} 樹	{name} から {format} ツリーを {count} 本読み込みました	{name}에서 {format} 트리 {count}개를 불러왔습니다	Cargados {count} árboles {format} desde {name}	{count} arbres {format} chargés depuis {name}	{count} {format}-Bäume aus {name} geladen
+Open a tree before applying {type} dataset {name}	请先打开一棵树，再应用 {type} 数据集 {name}	請先開啟一棵樹，再套用 {type} 資料集 {name}	{type} データセット {name} を適用する前にツリーを開いてください	{type} 데이터셋 {name}을(를) 적용하기 전에 트리를 여세요	Abra un árbol antes de aplicar el conjunto de datos {type} {name}	Ouvrez un arbre avant d’appliquer le jeu de données {type} {name}	Öffnen Sie einen Baum, bevor Sie den {type}-Datensatz {name} anwenden
+Imported {type} dataset {name}	已导入 {type} 数据集 {name}	已匯入 {type} 資料集 {name}	{type} データセット {name} を読み込みました	{type} 데이터셋 {name}을(를) 가져왔습니다	Conjunto de datos {type} {name} importado	Jeu de données {type} {name} importé	{type}-Datensatz {name} importiert
+Applied {type} dataset {name}: {matched}/{total} rules matched, {skipped} skipped	已应用 {type} 数据集 {name}：{matched}/{total} 条规则匹配，跳过 {skipped} 条	已套用 {type} 資料集 {name}：{matched}/{total} 條規則比對成功，略過 {skipped} 條	{type} データセット {name} を適用しました: {matched}/{total} 件のルールが一致、{skipped} 件をスキップ	{type} 데이터셋 {name}을(를) 적용했습니다: 규칙 {matched}/{total}개 일치, {skipped}개 건너뜀	Conjunto de datos {type} {name} aplicado: {matched}/{total} reglas coinciden, {skipped} omitidas	Jeu de données {type} {name} appliqué : {matched}/{total} règles correspondent, {skipped} ignorées	{type}-Datensatz {name} angewendet: {matched}/{total} Regeln zugeordnet, {skipped} übersprungen
+Applied {type} dataset {name}: {matched}/{total} rules matched	已应用 {type} 数据集 {name}：{matched}/{total} 条规则匹配	已套用 {type} 資料集 {name}：{matched}/{total} 條規則比對成功	{type} データセット {name} を適用しました: {matched}/{total} 件のルールが一致	{type} 데이터셋 {name}을(를) 적용했습니다: 규칙 {matched}/{total}개 일치	Conjunto de datos {type} {name} aplicado: {matched}/{total} reglas coinciden	Jeu de données {type} {name} appliqué : {matched}/{total} règles correspondent	{type}-Datensatz {name} angewendet: {matched}/{total} Regeln zugeordnet
+Added a manual legend group	已添加手动图例组	已新增手動圖例組	手動の凡例グループを追加しました	수동 범례 그룹을 추가했습니다	Grupo de leyenda manual añadido	Groupe de légende manuel ajouté	Manuelle Legendengruppe hinzugefügt
+Select a dataset before inferring a legend	请先选择一个数据集，再生成图例	請先選擇一個資料集，再產生圖例	凡例を推定する前にデータセットを選んでください	범례를 만들기 전에 데이터셋을 선택하세요	Seleccione un conjunto de datos antes de deducir una leyenda	Sélectionnez un jeu de données avant de déduire une légende	Wählen Sie einen Datensatz, bevor Sie eine Legende ableiten
+Added a legend inferred from {name}	已添加由 {name} 生成的图例	已新增由 {name} 產生的圖例	{name} から推定した凡例を追加しました	{name}에서 만든 범례를 추가했습니다	Leyenda deducida de {name} añadida	Légende déduite de {name} ajoutée	Aus {name} abgeleitete Legende hinzugefügt
+Removed legend group	已移除图例组	已移除圖例組	凡例グループを削除しました	범례 그룹을 제거했습니다	Grupo de leyenda eliminado	Groupe de légende supprimé	Legendengruppe entfernt
+Add at least two legend groups to align them	至少添加两个图例组才能对齐	至少新增兩個圖例組才能對齊	整列するには凡例グループを 2 つ以上追加してください	정렬하려면 범례 그룹을 두 개 이상 추가하세요	Añada al menos dos grupos de leyenda para alinearlos	Ajoutez au moins deux groupes de légende pour les aligner	Fügen Sie mindestens zwei Legendengruppen hinzu, um sie auszurichten
+Aligned {count} legend groups	已对齐 {count} 个图例组	已對齊 {count} 個圖例組	{count} 個の凡例グループを整列しました	범례 그룹 {count}개를 정렬했습니다	{count} grupos de leyenda alineados	{count} groupes de légende alignés	{count} Legendengruppen ausgerichtet
+Expanded clade {name}	已展开进化枝 {name}	已展開演化支 {name}	クレード {name} を展開しました	분기군 {name}을(를) 펼쳤습니다	Clado {name} expandido	Clade {name} développé	Klade {name} ausgeklappt
+Collapsed clade {name}	已折叠进化枝 {name}	已折疊演化支 {name}	クレード {name} を折りたたみました	분기군 {name}을(를) 접었습니다	Clado {name} contraído	Clade {name} réduit	Klade {name} eingeklappt
+Rotated children for {name}	已旋转 {name} 的子节点	已旋轉 {name} 的子節點	{name} の子ノードを回転しました	{name}의 자식 노드를 회전했습니다	Hijos de {name} girados	Enfants de {name} pivotés	Kinder von {name} gedreht
+Rerooting cancelled	已取消重新定根	已取消重新定根	再ルート化を取り消しました	루트 재설정을 취소했습니다	Cambio de raíz cancelado	Réenracinement annulé	Neuverwurzelung abgebrochen
+Rerooted tree at {name}	已在 {name} 处重新定根	已在 {name} 處重新定根	{name} でツリーを再ルート化しました	{name}에서 트리 루트를 재설정했습니다	Árbol reenraizado en {name}	Arbre réenraciné sur {name}	Baum an {name} neu verwurzelt
+Could not reroot at {name}: {message}	无法在 {name} 处重新定根：{message}	無法在 {name} 處重新定根：{message}	{name} で再ルート化できません: {message}	{name}에서 루트를 재설정할 수 없습니다: {message}	No se pudo cambiar la raíz a {name}: {message}	Impossible de réenraciner sur {name} : {message}	Neuverwurzelung an {name} nicht möglich: {message}
+Pruning cancelled	已取消修剪	已取消修剪	剪定を取り消しました	가지치기를 취소했습니다	Poda cancelada	Élagage annulé	Beschneiden abgebrochen
+Pruned subtree {name}	已修剪子树 {name}	已修剪子樹 {name}	部分木 {name} を剪定しました	하위 트리 {name}을(를) 잘라냈습니다	Subárbol {name} podado	Sous-arbre {name} élagué	Teilbaum {name} entfernt
+Could not prune {name}: {message}	无法修剪 {name}：{message}	無法修剪 {name}：{message}	{name} を剪定できません: {message}	{name}을(를) 잘라낼 수 없습니다: {message}	No se pudo podar {name}: {message}	Impossible d’élaguer {name} : {message}	{name} konnte nicht entfernt werden: {message}
+{action} editing selected for {name}	已为 {name} 选择 {action} 编辑	已為 {name} 選擇 {action} 編輯	{name} の {action} 編集を選びました	{name}에 대해 {action} 편집을 선택했습니다	Edición {action} seleccionada para {name}	Modification {action} choisie pour {name}	Bearbeitung {action} für {name} gewählt
+{name}: HTTP {status}	{name}：HTTP {status}	{name}：HTTP {status}	{name}: HTTP {status}	{name}: HTTP {status}	{name}: HTTP {status}	{name} : HTTP {status}	{name}: HTTP {status}
+Could not open file: {message}	无法打开文件：{message}	無法開啟檔案：{message}	ファイルを開けません: {message}	파일을 열 수 없습니다: {message}	No se pudo abrir el archivo: {message}	Impossible d’ouvrir le fichier : {message}	Datei konnte nicht geöffnet werden: {message}
+Could not import file: {message}	无法导入文件：{message}	無法匯入檔案：{message}	ファイルを読み込めません: {message}	파일을 가져올 수 없습니다: {message}	No se pudo importar el archivo: {message}	Impossible d’importer le fichier : {message}	Datei konnte nicht importiert werden: {message}
+Dataset files must use the .toml extension	数据集文件的扩展名必须是 .toml	資料集檔案的副檔名必須是 .toml	データセットファイルの拡張子は .toml にしてください	데이터셋 파일의 확장자는 .toml이어야 합니다	Los archivos de conjunto de datos deben tener la extensión .toml	Les fichiers de jeu de données doivent avoir l’extension .toml	Datensatzdateien müssen die Endung .toml haben
+Could not import dataset: {message}	无法导入数据集：{message}	無法匯入資料集：{message}	データセットを読み込めません: {message}	데이터셋을 가져올 수 없습니다: {message}	No se pudo importar el conjunto de datos: {message}	Impossible d’importer le jeu de données : {message}	Datensatz konnte nicht importiert werden: {message}
+Could not open recent file: {message}	无法打开最近的文件：{message}	無法開啟最近的檔案：{message}	最近使ったファイルを開けません: {message}	최근 파일을 열 수 없습니다: {message}	No se pudo abrir el archivo reciente: {message}	Impossible d’ouvrir le fichier récent : {message}	Zuletzt verwendete Datei konnte nicht geöffnet werden: {message}
+Drop a tree, dataset, or project file to import it	拖放树、数据集或项目文件即可导入	拖放樹、資料集或專案檔案即可匯入	ツリー、データセット、プロジェクトファイルをドロップすると読み込みます	트리, 데이터셋 또는 프로젝트 파일을 놓으면 가져옵니다	Suelte un árbol, un conjunto de datos o un proyecto para importarlo	Déposez un arbre, un jeu de données ou un projet pour l’importer	Legen Sie eine Baum-, Datensatz- oder Projektdatei ab, um sie zu importieren
+Could not import dropped file: {message}	无法导入拖放的文件：{message}	無法匯入拖放的檔案：{message}	ドロップしたファイルを読み込めません: {message}	놓은 파일을 가져올 수 없습니다: {message}	No se pudo importar el archivo soltado: {message}	Impossible d’importer le fichier déposé : {message}	Abgelegte Datei konnte nicht importiert werden: {message}
+No matching leaf labels to replace	没有可替换的匹配末端标签	沒有可取代的相符末端標籤	置換できる一致する末端ラベルがありません	바꿀 일치 말단 레이블이 없습니다	No hay etiquetas de hojas que coincidan para reemplazar	Aucune étiquette de feuille correspondante à remplacer	Keine passenden Blattbeschriftungen zum Ersetzen
+Replaced leaf label {label}	已替换末端标签 {label}	已取代末端標籤 {label}	末端ラベル {label} を置換しました	말단 레이블 {label}을(를) 바꿨습니다	Etiqueta de hoja {label} reemplazada	Étiquette de feuille {label} remplacée	Blattbeschriftung {label} ersetzt
+Replaced {count} leaf labels	已替换 {count} 个末端标签	已取代 {count} 個末端標籤	{count} 個の末端ラベルを置換しました	말단 레이블 {count}개를 바꿨습니다	{count} etiquetas de hojas reemplazadas	{count} étiquettes de feuilles remplacées	{count} Blattbeschriftungen ersetzt
+Saved NWK {saved}	已保存 NWK {saved}	已儲存 NWK {saved}	NWK を保存しました: {saved}	NWK를 저장했습니다: {saved}	NWK guardado: {saved}	NWK enregistré : {saved}	NWK gespeichert: {saved}
+This tree has no original file path; use Save As instead	这棵树没有原始文件路径，请使用“另存为”	這棵樹沒有原始檔案路徑，請使用「另存新檔」	このツリーには元のファイルパスがありません。「名前を付けて保存」を使ってください	이 트리에는 원본 파일 경로가 없습니다. '다른 이름으로 저장'을 사용하세요	Este árbol no tiene ruta de archivo original; use Guardar como	Cet arbre n’a pas de chemin de fichier d’origine ; utilisez Enregistrer sous	Dieser Baum hat keinen ursprünglichen Dateipfad; verwenden Sie „Speichern unter“
+this {format} file has {count} trees, and saving several trees in this format is not supported yet. Use Save As and choose Newick or Nexus to keep all of them	这个 {format} 文件有 {count} 棵树，目前还不支持把多棵树保存为这种格式。请使用“另存为”并选择 Newick 或 Nexus 以保留所有树	這個 {format} 檔案有 {count} 棵樹，目前還不支援把多棵樹儲存為這種格式。請使用「另存新檔」並選擇 Newick 或 Nexus 以保留所有樹	この {format} ファイルには {count} 本のツリーがあり、この形式で複数のツリーを保存することはまだできません。「名前を付けて保存」で Newick か Nexus を選ぶと、すべて残せます	이 {format} 파일에는 트리가 {count}개 있으며, 이 형식으로 여러 트리를 저장하는 기능은 아직 지원되지 않습니다. 모두 유지하려면 '다른 이름으로 저장'에서 Newick 또는 Nexus를 선택하세요	este archivo {format} tiene {count} árboles y aún no se pueden guardar varios árboles en este formato. Use Guardar como y elija Newick o Nexus para conservarlos todos	ce fichier {format} contient {count} arbres, et l’enregistrement de plusieurs arbres dans ce format n’est pas encore possible. Utilisez Enregistrer sous et choisissez Newick ou Nexus pour tous les garder	diese {format}-Datei enthält {count} Bäume, und mehrere Bäume in diesem Format zu speichern wird noch nicht unterstützt. Verwenden Sie „Speichern unter“ und wählen Sie Newick oder Nexus, um alle zu behalten
+Unsupported source format: {format}	不支持的源格式：{format}	不支援的來源格式：{format}	対応していない元の形式です: {format}	지원하지 않는 원본 형식: {format}	Formato de origen no admitido: {format}	Format source non pris en charge : {format}	Nicht unterstütztes Quellformat: {format}
+unknown	未知	未知	不明	알 수 없음	desconocido	inconnu	unbekannt
+Could not save file: {message}	无法保存文件：{message}	無法儲存檔案：{message}	ファイルを保存できません: {message}	파일을 저장할 수 없습니다: {message}	No se pudo guardar el archivo: {message}	Impossible d’enregistrer le fichier : {message}	Datei konnte nicht gespeichert werden: {message}
+Open a tree before saving a project	请先打开一棵树，再保存项目	請先開啟一棵樹，再儲存專案	プロジェクトを保存する前にツリーを開いてください	프로젝트를 저장하기 전에 트리를 여세요	Abra un árbol antes de guardar un proyecto	Ouvrez un arbre avant d’enregistrer un projet	Öffnen Sie einen Baum, bevor Sie ein Projekt speichern
+Saved project {saved}	已保存项目 {saved}	已儲存專案 {saved}	プロジェクトを保存しました: {saved}	프로젝트를 저장했습니다: {saved}	Proyecto guardado: {saved}	Projet enregistré : {saved}	Projekt gespeichert: {saved}
+Saved NEXUS project {saved}	已保存 NEXUS 项目 {saved}	已儲存 NEXUS 專案 {saved}	NEXUS プロジェクトを保存しました: {saved}	NEXUS 프로젝트를 저장했습니다: {saved}	Proyecto NEXUS guardado: {saved}	Projet NEXUS enregistré : {saved}	NEXUS-Projekt gespeichert: {saved}
+Added colored range {label} to {dataset}	已将着色区域 {label} 添加到 {dataset}	已將著色區域 {label} 新增到 {dataset}	色付き範囲 {label} を {dataset} に追加しました	색 범위 {label}을(를) {dataset}에 추가했습니다	Rango coloreado {label} añadido a {dataset}	Zone colorée {label} ajoutée à {dataset}	Farbbereich {label} zu {dataset} hinzugefügt
+Added colored strip {label} to {dataset}	已将色带 {label} 添加到 {dataset}	已將色帶 {label} 新增到 {dataset}	カラーストリップ {label} を {dataset} に追加しました	색 띠 {label}을(를) {dataset}에 추가했습니다	Franja de color {label} añadida a {dataset}	Bande colorée {label} ajoutée à {dataset}	Farbstreifen {label} zu {dataset} hinzugefügt
+strip	色带	色帶	ストリップ	띠	franja	bande	Streifen
+Added {name} to {range}	已将 {name} 添加到 {range}	已將 {name} 新增到 {range}	{name} を {range} に追加しました	{name}을(를) {range}에 추가했습니다	{name} añadido a {range}	{name} ajouté à {range}	{name} zu {range} hinzugefügt
+colored range	着色区域	著色區域	色付き範囲	색 범위	rango coloreado	zone colorée	Farbbereich
+Updated branches for clade {name} in {dataset}	已在 {dataset} 中更新进化枝 {name} 的分支	已在 {dataset} 中更新演化支 {name} 的分支	{dataset} でクレード {name} の枝を更新しました	{dataset}에서 분기군 {name}의 가지를 업데이트했습니다	Ramas del clado {name} actualizadas en {dataset}	Branches du clade {name} mises à jour dans {dataset}	Äste der Klade {name} in {dataset} aktualisiert
+Updated branches for node {name} in {dataset}	已在 {dataset} 中更新节点 {name} 的分支	已在 {dataset} 中更新節點 {name} 的分支	{dataset} でノード {name} の枝を更新しました	{dataset}에서 노드 {name}의 가지를 업데이트했습니다	Rama del nodo {name} actualizada en {dataset}	Branche du nœud {name} mise à jour dans {dataset}	Ast des Knotens {name} in {dataset} aktualisiert
+Updated leaf labels of clade {name} in {dataset}	已在 {dataset} 中更新进化枝 {name} 的末端标签	已在 {dataset} 中更新演化支 {name} 的末端標籤	{dataset} でクレード {name} の末端ラベルを更新しました	{dataset}에서 분기군 {name}의 말단 레이블을 업데이트했습니다	Etiquetas de hojas del clado {name} actualizadas en {dataset}	Étiquettes des feuilles du clade {name} mises à jour dans {dataset}	Blattbeschriftungen der Klade {name} in {dataset} aktualisiert
+Updated leaf label {name} in {dataset}	已在 {dataset} 中更新末端标签 {name}	已在 {dataset} 中更新末端標籤 {name}	{dataset} で末端ラベル {name} を更新しました	{dataset}에서 말단 레이블 {name}을(를) 업데이트했습니다	Etiqueta de hoja {name} actualizada en {dataset}	Étiquette de feuille {name} mise à jour dans {dataset}	Blattbeschriftung {name} in {dataset} aktualisiert
+Updated node style for clade {name} in {dataset}	已在 {dataset} 中更新进化枝 {name} 的节点样式	已在 {dataset} 中更新演化支 {name} 的節點樣式	{dataset} でクレード {name} のノードスタイルを更新しました	{dataset}에서 분기군 {name}의 노드 스타일을 업데이트했습니다	Estilo de nodos del clado {name} actualizado en {dataset}	Style des nœuds du clade {name} mis à jour dans {dataset}	Knotenstil der Klade {name} in {dataset} aktualisiert
+Updated node style for node {name} in {dataset}	已在 {dataset} 中更新节点 {name} 的样式	已在 {dataset} 中更新節點 {name} 的樣式	{dataset} でノード {name} のスタイルを更新しました	{dataset}에서 노드 {name}의 스타일을 업데이트했습니다	Estilo del nodo {name} actualizado en {dataset}	Style du nœud {name} mis à jour dans {dataset}	Stil des Knotens {name} in {dataset} aktualisiert
+Updated collapsed triangle	已更新折叠三角形	已更新折疊三角形	折りたたみ三角形を更新しました	접힌 삼각형을 업데이트했습니다	Triángulo contraído actualizado	Triangle réduit mis à jour	Eingeklapptes Dreieck aktualisiert
+Selected leaf label {label}	已选中末端标签 {label}	已選取末端標籤 {label}	末端ラベル {label} を選択しました	말단 레이블 {label}을(를) 선택했습니다	Etiqueta de hoja {label} seleccionada	Étiquette de feuille {label} sélectionnée	Blattbeschriftung {label} ausgewählt
+another tree was selected meanwhile; nothing was changed	期间选中了另一棵树，未做任何修改	期間選取了另一棵樹，未做任何修改	その間に別のツリーが選ばれたため、何も変更していません	그동안 다른 트리가 선택되어 아무것도 바꾸지 않았습니다	mientras tanto se seleccionó otro árbol; no se cambió nada	un autre arbre a été sélectionné entre-temps ; rien n’a été modifié	in der Zwischenzeit wurde ein anderer Baum ausgewählt; nichts wurde geändert
+Open a tree before rerooting	请先打开一棵树，再重新定根	請先開啟一棵樹，再重新定根	再ルート化する前にツリーを開いてください	루트를 재설정하기 전에 트리를 여세요	Abra un árbol antes de cambiar la raíz	Ouvrez un arbre avant de réenraciner	Öffnen Sie einen Baum vor dem Neuverwurzeln
+Rerooting: {method}	重新定根：{method}	重新定根：{method}	再ルート化: {method}	루트 재설정: {method}	Cambiando la raíz: {method}	Réenracinement : {method}	Neuverwurzelung: {method}
+Rerooted tree using {method}	已用 {method} 重新定根	已用 {method} 重新定根	{method} でツリーを再ルート化しました	{method}(으)로 트리 루트를 재설정했습니다	Árbol reenraizado con {method}	Arbre réenraciné avec {method}	Baum mit {method} neu verwurzelt
+Could not reroot using {method}: {message}	无法用 {method} 重新定根：{message}	無法用 {method} 重新定根：{message}	{method} で再ルート化できません: {message}	{method}(으)로 루트를 재설정할 수 없습니다: {message}	No se pudo cambiar la raíz con {method}: {message}	Impossible de réenraciner avec {method} : {message}	Neuverwurzelung mit {method} nicht möglich: {message}
+Open a tree before pruning	请先打开一棵树，再修剪	請先開啟一棵樹，再修剪	剪定する前にツリーを開いてください	가지치기 전에 트리를 여세요	Abra un árbol antes de podar	Ouvrez un arbre avant d’élaguer	Öffnen Sie einen Baum vor dem Beschneiden
+Choose a keep percentage between 1 and 99	请选择 1 到 99 之间的保留百分比	請選擇 1 到 99 之間的保留百分比	残す割合は 1～99 の間で選んでください	유지 비율을 1에서 99 사이로 선택하세요	Elija un porcentaje entre 1 y 99	Choisissez un pourcentage entre 1 et 99	Wählen Sie einen Prozentsatz zwischen 1 und 99
+Treemmer pruning needs a target of at least 3 tips	Treemmer 修剪的目标至少需要 3 个末端	Treemmer 修剪的目標至少需要 3 個末端	Treemmer の剪定には 3 個以上の末端を目標にしてください	Treemmer 가지치기 목표는 말단 3개 이상이어야 합니다	La poda con Treemmer necesita un objetivo de al menos 3 hojas	L’élagage Treemmer demande une cible d’au moins 3 feuilles	Treemmer braucht ein Ziel von mindestens 3 Blättern
+Choose a pruning target smaller than the current tip count	请选择小于当前末端数的修剪目标	請選擇小於目前末端數的修剪目標	現在の末端数より小さい目標を選んでください	현재 말단 수보다 작은 목표를 선택하세요	Elija un objetivo menor que el número actual de hojas	Choisissez une cible inférieure au nombre actuel de feuilles	Wählen Sie ein Ziel unter der aktuellen Blattanzahl
+Reducing with Treemmer	正在用 Treemmer 精简	正在用 Treemmer 精簡	Treemmer で削減中	Treemmer로 줄이는 중	Reduciendo con Treemmer	Réduction avec Treemmer	Reduktion mit Treemmer
+Reducing cancelled	已取消精简	已取消精簡	削減を取り消しました	줄이기를 취소했습니다	Reducción cancelada	Réduction annulée	Reduktion abgebrochen
+Treemmer pruned {pruned} tips; {remaining} tips remain{rtl}	Treemmer 修剪了 {pruned} 个末端，剩余 {remaining} 个末端{rtl}	Treemmer 修剪了 {pruned} 個末端，剩餘 {remaining} 個末端{rtl}	Treemmer で {pruned} 個の末端を剪定し、{remaining} 個が残りました{rtl}	Treemmer가 말단 {pruned}개를 잘라냈고 {remaining}개가 남았습니다{rtl}	Treemmer podó {pruned} hojas; quedan {remaining}{rtl}	Treemmer a élagué {pruned} feuilles ; il en reste {remaining}{rtl}	Treemmer hat {pruned} Blätter entfernt; {remaining} bleiben{rtl}
+Could not prune with Treemmer: {message}	无法用 Treemmer 修剪：{message}	無法用 Treemmer 修剪：{message}	Treemmer で剪定できません: {message}	Treemmer로 가지치기할 수 없습니다: {message}	No se pudo podar con Treemmer: {message}	Impossible d’élaguer avec Treemmer : {message}	Beschneiden mit Treemmer nicht möglich: {message}
+{count} tips	{count} 个末端	{count} 個末端	末端 {count} 個	말단 {count}개	{count} hojas	{count} feuilles	{count} Blätter
+Successfully loaded “{name}” {type} dataset	已成功载入 {type} 数据集“{name}”	已成功載入 {type} 資料集「{name}」	{type} データセット「{name}」を読み込みました	{type} 데이터셋 “{name}”을(를) 불러왔습니다	Conjunto de datos {type} «{name}» cargado	Jeu de données {type} « {name} » chargé	{type}-Datensatz „{name}“ geladen
+Specified {total} rows: {matched} matched and {unmatched} unmatched.	共 {total} 行：{matched} 行匹配，{unmatched} 行未匹配。	共 {total} 列：{matched} 列比對成功，{unmatched} 列未比對。	{total} 行のうち {matched} 行が一致、{unmatched} 行が不一致です。	총 {total}개 행: {matched}개 일치, {unmatched}개 불일치.	{total} filas: {matched} coinciden y {unmatched} no coinciden.	{total} lignes : {matched} correspondent et {unmatched} ne correspondent pas.	{total} Zeilen: {matched} zugeordnet und {unmatched} nicht zugeordnet.
+Dataset is hidden in Unrooted layout	无根布局中不显示数据集	無根配置中不顯示資料集	無根レイアウトではデータセットを表示しません	무근 레이아웃에서는 데이터셋이 숨겨집니다	El conjunto de datos se oculta en el diseño sin raíz	Le jeu de données est masqué dans la disposition non enracinée	Der Datensatz wird im ungewurzelten Layout ausgeblendet
+Hide dataset	隐藏数据集	隱藏資料集	データセットを非表示	데이터셋 숨기기	Ocultar conjunto de datos	Masquer le jeu de données	Datensatz ausblenden
+Show dataset	显示数据集	顯示資料集	データセットを表示	데이터셋 표시	Mostrar conjunto de datos	Afficher le jeu de données	Datensatz einblenden
+Drag to reorder {name}	拖动以调整 {name} 的顺序	拖曳以調整 {name} 的順序	ドラッグして {name} を並べ替え	끌어서 {name} 순서 변경	Arrastre para reordenar {name}	Faites glisser pour réordonner {name}	Ziehen, um {name} neu anzuordnen
+Drag to reorder {name}. Use arrow keys to move it.	拖动以调整 {name} 的顺序，也可以用方向键移动。	拖曳以調整 {name} 的順序，也可以用方向鍵移動。	ドラッグして {name} を並べ替えます。矢印キーでも移動できます。	끌어서 {name} 순서를 바꿉니다. 화살표 키로도 옮길 수 있습니다.	Arrastre para reordenar {name}. Use las flechas para moverlo.	Faites glisser pour réordonner {name}. Utilisez les flèches pour le déplacer.	Ziehen, um {name} neu anzuordnen. Mit den Pfeiltasten verschieben.
+Edit {name} in Dataset Editor	在数据集编辑器中编辑 {name}	在資料集編輯器中編輯 {name}	データセットエディターで {name} を編集	데이터셋 편집기에서 {name} 편집	Editar {name} en el editor de conjuntos de datos	Modifier {name} dans l’éditeur de jeux de données	{name} im Datensatz-Editor bearbeiten
+Delete dataset	删除数据集	刪除資料集	データセットを削除	데이터셋 삭제	Eliminar conjunto de datos	Supprimer le jeu de données	Datensatz löschen
+Open tree files	已打开的树文件	已開啟的樹檔案	開いているツリーファイル	열린 트리 파일	Archivos de árbol abiertos	Fichiers d’arbre ouverts	Geöffnete Baumdateien
+Modified, not saved	已修改，未保存	已修改，未儲存	変更あり、未保存	수정됨, 저장 안 됨	Modificado, sin guardar	Modifié, non enregistré	Geändert, nicht gespeichert
+Close {name}	关闭 {name}	關閉 {name}	{name} を閉じる	{name} 닫기	Cerrar {name}	Fermer {name}	{name} schließen
+No recent files	没有最近的文件	沒有最近的檔案	最近使ったファイルはありません	최근 파일 없음	No hay archivos recientes	Aucun fichier récent	Keine zuletzt verwendeten Dateien
+Replace leaf labels	替换末端标签	取代末端標籤	末端ラベルを置換	말단 레이블 바꾸기	Reemplazar etiquetas de hojas	Remplacer des étiquettes de feuilles	Blattbeschriftungen ersetzen
+Close replace	关闭替换	關閉取代	置換を閉じる	바꾸기 닫기	Cerrar reemplazo	Fermer le remplacement	Ersetzen schließen
+Find	查找	尋找	検索	찾기	Buscar	Rechercher	Suchen
+Label text	标签文字	標籤文字	ラベルの文字	레이블 텍스트	Texto de la etiqueta	Texte de l’étiquette	Beschriftungstext
+Replace with	替换为	取代為	置換後	바꿀 내용	Reemplazar por	Remplacer par	Ersetzen durch
+Target label	目标标签	目標標籤	置換後のラベル	대상 레이블	Etiqueta nueva	Nouvelle étiquette	Neue Beschriftung
+Use regular expression	使用正则表达式	使用正規表示式	正規表現を使う	정규식 사용	Usar expresión regular	Utiliser une expression régulière	Regulären Ausdruck verwenden
+Replace All	全部替换	全部取代	すべて置換	모두 바꾸기	Reemplazar todo	Tout remplacer	Alle ersetzen
+Matching leaf labels	匹配的末端标签	相符的末端標籤	一致する末端ラベル	일치하는 말단 레이블	Etiquetas de hojas que coinciden	Étiquettes de feuilles correspondantes	Passende Blattbeschriftungen
+Clear selected leaf label	清除选中的末端标签	清除選取的末端標籤	選択した末端ラベルを解除	선택한 말단 레이블 지우기	Quitar la etiqueta seleccionada	Effacer l’étiquette sélectionnée	Ausgewählte Blattbeschriftung aufheben
+Biloba	Biloba	Biloba	Biloba	Biloba	Biloba	Biloba	Biloba
+Tree {number}	树 {number}	樹 {number}	ツリー {number}	트리 {number}	Árbol {number}	Arbre {number}	Baum {number}
+Layout: {name}	布局：{name}	配置：{name}	レイアウト: {name}	레이아웃: {name}	Diseño: {name}	Disposition : {name}	Layout: {name}
+Rotated canvas 90° right	画布已向右旋转 90°	畫布已向右旋轉 90°	キャンバスを右に 90° 回転しました	캔버스를 오른쪽으로 90° 회전했습니다	Lienzo girado 90° a la derecha	Canevas pivoté de 90° vers la droite	Zeichenfläche um 90° nach rechts gedreht
+Full	完整	完整	全体	전체	Completo	Complet	Vollständig
+Square bracket	方括号	方括號	角括弧	대괄호	Corchete	Crochet	Eckige Klammer
+Extended square bracket	延伸方括号	延伸方括號	延長した角括弧	확장 대괄호	Corchete extendido	Crochet étendu	Erweiterte eckige Klammer
+Curly bracket	花括号	大括號	波括弧	중괄호	Llave	Accolade	Geschweifte Klammer
+Outside leaf label rows	覆盖末端标签整行	覆蓋末端標籤整列	末端ラベルの行全体	말단 레이블 행 바깥쪽까지	Hasta el borde de las filas de hojas	Jusqu’aux bords des lignes de feuilles	Bis an die Ränder der Blattzeilen
+Aligned with tip centers	与末端中心对齐	與末端中心對齊	末端の中心に揃える	말단 중심에 맞춤	Alineado con el centro de las hojas	Aligné sur le centre des feuilles	An Blattmitten ausgerichtet
+Inside	内侧	內側	内側	안쪽	Dentro	Intérieur	Innen
+Outside	外侧	外側	外側	바깥쪽	Fuera	Extérieur	Außen
+The text does not contain a supported Biloba Dataset TOML section	文本中没有受支持的 Biloba 数据集 TOML 段	文字中沒有受支援的 Biloba 資料集 TOML 區段	テキストに対応する Biloba データセットの TOML セクションがありません	텍스트에 지원되는 Biloba 데이터셋 TOML 섹션이 없습니다	El texto no contiene ninguna sección TOML de conjunto de datos de Biloba admitida	Le texte ne contient aucune section TOML de jeu de données Biloba prise en charge	Der Text enthält keinen unterstützten TOML-Abschnitt für einen Biloba-Datensatz
+Dataset type cannot be changed from {from} to {to}	数据集类型不能从 {from} 改为 {to}	資料集類型不能從 {from} 改為 {to}	データセットの種類を {from} から {to} に変えることはできません	데이터셋 유형을 {from}에서 {to}(으)로 바꿀 수 없습니다	El tipo de conjunto de datos no puede cambiar de {from} a {to}	Le type de jeu de données ne peut pas passer de {from} à {to}	Der Datensatztyp kann nicht von {from} zu {to} geändert werden
+Open a tree before applying a {type} dataset	请先打开一棵树，再应用 {type} 数据集	請先開啟一棵樹，再套用 {type} 資料集	{type} データセットを適用する前にツリーを開いてください	{type} 데이터셋을 적용하기 전에 트리를 여세요	Abra un árbol antes de aplicar un conjunto de datos {type}	Ouvrez un arbre avant d’appliquer un jeu de données {type}	Öffnen Sie einen Baum, bevor Sie einen {type}-Datensatz anwenden
+size	大小	大小	サイズ	크기	tamaño	taille	Größe
+shape	形状	形狀	形	모양	forma	forme	Form
+fill	填充	填色	塗り	채우기	relleno	remplissage	Füllung
+border color	边框颜色	邊框顏色	枠線の色	테두리 색	color del borde	couleur de bordure	Rahmenfarbe
+border width	边框宽度	邊框寬度	枠線の幅	테두리 두께	grosor del borde	épaisseur de bordure	Rahmenbreite
+scope	范围	範圍	範囲	범위	alcance	portée	Bereich
+color	颜色	顏色	色	색	color	couleur	Farbe
+line style	线型	線型	線の種類	선 스타일	estilo de línea	style de trait	Linienstil
+width	宽度	寬度	幅	너비	ancho	largeur	Breite
+rounded corners	圆角	圓角	角の丸み	둥근 모서리	esquinas redondeadas	coins arrondis	abgerundete Ecken
+fill opacity	填充不透明度	填色不透明度	塗りの不透明度	채우기 불투명도	opacidad del relleno	opacité du remplissage	Fülldeckkraft
+border opacity	边框不透明度	邊框不透明度	枠線の不透明度	테두리 불투명도	opacidad del borde	opacité de la bordure	Rahmendeckkraft
+show border	显示边框	顯示邊框	枠線の表示	테두리 표시	mostrar borde	affichage de la bordure	Rahmen anzeigen
+show labels	显示标签	顯示標籤	ラベルの表示	레이블 표시	mostrar etiquetas	affichage des étiquettes	Beschriftungen anzeigen
+label font size	标签字号	標籤字級	ラベルのフォントサイズ	레이블 글꼴 크기	tamaño de fuente de la etiqueta	taille de police des étiquettes	Schriftgröße der Beschriftung
+label alignment	标签对齐	標籤對齊	ラベルの配置	레이블 정렬	alineación de la etiqueta	alignement des étiquettes	Ausrichtung der Beschriftung
+style	样式	樣式	スタイル	스타일	estilo	style	Stil
+start position	起始位置	起始位置	開始位置	시작 위치	posición inicial	position de départ	Startposition
+box border width	方框边框宽度	方框邊框寬度	ボックスの枠線の幅	상자 테두리 두께	grosor del borde del cuadro	épaisseur de bordure de la boîte	Rahmenbreite des Kastens
+box border color	方框边框颜色	方框邊框顏色	ボックスの枠線の色	상자 테두리 색	color del borde del cuadro	couleur de bordure de la boîte	Rahmenfarbe des Kastens
+line width	线宽	線寬	線の幅	선 너비	grosor de línea	épaisseur de trait	Linienbreite
+label color	标签颜色	標籤顏色	ラベルの色	레이블 색	color de la etiqueta	couleur des étiquettes	Beschriftungsfarbe
+automatic label color	自动标签颜色	自動標籤顏色	ラベル色の自動設定	자동 레이블 색	color automático de la etiqueta	couleur automatique des étiquettes	automatische Beschriftungsfarbe
+label position	标签位置	標籤位置	ラベルの位置	레이블 위치	posición de la etiqueta	position des étiquettes	Beschriftungsposition
+label rotation	标签旋转	標籤旋轉	ラベルの回転	레이블 회전	rotación de la etiqueta	rotation des étiquettes	Beschriftungsdrehung
+label shift	标签偏移	標籤偏移	ラベルのずらし	레이블 이동	desplazamiento de la etiqueta	décalage des étiquettes	Beschriftungsversatz
+The text is not a Biloba dataset	这段文本不是 Biloba 数据集	這段文字不是 Biloba 資料集	このテキストは Biloba データセットではありません	이 텍스트는 Biloba 데이터셋이 아닙니다	El texto no es un conjunto de datos de Biloba	Le texte n’est pas un jeu de données Biloba	Der Text ist kein Biloba-Datensatz
+The dataset has no data = """ ... """ block	数据集缺少 data = """ ... """ 块	資料集缺少 data = """ ... """ 區塊	データセットに data = """ ... """ ブロックがありません	데이터셋에 data = """ ... """ 블록이 없습니다	El conjunto de datos no tiene un bloque data = """ ... """	Le jeu de données n’a pas de bloc data = """ ... """	Der Datensatz hat keinen Block data = """ ... """
+The data block is not closed	data 块没有结束	data 區塊沒有結束	data ブロックが閉じていません	data 블록이 닫히지 않았습니다	El bloque data no está cerrado	Le bloc data n’est pas fermé	Der data-Block ist nicht geschlossen
+Invalid regular expression: {message}	正则表达式无效：{message}	正規表示式無效：{message}	正規表現が正しくありません: {message}	잘못된 정규식: {message}	Expresión regular no válida: {message}	Expression régulière invalide : {message}	Ungültiger regulärer Ausdruck: {message}
+Line {line}	第 {line} 行	第 {line} 行	{line} 行目	{line}행	Línea {line}	Ligne {line}	Zeile {line}
+Line {line} of {section} data	{section} 的 data 第 {line} 行	{section} 的 data 第 {line} 行	{section} の data の {line} 行目	{section} data의 {line}행	Línea {line} de los datos de {section}	Ligne {line} des données de {section}	Zeile {line} der Daten von {section}
+{value}: a sequence name is missing after >	{value}：> 后面缺少序列名	{value}：> 後面缺少序列名	{value}: > の後に配列名がありません	{value}: > 뒤에 서열 이름이 없습니다	{value}: falta el nombre de la secuencia después de >	{value} : le nom de la séquence manque après >	{value}: Nach > fehlt der Sequenzname
+{value}: residues before the first >name line	{value}：第一个 >名称 行之前出现了残基	{value}：第一個 >名稱 行之前出現了殘基	{value}: 最初の >名前 行より前に残基があります	{value}: 첫 번째 >이름 줄 앞에 잔기가 있습니다	{value}: hay residuos antes de la primera línea >nombre	{value} : des résidus avant la première ligne >nom	{value}: Reste vor der ersten >Name-Zeile
+{section} data has no sequences (each starts with a >name line)	{section} 的 data 中没有序列（每条序列以 >名称 行开头）	{section} 的 data 中沒有序列（每條序列以 >名稱 行開頭）	{section} の data に配列がありません（各配列は >名前 行で始まります）	{section} data에 서열이 없습니다(각 서열은 >이름 줄로 시작합니다)	Los datos de {section} no tienen secuencias (cada una empieza con una línea >nombre)	Les données de {section} n’ont aucune séquence (chacune commence par une ligne >nom)	Die Daten von {section} enthalten keine Sequenzen (jede beginnt mit einer >Name-Zeile)
+{value}: sequence {id} is listed twice	{value}：序列 {id} 出现了两次	{value}：序列 {id} 出現了兩次	{value}: 配列 {id} が 2 回あります	{value}: 서열 {id}이(가) 두 번 나옵니다	{value}: la secuencia {id} aparece dos veces	{value} : la séquence {id} apparaît deux fois	{value}: Sequenz {id} kommt zweimal vor
+{value}: sequence {id} has no residues	{value}：序列 {id} 没有残基	{value}：序列 {id} 沒有殘基	{value}: 配列 {id} に残基がありません	{value}: 서열 {id}에 잔기가 없습니다	{value}: la secuencia {id} no tiene residuos	{value} : la séquence {id} n’a aucun résidu	{value}: Sequenz {id} hat keine Reste
+{value}: sequence {id} has {count} positions, {value2} has {count2}; aligned sequences must all be equally long	{value}：序列 {id} 有 {count} 个位点，{value2} 有 {count2} 个；比对后的序列必须一样长	{value}：序列 {id} 有 {count} 個位點，{value2} 有 {count2} 個；比對後的序列必須一樣長	{value}: 配列 {id} は {count} 座位、{value2} は {count2} 座位です。アラインメント済みの配列はすべて同じ長さにしてください	{value}: 서열 {id}은(는) {count}개 위치, {value2}은(는) {count2}개입니다. 정렬된 서열은 모두 길이가 같아야 합니다	{value}: la secuencia {id} tiene {count} posiciones y {value2} tiene {count2}; las secuencias alineadas deben tener la misma longitud	{value} : la séquence {id} a {count} positions, {value2} en a {count2} ; les séquences alignées doivent toutes avoir la même longueur	{value}: Sequenz {id} hat {count} Positionen, {value2} hat {count2}; ausgerichtete Sequenzen müssen gleich lang sein
+Found {count} datasets ([[dataset.{root}]] on line {line}); one dataset is expected here	发现了 {count} 个数据集（第 {line} 行的 [[dataset.{root}]]），这里只能有一个数据集	發現了 {count} 個資料集（第 {line} 行的 [[dataset.{root}]]），這裡只能有一個資料集	データセットが {count} 個あります（{line} 行目の [[dataset.{root}]]）。ここには 1 個だけ書いてください	데이터셋이 {count}개 있습니다({line}행의 [[dataset.{root}]]). 여기에는 데이터셋이 하나만 있어야 합니다	Se encontraron {count} conjuntos de datos ([[dataset.{root}]] en la línea {line}); aquí se espera uno solo	{count} jeux de données trouvés ([[dataset.{root}]] ligne {line}) ; un seul est attendu ici	{count} Datensätze gefunden ([[dataset.{root}]] in Zeile {line}); hier wird nur einer erwartet
+[[dataset.{root}]] name must be text in quotes, like name = "My dataset"	[[dataset.{root}]] 的 name 必须是带引号的文字，如 name = "My dataset"	[[dataset.{root}]] 的 name 必須是帶引號的文字，如 name = "My dataset"	[[dataset.{root}]] の name は引用符で囲んだ文字にしてください（例: name = "My dataset"）	[[dataset.{root}]]의 name은 따옴표로 묶은 텍스트여야 합니다(예: name = "My dataset")	El name de [[dataset.{root}]] debe ser texto entre comillas, como name = "My dataset"	Le name de [[dataset.{root}]] doit être un texte entre guillemets, comme name = "My dataset"	name von [[dataset.{root}]] muss Text in Anführungszeichen sein, z. B. name = "My dataset"
+[[dataset.{root}]] needs a non-empty name, like name = "My dataset"	[[dataset.{root}]] 需要非空的 name，如 name = "My dataset"	[[dataset.{root}]] 需要非空的 name，如 name = "My dataset"	[[dataset.{root}]] には空でない name が必要です（例: name = "My dataset"）	[[dataset.{root}]]에는 비어 있지 않은 name이 필요합니다(예: name = "My dataset")	[[dataset.{root}]] necesita un name no vacío, como name = "My dataset"	[[dataset.{root}]] a besoin d’un name non vide, comme name = "My dataset"	[[dataset.{root}]] braucht einen nicht leeren name, z. B. name = "My dataset"
+[[dataset.{root}]] data is empty	[[dataset.{root}]] 的 data 为空	[[dataset.{root}]] 的 data 為空	[[dataset.{root}]] の data が空です	[[dataset.{root}]]의 data가 비어 있습니다	El data de [[dataset.{root}]] está vacío	Le data de [[dataset.{root}]] est vide	data von [[dataset.{root}]] ist leer
+Row {row} of [[dataset.{root}]] data	[[dataset.{root}]] 的 data 第 {row} 行	[[dataset.{root}]] 的 data 第 {row} 列	[[dataset.{root}]] の data の {row} 行目	[[dataset.{root}]] data의 {row}행	Fila {row} de los datos de [[dataset.{root}]]	Ligne {row} des données de [[dataset.{root}]]	Zeile {row} der Daten von [[dataset.{root}]]
+{where}: {message}	{where}：{message}	{where}：{message}	{where}: {message}	{where}: {message}	{where}: {message}	{where} : {message}	{where}: {message}
+the id column is empty	id 列为空	id 欄為空	id 列が空です	id 열이 비어 있습니다	la columna id está vacía	la colonne id est vide	die id-Spalte ist leer
+{key} "{value}" for {id} must be one of {choices}	{id} 的 {key} "{value}" 必须是以下之一：{choices}	{id} 的 {key} "{value}" 必須是以下之一：{choices}	{id} の {key} "{value}" は次のいずれかにしてください: {choices}	{id}의 {key} "{value}"은(는) 다음 중 하나여야 합니다: {choices}	{key} "{value}" de {id} debe ser uno de {choices}	{key} « {value} » pour {id} doit être l’une des valeurs {choices}	{key} "{value}" für {id} muss einer dieser Werte sein: {choices}
+{key} "{value}" for {id} must be a number above 0	{id} 的 {key} "{value}" 必须是大于 0 的数	{id} 的 {key} "{value}" 必須是大於 0 的數	{id} の {key} "{value}" は 0 より大きい数にしてください	{id}의 {key} "{value}"은(는) 0보다 큰 수여야 합니다	{key} "{value}" de {id} debe ser un número mayor que 0	{key} « {value} » pour {id} doit être un nombre supérieur à 0	{key} "{value}" für {id} muss eine Zahl über 0 sein
+{key} "{value}" must be a number above 0	{key} "{value}" 必须是大于 0 的数	{key} "{value}" 必須是大於 0 的數	{key} "{value}" は 0 より大きい数にしてください	{key} "{value}"은(는) 0보다 큰 수여야 합니다	{key} "{value}" debe ser un número mayor que 0	{key} « {value} » doit être un nombre supérieur à 0	{key} "{value}" muss eine Zahl über 0 sein
+{key} "{value}" must be a number, 0 or more	{key} "{value}" 必须是大于或等于 0 的数	{key} "{value}" 必須是大於或等於 0 的數	{key} "{value}" は 0 以上の数にしてください	{key} "{value}"은(는) 0 이상의 수여야 합니다	{key} "{value}" debe ser un número igual o mayor que 0	{key} « {value} » doit être un nombre supérieur ou égal à 0	{key} "{value}" muss eine Zahl ab 0 sein
+{key} "{value}" must be one of {choices}	{key} "{value}" 必须是以下之一：{choices}	{key} "{value}" 必須是以下之一：{choices}	{key} "{value}" は次のいずれかにしてください: {choices}	{key} "{value}"은(는) 다음 중 하나여야 합니다: {choices}	{key} "{value}" debe ser uno de {choices}	{key} « {value} » doit être l’une des valeurs {choices}	{key} "{value}" muss einer dieser Werte sein: {choices}
+{key} "{value}" must be node or clade	{key} "{value}" 必须是 node 或 clade	{key} "{value}" 必須是 node 或 clade	{key} "{value}" は node か clade にしてください	{key} "{value}"은(는) node 또는 clade여야 합니다	{key} "{value}" debe ser node o clade	{key} « {value} » doit être node ou clade	{key} "{value}" muss node oder clade sein
+{key} "{value}" for {id} must be a number, 0 or more	{id} 的 {key} "{value}" 必须是大于或等于 0 的数	{id} 的 {key} "{value}" 必須是大於或等於 0 的數	{id} の {key} "{value}" は 0 以上の数にしてください	{id}의 {key} "{value}"은(는) 0 이상의 수여야 합니다	{key} "{value}" de {id} debe ser un número igual o mayor que 0	{key} « {value} » pour {id} doit être un nombre supérieur ou égal à 0	{key} "{value}" für {id} muss eine Zahl ab 0 sein
+{key} "{value}" for {id} must be node or clade	{id} 的 {key} "{value}" 必须是 node 或 clade	{id} 的 {key} "{value}" 必須是 node 或 clade	{id} の {key} "{value}" は node か clade にしてください	{id}의 {key} "{value}"은(는) node 또는 clade여야 합니다	{key} "{value}" de {id} debe ser node o clade	{key} « {value} » pour {id} doit être node ou clade	{key} "{value}" für {id} muss node oder clade sein
+{key} "{value}" for {id} must be a number	{id} 的 {key} "{value}" 必须是数字	{id} 的 {key} "{value}" 必須是數字	{id} の {key} "{value}" は数にしてください	{id}의 {key} "{value}"은(는) 숫자여야 합니다	{key} "{value}" de {id} debe ser un número	{key} « {value} » pour {id} doit être un nombre	{key} "{value}" für {id} muss eine Zahl sein
+The data of {section} must start with a header row containing an id column. Lines starting with # are ignored, so remove the # in front of the header row.	{section} 的 data 必须以包含 id 列的表头行开始。以 # 开头的行会被忽略，请删除表头行前面的 #。	{section} 的 data 必須以包含 id 欄的表頭列開始。以 # 開頭的行會被忽略，請刪除表頭列前面的 #。	{section} の data は id 列を含む見出し行で始めてください。# で始まる行は無視されるので、見出し行の前の # を消してください。	{section}의 data는 id 열이 있는 머리글 행으로 시작해야 합니다. #으로 시작하는 줄은 무시되므로 머리글 행 앞의 #을 지우세요.	Los datos de {section} deben empezar con una fila de encabezado que tenga una columna id. Las líneas que empiezan por # se ignoran, así que quite el # delante del encabezado.	Les données de {section} doivent commencer par une ligne d’en-tête avec une colonne id. Les lignes commençant par # sont ignorées : retirez le # devant l’en-tête.	Die Daten von {section} müssen mit einer Kopfzeile mit id-Spalte beginnen. Zeilen mit # am Anfang werden ignoriert; entfernen Sie das # vor der Kopfzeile.
+The data of {section} must start with a header row containing an id column	{section} 的 data 必须以包含 id 列的表头行开始	{section} 的 data 必須以包含 id 欄的表頭列開始	{section} の data は id 列を含む見出し行で始めてください	{section}의 data는 id 열이 있는 머리글 행으로 시작해야 합니다	Los datos de {section} deben empezar con una fila de encabezado que tenga una columna id	Les données de {section} doivent commencer par une ligne d’en-tête avec une colonne id	Die Daten von {section} müssen mit einer Kopfzeile mit id-Spalte beginnen
+(text values need quotes, like name = "My dataset")	（文字值需要加引号，如 name = "My dataset"）	（文字值需要加引號，如 name = "My dataset"）	（文字の値は引用符で囲みます。例: name = "My dataset"）	(텍스트 값은 따옴표로 묶어야 합니다. 예: name = "My dataset")	(los valores de texto van entre comillas, como name = "My dataset")	(les valeurs texte doivent être entre guillemets, comme name = "My dataset")	(Textwerte brauchen Anführungszeichen, z. B. name = "My dataset")
+(inside "..." a backslash starts an escape like \t; for whitespace write sep = '\s' in single quotes)	（在 "..." 中反斜杠表示转义，如 \t；要用空白分隔请写成单引号的 sep = '\s'）	（在 "..." 中反斜線表示跳脫，如 \t；要用空白分隔請寫成單引號的 sep = '\s'）	（"..." の中ではバックスラッシュは \t のようなエスケープになります。空白で区切るには単一引用符で sep = '\s' と書きます）	("..." 안에서 백슬래시는 \t 같은 이스케이프를 시작합니다. 공백으로 구분하려면 작은따옴표로 sep = '\s'라고 쓰세요)	(dentro de "..." una barra invertida inicia un escape como \t; para espacios en blanco escriba sep = '\s' entre comillas simples)	(entre "..." une barre oblique inverse commence un échappement comme \t ; pour les espaces écrivez sep = '\s' entre apostrophes)	(in "..." beginnt ein Backslash eine Escape-Folge wie \t; für Leerraum schreiben Sie sep = '\s' in einfachen Anführungszeichen)
+Line {line}, column {column}: {reason}{hint}	第 {line} 行第 {column} 列：{reason}{hint}	第 {line} 行第 {column} 欄：{reason}{hint}	{line} 行 {column} 列目: {reason}{hint}	{line}행 {column}열: {reason}{hint}	Línea {line}, columna {column}: {reason}{hint}	Ligne {line}, colonne {column} : {reason}{hint}	Zeile {line}, Spalte {column}: {reason}{hint}
+not valid TOML	不是有效的 TOML	不是有效的 TOML	正しい TOML ではありません	올바른 TOML이 아닙니다	TOML no válido	TOML invalide	kein gültiges TOML
+A dataset starts with [[dataset.{root}]] (two brackets)	数据集以 [[dataset.{root}]] 开头（两层方括号）	資料集以 [[dataset.{root}]] 開頭（兩層方括號）	データセットは [[dataset.{root}]]（二重の角括弧）で始めます	데이터셋은 [[dataset.{root}]](대괄호 두 개)로 시작합니다	Un conjunto de datos empieza con [[dataset.{root}]] (dos corchetes)	Un jeu de données commence par [[dataset.{root}]] (deux crochets)	Ein Datensatz beginnt mit [[dataset.{root}]] (zwei Klammern)
+Only one [[dataset.{root}]] is expected here, found {count}	这里只能有一个 [[dataset.{root}]]，但发现了 {count} 个	這裡只能有一個 [[dataset.{root}]]，但發現了 {count} 個	ここには [[dataset.{root}]] が 1 つだけ必要ですが、{count} 個あります	여기에는 [[dataset.{root}]]가 하나만 있어야 하는데 {count}개가 있습니다	Aquí se espera un solo [[dataset.{root}]] y hay {count}	Un seul [[dataset.{root}]] est attendu ici, {count} trouvés	Hier wird nur ein [[dataset.{root}]] erwartet, gefunden: {count}
+[[dataset.{root}]] must be a table	[[dataset.{root}]] 必须是一个表	[[dataset.{root}]] 必須是一個表	[[dataset.{root}]] はテーブルにしてください	[[dataset.{root}]]는 테이블이어야 합니다	[[dataset.{root}]] debe ser una tabla	[[dataset.{root}]] doit être une table	[[dataset.{root}]] muss eine Tabelle sein
+{where} is missing data = """ ... """	{where} 缺少 data = """ ... """	{where} 缺少 data = """ ... """	{where} に data = """ ... """ がありません	{where}에 data = """ ... """가 없습니다	A {where} le falta data = """ ... """	{where} n’a pas de data = """ ... """	{where} fehlt data = """ ... """
+{where} data must be a multi-line text block: data = """ ... """	{where} 的 data 必须是多行文本块：data = """ ... """	{where} 的 data 必須是多行文字區塊：data = """ ... """	{where} の data は複数行のテキストブロックにしてください: data = """ ... """	{where}의 data는 여러 줄 텍스트 블록이어야 합니다: data = """ ... """	El data de {where} debe ser un bloque de texto de varias líneas: data = """ ... """	Le data de {where} doit être un bloc de texte sur plusieurs lignes : data = """ ... """	data von {where} muss ein mehrzeiliger Textblock sein: data = """ ... """
+{where} sep must be text, like "\t", "," or '\s'	{where} 的 sep 必须是文字，如 "\t"、"," 或 '\s'	{where} 的 sep 必須是文字，如 "\t"、"," 或 '\s'	{where} の sep は文字にしてください（例: "\t"、","、'\s'）	{where}의 sep은 텍스트여야 합니다(예: "\t", "," 또는 '\s')	El sep de {where} debe ser texto, como "\t", "," o '\s'	Le sep de {where} doit être un texte, comme "\t", "," ou '\s'	sep von {where} muss Text sein, z. B. "\t", "," oder '\s'
+Newick trees	Newick 树	Newick 樹	Newick ツリー	Newick 트리	Árboles Newick	Arbres Newick	Newick-Bäume
+Nexus trees	Nexus 树	Nexus 樹	Nexus ツリー	Nexus 트리	Árboles Nexus	Arbres Nexus	Nexus-Bäume
+phyloXML trees	phyloXML 树	phyloXML 樹	phyloXML ツリー	phyloXML 트리	Árboles phyloXML	Arbres phyloXML	phyloXML-Bäume
+NeXML trees	NeXML 树	NeXML 樹	NeXML ツリー	NeXML 트리	Árboles NeXML	Arbres NeXML	NeXML-Bäume
+phyJSON trees	phyJSON 树	phyJSON 樹	phyJSON ツリー	phyJSON 트리	Árboles phyJSON	Arbres phyJSON	phyJSON-Bäume
+Biloba project	Biloba 项目	Biloba 專案	Biloba プロジェクト	Biloba 프로젝트	Proyecto de Biloba	Projet Biloba	Biloba-Projekt
+Biloba dataset	Biloba 数据集	Biloba 資料集	Biloba データセット	Biloba 데이터셋	Conjunto de datos de Biloba	Jeu de données Biloba	Biloba-Datensatz
+Biloba supported files	Biloba 支持的文件	Biloba 支援的檔案	Biloba で開けるファイル	Biloba 지원 파일	Archivos compatibles con Biloba	Fichiers pris en charge par Biloba	Von Biloba unterstützte Dateien
+All files	所有文件	所有檔案	すべてのファイル	모든 파일	Todos los archivos	Tous les fichiers	Alle Dateien
+No update to install	没有可安装的更新	沒有可安裝的更新	インストールする更新はありません	설치할 업데이트가 없습니다	No hay ninguna actualización para instalar	Aucune mise à jour à installer	Kein Update zum Installieren
+Biloba Nexus project	Biloba Nexus 项目	Biloba Nexus 專案	Biloba Nexus プロジェクト	Biloba Nexus 프로젝트	Proyecto Nexus de Biloba	Projet Nexus Biloba	Biloba-Nexus-Projekt
+Newick tree	Newick 树	Newick 樹	Newick ツリー	Newick 트리	Árbol Newick	Arbre Newick	Newick-Baum
+SVG image	SVG 图像	SVG 影像	SVG 画像	SVG 이미지	Imagen SVG	Image SVG	SVG-Bild
+{format} image	{format} 图像	{format} 影像	{format} 画像	{format} 이미지	Imagen {format}	Image {format}	{format}-Bild
+PDF document	PDF 文档	PDF 文件	PDF 文書	PDF 문서	Documento PDF	Document PDF	PDF-Dokument
+{path} is no longer open in this browser tab; open it again	{path} 已不在此浏览器标签页中打开，请重新打开	{path} 已不在此瀏覽器分頁中開啟，請重新開啟	{path} はこのブラウザタブではもう開かれていません。もう一度開いてください	{path}이(가) 이 브라우저 탭에서 더 이상 열려 있지 않습니다. 다시 여세요	{path} ya no está abierto en esta pestaña del navegador; ábralo de nuevo	{path} n’est plus ouvert dans cet onglet ; ouvrez-le à nouveau	{path} ist in diesem Browser-Tab nicht mehr geöffnet; öffnen Sie es erneut
+Not a GitHub file: {path}	不是 GitHub 文件：{path}	不是 GitHub 檔案：{path}	GitHub のファイルではありません: {path}	GitHub 파일이 아닙니다: {path}	No es un archivo de GitHub: {path}	Ce n’est pas un fichier GitHub : {path}	Keine GitHub-Datei: {path}
+Compressed bitmap image	压缩的位图	壓縮的點陣圖	圧縮されたビットマップ画像	압축된 비트맵 이미지	Imagen de mapa de bits comprimida	Image bitmap compressée	Komprimiertes Bitmap-Bild
+Lossless bitmap image with transparency	无损位图，支持透明	無損點陣圖，支援透明	透過付きの可逆ビットマップ画像	투명도를 지원하는 무손실 비트맵 이미지	Imagen de mapa de bits sin pérdida con transparencia	Image bitmap sans perte avec transparence	Verlustfreies Bitmap-Bild mit Transparenz
+Editable vector graphic	可编辑的矢量图	可編輯的向量圖	編集できるベクター画像	편집 가능한 벡터 그래픽	Gráfico vectorial editable	Graphique vectoriel modifiable	Bearbeitbare Vektorgrafik
+Publication-ready vector document	可直接用于发表的矢量文档	可直接用於發表的向量文件	論文にそのまま使えるベクター文書	출판용 벡터 문서	Documento vectorial listo para publicar	Document vectoriel prêt pour publication	Publikationsfertiges Vektordokument
+Biloba project file	Biloba 项目文件	Biloba 專案檔案	Biloba プロジェクトファイル	Biloba 프로젝트 파일	Archivo de proyecto de Biloba	Fichier de projet Biloba	Biloba-Projektdatei
+Newick tree structure format	Newick 树结构格式	Newick 樹結構格式	Newick 形式のツリー構造	Newick 트리 구조 형식	Formato de estructura de árbol Newick	Format de structure d’arbre Newick	Newick-Baumstrukturformat
+Project file with a private BILOBA block	带 BILOBA 私有块的项目文件	帶 BILOBA 私有區塊的專案檔案	BILOBA 専用ブロック付きのプロジェクトファイル	BILOBA 전용 블록이 있는 프로젝트 파일	Archivo de proyecto con un bloque BILOBA privado	Fichier de projet avec un bloc BILOBA privé	Projektdatei mit privatem BILOBA-Block
+{label} is not a valid Newick tree: {problem}	{label} 不是有效的 Newick 树：{problem}	{label} 不是有效的 Newick 樹：{problem}	{label} は正しい Newick ツリーではありません: {problem}	{label}은(는) 올바른 Newick 트리가 아닙니다: {problem}	{label} no es un árbol Newick válido: {problem}	{label} n’est pas un arbre Newick valide : {problem}	{label} ist kein gültiger Newick-Baum: {problem}
+{label} is not a valid Newick tree: {message}	{label} 不是有效的 Newick 树：{message}	{label} 不是有效的 Newick 樹：{message}	{label} は正しい Newick ツリーではありません: {message}	{label}은(는) 올바른 Newick 트리가 아닙니다: {message}	{label} no es un árbol Newick válido: {message}	{label} n’est pas un arbre Newick valide : {message}	{label} ist kein gültiger Newick-Baum: {message}
+{label} has fewer than 2 tips	{label} 的末端少于 2 个	{label} 的末端少於 2 個	{label} の末端が 2 個未満です	{label}의 말단이 2개 미만입니다	{label} tiene menos de 2 hojas	{label} a moins de 2 feuilles	{label} hat weniger als 2 Blätter
+Tree {number} in {name}	{name} 中的第 {number} 棵树	{name} 中的第 {number} 棵樹	{name} の {number} 番目のツリー	{name}의 {number}번째 트리	Árbol {number} de {name}	Arbre {number} de {name}	Baum {number} in {name}
+No Newick tree found	未找到 Newick 树	未找到 Newick 樹	Newick ツリーが見つかりません	Newick 트리를 찾을 수 없습니다	No se encontró ningún árbol Newick	Aucun arbre Newick trouvé	Kein Newick-Baum gefunden
+No {format} tree found	未找到 {format} 树	未找到 {format} 樹	{format} ツリーが見つかりません	{format} 트리를 찾을 수 없습니다	No se encontró ningún árbol {format}	Aucun arbre {format} trouvé	Kein {format}-Baum gefunden
+Invalid node id	节点 ID 无效	節點 ID 無效	ノード ID が正しくありません	잘못된 노드 ID	ID de nodo no válido	ID de nœud invalide	Ungültige Knoten-ID
+Node not found	找不到节点	找不到節點	ノードが見つかりません	노드를 찾을 수 없습니다	No se encontró el nodo	Nœud introuvable	Knoten nicht gefunden
+Cannot prune the root node	不能修剪根节点	不能修剪根節點	ルートノードは剪定できません	루트 노드는 잘라낼 수 없습니다	No se puede podar el nodo raíz	Impossible d’élaguer le nœud racine	Der Wurzelknoten kann nicht entfernt werden
+Cannot prune below 2 remaining tips	修剪后至少要保留 2 个末端	修剪後至少要保留 2 個末端	剪定後に末端が 2 個未満になります	가지치기 후 말단이 2개 미만이 될 수 없습니다	No se puede podar por debajo de 2 hojas	Impossible d’élaguer en dessous de 2 feuilles	Es müssen mindestens 2 Blätter übrig bleiben
+Unmatched closing parenthesis in Newick string	Newick 字符串中有多余的右括号	Newick 字串中有多餘的右括號	Newick 文字列に対応しない閉じ括弧があります	Newick 문자열에 짝이 없는 닫는 괄호가 있습니다	Paréntesis de cierre sin pareja en la cadena Newick	Parenthèse fermante sans correspondance dans la chaîne Newick	Schließende Klammer ohne Gegenstück im Newick-Text
+No tree found in the Newick string	Newick 字符串中没有树	Newick 字串中沒有樹	Newick 文字列にツリーがありません	Newick 문자열에 트리가 없습니다	No hay ningún árbol en la cadena Newick	Aucun arbre dans la chaîne Newick	Kein Baum im Newick-Text gefunden
+Unclosed parenthesis in Newick string	Newick 字符串中有未闭合的括号	Newick 字串中有未閉合的括號	Newick 文字列に閉じていない括弧があります	Newick 문자열에 닫히지 않은 괄호가 있습니다	Paréntesis sin cerrar en la cadena Newick	Parenthèse non fermée dans la chaîne Newick	Nicht geschlossene Klammer im Newick-Text
+Several unconnected trees found in the Newick string	Newick 字符串中有多棵互不相连的树	Newick 字串中有多棵互不相連的樹	Newick 文字列につながっていないツリーが複数あります	Newick 문자열에 연결되지 않은 트리가 여러 개 있습니다	Hay varios árboles sin conectar en la cadena Newick	Plusieurs arbres non reliés dans la chaîne Newick	Mehrere unverbundene Bäume im Newick-Text
+A quoted label in the Newick string is never closed	Newick 字符串中有一个带引号的标签没有结束	Newick 字串中有一個帶引號的標籤沒有結束	Newick 文字列の引用符付きラベルが閉じていません	Newick 문자열의 따옴표 레이블이 닫히지 않았습니다	Una etiqueta entre comillas de la cadena Newick no está cerrada	Une étiquette entre guillemets de la chaîne Newick n’est jamais fermée	Eine Beschriftung in Anführungszeichen im Newick-Text wird nie geschlossen
+A [comment] in the Newick string is never closed	Newick 字符串中有一个 [注释] 没有结束	Newick 字串中有一個 [註解] 沒有結束	Newick 文字列の [コメント] が閉じていません	Newick 문자열의 [주석]이 닫히지 않았습니다	Un [comentario] de la cadena Newick no está cerrado	Un [commentaire] de la chaîne Newick n’est jamais fermé	Ein [Kommentar] im Newick-Text wird nie geschlossen
+unknown dataset type [[dataset.{root}]]	未知的数据集类型 [[dataset.{root}]]	未知的資料集類型 [[dataset.{root}]]	不明なデータセットの種類 [[dataset.{root}]]	알 수 없는 데이터셋 유형 [[dataset.{root}]]	tipo de conjunto de datos desconocido [[dataset.{root}]]	type de jeu de données inconnu [[dataset.{root}]]	unbekannter Datensatztyp [[dataset.{root}]]
+Could not read dataset {value}: {message}	无法读取第 {value} 个数据集：{message}	無法讀取第 {value} 個資料集：{message}	{value} 番目のデータセットを読み込めません: {message}	{value}번째 데이터셋을 읽을 수 없습니다: {message}	No se pudo leer el conjunto de datos {value}: {message}	Impossible de lire le jeu de données {value} : {message}	Datensatz {value} konnte nicht gelesen werden: {message}
+{where} must be a table	{where} 必须是一个表	{where} 必須是一個表	{where} はテーブルにしてください	{where}는 테이블이어야 합니다	{where} debe ser una tabla	{where} doit être une table	{where} muss eine Tabelle sein
+{where} must be a list	{where} 必须是一个列表	{where} 必須是一個清單	{where} はリストにしてください	{where}는 목록이어야 합니다	{where} debe ser una lista	{where} doit être une liste	{where} muss eine Liste sein
+{where} is missing	缺少 {where}	缺少 {where}	{where} がありません	{where}이(가) 없습니다	Falta {where}	{where} est manquant	{where} fehlt
+{where} must be text	{where} 必须是文字	{where} 必須是文字	{where} は文字にしてください	{where}는 텍스트여야 합니다	{where} debe ser texto	{where} doit être un texte	{where} muss Text sein
+{where}: unknown data column {unknown} (columns: {columns})	{where}：未知的数据列 {unknown}（可用的列：{columns}）	{where}：未知的資料欄 {unknown}（可用的欄：{columns}）	{where}: 不明なデータ列 {unknown}（使える列: {columns}）	{where}: 알 수 없는 데이터 열 {unknown}(열: {columns})	{where}: columna de datos desconocida {unknown} (columnas: {columns})	{where} : colonne de données inconnue {unknown} (colonnes : {columns})	{where}: unbekannte Datenspalte {unknown} (Spalten: {columns})
+{where}: the data must start with a header row with a label column	{where}：data 必须以包含 label 列的表头行开始	{where}：data 必須以包含 label 欄的表頭列開始	{where}: data は label 列を含む見出し行で始めてください	{where}: data는 label 열이 있는 머리글 행으로 시작해야 합니다	{where}: los datos deben empezar con una fila de encabezado con una columna label	{where} : les données doivent commencer par une ligne d’en-tête avec une colonne label	{where}: Die Daten müssen mit einer Kopfzeile mit label-Spalte beginnen
+[edits] {key}: 1 node matches no tree and was skipped	[edits] {key}：有 1 个节点在任何树中都找不到，已跳过	[edits] {key}：有 1 個節點在任何樹中都找不到，已略過	[edits] {key}: 1 個のノードがどのツリーにも一致せず、スキップしました	[edits] {key}: 노드 1개가 어느 트리와도 일치하지 않아 건너뛰었습니다	[edits] {key}: 1 nodo no coincide con ningún árbol y se omitió	[edits] {key} : 1 nœud ne correspond à aucun arbre et a été ignoré	[edits] {key}: 1 Knoten passt zu keinem Baum und wurde übersprungen
+[edits] {key}: {count} nodes match no tree and were skipped	[edits] {key}：有 {count} 个节点在任何树中都找不到，已跳过	[edits] {key}：有 {count} 個節點在任何樹中都找不到，已略過	[edits] {key}: {count} 個のノードがどのツリーにも一致せず、スキップしました	[edits] {key}: 노드 {count}개가 어느 트리와도 일치하지 않아 건너뛰었습니다	[edits] {key}: {count} nodos no coinciden con ningún árbol y se omitieron	[edits] {key} : {count} nœuds ne correspondent à aucun arbre et ont été ignorés	[edits] {key}: {count} Knoten passen zu keinem Baum und wurden übersprungen
+the project has no [trees]	项目中没有 [trees]	專案中沒有 [trees]	プロジェクトに [trees] がありません	프로젝트에 [trees]가 없습니다	el proyecto no tiene [trees]	le projet n’a pas de [trees]	das Projekt hat kein [trees]
+This project file is not valid TOML: {message}	这个项目文件不是有效的 TOML：{message}	這個專案檔案不是有效的 TOML：{message}	このプロジェクトファイルは正しい TOML ではありません: {message}	이 프로젝트 파일은 올바른 TOML이 아닙니다: {message}	Este archivo de proyecto no es TOML válido: {message}	Ce fichier de projet n’est pas un TOML valide : {message}	Diese Projektdatei ist kein gültiges TOML: {message}
+Biloba project: {message}	Biloba 项目：{message}	Biloba 專案：{message}	Biloba プロジェクト: {message}	Biloba 프로젝트: {message}	Proyecto de Biloba: {message}	Projet Biloba : {message}	Biloba-Projekt: {message}
+Biloba block is missing project data	BILOBA 块中缺少项目数据	BILOBA 區塊中缺少專案資料	BILOBA ブロックにプロジェクトのデータがありません	BILOBA 블록에 프로젝트 데이터가 없습니다	Al bloque BILOBA le faltan los datos del proyecto	Le bloc BILOBA ne contient pas les données du projet	Im BILOBA-Block fehlen die Projektdaten
+Leaves: {count}	末端：{count}	末端：{count}	末端: {count}	말단: {count}	Hojas: {count}	Feuilles : {count}	Blätter: {count}
+Leaves: unknown	末端：未知	末端：未知	末端: 不明	말단: 알 수 없음	Hojas: desconocido	Feuilles : inconnu	Blätter: unbekannt
+Unknown date	未知日期	未知日期	日付不明	알 수 없는 날짜	Fecha desconocida	Date inconnue	Unbekanntes Datum
+There is no tree to save	没有可保存的树	沒有可儲存的樹	保存するツリーがありません	저장할 트리가 없습니다	No hay ningún árbol para guardar	Aucun arbre à enregistrer	Kein Baum zum Speichern
+Enter a label value to replace	请输入要替换的标签文字	請輸入要取代的標籤文字	置換するラベルを入力してください	바꿀 레이블 값을 입력하세요	Escriba la etiqueta que quiere reemplazar	Saisissez l’étiquette à remplacer	Geben Sie die zu ersetzende Beschriftung ein
+Square	正方形	正方形	正方形	정사각형	Cuadrado	Carré	Quadrat
+Diamond	菱形	菱形	ひし形	마름모	Rombo	Losange	Raute
+Left edges	左边缘	左邊緣	左端	왼쪽 가장자리	Bordes izquierdos	Bords gauches	Linke Kanten
+Horizontal centers	水平居中	水平置中	左右中央	가로 중앙	Centros horizontales	Centres horizontaux	Horizontale Mitten
+Right edges	右边缘	右邊緣	右端	오른쪽 가장자리	Bordes derechos	Bords droits	Rechte Kanten
+Distribute horizontally	水平均匀分布	水平均勻分布	左右に均等配置	가로로 균등 분배	Distribuir horizontalmente	Répartir horizontalement	Horizontal verteilen
+Top edges	上边缘	上邊緣	上端	위쪽 가장자리	Bordes superiores	Bords supérieurs	Obere Kanten
+Vertical centers	垂直居中	垂直置中	上下中央	세로 중앙	Centros verticales	Centres verticaux	Vertikale Mitten
+Bottom edges	下边缘	下邊緣	下端	아래쪽 가장자리	Bordes inferiores	Bords inférieurs	Untere Kanten
+Distribute vertically	垂直均匀分布	垂直均勻分布	上下に均等配置	세로로 균등 분배	Distribuir verticalmente	Répartir verticalement	Vertikal verteilen
+Legend title	图例标题	圖例標題	凡例のタイトル	범례 제목	Título de la leyenda	Titre de la légende	Legendentitel
+Category {number}	类别 {number}	類別 {number}	カテゴリ {number}	범주 {number}	Categoría {number}	Catégorie {number}	Kategorie {number}
+Different symbols	不同符号	不同符號	異なる記号	다른 기호	Símbolos distintos	Symboles différents	Unterschiedliche Symbole
+Horizontal branches	水平分支	水平分支	水平な枝	가로 가지	Ramas horizontales	Branches horizontales	Waagerechte Äste
+Circular tree	环形树	環形樹	円形のツリー	원형 트리	Árbol circular	Arbre circulaire	Kreisförmiger Baum
+Free topology	自由拓扑	自由拓撲	自由なトポロジー	자유 토폴로지	Topología libre	Topologie libre	Freie Topologie
+Treemmer pruning requires at least 3 tips	Treemmer 修剪至少需要 3 个末端	Treemmer 修剪至少需要 3 個末端	Treemmer の剪定には 3 個以上の末端が必要です	Treemmer 가지치기에는 말단이 3개 이상 필요합니다	La poda con Treemmer necesita al menos 3 hojas	L’élagage Treemmer demande au moins 3 feuilles	Treemmer braucht mindestens 3 Blätter
+Choose a Treemmer pruning target	请选择 Treemmer 修剪目标	請選擇 Treemmer 修剪目標	Treemmer の剪定目標を選んでください	Treemmer 가지치기 목표를 선택하세요	Elija un objetivo de poda de Treemmer	Choisissez une cible d’élagage Treemmer	Wählen Sie ein Ziel für Treemmer
+Target tips must be an integer	目标末端数必须是整数	目標末端數必須是整數	目標の末端数は整数にしてください	목표 말단 수는 정수여야 합니다	El número de hojas debe ser un entero	Le nombre de feuilles cible doit être un entier	Die Zielanzahl der Blätter muss eine ganze Zahl sein
+Treemmer keeps at least 3 tips	Treemmer 至少保留 3 个末端	Treemmer 至少保留 3 個末端	Treemmer は末端を 3 個以上残します	Treemmer는 말단을 3개 이상 남깁니다	Treemmer conserva al menos 3 hojas	Treemmer garde au moins 3 feuilles	Treemmer behält mindestens 3 Blätter
+Target relative tree length must be between 0 and 1	目标相对树长必须在 0 到 1 之间	目標相對樹長必須在 0 到 1 之間	目標の相対ツリー長は 0～1 にしてください	목표 상대 트리 길이는 0에서 1 사이여야 합니다	La longitud relativa objetivo debe estar entre 0 y 1	La longueur relative cible doit être comprise entre 0 et 1	Die relative Ziel-Baumlänge muss zwischen 0 und 1 liegen
+Percentage pruning requires a non-zero tree length	按百分比修剪需要树长不为零	依百分比修剪需要樹長不為零	割合で剪定するにはツリー長が 0 でない必要があります	비율로 가지치기하려면 트리 길이가 0이 아니어야 합니다	La poda por porcentaje necesita una longitud de árbol distinta de cero	L’élagage par pourcentage demande une longueur d’arbre non nulle	Prozentuales Beschneiden braucht eine Baumlänge über null
+Treemmer could not find a neighboring tip pair	Treemmer 找不到相邻的末端对	Treemmer 找不到相鄰的末端對	Treemmer は隣り合う末端の組を見つけられません	Treemmer가 이웃한 말단 쌍을 찾을 수 없습니다	Treemmer no encontró un par de hojas vecinas	Treemmer n’a pas trouvé de paire de feuilles voisines	Treemmer hat kein benachbartes Blattpaar gefunden
+The random seed must be an integer	随机种子必须是整数	隨機種子必須是整數	乱数シードは整数にしてください	난수 시드는 정수여야 합니다	La semilla aleatoria debe ser un entero	La graine aléatoire doit être un entier	Der Zufallsstartwert muss eine ganze Zahl sein
+Cannot prune the root	不能修剪根	不能修剪根	ルートは剪定できません	루트는 잘라낼 수 없습니다	No se puede podar la raíz	Impossible d’élaguer la racine	Die Wurzel kann nicht entfernt werden
+Could not parse the SVG for PDF export	无法解析用于 PDF 导出的 SVG	無法解析用於 PDF 匯出的 SVG	PDF 書き出し用の SVG を解析できません	PDF 내보내기용 SVG를 해석할 수 없습니다	No se pudo analizar el SVG para exportar a PDF	Impossible d’analyser le SVG pour l’export PDF	Das SVG für den PDF-Export konnte nicht gelesen werden
+Could not create export canvas	无法创建导出画布	無法建立匯出畫布	書き出し用キャンバスを作成できません	내보내기용 캔버스를 만들 수 없습니다	No se pudo crear el lienzo de exportación	Impossible de créer le canevas d’export	Export-Zeichenfläche konnte nicht erstellt werden
+Could not rasterize SVG export	无法将 SVG 转为位图	無法將 SVG 轉為點陣圖	SVG をビットマップに変換できません	SVG를 비트맵으로 변환할 수 없습니다	No se pudo rasterizar el SVG	Impossible de pixelliser le SVG	SVG konnte nicht gerastert werden
+Midpoint (MP)	中点法 (MP)	中點法 (MP)	中点法 (MP)	중간점 (MP)	Punto medio (MP)	Point milieu (MP)	Mittelpunkt (MP)
+Longest tip-to-tip midpoint	最长末端间距离的中点	最長末端間距離的中點	最も離れた末端間の中点	가장 먼 말단 사이의 중간점	Punto medio de la mayor distancia entre hojas	Milieu de la plus longue distance entre feuilles	Mitte der längsten Strecke zwischen Blättern
+Minimum Variance (MinVAR)	最小方差法 (MinVAR)	最小變異數法 (MinVAR)	最小分散法 (MinVAR)	최소 분산 (MinVAR)	Varianza mínima (MinVAR)	Variance minimale (MinVAR)	Minimale Varianz (MinVAR)
+Lowest root-to-tip variance	根到末端距离的方差最小	根到末端距離的變異數最小	ルートから末端までの距離の分散が最小	루트-말단 거리 분산이 가장 작음	Menor varianza de raíz a hoja	Plus faible variance racine–feuille	Geringste Varianz von Wurzel zu Blatt
+Minimal ancestor deviation (MAD)	最小祖先偏差法 (MAD)	最小祖先偏差法 (MAD)	最小祖先偏差法 (MAD)	최소 조상 편차 (MAD)	Desviación ancestral mínima (MAD)	Déviation ancestrale minimale (MAD)	Minimale Vorfahrenabweichung (MAD)
+Lowest ancestor deviation	祖先偏差最小	祖先偏差最小	祖先偏差が最小	조상 편차가 가장 작음	Menor desviación ancestral	Plus faible déviation ancestrale	Geringste Vorfahrenabweichung
+Unknown rerooting method	未知的定根方法	未知的定根方法	不明な再ルート化の方法	알 수 없는 루트 재설정 방법	Método de cambio de raíz desconocido	Méthode de réenracinement inconnue	Unbekannte Methode zur Neuverwurzelung
+Could not resolve reroot edge	无法确定重新定根的枝	無法確定重新定根的枝	再ルート化する枝を特定できません	루트를 재설정할 가지를 찾을 수 없습니다	No se pudo determinar la rama de la nueva raíz	Impossible de déterminer la branche de réenracinement	Ast für die Neuverwurzelung nicht gefunden
+Automatic rerooting requires at least 3 tips	自动定根至少需要 3 个末端	自動定根至少需要 3 個末端	自動再ルート化には 3 個以上の末端が必要です	자동 루트 재설정에는 말단이 3개 이상 필요합니다	El cambio de raíz automático necesita al menos 3 hojas	Le réenracinement automatique demande au moins 3 feuilles	Automatische Neuverwurzelung braucht mindestens 3 Blätter
+Automatic rerooting is not available for networks	网络不能自动定根	網路不能自動定根	ネットワークは自動で再ルート化できません	네트워크는 자동으로 루트를 재설정할 수 없습니다	El cambio de raíz automático no está disponible para redes	Le réenracinement automatique n’est pas disponible pour les réseaux	Automatische Neuverwurzelung ist für Netzwerke nicht verfügbar
+Automatic rerooting requires branch lengths on every branch	自动定根需要每条枝都有枝长	自動定根需要每條枝都有枝長	自動再ルート化にはすべての枝に枝長が必要です	자동 루트 재설정에는 모든 가지에 길이가 필요합니다	El cambio de raíz automático necesita longitudes en todas las ramas	Le réenracinement automatique demande une longueur sur chaque branche	Automatische Neuverwurzelung braucht Längen an allen Ästen
+Automatic rerooting requires non-negative branch lengths	自动定根需要枝长不为负	自動定根需要枝長不為負	自動再ルート化には負でない枝長が必要です	자동 루트 재설정에는 음수가 아닌 가지 길이가 필요합니다	El cambio de raíz automático necesita longitudes de rama no negativas	Le réenracinement automatique demande des longueurs de branche positives ou nulles	Automatische Neuverwurzelung braucht nicht negative Astlängen
+Automatic rerooting requires a non-zero length tree	自动定根需要树长不为零	自動定根需要樹長不為零	自動再ルート化にはツリー長が 0 でない必要があります	자동 루트 재설정에는 길이가 0이 아닌 트리가 필요합니다	El cambio de raíz automático necesita un árbol de longitud distinta de cero	Le réenracinement automatique demande un arbre de longueur non nulle	Automatische Neuverwurzelung braucht eine Baumlänge über null
+Could not find a positive tip-to-tip diameter	找不到大于零的末端间最大距离	找不到大於零的末端間最大距離	末端間の最大距離が 0 です	0보다 큰 말단 간 최대 거리를 찾을 수 없습니다	No se encontró un diámetro entre hojas mayor que cero	Impossible de trouver un diamètre entre feuilles non nul	Kein positiver Durchmesser zwischen Blättern gefunden
+Could not find a positive branch for MinVAR rooting	找不到可用于 MinVAR 定根的正长度枝	找不到可用於 MinVAR 定根的正長度枝	MinVAR 法に使える正の長さの枝が見つかりません	MinVAR 루트 설정에 쓸 양의 길이 가지를 찾을 수 없습니다	No se encontró una rama positiva para el enraizamiento MinVAR	Aucune branche de longueur positive pour l’enracinement MinVAR	Kein Ast positiver Länge für MinVAR gefunden
+MAD rooting requires at least 3 informative tip pairs	MAD 定根至少需要 3 对有信息的末端	MAD 定根至少需要 3 對有資訊的末端	MAD 法には情報のある末端の組が 3 つ以上必要です	MAD 루트 설정에는 정보가 있는 말단 쌍이 3개 이상 필요합니다	El enraizamiento MAD necesita al menos 3 pares de hojas informativos	L’enracinement MAD demande au moins 3 paires de feuilles informatives	MAD braucht mindestens 3 informative Blattpaare
+Could not find a positive branch for MAD rooting	找不到可用于 MAD 定根的正长度枝	找不到可用於 MAD 定根的正長度枝	MAD 法に使える正の長さの枝が見つかりません	MAD 루트 설정에 쓸 양의 길이 가지를 찾을 수 없습니다	No se encontró una rama positiva para el enraizamiento MAD	Aucune branche de longueur positive pour l’enracinement MAD	Kein Ast positiver Länge für MAD gefunden
+Could not trace the tree diameter path	无法追踪树的直径路径	無法追蹤樹的直徑路徑	ツリーの直径の経路をたどれません	트리 지름 경로를 따라갈 수 없습니다	No se pudo seguir el camino del diámetro del árbol	Impossible de suivre le chemin du diamètre de l’arbre	Der Durchmesserpfad des Baums konnte nicht verfolgt werden
+Could not locate the reroot point on the diameter	无法在直径上找到新根的位置	無法在直徑上找到新根的位置	直径上の再ルート化の位置が見つかりません	지름에서 새 루트 위치를 찾을 수 없습니다	No se encontró el punto de la nueva raíz en el diámetro	Impossible de placer la nouvelle racine sur le diamètre	Der neue Wurzelpunkt auf dem Durchmesser wurde nicht gefunden
+Scale bar value must be a positive number	比例尺数值必须是正数	比例尺數值必須是正數	スケールバーの値は正の数にしてください	축척 막대 값은 양수여야 합니다	El valor de la barra de escala debe ser un número positivo	La valeur de l’échelle doit être un nombre positif	Der Maßstabswert muss eine positive Zahl sein
+Scale bar: {value}	比例尺：{value}	比例尺：{value}	スケールバー: {value}	축척 막대: {value}	Barra de escala: {value}	Échelle : {value}	Maßstab: {value}
+Scale bar reset to automatic value	比例尺已恢复为自动数值	比例尺已恢復為自動數值	スケールバーを自動の値に戻しました	축척 막대를 자동 값으로 되돌렸습니다	Barra de escala restablecida al valor automático	Échelle remise à la valeur automatique	Maßstab auf automatischen Wert zurückgesetzt
+Drop a dataset file to apply its styles	拖放数据集文件即可应用其样式	拖放資料集檔案即可套用其樣式	データセットファイルをドロップするとスタイルを適用します	데이터셋 파일을 놓으면 스타일을 적용합니다	Suelte un archivo de conjunto de datos para aplicar sus estilos	Déposez un fichier de jeu de données pour appliquer ses styles	Legen Sie eine Datensatzdatei ab, um ihre Stile anzuwenden
+Could not import dropped dataset: {message}	无法导入拖放的数据集：{message}	無法匯入拖放的資料集：{message}	ドロップしたデータセットを読み込めません: {message}	놓은 데이터셋을 가져올 수 없습니다: {message}	No se pudo importar el conjunto de datos soltado: {message}	Impossible d’importer le jeu de données déposé : {message}	Abgelegter Datensatz konnte nicht importiert werden: {message}
+Copied to clipboard	已复制到剪贴板	已複製到剪貼簿	クリップボードにコピーしました	클립보드에 복사했습니다	Copiado al portapapeles	Copié dans le presse-papiers	In die Zwischenablage kopiert
+Could not copy to clipboard: {message}	无法复制到剪贴板：{message}	無法複製到剪貼簿：{message}	クリップボードにコピーできません: {message}	클립보드에 복사할 수 없습니다: {message}	No se pudo copiar al portapapeles: {message}	Impossible de copier dans le presse-papiers : {message}	Kopieren in die Zwischenablage nicht möglich: {message}
+{name} copied	已复制 {name}	已複製 {name}	{name} をコピーしました	{name} 복사됨	{name} copiado	{name} copié	{name} kopiert
+Copy {name}	复制 {name}	複製 {name}	{name} をコピー	{name} 복사	Copiar {name}	Copier {name}	{name} kopieren
+Delete legend {name}	删除图例 {name}	刪除圖例 {name}	凡例 {name} を削除	범례 {name} 삭제	Eliminar la leyenda {name}	Supprimer la légende {name}	Legende {name} löschen
+Delete legend	删除图例	刪除圖例	凡例を削除	범례 삭제	Eliminar leyenda	Supprimer la légende	Legende löschen
+Copied {name}	已复制 {name}	已複製 {name}	{name} をコピーしました	{name}을(를) 복사했습니다	{name} copiado	{name} copié	{name} kopiert
+Edit leaf text	编辑末端文字	編輯末端文字	末端テキストを編集	말단 텍스트 편집	Editar texto de la hoja	Modifier le texte de la feuille	Blatttext bearbeiten
+Copy descendant leaf labels	复制下游末端标签	複製下游末端標籤	子孫の末端ラベルをコピー	하위 말단 레이블 복사	Copiar etiquetas de hojas descendientes	Copier les étiquettes des feuilles descendantes	Beschriftungen der Nachkommenblätter kopieren
+Copied {count} leaf labels	已复制 {count} 个末端标签	已複製 {count} 個末端標籤	{count} 個の末端ラベルをコピーしました	말단 레이블 {count}개를 복사했습니다	{count} etiquetas de hojas copiadas	{count} étiquettes de feuilles copiées	{count} Blattbeschriftungen kopiert
+Edit collapse triangle	编辑折叠三角形	編輯折疊三角形	折りたたみ三角形を編集	접힌 삼각형 편집	Editar triángulo contraído	Modifier le triangle réduit	Eingeklapptes Dreieck bearbeiten
+Expand Clade	展开进化枝	展開演化支	クレードを展開	분기군 펼치기	Expandir clado	Développer le clade	Klade ausklappen
+Collapse clade	折叠进化枝	折疊演化支	クレードを折りたたむ	분기군 접기	Contraer clado	Réduire le clade	Klade einklappen
+Rotate children	旋转子节点	旋轉子節點	子ノードを回転	자식 노드 회전	Girar hijos	Pivoter les enfants	Kinder drehen
+Reroot here	在此处重新定根	在此處重新定根	ここで再ルート化	여기서 루트 재설정	Poner la raíz aquí	Réenraciner ici	Hier neu verwurzeln
+Prune node	修剪节点	修剪節點	ノードを剪定	노드 잘라내기	Podar nodo	Élaguer le nœud	Knoten entfernen
+Colored ranges	着色区域	著色區域	色付き範囲	색 범위	Rangos coloreados	Zones colorées	Farbbereiche
+Create a new range	新建区域	新增區域	新しい範囲を作成	새 범위 만들기	Crear un rango nuevo	Créer une nouvelle zone	Neuen Bereich anlegen
+Add to Range	添加到区域	新增到區域	範囲に追加	범위에 추가	Añadir al rango	Ajouter à la zone	Zu Bereich hinzufügen
+Colored strips	色带	色帶	カラーストリップ	색 띠	Franjas de color	Bandes colorées	Farbstreifen
+Create a new strip	新建色带	新增色帶	新しいストリップを作成	새 띠 만들기	Crear una franja nueva	Créer une nouvelle bande	Neuen Streifen anlegen
+This node	此节点	此節點	このノード	이 노드	Este nodo	Ce nœud	Dieser Knoten
+Whole clade	整个进化枝	整個演化支	クレード全体	분기군 전체	Clado completo	Clade entier	Ganze Klade
+Leaf Label	末端标签	末端標籤	末端ラベル	말단 레이블	Etiqueta de hoja	Étiquette de feuille	Blattbeschriftung
+Nodes	节点	節點	ノード	노드	Nodos	Nœuds	Knoten
+Leaf labels	末端标签	末端標籤	末端ラベル	말단 레이블	Etiquetas de hojas	Étiquettes des feuilles	Blattbeschriftungen
+All nodes in this clade	此进化枝中的所有节点	此演化支中的所有節點	このクレードのすべてのノード	이 분기군의 모든 노드	Todos los nodos de este clado	Tous les nœuds de ce clade	Alle Knoten dieser Klade
+Node ID: {id}	节点 ID：{id}	節點 ID：{id}	ノード ID: {id}	노드 ID: {id}	ID de nodo: {id}	ID du nœud : {id}	Knoten-ID: {id}
+Children: {count}	子节点：{count}	子節點：{count}	子ノード: {count}	자식 노드: {count}	Hijos: {count}	Enfants : {count}	Kinder: {count}
+Branch length: {value}	枝长：{value}	枝長：{value}	枝長: {value}	가지 길이: {value}	Longitud de rama: {value}	Longueur de branche : {value}	Astlänge: {value}
+Distance: {value}	距离：{value}	距離：{value}	距離: {value}	거리: {value}	Distancia: {value}	Distance : {value}	Abstand: {value}
+Preset Palette	预设调色板	預設調色盤	プリセットパレット	기본 팔레트	Paleta predefinida	Palette prédéfinie	Vordefinierte Palette
+Invalid TOML syntax	TOML 语法无效	TOML 語法無效	TOML の構文が正しくありません	잘못된 TOML 구문	Sintaxis TOML no válida	Syntaxe TOML invalide	Ungültige TOML-Syntax
+Width factor	宽度系数	寬度係數	幅の係数	너비 배율	Factor de ancho	Facteur de largeur	Breitenfaktor
+Leave blank to keep each current label	留空则保留各自当前的标签	留空則保留各自目前的標籤	空欄のままにすると今のラベルを残します	비워 두면 현재 레이블을 그대로 둡니다	Déjelo vacío para mantener cada etiqueta actual	Laissez vide pour garder chaque étiquette actuelle	Leer lassen, um die aktuellen Beschriftungen zu behalten
+Edit label	编辑标签	編輯標籤	ラベルを編集	레이블 편집	Editar etiqueta	Modifier l’étiquette	Beschriftung bearbeiten
+Clade name	进化枝名称	演化支名稱	クレード名	분기군 이름	Nombre del clado	Nom du clade	Kladenname
+About Clade name	关于进化枝名称	關於演化支名稱	クレード名について	분기군 이름 정보	Acerca del nombre del clado	À propos du nom de clade	Über den Kladennamen
+Shown when collapsed	折叠时显示	折疊時顯示	折りたたみ時に表示	접었을 때 표시	Se muestra al contraer	Affiché une fois réduit	Wird im eingeklappten Zustand angezeigt
+Text style	文字样式	文字樣式	テキストのスタイル	텍스트 스타일	Estilo del texto	Style du texte	Textstil
+Font color	字体颜色	字型顏色	文字の色	글꼴 색	Color de fuente	Couleur de police	Schriftfarbe
+Horizontal offset	水平偏移	水平偏移	横方向のずれ	가로 이동	Desplazamiento horizontal	Décalage horizontal	Horizontaler Versatz
+Triangle style	三角形样式	三角形樣式	三角形のスタイル	삼각형 스타일	Estilo del triángulo	Style du triangle	Dreiecksstil
+Dataset name	数据集名称	資料集名稱	データセット名	데이터셋 이름	Nombre del conjunto de datos	Nom du jeu de données	Datensatzname
+Range	区域	區域	範囲	범위	Rango	Zone	Bereich
+Rounded Corner	圆角	圓角	角を丸める	둥근 모서리	Esquina redondeada	Coin arrondi	Abgerundete Ecke
+px	px	px	px	px	px	px	px
+Show Label	显示标签	顯示標籤	ラベルを表示	레이블 표시	Mostrar etiqueta	Afficher l’étiquette	Beschriftung anzeigen
+pt	pt	pt	pt	pt	pt	pt	pt
+Rotate Label	旋转标签	旋轉標籤	ラベルを回転	레이블 회전	Girar etiqueta	Pivoter l’étiquette	Beschriftung drehen
+Strip label	色带标签	色帶標籤	ストリップのラベル	띠 레이블	Etiqueta de la franja	Étiquette de la bande	Streifenbeschriftung
+Strip color	色带颜色	色帶顏色	ストリップの色	띠 색	Color de la franja	Couleur de la bande	Streifenfarbe
+Spacing before strip	色带前间距	色帶前間距	ストリップの前の間隔	띠 앞 간격	Espacio antes de la franja	Espace avant la bande	Abstand vor dem Streifen
+Strip	色带	色帶	ストリップ	띠	Franja	Bande	Streifen
+Strip width	色带宽度	色帶寬度	ストリップの幅	띠 너비	Ancho de la franja	Largeur de la bande	Streifenbreite
+Box border width	方框边框宽度	方框邊框寬度	ボックスの枠線の幅	상자 테두리 두께	Grosor del borde del cuadro	Épaisseur de bordure de la boîte	Rahmenbreite des Kastens
+Box border color	方框边框颜色	方框邊框顏色	ボックスの枠線の色	상자 테두리 색	Color del borde del cuadro	Couleur de bordure de la boîte	Rahmenfarbe des Kastens
+Show labels	显示标签	顯示標籤	ラベルを表示	레이블 표시	Mostrar etiquetas	Afficher les étiquettes	Beschriftungen anzeigen
+Auto color inside strip	色带内自动选择文字颜色	色帶內自動選擇文字顏色	ストリップ内の文字色を自動設定	띠 안 글자색 자동	Color automático dentro de la franja	Couleur automatique dans la bande	Automatische Farbe im Streifen
+Label size	标签大小	標籤大小	ラベルのサイズ	레이블 크기	Tamaño de la etiqueta	Taille des étiquettes	Beschriftungsgröße
+Label color	标签颜色	標籤顏色	ラベルの色	레이블 색	Color de la etiqueta	Couleur des étiquettes	Beschriftungsfarbe
+Label position	标签位置	標籤位置	ラベルの位置	레이블 위치	Posición de la etiqueta	Position des étiquettes	Beschriftungsposition
+Label rotation	标签旋转	標籤旋轉	ラベルの回転	레이블 회전	Rotación de la etiqueta	Rotation des étiquettes	Beschriftungsdrehung
+deg	度	度	度	도	grados	degrés	Grad
+Label shift	标签偏移	標籤偏移	ラベルのずらし	레이블 이동	Desplazamiento de la etiqueta	Décalage des étiquettes	Beschriftungsversatz
+All tips in this clade	此进化枝中的所有末端	此演化支中的所有末端	このクレードのすべての末端	이 분기군의 모든 말단	Todas las hojas de este clado	Toutes les feuilles de ce clade	Alle Blätter dieser Klade
+This tip	此末端	此末端	この末端	이 말단	Esta hoja	Cette feuille	Dieses Blatt
+Labels	标签	標籤	ラベル	레이블	Etiquetas	Étiquettes	Beschriftungen
+Edit node text	编辑节点文字	編輯節點文字	ノードのテキストを編集	노드 텍스트 편집	Editar texto del nodo	Modifier le texte du nœud	Knotentext bearbeiten
+Create colored range	创建着色区域	建立著色區域	色付き範囲を作成	색 범위 만들기	Crear rango coloreado	Créer une zone colorée	Farbbereich anlegen
+Create colored strip	创建色带	建立色帶	カラーストリップを作成	색 띠 만들기	Crear franja de color	Créer une bande colorée	Farbstreifen anlegen
+Branches: {scope}	分支：{scope}	分支：{scope}	枝: {scope}	가지: {scope}	Ramas: {scope}	Branches : {scope}	Äste: {scope}
+Node: {scope}	节点：{scope}	節點：{scope}	ノード: {scope}	노드: {scope}	Nodo: {scope}	Nœud : {scope}	Knoten: {scope}
+Edit Leaf Label	编辑末端标签	編輯末端標籤	末端ラベルを編集	말단 레이블 편집	Editar etiqueta de hoja	Modifier l’étiquette de feuille	Blattbeschriftung bearbeiten
+{kind}: {scope}	{kind}：{scope}	{kind}：{scope}	{kind}: {scope}	{kind}: {scope}	{kind}: {scope}	{kind} : {scope}	{kind}: {scope}
+Create range	创建区域	建立區域	範囲を作成	범위 만들기	Crear rango	Créer la zone	Bereich anlegen
+Create strip	创建色带	建立色帶	ストリップを作成	띠 만들기	Crear franja	Créer la bande	Streifen anlegen
+This tree could not be displayed	无法显示这棵树	無法顯示這棵樹	このツリーを表示できません	이 트리를 표시할 수 없습니다	No se pudo mostrar este árbol	Impossible d’afficher cet arbre	Dieser Baum kann nicht angezeigt werden
+The tree could not be read.	无法读取这棵树。	無法讀取這棵樹。	ツリーを読み込めませんでした。	트리를 읽을 수 없습니다.	No se pudo leer el árbol.	Impossible de lire l’arbre.	Der Baum konnte nicht gelesen werden.
+Fix the file and import it again, or close this tab.	请修正文件后重新导入，或关闭此标签页。	請修正檔案後重新匯入，或關閉此分頁。	ファイルを直してもう一度読み込むか、このタブを閉じてください。	파일을 고친 뒤 다시 가져오거나 이 탭을 닫으세요.	Corrija el archivo e impórtelo de nuevo, o cierre esta pestaña.	Corrigez le fichier et importez-le à nouveau, ou fermez cet onglet.	Korrigieren Sie die Datei und importieren Sie sie erneut, oder schließen Sie diesen Tab.
+Reset {name}	重置{name}	重設{name}	{name}をリセット	{name} 초기화	Restablecer {name}	Réinitialiser {name}	{name} zurücksetzen
+{name} from	{name}起始值	{name}起始值	{name}の下限	{name} 시작 값	{name} desde	{name} à partir de	{name} von
+{name} to	{name}结束值	{name}結束值	{name}の上限	{name} 끝 값	{name} hasta	{name} jusqu’à	{name} bis
+Rounded rectangle	圆角矩形	圓角矩形	角丸長方形	둥근 사각형	Rectángulo redondeado	Rectangle arrondi	Abgerundetes Rechteck
+Stacked	堆叠	堆疊	積み上げ	누적	Apiladas	Empilées	Gestapelt
+Grouped	分组	分組	グループ化	그룹	Agrupadas	Groupées	Gruppiert
+Percent stacked	百分比堆叠	百分比堆疊	100% 積み上げ	100% 누적	Apiladas al 100 %	Empilées à 100 %	Prozentual gestapelt
+Faceted	分面	分面	ファセット	패싯	Por facetas	Par facettes	Facettiert
+Inside Top	内侧顶部	內側頂部	内側の上	안쪽 위	Dentro arriba	Intérieur haut	Innen oben
+Inside Center	内侧居中	內側置中	内側の中央	안쪽 가운데	Dentro al centro	Intérieur centre	Innen Mitte
+Inside Bottom	内侧底部	內側底部	内側の下	안쪽 아래	Dentro abajo	Intérieur bas	Innen unten
+Outside Top	外侧顶部	外側頂部	外側の上	바깥 위	Fuera arriba	Extérieur haut	Außen oben
+Outside Bottom	外侧底部	外側底部	外側の下	바깥 아래	Fuera abajo	Extérieur bas	Außen unten
+Triangle Up	上三角	上三角	上向き三角形	위쪽 삼각형	Triángulo arriba	Triangle vers le haut	Dreieck nach oben
+Triangle Down	下三角	下三角	下向き三角形	아래쪽 삼각형	Triángulo abajo	Triangle vers le bas	Dreieck nach unten
+Triangle Left	左三角	左三角	左向き三角形	왼쪽 삼각형	Triángulo izquierda	Triangle vers la gauche	Dreieck nach links
+Triangle Right	右三角	右三角	右向き三角形	오른쪽 삼각형	Triángulo derecha	Triangle vers la droite	Dreieck nach rechts
+Checkmark	对勾	勾號	チェックマーク	체크 표시	Marca de verificación	Coche	Häkchen
+Cross	叉号	叉號	バツ印	X 표시	Cruz	Croix	Kreuz
+Arrow Up	上箭头	上箭頭	上向き矢印	위쪽 화살표	Flecha arriba	Flèche vers le haut	Pfeil nach oben
+Arrow Down	下箭头	下箭頭	下向き矢印	아래쪽 화살표	Flecha abajo	Flèche vers le bas	Pfeil nach unten
+Arrow Left	左箭头	左箭頭	左向き矢印	왼쪽 화살표	Flecha izquierda	Flèche vers la gauche	Pfeil nach links
+Arrow Right	右箭头	右箭頭	右向き矢印	오른쪽 화살표	Flecha derecha	Flèche vers la droite	Pfeil nach rechts
+Move color {number} up	上移颜色 {number}	上移顏色 {number}	色 {number} を上へ	색 {number} 위로 이동	Subir el color {number}	Monter la couleur {number}	Farbe {number} nach oben
+Move color {number} down	下移颜色 {number}	下移顏色 {number}	色 {number} を下へ	색 {number} 아래로 이동	Bajar el color {number}	Descendre la couleur {number}	Farbe {number} nach unten
+Remove color {number}	移除颜色 {number}	移除顏色 {number}	色 {number} を削除	색 {number} 제거	Quitar el color {number}	Retirer la couleur {number}	Farbe {number} entfernen
+Add color	添加颜色	新增顏色	色を追加	색 추가	Añadir color	Ajouter une couleur	Farbe hinzufügen
+Move shape {number} up	上移形状 {number}	上移形狀 {number}	形 {number} を上へ	모양 {number} 위로 이동	Subir la forma {number}	Monter la forme {number}	Form {number} nach oben
+Move shape {number} down	下移形状 {number}	下移形狀 {number}	形 {number} を下へ	모양 {number} 아래로 이동	Bajar la forma {number}	Descendre la forme {number}	Form {number} nach unten
+Remove shape {number}	移除形状 {number}	移除形狀 {number}	形 {number} を削除	모양 {number} 제거	Quitar la forma {number}	Retirer la forme {number}	Form {number} entfernen
+Add shape	添加形状	新增形狀	形を追加	모양 추가	Añadir forma	Ajouter une forme	Form hinzufügen
+No dataset has been added.	尚未添加数据集。	尚未新增資料集。	データセットはまだ追加されていません。	아직 추가한 데이터셋이 없습니다.	Todavía no se ha añadido ningún conjunto de datos.	Aucun jeu de données n’a encore été ajouté.	Es wurde noch kein Datensatz hinzugefügt.
+Edit Dataset TOML manually	手动编辑数据集 TOML	手動編輯資料集 TOML	データセットの TOML を手で編集	데이터셋 TOML 직접 편집	Editar el TOML del conjunto de datos a mano	Modifier le TOML du jeu de données à la main	Datensatz-TOML von Hand bearbeiten
+Left margin	左边距	左邊距	左の余白	왼쪽 여백	Margen izquierdo	Marge gauche	Linker Rand
+Dataset element settings	数据集元素设置	資料集元素設定	データセット要素の設定	데이터셋 요소 설정	Ajustes de los elementos del conjunto de datos	Réglages des éléments du jeu de données	Einstellungen der Datensatzelemente
+Overwrite all settings	覆盖所有设置	覆寫所有設定	すべての設定を上書き	모든 설정 덮어쓰기	Sobrescribir todos los ajustes	Écraser tous les réglages	Alle Einstellungen überschreiben
+Only update unset settings	只更新未设置的项	只更新未設定的項目	未設定の項目だけ更新	설정되지 않은 항목만 업데이트	Actualizar solo los ajustes sin valor	Mettre à jour seulement les réglages non définis	Nur nicht gesetzte Einstellungen ändern
+Values	数值	數值	値	값	Valores	Valeurs	Werte
+Show values	显示数值	顯示數值	値を表示	값 표시	Mostrar valores	Afficher les valeurs	Werte anzeigen
+Automatic text color	自动文字颜色	自動文字顏色	文字色を自動設定	자동 글자색	Color de texto automático	Couleur de texte automatique	Automatische Textfarbe
+Position	位置	位置	位置	위치	Posición	Position	Position
+Round digits	保留小数位数	保留小數位數	小数点以下の桁数	소수 자릿수	Decimales	Décimales	Nachkommastellen
+Bars	柱	長條	棒	막대	Barras	Barres	Balken
+Show Y axis	显示 Y 轴	顯示 Y 軸	Y 軸を表示	Y축 표시	Mostrar eje Y	Afficher l’axe Y	Y-Achse anzeigen
+Color palette	调色板	調色盤	カラーパレット	색상 팔레트	Paleta de colores	Palette de couleurs	Farbpalette
+Symbols	符号	符號	記号	기호	Símbolos	Symboles	Symbole
+Shapes	形状	形狀	形	모양	Formas	Formes	Formen
+Rounded corners	圆角	圓角	角を丸める	둥근 모서리	Esquinas redondeadas	Coins arrondis	Abgerundete Ecken
+Edge-aligned labels	沿边缘排列标签	沿邊緣排列標籤	端に沿ったラベル	가장자리에 맞춘 레이블	Etiquetas alineadas al borde	Étiquettes alignées sur le bord	Am Rand ausgerichtete Beschriftungen
+Scientific notation	科学计数法	科學記號	指数表記	과학적 표기법	Notación científica	Notation scientifique	Wissenschaftliche Schreibweise
+Cells	格子	格子	セル	셀	Celdas	Cellules	Zellen
+Use midpoint color	使用中间值颜色	使用中間值顏色	中間値の色を使う	중간값 색 사용	Usar color del punto medio	Utiliser la couleur médiane	Mittelwertfarbe verwenden
+Column labels	列标签	欄標籤	列ラベル	열 레이블	Etiquetas de columna	Étiquettes de colonne	Spaltenbeschriftungen
+Show column labels	显示列标签	顯示欄標籤	列ラベルを表示	열 레이블 표시	Mostrar etiquetas de columna	Afficher les étiquettes de colonne	Spaltenbeschriftungen anzeigen
+Top	顶部	頂部	上	위	Arriba	Haut	Oben
+Bottom	底部	底部	下	아래	Abajo	Bas	Unten
+ClustalX	ClustalX	ClustalX	ClustalX	ClustalX	ClustalX	ClustalX	ClustalX
+Zappo	Zappo	Zappo	Zappo	Zappo	Zappo	Zappo	Zappo
+Taylor	Taylor	Taylor	Taylor	Taylor	Taylor	Taylor	Taylor
+Choose a dataset to infer from	选择用于生成图例的数据集	選擇用於產生圖例的資料集	推定に使うデータセットを選ぶ	범례를 만들 데이터셋 선택	Elija un conjunto de datos del que deducirla	Choisissez un jeu de données source	Datensatz als Quelle wählen
+Import a dataset first	请先导入数据集	請先匯入資料集	先にデータセットを読み込んでください	먼저 데이터셋을 가져오세요	Importe primero un conjunto de datos	Importez d’abord un jeu de données	Importieren Sie zuerst einen Datensatz
+Infer from dataset	从数据集生成	從資料集產生	データセットから推定	데이터셋에서 만들기	Deducir del conjunto de datos	Déduire du jeu de données	Aus Datensatz ableiten
+Add manually	手动添加	手動新增	手動で追加	직접 추가	Añadir a mano	Ajouter manuellement	Manuell hinzufügen
+Choose a dataset	选择数据集	選擇資料集	データセットを選ぶ	데이터셋 선택	Elija un conjunto de datos	Choisissez un jeu de données	Datensatz wählen
+Create legend	创建图例	建立圖例	凡例を作成	범례 만들기	Crear leyenda	Créer la légende	Legende anlegen
+Select the dataset whose categories, colors, and symbols should be used.	选择要使用其类别、颜色和符号的数据集。	選擇要使用其類別、顏色和符號的資料集。	カテゴリ、色、記号を使うデータセットを選んでください。	범주, 색, 기호를 가져올 데이터셋을 선택하세요.	Seleccione el conjunto de datos cuyas categorías, colores y símbolos se usarán.	Sélectionnez le jeu de données dont les catégories, couleurs et symboles seront utilisés.	Wählen Sie den Datensatz, dessen Kategorien, Farben und Symbole verwendet werden sollen.
+Select a dataset	选择数据集	選擇資料集	データセットを選択	데이터셋 선택	Seleccione un conjunto de datos	Sélectionnez un jeu de données	Datensatz auswählen
+{count} values	{count} 个值	{count} 個值	{count} 個の値	값 {count}개	{count} valores	{count} valeurs	{count} Werte
+Align legends	对齐图例	對齊圖例	凡例を整列	범례 정렬	Alinear leyendas	Aligner les légendes	Legenden ausrichten
+Align all legends	对齐所有图例	對齊所有圖例	すべての凡例を整列	모든 범례 정렬	Alinear todas las leyendas	Aligner toutes les légendes	Alle Legenden ausrichten
+Add a legend group to place it on the canvas.	添加图例组即可放到画布上。	新增圖例組即可放到畫布上。	凡例グループを追加するとキャンバスに配置されます。	범례 그룹을 추가하면 캔버스에 놓입니다.	Añada un grupo de leyenda para colocarlo en el lienzo.	Ajoutez un groupe de légende pour le placer sur le canevas.	Fügen Sie eine Legendengruppe hinzu, um sie auf der Zeichenfläche zu platzieren.
+Sync category style?	同步类别样式？	同步類別樣式？	カテゴリのスタイルを揃えますか？	범주 스타일을 맞출까요?	¿Sincronizar el estilo de las categorías?	Synchroniser le style des catégories ?	Kategoriestil angleichen?
+Sync style	同步样式	同步樣式	スタイルを揃える	스타일 맞추기	Sincronizar estilo	Synchroniser le style	Stil angleichen
+Group appearance	组外观	群組外觀	グループの外観	그룹 모양	Aspecto del grupo	Apparence du groupe	Gruppendarstellung
+Remove	移除	移除	削除	제거	Quitar	Retirer	Entfernen
+Title	标题	標題	タイトル	제목	Título	Titre	Titel
+Legend x position	图例 x 位置	圖例 x 位置	凡例の x 位置	범례 x 위치	Posición x de la leyenda	Position x de la légende	x-Position der Legende
+Legend y position	图例 y 位置	圖例 y 位置	凡例の y 位置	범례 y 위치	Posición y de la leyenda	Position y de la légende	y-Position der Legende
+Group border	组边框	群組邊框	グループの枠線	그룹 테두리	Borde del grupo	Bordure du groupe	Gruppenrahmen
+Group border settings	组边框设置	群組邊框設定	グループの枠線の設定	그룹 테두리 설정	Ajustes del borde del grupo	Réglages de la bordure du groupe	Einstellungen des Gruppenrahmens
+Divider	分隔线	分隔線	区切り線	구분선	Separador	Séparateur	Trennlinie
+Title color	标题颜色	標題顏色	タイトルの色	제목 색	Color del título	Couleur du titre	Titelfarbe
+Title size	标题大小	標題大小	タイトルのサイズ	제목 크기	Tamaño del título	Taille du titre	Titelgröße
+Text color	文字颜色	文字顏色	文字の色	글자 색	Color del texto	Couleur du texte	Textfarbe
+Text size	文字大小	文字大小	文字のサイズ	글자 크기	Tamaño del texto	Taille du texte	Textgröße
+Category gap	类别间距	類別間距	カテゴリの間隔	범주 간격	Espacio entre categorías	Espace entre catégories	Abstand zwischen Kategorien
+Categories	类别	類別	カテゴリ	범주	Categorías	Catégories	Kategorien
+Sync category {number} style to other categories	将类别 {number} 的样式同步到其他类别	將類別 {number} 的樣式同步到其他類別	カテゴリ {number} のスタイルを他のカテゴリに揃える	범주 {number}의 스타일을 다른 범주에 맞추기	Copiar el estilo de la categoría {number} a las demás	Appliquer le style de la catégorie {number} aux autres	Stil von Kategorie {number} auf die anderen übertragen
+Sync shape and stroke style to the other categories	将形状和描边样式同步到其他类别	將形狀和描邊樣式同步到其他類別	形と線のスタイルを他のカテゴリに揃える	모양과 윤곽선 스타일을 다른 범주에 맞추기	Copiar la forma y el trazo a las demás categorías	Appliquer la forme et le contour aux autres catégories	Form und Umriss auf die anderen Kategorien übertragen
+Remove category {number}	移除类别 {number}	移除類別 {number}	カテゴリ {number} を削除	범주 {number} 제거	Quitar la categoría {number}	Retirer la catégorie {number}	Kategorie {number} entfernen
+Category {number} label	类别 {number} 的标签	類別 {number} 的標籤	カテゴリ {number} のラベル	범주 {number} 레이블	Etiqueta de la categoría {number}	Étiquette de la catégorie {number}	Beschriftung von Kategorie {number}
+Category {number} stroke width	类别 {number} 的描边宽度	類別 {number} 的描邊寬度	カテゴリ {number} の線の幅	범주 {number} 윤곽선 두께	Grosor del trazo de la categoría {number}	Épaisseur du contour de la catégorie {number}	Umrissbreite von Kategorie {number}
+Add category	添加类别	新增類別	カテゴリを追加	범주 추가	Añadir categoría	Ajouter une catégorie	Kategorie hinzufügen
+Selected	已选中	已選取	選択中	선택됨	Seleccionado	Sélectionné	Ausgewählt
+Remove {name} from recent files	从最近的文件中移除 {name}	從最近的檔案中移除 {name}	最近使ったファイルから {name} を削除	최근 파일에서 {name} 제거	Quitar {name} de los archivos recientes	Retirer {name} des fichiers récents	{name} aus den zuletzt verwendeten Dateien entfernen
+Remove from Recent	从最近列表中移除	從最近清單中移除	最近使った項目から削除	최근 목록에서 제거	Quitar de recientes	Retirer des récents	Aus „Zuletzt verwendet“ entfernen
+No items	没有项目	沒有項目	項目はありません	항목 없음	No hay elementos	Aucun élément	Keine Einträge
+The background task failed	后台任务失败	背景工作失敗	バックグラウンド処理に失敗しました	백그라운드 작업이 실패했습니다	La tarea en segundo plano falló	La tâche en arrière-plan a échoué	Die Hintergrundaufgabe ist fehlgeschlagen
+Version {version}	版本 {version}	版本 {version}	バージョン {version}	버전 {version}	Versión {version}	Version {version}	Version {version}
+“{name}” has changes that are not saved. If you close it without saving, they are lost.	“{name}”有未保存的修改。不保存就关闭，这些修改会丢失。	「{name}」有未儲存的變更。不儲存就關閉，這些變更會遺失。	「{name}」には保存されていない変更があります。保存せずに閉じると、変更は失われます。	“{name}”에 저장되지 않은 변경 사항이 있습니다. 저장하지 않고 닫으면 변경 사항이 사라집니다.	«{name}» tiene cambios sin guardar. Si lo cierra sin guardar, se perderán.	« {name} » contient des modifications non enregistrées. Si vous le fermez sans enregistrer, elles seront perdues.	„{name}“ hat nicht gespeicherte Änderungen. Wenn Sie es ohne Speichern schließen, gehen sie verloren.
+{count} rows could not be matched to the current tree:	有 {count} 行无法匹配到当前的树：	有 {count} 列無法比對到目前的樹：	{count} 行が現在のツリーと一致しませんでした：	{count}개 행을 현재 트리와 일치시킬 수 없습니다:	{count} filas no coinciden con el árbol actual:	{count} lignes ne correspondent pas à l’arbre actuel :	{count} Zeilen konnten dem aktuellen Baum nicht zugeordnet werden:
+collapsed clades: {count}	折叠的进化枝：{count}	摺疊的演化支：{count}	折りたたんだクレード：{count}	접힌 분기군: {count}	clados contraídos: {count}	clades repliés : {count}	eingeklappte Kladen: {count}
+rotated nodes: {count}	旋转的节点：{count}	旋轉的節點：{count}	回転したノード：{count}	회전한 노드: {count}	nodos girados: {count}	nœuds pivotés : {count}	gedrehte Knoten: {count}
+Not in the changed tree any more ({list}). Undo brings the tree back.	修改后的树中已没有这些（{list}）。撤销可恢复原来的树。	修改後的樹中已沒有這些（{list}）。復原可恢復原本的樹。	変更後のツリーにはもうありません（{list}）。元に戻すとツリーが戻ります。	변경된 트리에 더 이상 없습니다({list}). 실행 취소하면 트리가 돌아옵니다.	Ya no están en el árbol modificado ({list}). Deshacer recupera el árbol.	Ne sont plus dans l’arbre modifié ({list}). Annuler rétablit l’arbre.	Nicht mehr im geänderten Baum ({list}). Rückgängig stellt den Baum wieder her.
+Apply the shape, stroke color, and stroke width from Category {number} to the other categories ({count})? Labels and fill colors will not change.	将类别 {number} 的形状、描边颜色和描边宽度应用到其他类别（{count} 个）？标签和填充色不变。	將類別 {number} 的形狀、描邊顏色和描邊寬度套用到其他類別（{count} 個）？標籤和填色不變。	カテゴリ {number} の形、線の色、線の太さを他のカテゴリ（{count} 個）に適用しますか？ラベルと塗りの色は変わりません。	범주 {number}의 모양, 테두리 색, 테두리 두께를 다른 범주({count}개)에 적용할까요? 레이블과 채우기 색은 바뀌지 않습니다.	¿Aplicar la forma, el color y el grosor del trazo de la categoría {number} a las demás categorías ({count})? Las etiquetas y los colores de relleno no cambian.	Appliquer la forme, la couleur et l’épaisseur du contour de la catégorie {number} aux autres catégories ({count}) ? Les étiquettes et les couleurs de remplissage ne changent pas.	Form, Linienfarbe und Linienstärke von Kategorie {number} auf die anderen Kategorien ({count}) übertragen? Beschriftungen und Füllfarben bleiben unverändert.

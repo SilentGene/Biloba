@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { buildReplacePattern, matchingReplaceTargets, nextReplaceTarget, replaceLabelText } from "../../model/labelReplace.js";
 import { isManualLeafLabelDataset, leafLabelTextRow, manualLeafLabelRowForTip, withManualLeafLabelEdits } from "../../datasets/manual.js";
 import { collectLeaves } from "../../model/tree.js";
+import { t } from "../../i18nCore.js";
 
 // The find-and-replace popover for leaf labels.
 export function useReplaceLabels({ openMenu, setOpenMenu, setStatus, tipSearchOptions, tree, updateEditor }) {
@@ -91,14 +92,14 @@ export function useReplaceLabels({ openMenu, setOpenMenu, setStatus, tipSearchOp
     if (!pattern) return;
     const targets = matchingReplaceTargets(tipSearchOptions, pattern, replaceDraft.replacement);
     if (!targets.length) {
-      setStatus("No matching leaf labels to replace");
+      setStatus(t("No matching leaf labels to replace"));
       setReplaceCursorId(null);
       return;
     }
     const target = nextReplaceTarget(targets, replaceCursorId);
     replaceInManualDataset([target], pattern);
     setReplaceCursorId(target.id);
-    setStatus(`Replaced leaf label ${target.label}`);
+    setStatus(t("Replaced leaf label {label}", { label: target.label }));
   }
 
   function replaceAllTipLabels() {
@@ -109,7 +110,7 @@ export function useReplaceLabels({ openMenu, setOpenMenu, setStatus, tipSearchOp
       replaceInManualDataset(targets, pattern);
     }
     setReplaceCursorId(null);
-    setStatus(targets.length ? `Replaced ${targets.length} leaf labels` : "No matching leaf labels to replace");
+    setStatus(targets.length ? t("Replaced {count} leaf labels", { count: targets.length }) : t("No matching leaf labels to replace"));
   }
 
   return {

@@ -1,5 +1,6 @@
 import { parse as parseToml, TomlError } from "smol-toml";
 import { contentWithoutByteOrderMark, datasetLines } from "./table.js";
+import { t } from "../i18nCore.js";
 
 // Dataset files hold one or more datasets, each a TOML table [[dataset.<type>]] with its name, its
 // settings, its separator and its table as data = """ ... """:
@@ -103,11 +104,11 @@ function isTable(value) {
 function syntaxErrorMessage(error) {
   const reason = String(error.message || "").split("\n")[0].replace(/^Invalid TOML document:\s*/, "");
   const hint = /^invalid value$/i.test(reason)
-    ? " (text values need quotes, like name = \"My dataset\")"
+    ? ` ${t("(text values need quotes, like name = \"My dataset\")")}`
     : /escape/i.test(reason)
-      ? " (inside \"...\" a backslash starts an escape like \\t; for whitespace write sep = '\\s' in single quotes)"
+      ? ` ${t("(inside \"...\" a backslash starts an escape like \\t; for whitespace write sep = '\\s' in single quotes)")}`
       : "";
-  return `Line ${error.line}, column ${error.column}: ${reason || "not valid TOML"}${hint}`;
+  return t("Line {line}, column {column}: {reason}{hint}", { line: error.line, column: error.column, reason: reason || t("not valid TOML"), hint });
 }
 
 const documentCache = new Map();
@@ -138,10 +139,10 @@ export function readDatasetDocument(content) {
 export function datasetTable(content, root) {
   const group = readDatasetDocument(content).dataset?.[root];
   if (!Array.isArray(group) || !group.length) {
-    throw new Error(`A dataset starts with [[dataset.${root}]] (two brackets)`);
+    throw new Error(t("A dataset starts with [[dataset.{root}]] (two brackets)", { root }));
   }
-  if (group.length > 1) throw new Error(`Only one [[dataset.${root}]] is expected here, found ${group.length}`);
-  if (!isTable(group[0])) throw new Error(`[[dataset.${root}]] must be a table`);
+  if (group.length > 1) throw new Error(t("Only one [[dataset.{root}]] is expected here, found {count}", { root, count: group.length }));
+  if (!isTable(group[0])) throw new Error(t("[[dataset.{root}]] must be a table", { root }));
   return group[0];
 }
 
@@ -163,10 +164,10 @@ function dataFirstLine(content) {
 export function datasetDataBlock(content, root) {
   const table = datasetTable(content, root);
   const where = `[[dataset.${root}]]`;
-  if (table.data === undefined) throw new Error(`${where} is missing data = """ ... """`);
-  if (typeof table.data !== "string") throw new Error(`${where} data must be a multi-line text block: data = """ ... """`);
+  if (table.data === undefined) throw new Error(t("{where} is missing data = \"\"\" ... \"\"\"", { where }));
+  if (typeof table.data !== "string") throw new Error(t("{where} data must be a multi-line text block: data = \"\"\" ... \"\"\"", { where }));
   if (table.sep !== undefined && typeof table.sep !== "string") {
-    throw new Error(`${where} sep must be text, like "\\t", "," or '\\s'`);
+    throw new Error(t("{where} sep must be text, like \"\\t\", \",\" or '\\s'", { where }));
   }
   return {
     text: table.data,

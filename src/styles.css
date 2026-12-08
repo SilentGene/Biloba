@@ -3150,6 +3150,13 @@ textarea {
   gap: 7px;
 }
 
+/* Translations of the two labels can be longer than the buttons: wrap them instead of overlapping. */
+.legend-create-actions .ant-btn {
+  height: auto;
+  min-height: var(--ant-control-height, 30px);
+  white-space: normal;
+}
+
 .legend-dataset-picker {
   display: grid;
   gap: 10px;

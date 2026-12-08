@@ -12,28 +12,31 @@ import {
 } from "../../datasets/config.js";
 import { NodeStyleDialogContext } from "./NodeStyleDialogContext.js";
 import { BasicStyleForm } from "./nodeStyle/BasicStyleForm.jsx";
+import { useLanguage } from "../../i18n.jsx";
 
 export function NodeStyleDialog({ dialog, onCancel, onDraftChange, onApplyRange, onApplyStrip, onApplyBranch, onApplyLabel, onApplyNode, onApplyCladeText }) {
+  const { t } = useLanguage();
   const draft = dialog?.draft || {};
   const dragRef = useRef({ active: false, startX: 0, startY: 0, x: 0, y: 0 });
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
-  const scopeLabel = dialog?.scope === "clade" ? "All nodes in this clade" : "This node";
+  const scopeLabel = dialog?.scope === "clade" ? t("All nodes in this clade") : t("This node");
   const labelScopeLabel = dialog?.kind === "tip"
-    ? (dialog?.scope === "clade" ? "All tips in this clade" : "This tip")
+    ? (dialog?.scope === "clade" ? t("All tips in this clade") : t("This tip"))
     : scopeLabel;
+  const labelKind = dialog?.kind === "tip" ? (dialog?.scope === "clade" ? t("Leaf labels") : t("Leaf Label")) : t("Labels");
   const title = dialog?.type === "text-only"
-    ? (dialog.kind === "tip" ? "Edit leaf text" : "Edit node text")
-    : dialog?.type === "clade-text" ? "Edit collapse triangle" : dialog?.type === "range"
-    ? "Create colored range"
+    ? (dialog.kind === "tip" ? t("Edit leaf text") : t("Edit node text"))
+    : dialog?.type === "clade-text" ? t("Edit collapse triangle") : dialog?.type === "range"
+    ? t("Create colored range")
     : dialog?.type === "strip"
-      ? "Create colored strip"
+      ? t("Create colored strip")
     : dialog?.type === "branch"
-      ? `Branches: ${scopeLabel}`
+      ? t("Branches: {scope}", { scope: scopeLabel })
       : dialog?.type === "node"
-        ? `Node: ${scopeLabel}`
+        ? t("Node: {scope}", { scope: scopeLabel })
         : dialog?.kind === "tip" && dialog?.scope === "node"
-          ? "Edit Leaf Label"
-          : `${dialog?.kind === "tip" ? (dialog?.scope === "clade" ? "Leaf labels" : "Leaf Label") : "Labels"}: ${labelScopeLabel}`;
+          ? t("Edit Leaf Label")
+          : t("{kind}: {scope}", { kind: labelKind, scope: labelScopeLabel });
   const rangeFillOpacity = clampNumber(draft.fillOpacity, 0, 1, defaultColoredRangeFillOpacity);
   const rangeBorderOpacity = clampNumber(draft.borderOpacity, 0, 1, defaultColoredRangeBorderOpacity);
   const rangeBorderWidth = clampNumber(draft.borderWidth, 0, 100, defaultColoredRangeBorderWidth);
@@ -113,8 +116,8 @@ export function NodeStyleDialog({ dialog, onCancel, onDraftChange, onApplyRange,
             <strong>{title}</strong>
             <button
               type="button"
-              aria-label="Close"
-              title="Close"
+              aria-label={t("Close")}
+              title={t("Close")}
               onPointerDown={(event) => event.stopPropagation()}
               onClick={onCancel}
             >
@@ -123,7 +126,7 @@ export function NodeStyleDialog({ dialog, onCancel, onDraftChange, onApplyRange,
           </div>
           <BasicStyleForm />
           <div className="floating-style-dialog-footer">
-            <Button onClick={onCancel}>Cancel</Button>
+            <Button onClick={onCancel}>{t("Cancel")}</Button>
             <Button
               type="primary"
               onClick={() => {
@@ -135,7 +138,7 @@ export function NodeStyleDialog({ dialog, onCancel, onDraftChange, onApplyRange,
                 if (dialog.type === "clade-text") onApplyCladeText(draft);
               }}
             >
-              {dialog.type === "range" ? "Create range" : dialog.type === "strip" ? "Create strip" : "Apply"}
+              {dialog.type === "range" ? t("Create range") : dialog.type === "strip" ? t("Create strip") : t("Apply")}
             </Button>
           </div>
         </div>

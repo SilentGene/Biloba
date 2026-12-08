@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { collectTipSearchOptions } from "../../model/tree.js";
 import { noTipSearchMatches, tipSearchHighlight } from "../../model/tipSearch.js";
 import { createValueStore } from "../../state/valueStore.js";
+import { t } from "../../i18nCore.js";
 
 const TIP_SEARCH_SETTLE_MS = 150;
 
@@ -50,7 +51,7 @@ export function useTipSearch({ displayTree, effectiveLabelStyles, setStatus }) {
   function chooseTipSearchResult(result) {
     setSelectedTipSearchId(result.id);
     tipSearchStore.set(result.label);
-    setStatus(`Selected leaf label ${result.label}`);
+    setStatus(t("Selected leaf label {label}", { label: result.label }));
   }
 
   return {

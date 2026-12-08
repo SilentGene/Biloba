@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "../../i18nCore.js";
 
 // The dataset list: show/hide, reorder, delete, choose for editing.
 export function useDatasetList({ datasets, setDatasets, setSelectedDataset, setStatus, updateEditor }) {
@@ -14,7 +15,7 @@ export function useDatasetList({ datasets, setDatasets, setSelectedDataset, setS
       datasets: present.datasets.map((item) => (item.id === datasetId ? { ...item, enabled: !item.enabled } : item))
     }));
     const dataset = datasets.find((item) => item.id === datasetId);
-    if (dataset) setStatus(`${dataset.enabled ? "Hidden" : "Shown"} dataset ${dataset.name}`);
+    if (dataset) setStatus(dataset.enabled ? t("Hidden dataset {name}", { name: dataset.name }) : t("Shown dataset {name}", { name: dataset.name }));
   }
 
   function moveDataset(datasetId, targetId, position = "before") {
@@ -33,7 +34,9 @@ export function useDatasetList({ datasets, setDatasets, setSelectedDataset, setS
       next.splice(insertAt, 0, movingItem);
       return next;
     });
-    setStatus(`Moved ${dataset.name} ${position} ${target.name}`);
+    setStatus(position === "after"
+      ? t("Moved {name} after {target}", { name: dataset.name, target: target.name })
+      : t("Moved {name} before {target}", { name: dataset.name, target: target.name }));
   }
 
   function moveDatasetByOffset(datasetId, offset) {
@@ -58,7 +61,7 @@ export function useDatasetList({ datasets, setDatasets, setSelectedDataset, setS
       };
     });
     const dataset = datasets.find((item) => item.id === datasetId);
-    if (dataset) setStatus(`Deleted dataset ${dataset.name}`);
+    if (dataset) setStatus(t("Deleted dataset {name}", { name: dataset.name }));
   }
 
   function selectDatasetForEditing(dataset) {

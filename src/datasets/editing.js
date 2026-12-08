@@ -4,6 +4,7 @@ import { tomlTextBlock } from "./toml.js";
 import { alignedFastaText } from "./msa.js";
 import { contentWithoutByteOrderMark } from "./table.js";
 import { datasetMatchSummary, styleDatasetTypes } from "./effects.js";
+import { t } from "../i18nCore.js";
 
 const nodeNameKeys = ["labelFontSize", "labelColor", "labelFontStyle", "labelOffsetX", "labelOffsetY"];
 const triangleKeys = ["triangleFill", "triangleBorderColor", "triangleBorderWidth"];
@@ -113,11 +114,11 @@ export function datasetEditableText(dataset, rowsOverride) {
  */
 export function datasetWithEditedText(current, text, tree) {
   parseTomlText(text);
-  if (!isBilobaDataset(text)) throw new Error("The text does not contain a supported Biloba Dataset TOML section");
+  if (!isBilobaDataset(text)) throw new Error(t("The text does not contain a supported Biloba Dataset TOML section"));
   const info = describeDataset(text);
-  if (info.type !== current.type) throw new Error(`Dataset type cannot be changed from ${current.type} to ${info.type}`);
+  if (info.type !== current.type) throw new Error(t("Dataset type cannot be changed from {from} to {to}", { from: current.type, to: info.type }));
   const stylesTree = styleDatasetTypes.includes(info.type);
-  if (stylesTree && !tree) throw new Error(`Open a tree before applying a ${info.type} dataset`);
+  if (stylesTree && !tree) throw new Error(t("Open a tree before applying a {type} dataset", { type: info.type }));
   const match = stylesTree ? datasetMatchSummary(info, tree) : null;
   const dataset = {
     ...current,

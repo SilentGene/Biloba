@@ -3,6 +3,7 @@ import { getVersion } from "@tauri-apps/api/app";
 import { useEffect, useRef, useState } from "react";
 import packageMetadata from "../../../package.json";
 import { createValueStore } from "../../state/valueStore.js";
+import { t } from "../../i18nCore.js";
 
 // Small pieces of shared UI state: status line, open menu, zoom, version, full screen.
 export function useAppUi() {
@@ -12,7 +13,7 @@ export function useAppUi() {
   // The canvas viewport ({ scale, x, y }), read when a project is saved; also no App state.
   const [canvasViewportStore] = useState(() => createValueStore(null));
 
-  const [status, setStatus] = useState("Ready for Newick, Nexus, phyloXML, or Biloba project files");
+  const [status, setStatus] = useState(() => t("Ready for Newick, Nexus, phyloXML, or Biloba project files"));
 
   const [openMenu, setOpenMenu] = useState(null);
 
@@ -41,7 +42,7 @@ export function useAppUi() {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch (error) {
-      setStatus(`Could not toggle full screen: ${error.message}`);
+      setStatus(t("Could not toggle full screen: {message}", { message: error.message }));
     }
   }
 

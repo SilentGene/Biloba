@@ -11,6 +11,7 @@ import { ColorPicker } from "../ColorPicker.jsx";
 import { coerceNumber } from "../../utils/numbers.js";
 import { colorToHex } from "../../utils/color.js";
 import { symbolShapeOptions } from "../../model/settings.js";
+import { translateOptions, useLanguage } from "../../i18n.jsx";
 
 export function AppearanceSectionTitle({ label, iconSrc, checked, onChange }) {
   const hasToggle = checked !== undefined && onChange;
@@ -30,13 +31,14 @@ export function AppearanceSectionTitle({ label, iconSrc, checked, onChange }) {
 }
 
 export function AppearanceSectionReset({ label, onReset }) {
+  const { t } = useLanguage();
   return (
     <Button
       size="small"
       type="text"
       className="appearance-reset-button"
-      aria-label={`Reset ${label}`}
-      title={`Reset ${label}`}
+      aria-label={t("Reset {name}", { name: label })}
+      title={t("Reset {name}", { name: label })}
       onClick={(event) => {
         event.stopPropagation();
         onReset();
@@ -99,24 +101,25 @@ export function SwatchPicker({ label, value, onChange, disabled = false, outline
 
 // Shape, fill, border color, border width and size in a single row.
 export function SymbolStyleStrip({ values, onChange }) {
+  const { t } = useLanguage();
   return (
     <div className="symbol-style-strip">
-      <Tooltip title="Shape">
+      <Tooltip title={t("Shape")}>
         <Select
           className="symbol-style-shape"
-          aria-label="Shape"
+          aria-label={t("Shape")}
           value={values.shape}
-          options={symbolShapeOptions}
+          options={translateOptions(symbolShapeOptions, t)}
           popupMatchSelectWidth={false}
           onChange={(shape) => onChange({ shape })}
         />
       </Tooltip>
-      <SwatchPicker label="Fill" value={values.fillColor} onChange={(value) => onChange({ fillColor: colorToHex(value) })} />
-      <SwatchPicker label="Border color" outline value={values.borderColor} onChange={(value) => onChange({ borderColor: colorToHex(value) })} />
-      <Tooltip title="Border width">
+      <SwatchPicker label={t("Fill")} value={values.fillColor} onChange={(value) => onChange({ fillColor: colorToHex(value) })} />
+      <SwatchPicker label={t("Border color")} outline value={values.borderColor} onChange={(value) => onChange({ borderColor: colorToHex(value) })} />
+      <Tooltip title={t("Border width")}>
         <InputNumber
           className="symbol-style-number"
-          aria-label="Border width"
+          aria-label={t("Border width")}
           min={0}
           step={0.5}
           changeOnWheel
@@ -126,10 +129,10 @@ export function SymbolStyleStrip({ values, onChange }) {
           onChange={(next) => onChange({ borderWidth: coerceNumber(next, values.borderWidth ?? 0) })}
         />
       </Tooltip>
-      <Tooltip title="Size">
+      <Tooltip title={t("Size")}>
         <InputNumber
           className="symbol-style-number"
-          aria-label="Size"
+          aria-label={t("Size")}
           min={0.5}
           step={0.5}
           changeOnWheel
@@ -203,6 +206,7 @@ export function PanelColorPicker({ value, onChange }) {
 }
 
 export function SymbolRuleControls({ rule, update, mode = "rule", title, onRemove, range }) {
+  const { t } = useLanguage();
   const minValue = range?.min ?? 0;
   const maxValue = range?.max ?? 100;
   const clampRangeValue = (value, fallback) => Math.max(minValue, Math.min(maxValue, coerceNumber(value, fallback)));
@@ -211,9 +215,9 @@ export function SymbolRuleControls({ rule, update, mode = "rule", title, onRemov
       {mode === "rule" && (
         <div className="symbol-rule-title">
           <span>{title}</span>
-          <InputNumber size="small" aria-label={`${title} from`} min={minValue} max={maxValue} value={rule.min} onChange={(min) => update({ min: clampRangeValue(min, rule.min) })} />
+          <InputNumber size="small" aria-label={t("{name} from", { name: title })} min={minValue} max={maxValue} value={rule.min} onChange={(min) => update({ min: clampRangeValue(min, rule.min) })} />
           <span className="symbol-rule-dash">–</span>
-          <InputNumber size="small" aria-label={`${title} to`} min={minValue} max={maxValue} value={rule.max} onChange={(max) => update({ max: clampRangeValue(max, rule.max) })} />
+          <InputNumber size="small" aria-label={t("{name} to", { name: title })} min={minValue} max={maxValue} value={rule.max} onChange={(max) => update({ max: clampRangeValue(max, rule.max) })} />
           {onRemove ? (
             <button type="button" className="symbol-rule-remove" aria-label={`Remove ${title}`} title={`Remove ${title}`} onClick={onRemove}>
               <X size={13} />
@@ -245,21 +249,22 @@ export function SymbolRuleControls({ rule, update, mode = "rule", title, onRemov
 }
 
 export function SymbolStyleControls({ values, onChange }) {
+  const { t } = useLanguage();
   return (
     <>
-      <SymbolControlRow label="Shape">
-        <Select value={values.shape} options={symbolShapeOptions} onChange={(shape) => onChange({ shape })} />
+      <SymbolControlRow label={t("Shape")}>
+        <Select value={values.shape} options={translateOptions(symbolShapeOptions, t)} onChange={(shape) => onChange({ shape })} />
       </SymbolControlRow>
-      <SymbolControlRow label="Fill">
+      <SymbolControlRow label={t("Fill")}>
         <ColorPicker value={values.fillColor} size="small" onChange={(value) => onChange({ fillColor: colorToHex(value) })} />
       </SymbolControlRow>
-      <SymbolControlRow label="Border">
+      <SymbolControlRow label={t("Border")}>
         <Space.Compact block>
           <ColorPicker value={values.borderColor} size="small" outline onChange={(value) => onChange({ borderColor: colorToHex(value) })} />
           <PxInput value={values.borderWidth} min={0} step={0.5} onChange={(borderWidth) => onChange({ borderWidth })} />
         </Space.Compact>
       </SymbolControlRow>
-      <SymbolControlRow label="Size">
+      <SymbolControlRow label={t("Size")}>
         <InputNumber min={0.5} step={0.5} value={values.size} onChange={(value) => onChange({ size: coerceNumber(value, values.size ?? 4) })} />
       </SymbolControlRow>
     </>

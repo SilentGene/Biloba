@@ -1,4 +1,5 @@
 import { Node, Tree } from "phylojs";
+import { t } from "../i18nCore.js";
 
 // Reading and writing Newick text. The trees are phylojs Tree / Node objects, numbered in the
 // order phylojs numbers them (a tip when it is read, an internal node at its ")"), so node ids
@@ -53,7 +54,7 @@ export function parseNewickTree(source) {
     } else if (char === ")") {
       let open = stack.length - 1;
       while (open >= 0 && stack[open] >= 0) open -= 1;
-      if (open < 0) throw new Error("Unmatched closing parenthesis in Newick string");
+      if (open < 0) throw new Error(t("Unmatched closing parenthesis in Newick string"));
       const node = new Node(nodes.length);
       nodes.push(node);
       for (let child = open + 1; child < stack.length; child += 1) {
@@ -71,9 +72,9 @@ export function parseNewickTree(source) {
       index = readNodeText(text, index, node);
     }
   }
-  if (!nodes.length) throw new Error("No tree found in the Newick string");
-  if (stack.includes(-1)) throw new Error("Unclosed parenthesis in Newick string");
-  if (stack.length > 1) throw new Error("Several unconnected trees found in the Newick string");
+  if (!nodes.length) throw new Error(t("No tree found in the Newick string"));
+  if (stack.includes(-1)) throw new Error(t("Unclosed parenthesis in Newick string"));
+  if (stack.length > 1) throw new Error(t("Several unconnected trees found in the Newick string"));
   return new Tree(nodes[nodes.length - 1]);
 }
 
@@ -145,7 +146,7 @@ function readQuoted(text, start) {
     value += text[index];
     index += 1;
   }
-  throw new Error("A quoted label in the Newick string is never closed");
+  throw new Error(t("A quoted label in the Newick string is never closed"));
 }
 
 // A [comment], skipping "]" inside quoted values. body is the text between the brackets.
@@ -162,7 +163,7 @@ function readComment(text, start) {
       return { body: text.slice(start + 1, index), end: index + 1 };
     }
   }
-  throw new Error("A [comment] in the Newick string is never closed");
+  throw new Error(t("A [comment] in the Newick string is never closed"));
 }
 
 function addComment(node, body) {

@@ -1,8 +1,16 @@
 import { parseNewickTree as readNewick, writeNewickTree as writeNewick } from "./io/newickText.js";
+import { msg } from "./i18nCore.js";
 
 const MIN_TIPS = 3;
 const DISTANCE_EPSILON = 1e-12;
 
+/**
+ * Treemmer: drop the most redundant tips until a tip count or a share of the tree length is left.
+ * @param {string} source Newick text.
+ * @param {{ targetTips?: number, targetRelativeTreeLength?: number, seed?: number | null,
+ *   onProgress?: (fraction: number) => void }} options `seed` (an integer) makes the random choice
+ *   between the two tips of a closest pair repeatable; without it every run may differ.
+ */
 export function pruneNewickWithTreemmer(source, options = {}) {
   const tree = readNewick(source.trim());
   const originalTips = tree.leafList.length;
@@ -12,25 +20,26 @@ export function pruneNewickWithTreemmer(source, options = {}) {
     ? null
     : Number(options.targetRelativeTreeLength);
 
-  if (originalTips < MIN_TIPS) throw new Error("Treemmer pruning requires at least 3 tips");
-  if (requestedTips === null && targetRelativeTreeLength === null) throw new Error("Choose a Treemmer pruning target");
+  if (originalTips < MIN_TIPS) throw new Error(msg("Treemmer pruning requires at least 3 tips"));
+  if (requestedTips === null && targetRelativeTreeLength === null) throw new Error(msg("Choose a Treemmer pruning target"));
   if (requestedTips !== null) {
-    if (!Number.isInteger(requestedTips)) throw new Error("Target tips must be an integer");
-    if (requestedTips < MIN_TIPS) throw new Error("Treemmer keeps at least 3 tips");
+    if (!Number.isInteger(requestedTips)) throw new Error(msg("Target tips must be an integer"));
+    if (requestedTips < MIN_TIPS) throw new Error(msg("Treemmer keeps at least 3 tips"));
     if (requestedTips >= originalTips) {
       return resultForTree(tree, originalTips, originalTreeLength);
     }
   }
   if (targetRelativeTreeLength !== null) {
     if (!Number.isFinite(targetRelativeTreeLength) || targetRelativeTreeLength <= 0 || targetRelativeTreeLength >= 1) {
-      throw new Error("Target relative tree length must be between 0 and 1");
+      throw new Error(msg("Target relative tree length must be between 0 and 1"));
     }
     if (originalTreeLength <= DISTANCE_EPSILON) {
-      throw new Error("Percentage pruning requires a non-zero tree length");
+      throw new Error(msg("Percentage pruning requires a non-zero tree length"));
     }
   }
 
   const onProgress = options.onProgress;
+  const random = randomSource(options.seed);
   while (shouldKeepPruning(tree, requestedTips, targetRelativeTreeLength, originalTreeLength)) {
     if (onProgress) {
       onProgress(requestedTips !== null
@@ -38,8 +47,8 @@ export function pruneNewickWithTreemmer(source, options = {}) {
         : (1 - totalTreeLength(tree) / originalTreeLength) / (1 - targetRelativeTreeLength));
     }
     const pair = findClosestTreemmerPair(tree.leafList);
-    if (!pair) throw new Error("Treemmer could not find a neighboring tip pair");
-    pruneLeaf(tree, pickLeafToPrune(pair));
+    if (!pair) throw new Error(msg("Treemmer could not find a neighboring tip pair"));
+    pruneLeaf(tree, pickLeafToPrune(pair, random));
     tree.clearCaches();
   }
 
@@ -116,13 +125,28 @@ function leafDistance(a, b) {
 }
 
 // Treemmer's default leaves_pair mode randomly drops one tip in the closest pair.
-function pickLeafToPrune(pair) {
-  return Math.random() < 0.5 ? pair.a : pair.b;
+function pickLeafToPrune(pair, random) {
+  return random() < 0.5 ? pair.a : pair.b;
+}
+
+// Math.random, or with a seed a small fixed generator (mulberry32) so a run can be repeated.
+function randomSource(seed) {
+  if (seed === undefined || seed === null || seed === "") return Math.random;
+  const value = Number(seed);
+  if (!Number.isInteger(value)) throw new Error(msg("The random seed must be an integer"));
+  let state = value >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let mixed = state;
+    mixed = Math.imul(mixed ^ (mixed >>> 15), mixed | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
 function pruneLeaf(tree, leaf) {
   const parent = leaf.parent;
-  if (!parent) throw new Error("Cannot prune the root");
+  if (!parent) throw new Error(msg("Cannot prune the root"));
 
   parent.removeChild(leaf);
   let cursor = parent;

@@ -3,6 +3,7 @@ import { contentWithoutByteOrderMark, datasetLines, readDatasetTable } from "./t
 import { datasetDataBlock, datasetRootOf, datasetTable, splitDatasetDocuments } from "./toml.js";
 import { symbolShapeOptions } from "../model/settings.js";
 import { msaAlignmentLength, parseAlignedFasta } from "./msa.js";
+import { msg, t } from "../i18nCore.js";
 
 export const leafLabelTomlRoot = "leaf_label";
 
@@ -55,7 +56,7 @@ export function datasetFileParts(content) {
 export function describeDataset(content) {
   const parts = splitDatasetDocuments(content);
   if (parts.length > 1) {
-    throw new Error(`Found ${parts.length} datasets ([[dataset.${parts[1].root}]] on line ${parts[1].line + 1}); one dataset is expected here`);
+    throw new Error(t("Found {count} datasets ([[dataset.{root}]] on line {line}); one dataset is expected here", { count: parts.length, root: parts[1].root, line: parts[1].line + 1 }));
   }
   if (isLeafLabelDataset(content)) {
     const parsed = parseLeafLabelDataset(content);
@@ -195,10 +196,10 @@ const datasetReservedKeys = new Set(["name", "sep", "data", "enabled"]);
 export function parseDatasetConfig(content, root) {
   const table = datasetTable(content, root);
   if (table.name !== undefined && typeof table.name !== "string") {
-    throw new Error(`[[dataset.${root}]] name must be text in quotes, like name = "My dataset"`);
+    throw new Error(t("[[dataset.{root}]] name must be text in quotes, like name = \"My dataset\"", { root }));
   }
   const name = String(table.name || "").trim();
-  if (!name) throw new Error(`[[dataset.${root}]] needs a non-empty name, like name = "My dataset"`);
+  if (!name) throw new Error(t("[[dataset.{root}]] needs a non-empty name, like name = \"My dataset\"", { root }));
   const sections = Object.entries(datasetConfigSections[root] || {});
   /** @type {Record<string, Record<string, any>>} */
   const config = { general: { name }, ...Object.fromEntries(sections.map(([section]) => [section, {}])) };
@@ -270,7 +271,7 @@ export function hasDatasetValue(row, key) {
 // fileLine is the row's line in the whole file (0 when it cannot be told).
 export function readDatasetRows(content, root) {
   const { text, sep, firstLine } = datasetDataBlock(content, root);
-  if (!text.trim()) throw new Error(`[[dataset.${root}]] data is empty`);
+  if (!text.trim()) throw new Error(t("[[dataset.{root}]] data is empty", { root }));
   const { header, records } = readDatasetTable(text, sep, { section: `[[dataset.${root}]]` });
   return {
     header,
@@ -289,8 +290,8 @@ export function parseDatasetTable(content, root) {
 
 // An error about one row of the data that says which line and column to look at.
 function rowError(root, record, message) {
-  const where = record.fileLine ? `Line ${record.fileLine}` : `Row ${record.lineNumber} of [[dataset.${root}]] data`;
-  return new Error(`${where}: ${message}`);
+  const where = record.fileLine ? t("Line {line}", { line: record.fileLine }) : t("Row {row} of [[dataset.{root}]] data", { row: record.lineNumber, root });
+  return new Error(t("{where}: {message}", { where, message }));
 }
 
 
@@ -301,16 +302,16 @@ export function parseLeafLabelDataset(content) {
   for (const record of parseDatasetTable(content, leafLabelTomlRoot)) {
     const { row, lineNumber, sourceLine } = record;
     const targetId = row.id || row.tip_node;
-    if (!targetId) throw rowError(leafLabelTomlRoot, record, "the id column is empty");
+    if (!targetId) throw rowError(leafLabelTomlRoot, record, t("the id column is empty"));
     const hasFontStyle = hasDatasetValue(row, "font_style");
     const fontStyle = hasFontStyle ? row.font_style : undefined;
     if (fontStyle && !leafLabelFontStyles.has(fontStyle)) {
-      throw rowError(leafLabelTomlRoot, record, `font_style "${fontStyle}" for ${targetId} must be one of ${[...leafLabelFontStyles].join(", ")}`);
+      throw rowError(leafLabelTomlRoot, record, t("{key} \"{value}\" for {id} must be one of {choices}", { key: "font_style", value: fontStyle, id: targetId, choices: [...leafLabelFontStyles].join(", ") }));
     }
     const hasFontSize = hasDatasetValue(row, "font_size");
     const fontSize = hasFontSize ? Number(row.font_size) : undefined;
     if (hasFontSize && (!Number.isFinite(fontSize) || fontSize <= 0)) {
-      throw rowError(leafLabelTomlRoot, record, `font_size "${row.font_size}" for ${targetId} must be a number above 0`);
+      throw rowError(leafLabelTomlRoot, record, t("{key} \"{value}\" for {id} must be a number above 0", { key: "font_size", value: row.font_size, id: targetId }));
     }
     const hasNewLabel = hasDatasetValue(row, "new_label");
     const rawNewLabel = hasNewLabel ? String(row.new_label) : "";
@@ -334,12 +335,12 @@ export function parseLeafLabelDataset(content) {
 // row that leaves its own empty) must be valid too.
 function checkNodeDefaults(settings) {
   const has = (key) => settings[key] !== undefined && settings[key] !== null && settings[key] !== "";
-  if (has("node_size") && !(Number(settings.node_size) > 0)) throw new Error(`node_size "${settings.node_size}" must be a number above 0`);
-  if (has("border_width") && !(Number(settings.border_width) >= 0)) throw new Error(`border_width "${settings.border_width}" must be a number, 0 or more`);
+  if (has("node_size") && !(Number(settings.node_size) > 0)) throw new Error(t("{key} \"{value}\" must be a number above 0", { key: "node_size", value: settings.node_size }));
+  if (has("border_width") && !(Number(settings.border_width) >= 0)) throw new Error(t("{key} \"{value}\" must be a number, 0 or more", { key: "border_width", value: settings.border_width }));
   if (has("shape") && !nodeDatasetShapeMap.get(String(settings.shape).toLowerCase())) {
-    throw new Error(`shape "${settings.shape}" must be one of ${[...nodeDatasetShapeMap.keys()].join(", ")}`);
+    throw new Error(t("{key} \"{value}\" must be one of {choices}", { key: "shape", value: settings.shape, choices: [...nodeDatasetShapeMap.keys()].join(", ") }));
   }
-  if (has("scope") && !["node", "clade"].includes(String(settings.scope).toLowerCase())) throw new Error(`scope "${settings.scope}" must be node or clade`);
+  if (has("scope") && !["node", "clade"].includes(String(settings.scope).toLowerCase())) throw new Error(t("{key} \"{value}\" must be node or clade", { key: "scope", value: settings.scope }));
 }
 
 export function parseNodeDataset(content) {
@@ -349,25 +350,25 @@ export function parseNodeDataset(content) {
   for (const record of parseDatasetTable(content, nodeTomlRoot)) {
     const { row, lineNumber, sourceLine } = record;
     const targetId = row.id || row.tip_node;
-    if (!targetId) throw rowError(nodeTomlRoot, record, "the id column is empty");
+    if (!targetId) throw rowError(nodeTomlRoot, record, t("the id column is empty"));
     const hasSize = hasDatasetValue(row, "node_size");
     const size = hasSize ? Number(row.node_size) : undefined;
     if (hasSize && (!Number.isFinite(size) || size <= 0)) {
-      throw rowError(nodeTomlRoot, record, `node_size "${row.node_size}" for ${targetId} must be a number above 0`);
+      throw rowError(nodeTomlRoot, record, t("{key} \"{value}\" for {id} must be a number above 0", { key: "node_size", value: row.node_size, id: targetId }));
     }
     const hasShape = hasDatasetValue(row, "shape");
     const shape = hasShape ? nodeDatasetShapeMap.get(String(row.shape).toLowerCase()) : undefined;
     if (hasShape && !shape) {
-      throw rowError(nodeTomlRoot, record, `shape "${row.shape}" for ${targetId} must be one of ${[...nodeDatasetShapeMap.keys()].join(", ")}`);
+      throw rowError(nodeTomlRoot, record, t("{key} \"{value}\" for {id} must be one of {choices}", { key: "shape", value: row.shape, id: targetId, choices: [...nodeDatasetShapeMap.keys()].join(", ") }));
     }
     const hasBorderWidth = hasDatasetValue(row, "border_width");
     const borderWidth = hasBorderWidth ? Number(row.border_width) : undefined;
     if (hasBorderWidth && (!Number.isFinite(borderWidth) || borderWidth < 0)) {
-      throw rowError(nodeTomlRoot, record, `border_width "${row.border_width}" for ${targetId} must be a number, 0 or more`);
+      throw rowError(nodeTomlRoot, record, t("{key} \"{value}\" for {id} must be a number, 0 or more", { key: "border_width", value: row.border_width, id: targetId }));
     }
     // Left undefined when the row has no scope: the dataset's own scope (default node) applies.
     const scope = hasDatasetValue(row, "scope") ? String(row.scope).toLowerCase() : undefined;
-    if (scope !== undefined && !["node", "clade"].includes(scope)) throw rowError(nodeTomlRoot, record, `scope "${row.scope}" for ${targetId} must be node or clade`);
+    if (scope !== undefined && !["node", "clade"].includes(scope)) throw rowError(nodeTomlRoot, record, t("{key} \"{value}\" for {id} must be node or clade", { key: "scope", value: row.scope, id: targetId }));
     rows.push({
       id: targetId,
       tipNode: targetId,
@@ -392,17 +393,17 @@ function nodeNameColumns(row, record, targetId) {
   const number = (key, check, message) => {
     if (!hasDatasetValue(row, key)) return undefined;
     const value = Number(row[key]);
-    if (!Number.isFinite(value) || !check(value)) throw rowError(nodeTomlRoot, record, `${key} "${row[key]}" for ${targetId} ${message}`);
+    if (!Number.isFinite(value) || !check(value)) throw rowError(nodeTomlRoot, record, t(message, { key, value: row[key], id: targetId }));
     return value;
   };
-  const fontSize = number("label_font_size", (value) => value > 0, "must be a number above 0");
-  const offsetX = number("label_offset_x", () => true, "must be a number");
-  const offsetY = number("label_offset_y", () => true, "must be a number");
+  const fontSize = number("label_font_size", (value) => value > 0, msg("{key} \"{value}\" for {id} must be a number above 0"));
+  const offsetX = number("label_offset_x", () => true, msg("{key} \"{value}\" for {id} must be a number"));
+  const offsetY = number("label_offset_y", () => true, msg("{key} \"{value}\" for {id} must be a number"));
   if (fontSize !== undefined) columns.labelFontSize = fontSize;
   if (hasDatasetValue(row, "label_color")) columns.labelColor = row.label_color;
   if (hasDatasetValue(row, "label_font_style")) {
     if (!leafLabelFontStyles.has(row.label_font_style)) {
-      throw rowError(nodeTomlRoot, record, `label_font_style "${row.label_font_style}" for ${targetId} must be one of ${[...leafLabelFontStyles].join(", ")}`);
+      throw rowError(nodeTomlRoot, record, t("{key} \"{value}\" for {id} must be one of {choices}", { key: "label_font_style", value: row.label_font_style, id: targetId, choices: [...leafLabelFontStyles].join(", ") }));
     }
     columns.labelFontStyle = row.label_font_style;
   }
@@ -414,11 +415,11 @@ function nodeNameColumns(row, record, targetId) {
 // The dataset-wide color, line_style, width and scope of a branch dataset must be valid too.
 function checkBranchDefaults(settings) {
   const has = (key) => settings[key] !== undefined && settings[key] !== null && settings[key] !== "";
-  if (has("width") && !(Number(settings.width) > 0)) throw new Error(`width "${settings.width}" must be a number above 0`);
+  if (has("width") && !(Number(settings.width) > 0)) throw new Error(t("{key} \"{value}\" must be a number above 0", { key: "width", value: settings.width }));
   if (has("line_style") && !branchLineStyles.has(String(settings.line_style).toLowerCase())) {
-    throw new Error(`line_style "${settings.line_style}" must be one of ${[...branchLineStyles].join(", ")}`);
+    throw new Error(t("{key} \"{value}\" must be one of {choices}", { key: "line_style", value: settings.line_style, choices: [...branchLineStyles].join(", ") }));
   }
-  if (has("scope") && !["node", "clade"].includes(String(settings.scope).toLowerCase())) throw new Error(`scope "${settings.scope}" must be node or clade`);
+  if (has("scope") && !["node", "clade"].includes(String(settings.scope).toLowerCase())) throw new Error(t("{key} \"{value}\" must be node or clade", { key: "scope", value: settings.scope }));
 }
 
 export function parseBranchDataset(content) {
@@ -428,28 +429,28 @@ export function parseBranchDataset(content) {
   for (const record of parseDatasetTable(content, branchTomlRoot)) {
     const { row, lineNumber, sourceLine } = record;
     const targetId = row.id;
-    if (!targetId) throw rowError(branchTomlRoot, record, "the id column is empty");
+    if (!targetId) throw rowError(branchTomlRoot, record, t("the id column is empty"));
     const number = (key, check, message) => {
       if (!hasDatasetValue(row, key)) return undefined;
       const value = Number(row[key]);
-      if (!Number.isFinite(value) || !check(value)) throw rowError(branchTomlRoot, record, `${key} "${row[key]}" for ${targetId} ${message}`);
+      if (!Number.isFinite(value) || !check(value)) throw rowError(branchTomlRoot, record, t(message, { key, value: row[key], id: targetId }));
       return value;
     };
     const lineStyle = hasDatasetValue(row, "line_style") ? String(row.line_style).toLowerCase() : undefined;
     if (lineStyle !== undefined && !branchLineStyles.has(lineStyle)) {
-      throw rowError(branchTomlRoot, record, `line_style "${row.line_style}" for ${targetId} must be one of ${[...branchLineStyles].join(", ")}`);
+      throw rowError(branchTomlRoot, record, t("{key} \"{value}\" for {id} must be one of {choices}", { key: "line_style", value: row.line_style, id: targetId, choices: [...branchLineStyles].join(", ") }));
     }
     const scope = hasDatasetValue(row, "scope") ? String(row.scope).toLowerCase() : undefined;
-    if (scope !== undefined && !["node", "clade"].includes(scope)) throw rowError(branchTomlRoot, record, `scope "${row.scope}" for ${targetId} must be node or clade`);
+    if (scope !== undefined && !["node", "clade"].includes(scope)) throw rowError(branchTomlRoot, record, t("{key} \"{value}\" for {id} must be node or clade", { key: "scope", value: row.scope, id: targetId }));
     rows.push({
       id: targetId,
       color: hasDatasetValue(row, "color") ? row.color : undefined,
       lineStyle,
-      width: number("width", (value) => value > 0, "must be a number above 0"),
+      width: number("width", (value) => value > 0, msg("{key} \"{value}\" for {id} must be a number above 0")),
       scope,
       triangleFill: hasDatasetValue(row, "triangle_fill") ? row.triangle_fill : undefined,
       triangleBorderColor: hasDatasetValue(row, "triangle_border_color") ? row.triangle_border_color : undefined,
-      triangleBorderWidth: number("triangle_border_width", (value) => value >= 0, "must be a number, 0 or more"),
+      triangleBorderWidth: number("triangle_border_width", (value) => value >= 0, msg("{key} \"{value}\" for {id} must be a number, 0 or more")),
       lineNumber,
       sourceLine
     });
@@ -463,7 +464,7 @@ export function parseColoredRangeDataset(content) {
   for (const record of parseDatasetTable(content, coloredRangeTomlRoot)) {
     const { row, lineNumber, sourceLine } = record;
     const targetId = row.id;
-    if (!targetId) throw rowError(coloredRangeTomlRoot, record, "the id column is empty");
+    if (!targetId) throw rowError(coloredRangeTomlRoot, record, t("the id column is empty"));
     const fillOpacity = hasDatasetValue(row, "fill_opacity") ? Number(row.fill_opacity) : undefined;
     const borderOpacity = hasDatasetValue(row, "border_opacity") ? Number(row.border_opacity) : undefined;
     const borderWidth = hasDatasetValue(row, "border_width") ? Number(row.border_width) : undefined;
@@ -574,7 +575,7 @@ export function parseColoredStripDataset(content) {
   for (const record of parseDatasetTable(content, coloredStripTomlRoot)) {
     const { row, lineNumber, sourceLine } = record;
     const targetId = row.id || row.tip_node || row.label;
-    if (!targetId) throw rowError(coloredStripTomlRoot, record, "the id column is empty");
+    if (!targetId) throw rowError(coloredStripTomlRoot, record, t("the id column is empty"));
     const hasRowConfig = ["strip_style", "start_position", "margin_left", "show_labels", "label_font_size", "label_color", "label_color_auto", "label_position", "label_rotation", "label_shift", "strip_width", "box_width", "box_border_width", "box_border_color", "line_width"]
       .some((key) => hasDatasetValue(row, key));
     const rowConfig = hasRowConfig ? {

@@ -3,6 +3,16 @@ import { useRef, useState } from "react";
 import { planTreeRebuild } from "../../state/treeRebuild.js";
 import { rerootMethods } from "../../rerooting.js";
 import { runTreeTask, TaskCancelledError } from "../../workers/treeTaskClient.js";
+import { t } from "../../i18nCore.js";
+
+// What a rebuilt tree no longer shows (counts from planTreeRebuild), in the app language.
+function droppedEditsMessage({ collapsed = 0, rotated = 0 } = {}) {
+  const parts = [
+    collapsed ? t("collapsed clades: {count}", { count: collapsed }) : null,
+    rotated ? t("rotated nodes: {count}", { count: rotated }) : null
+  ].filter(Boolean);
+  return t("Not in the changed tree any more ({list}). Undo brings the tree back.", { list: parts.join(", ") });
+}
 
 // Rerooting and pruning the active tree.
 export function useTreeEditing({
@@ -10,7 +20,7 @@ export function useTreeEditing({
 }) {
   const [pruneDialog, setPruneDialog] = useState(null);
 
-  const [pruneDraft, setPruneDraft] = useState({ percent: 50, tips: 3 });
+  const [pruneDraft, setPruneDraft] = useState({ percent: 50, tips: 3, seed: null });
 
   // The slow operation running in the background: { label, progress, shown }. Only one at a time.
   const [treeTask, setTreeTask] = useState(null);
@@ -32,7 +42,7 @@ export function useTreeEditing({
     const showTimer = setTimeout(() => setTreeTask((value) => (value ? { ...value, shown: true } : value)), 300);
     try {
       const result = await run.promise;
-      if (activeTreeIdRef.current !== treeId) throw new Error("another tree was selected meanwhile; nothing was changed");
+      if (activeTreeIdRef.current !== treeId) throw new Error(t("another tree was selected meanwhile; nothing was changed"));
       return result;
     } catch (error) {
       if (error instanceof TaskCancelledError) return null;
@@ -80,38 +90,38 @@ export function useTreeEditing({
     const plan = planTreeRebuild({ newick, collapsedNodes, rotatedNodes, datasets }, nextNewick, { source: sourceLabel, rooted: options.rooted });
     if (!(await confirmDatasetNodeIds(plan.datasetChanges))) return false;
     updateEditor(plan.update);
-    if (plan.dropped) showCanvasWarning("Some edits are no longer shown", plan.dropped);
+    if (plan.dropped) showCanvasWarning(t("Some edits are no longer shown"), droppedEditsMessage(plan.droppedCounts));
     return true;
   }
 
   async function rerootActiveTree(method) {
     setOpenMenu(null);
     if (!activeTree) {
-      setStatus("Open a tree before rerooting");
+      setStatus(t("Open a tree before rerooting"));
       return;
     }
     const option = rerootMethods.find((item) => item.id === method);
     const label = option?.label || method;
     try {
-      const outcome = await runInBackground(`Rerooting: ${label}`, "reroot", { newick, method });
+      const outcome = await runInBackground(t("Rerooting: {method}", { method: t(label) }), "reroot", { newick, method });
       if (!outcome) {
-        setStatus(`Rerooting cancelled`);
+        setStatus(t("Rerooting cancelled"));
         return;
       }
       if (!(await updateActiveTreeNewick(outcome.newick, `${treeSource} (rerooted: ${label})`, { rooted: true }))) {
-        setStatus(`Rerooting cancelled`);
+        setStatus(t("Rerooting cancelled"));
         return;
       }
-      setStatus(`Rerooted tree using ${label}`);
+      setStatus(t("Rerooted tree using {method}", { method: t(label) }));
     } catch (error) {
-      setStatus(`Could not reroot using ${label}: ${error.message}`);
+      setStatus(t("Could not reroot using {method}: {message}", { method: t(label), message: t(error.message) }));
     }
   }
 
   function openPruneDialog(mode) {
     setOpenMenu(null);
     if (!activeTree) {
-      setStatus("Open a tree before pruning");
+      setStatus(t("Open a tree before pruning"));
       return;
     }
     setPruneDraft((value) => ({
@@ -125,36 +135,40 @@ export function useTreeEditing({
     if (!activeTree || !pruneDialog) return;
     const keepPercent = Number(pruneDraft.percent);
     if (pruneDialog === "percent" && (!Number.isFinite(keepPercent) || keepPercent <= 0 || keepPercent >= 100)) {
-      setStatus("Choose a keep percentage between 1 and 99");
+      setStatus(t("Choose a keep percentage between 1 and 99"));
       return;
     }
     const targetTips = Math.round(Number(pruneDraft.tips));
     if (pruneDialog === "tips" && (!Number.isFinite(targetTips) || targetTips < 3)) {
-      setStatus("Treemmer pruning needs a target of at least 3 tips");
+      setStatus(t("Treemmer pruning needs a target of at least 3 tips"));
       return;
     }
     if (pruneDialog === "tips" && targetTips >= treeStats.leaves) {
-      setStatus("Choose a pruning target smaller than the current tip count");
+      setStatus(t("Choose a pruning target smaller than the current tip count"));
       return;
     }
     try {
       setPruneDialog(null);
-      const result = await runInBackground("Reducing with Treemmer", "prune", {
+      const result = await runInBackground(t("Reducing with Treemmer"), "prune", {
         newick,
-        options: pruneDialog === "percent" ? { targetRelativeTreeLength: keepPercent / 100 } : { targetTips }
+        options: {
+          ...(pruneDialog === "percent" ? { targetRelativeTreeLength: keepPercent / 100 } : { targetTips }),
+          // Empty: a different random choice each run; a number repeats the same result.
+          seed: Number.isInteger(pruneDraft.seed) ? pruneDraft.seed : null
+        }
       });
       if (!result) {
-        setStatus("Reducing cancelled");
+        setStatus(t("Reducing cancelled"));
         return;
       }
       if (!(await updateActiveTreeNewick(result.newick, `${treeSource} (pruned: Treemmer ${result.remainingTips} tips)`))) {
-        setStatus("Reducing cancelled");
+        setStatus(t("Reducing cancelled"));
         return;
       }
       const rtl = result.relativeTreeLength === null ? "" : `, RTL ${(result.relativeTreeLength * 100).toFixed(1)}%`;
-      setStatus(`Treemmer pruned ${result.prunedTips.toLocaleString()} tips; ${result.remainingTips.toLocaleString()} tips remain${rtl}`);
+      setStatus(t("Treemmer pruned {pruned} tips; {remaining} tips remain{rtl}", { pruned: result.prunedTips.toLocaleString(), remaining: result.remainingTips.toLocaleString(), rtl }));
     } catch (error) {
-      setStatus(`Could not prune with Treemmer: ${error.message}`);
+      setStatus(t("Could not prune with Treemmer: {message}", { message: t(error.message) }));
     }
   }
 

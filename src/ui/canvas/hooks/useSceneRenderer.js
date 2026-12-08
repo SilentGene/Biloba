@@ -47,7 +47,7 @@ export function useSceneRenderer({
   rectDatasetStartX, rectHeight, rectLabelX, rectLeft, rectPoint, rectTop, rectWidth,
   rectangularAncestorBranch, refEl, scaleBarLength, scaleBarValue, scaleMenu, searchLeafIds = noSearch,
   selectedTipId, selectedTipIds, setViewport, settings, shouldDrawNodeLabel, showScale, transformAroundCenter, tree,
-  unrootedScale, viewHeight, viewWidth, viewport, visibleLabelEvery, zoom, zoomViewport
+  unrootedScale, viewHeight, viewSizeMeasured = true, viewWidth, viewport, visibleLabelEvery, zoom, zoomViewport
 }) {
   const sceneRef = useRef(null);
 
@@ -66,7 +66,7 @@ export function useSceneRenderer({
 
     const { isHighlighted, isSelectedTipLink, treeLeftEdge } = createLinkHelpers({ links, nodes, rectLeft, selectedTipId });
 
-    if (!canvasRef.current) return;
+    if (!canvasRef.current || !viewSizeMeasured) return;
 
     if (!Number.isFinite(viewWidth) || !Number.isFinite(viewHeight) || viewWidth <= 0 || viewHeight <= 0) return;
 
@@ -449,7 +449,7 @@ export function useSceneRenderer({
       painter.dispose();
       scope.remove();
     };
-  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft]);
+  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, viewSizeMeasured, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft]);
 
   useEffect(() => {
     sceneRef.current?.viewChanged(latestRef.current);

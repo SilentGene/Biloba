@@ -1,4 +1,3 @@
-import { writeNewickTree } from "../../io/newickText.js";
 import { annotationsFromNewick, normalizeCladeAnnotations } from "../../cladeAnnotations.js";
 import { projectToNexus, projectToToml } from "../../io/projectFile.js";
 import { projectFromEditor } from "../../state/projectEditor.js";
@@ -11,8 +10,10 @@ import {
   treeToPhyJson,
   treeToPhyloXml,
   treeWithSaveableEdits,
-  writeMultiTreeNexus
+  writeMultiTreeNexus,
+  writeNewickWithRooting
 } from "../../io/treeWriters.js";
+import { t } from "../../i18nCore.js";
 
 // Saving the active file in its own format (Ctrl+S) or as Newick, and Save As.
 export function useSaveFile({
@@ -22,7 +23,7 @@ export function useSaveFile({
 }) {
   async function saveNewick() {
     if (!activeTree) return;
-    const structuralNewick = writeNewickTree(treeWithSaveableEdits(newick, effectiveLabelStyles, rotatedNodeIds, cladeAnnotations));
+    const structuralNewick = writeNewickWithRooting(treeWithSaveableEdits(newick, effectiveLabelStyles, rotatedNodeIds, cladeAnnotations), activeTree.rooted === true);
     const saved = await withTreeSaving(activeTree.id, () => window.biloba?.exportNewick(structuralNewick, defaultExportFileName(activeTree, "nwk")));
     if (saved) {
       const savedName = saved.split(/[\\/]/).pop() || saved;
@@ -33,7 +34,7 @@ export function useSaveFile({
         markSaved: true
       });
       rememberRecentFile({ path: saved, name: savedName }, "newick", { nodeCount: treeStats.rows.length, leafCount: treeStats.leaves });
-      setStatus(`Saved NWK ${saved}`);
+      setStatus(t("Saved NWK {saved}", { saved }));
     }
   }
 
@@ -56,26 +57,26 @@ export function useSaveFile({
 
   async function saveCurrentFile() {
     if (!activeTree?.filePath) {
-      setStatus("This tree has no original file path; use Save As instead");
+      setStatus(t("This tree has no original file path; use Save As instead"));
       return false;
     }
     try {
       const phyloTree = treeWithSaveableEdits(newick, effectiveLabelStyles, rotatedNodeIds, cladeAnnotations);
-      const structuralNewick = writeNewickTree(phyloTree);
       // A file can hold several trees: write all of them, each with its own edits.
       const fileTrees = currentFileTrees.length ? currentFileTrees : [activeTree];
       const editedFileTrees = fileTrees.map((tab) => {
-        if (tab.id === activeTree.id) return { name: tab.name, phyloTree };
+        const rooted = tab.rooted === true;
+        if (tab.id === activeTree.id) return { name: tab.name, phyloTree, rooted };
         const annotations = normalizeCladeAnnotations(tab.cladeAnnotations ?? annotationsFromNewick(tab.newick));
         // New leaf labels from the file's datasets and its rotated nodes, matched to this tree.
         const tree = cachedNewickTree(tab.newick);
         const { labelStyles } = datasetEffects({ datasets: editorState.present.datasets, tree });
         const rotated = nodeIdsFromRefs(tree, editorState.present.rotatedNodes);
-        return { name: tab.name, phyloTree: treeWithSaveableEdits(tab.newick, labelStyles, rotated, annotations) };
+        return { name: tab.name, phyloTree: treeWithSaveableEdits(tab.newick, labelStyles, rotated, annotations), rooted };
       });
       const isMultiTree = editedFileTrees.length > 1;
       if (isMultiTree && !["newick", "nexus", "toml", "biloba-nexus"].includes(activeTree.fileFormat)) {
-        throw new Error(`this ${activeTree.fileFormat} file has ${editedFileTrees.length} trees, and saving several trees in this format is not supported yet. Use Save As and choose Newick or Nexus to keep all of them`);
+        throw new Error(t("this {format} file has {count} trees, and saving several trees in this format is not supported yet. Use Save As and choose Newick or Nexus to keep all of them", { format: activeTree.fileFormat, count: editedFileTrees.length }));
       }
       let content;
       switch (activeTree.fileFormat) {
@@ -99,11 +100,11 @@ export function useSaveFile({
           break;
         case "newick":
           content = isMultiTree
-            ? editedFileTrees.map(({ phyloTree: tree }) => writeNewickTree(tree)).join("\n")
-            : structuralNewick;
+            ? editedFileTrees.map(({ phyloTree: tree, rooted }) => writeNewickWithRooting(tree, rooted)).join("\n")
+            : writeNewickWithRooting(phyloTree, activeTree.rooted === true);
           break;
         default:
-          throw new Error(`Unsupported source format: ${activeTree.fileFormat || "unknown"}`);
+          throw new Error(t("Unsupported source format: {format}", { format: activeTree.fileFormat || t("unknown") }));
       }
       const saved = await withTreeSaving(activeTree.id, () => (
         window.biloba?.writeTextFile?.(activeTree.filePath, content)
@@ -119,7 +120,7 @@ export function useSaveFile({
       }
       return false;
     } catch (error) {
-      showCanvasError(`Could not save file: ${error.message}`);
+      showCanvasError(t("Could not save file: {message}", { message: error.message }));
       return false;
     }
   }

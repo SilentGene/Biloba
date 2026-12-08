@@ -1,5 +1,5 @@
 import { Modal } from "antd";
-import { countNewickLeaves } from "../../io/newick.js";
+import { countNewickLeaves, duplicateTipNames } from "../../io/newick.js";
 import { createDefaultSettings, defaultSettings, tipLabelSamplingInfo } from "../../model/settings.js";
 import { groupTreeFiles, selectedTreeForFile } from "../../treeFiles.js";
 
@@ -50,7 +50,7 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
             <ul>
               {sampledTrees.map((tab, index) => (
                 <li key={`${tab.name}-${index}`}>
-                  {tab.name}: {tab.sampling.leafCount.toLocaleString()} tips, {t("about {value} labels shown", { value: tab.sampling.visibleCount.toLocaleString() })}
+                  {tab.name}: {t("{count} tips", { count: tab.sampling.leafCount.toLocaleString() })}, {t("about {value} labels shown", { value: tab.sampling.visibleCount.toLocaleString() })}
                 </li>
               ))}
             </ul>
@@ -72,6 +72,31 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
         ...present,
         settings: { ...present.settings, sampleTipLabels: false }
       }))
+    });
+  }
+
+  // Tips with the same name cannot be told apart by datasets or saved edits, so say so on opening.
+  function showDuplicateTipWarning(tabs) {
+    const trees = tabs
+      .map((tab) => ({ name: tab.name, duplicates: duplicateTipNames(tab.newick) }))
+      .filter((tab) => tab.duplicates.length);
+    if (!trees.length) return;
+    const shownNames = 8;
+    Modal.warning({
+      title: t("Some tips have the same name"),
+      content: (
+        <>
+          <p>{t("A dataset row that names one of these tips styles only one of them, and edits to them are saved by node number. Give each tip its own name in the tree file to style them separately.")}</p>
+          <ul>
+            {trees.map((tab, index) => (
+              <li key={`${tab.name}-${index}`}>
+                {tab.name}: {tab.duplicates.slice(0, shownNames).map(({ name, count }) => `${name} (×${count})`).join(", ")}
+                {tab.duplicates.length > shownNames ? ` ${t("and {count} more", { count: tab.duplicates.length - shownNames })}` : ""}
+              </li>
+            ))}
+          </ul>
+        </>
+      )
     });
   }
 
@@ -109,5 +134,5 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
     }, { preserveDirty: true });
   }
 
-  return { addTreeTabs, closeTreeTab, showTipLabelSamplingWarning };
+  return { addTreeTabs, closeTreeTab, showDuplicateTipWarning, showTipLabelSamplingWarning };
 }

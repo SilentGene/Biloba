@@ -19,24 +19,25 @@ import {
 } from "../datasets/config.js";
 import { clampNumber } from "../utils/numbers.js";
 import { formatHeatmapValue, heatmapDatasetStats, heatmapGradientColorAtRatio } from "../datasets/tracks.js";
+import { msg, t } from "../i18nCore.js";
 
 export const legendShapeOptions = [
-  { value: "square", label: "Square" },
-  { value: "circle", label: "Circle" },
-  { value: "triangle", label: "Triangle" },
-  { value: "diamond", label: "Diamond" },
-  { value: "star", label: "Star" }
+  { value: "square", label: msg("Square") },
+  { value: "circle", label: msg("Circle") },
+  { value: "triangle", label: msg("Triangle") },
+  { value: "diamond", label: msg("Diamond") },
+  { value: "star", label: msg("Star") }
 ];
 
 export const legendAlignmentOptions = [
-  { value: "left", label: "Left edges", icon: AlignStartVertical },
-  { value: "center-x", label: "Horizontal centers", icon: AlignCenterVertical },
-  { value: "right", label: "Right edges", icon: AlignEndVertical },
-  { value: "distribute-x", label: "Distribute horizontally", icon: AlignHorizontalSpaceBetween },
-  { value: "top", label: "Top edges", icon: AlignStartHorizontal },
-  { value: "center-y", label: "Vertical centers", icon: AlignCenterHorizontal },
-  { value: "bottom", label: "Bottom edges", icon: AlignEndHorizontal },
-  { value: "distribute-y", label: "Distribute vertically", icon: AlignVerticalSpaceBetween }
+  { value: "left", label: msg("Left edges"), icon: AlignStartVertical },
+  { value: "center-x", label: msg("Horizontal centers"), icon: AlignCenterVertical },
+  { value: "right", label: msg("Right edges"), icon: AlignEndVertical },
+  { value: "distribute-x", label: msg("Distribute horizontally"), icon: AlignHorizontalSpaceBetween },
+  { value: "top", label: msg("Top edges"), icon: AlignStartHorizontal },
+  { value: "center-y", label: msg("Vertical centers"), icon: AlignCenterHorizontal },
+  { value: "bottom", label: msg("Bottom edges"), icon: AlignEndHorizontal },
+  { value: "distribute-y", label: msg("Distribute vertically"), icon: AlignVerticalSpaceBetween }
 ];
 
 export const LEGEND_DEFAULT_X = 24;
@@ -113,12 +114,12 @@ export function nextLegendPosition(legends = []) {
 
 export function createManualLegend(index = 0, position = {}) {
   return normalizeLegend({
-    title: "Legend title",
+    title: t("Legend title"),
     x: position.x ?? LEGEND_DEFAULT_X,
     y: position.y ?? LEGEND_DEFAULT_Y,
     entries: [
-      { label: "Category 1", fillColor: DS_SCALE_CATEGORY10_COLORS[0] },
-      { label: "Category 2", fillColor: DS_SCALE_CATEGORY10_COLORS[1] }
+      { label: t("Category {number}", { number: 1 }), fillColor: DS_SCALE_CATEGORY10_COLORS[0] },
+      { label: t("Category {number}", { number: 2 }), fillColor: DS_SCALE_CATEGORY10_COLORS[1] }
     ]
   }, index);
 }

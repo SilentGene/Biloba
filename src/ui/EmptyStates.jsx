@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { FileJson, Upload } from "lucide-react";
 import { DropOverlay } from "./DropOverlay.jsx";
+import { useLanguage } from "../i18n.jsx";
 
 function hasDraggedFiles(event) {
   return [...(event.dataTransfer?.types || [])].includes("Files");
@@ -33,43 +34,45 @@ function useFileDragActive() {
 }
 
 export function EmptyWorkspace({ onImportTree, onOpenProject }) {
+  const { t } = useLanguage();
   const { active, handlers } = useFileDragActive();
   return (
     <div className={`empty-workspace ${active ? "dataset-drag-active" : ""}`} {...handlers}>
       <div className="empty-workspace-content">
         <img className="empty-workspace-logo" src="./logo-360px.png" alt="" />
         <div>
-          <h1>Open a tree to begin</h1>
-          <p>Import a phylogenetic tree or open an existing Biloba project file</p>
+          <h1>{t("Open a tree to begin")}</h1>
+          <p>{t("Import a phylogenetic tree or open an existing Biloba project file")}</p>
         </div>
         <div className="empty-workspace-actions">
           <button type="button" onClick={onImportTree}>
             <Upload size={17} />
-            <span>Import phylogenetic tree</span>
+            <span>{t("Import phylogenetic tree")}</span>
           </button>
           <button type="button" onClick={onOpenProject}>
             <FileJson size={17} />
-            <span>Open Biloba Project (.toml)</span>
+            <span>{t("Open Biloba Project (.toml)")}</span>
           </button>
         </div>
       </div>
       <DropOverlay
         active={active}
-        title="Drop to open"
-        hint="Tree files and Biloba projects are accepted here"
+        title={t("Drop to open")}
+        hint={t("Tree files and Biloba projects are accepted here")}
       />
     </div>
   );
 }
 
 export function TreeErrorState({ fileName, message }) {
+  const { t } = useLanguage();
   return (
     <div className="empty-workspace" role="alert">
       <div className="empty-workspace-content">
         <div>
-          <h1>This tree could not be displayed</h1>
-          <p>{fileName}: {message || "The tree could not be read."}</p>
-          <p>Fix the file and import it again, or close this tab.</p>
+          <h1>{t("This tree could not be displayed")}</h1>
+          <p>{fileName}: {message || t("The tree could not be read.")}</p>
+          <p>{t("Fix the file and import it again, or close this tab.")}</p>
         </div>
       </div>
     </div>

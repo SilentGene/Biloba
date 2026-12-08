@@ -1,3 +1,4 @@
+import { msg } from "../i18nCore.js";
 export const defaultColoredRangeFillOpacity = 0.16;
 
 export const defaultColoredRangeBorderOpacity = 0.42;
@@ -11,27 +12,27 @@ export const defaultColoredStripColor = "#356638";
 export const defaultColoredStripWidth = 15;
 
 export const coloredRangeScopeOptions = [
-  { value: "label", label: "Label" },
-  { value: "clade", label: "Clade" },
-  { value: "full", label: "Full" }
+  { value: "label", label: msg("Label") },
+  { value: "clade", label: msg("Clade") },
+  { value: "full", label: msg("Full") }
 ];
 
 export const coloredStripStyleOptions = [
-  { value: "box", label: "Box" },
-  { value: "line", label: "Line" },
-  { value: "square bracket", label: "Square bracket" },
-  { value: "extended square bracket", label: "Extended square bracket" },
-  { value: "curly bracket", label: "Curly bracket" }
+  { value: "box", label: msg("Box") },
+  { value: "line", label: msg("Line") },
+  { value: "square bracket", label: msg("Square bracket") },
+  { value: "extended square bracket", label: msg("Extended square bracket") },
+  { value: "curly bracket", label: msg("Curly bracket") }
 ];
 
 export const coloredStripStartOptions = [
-  { value: "outside", label: "Outside leaf label rows" },
-  { value: "middle", label: "Aligned with tip centers" }
+  { value: "outside", label: msg("Outside leaf label rows") },
+  { value: "middle", label: msg("Aligned with tip centers") }
 ];
 
 export const coloredStripLabelPositionOptions = [
-  { value: "inside", label: "Inside" },
-  { value: "outside", label: "Outside" }
+  { value: "inside", label: msg("Inside") },
+  { value: "outside", label: msg("Outside") }
 ];
 
 export function parseDatasetBoolean(value, fallback = false) {

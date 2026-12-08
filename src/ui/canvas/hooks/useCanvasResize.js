@@ -1,32 +1,40 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 
 // Follow the canvas size and keep the view steady when it changes.
 export function useCanvasResize({
   canvasRef, previousViewSizeRef, resizeFrameRef, setViewSize, setViewport, viewHeight, viewSize,
   viewWidth
 }) {
-  useEffect(() => {
+  // The first measurement is taken before the browser paints, so the first picture already has the
+  // real size; later changes (window or panel resizes) are batched into the next frame.
+  useLayoutEffect(() => {
     const canvas = canvasRef.current;
     const target = canvas?.parentElement;
+    const measure = () => {
+      const rect = target?.getBoundingClientRect();
+      const width = Math.round(rect?.width || 0);
+      const height = Math.round(rect?.height || 0);
+      return width > 0 && height > 0 ? { width: Math.max(64, width), height: Math.max(64, height) } : null;
+    };
+    const applySize = (size) => setViewSize((current) => (
+      current.measured && current.width === size.width && current.height === size.height
+        ? current
+        : { ...size, measured: true }
+    ));
+    const initial = measure();
+    if (initial) previousViewSizeRef.current = { ...initial, measured: true };
+    // Without a measurable parent, draw at the default size rather than not at all.
+    setViewSize((current) => (initial ? { ...initial, measured: true } : { ...current, measured: true }));
     if (!target) return undefined;
     const syncSize = () => {
-      const rect = target.getBoundingClientRect();
-      const width = Math.round(rect.width);
-      const height = Math.round(rect.height);
-      if (width <= 0 || height <= 0) return;
+      const size = measure();
+      if (!size) return;
       if (resizeFrameRef.current) cancelAnimationFrame(resizeFrameRef.current);
       resizeFrameRef.current = requestAnimationFrame(() => {
         resizeFrameRef.current = null;
-        setViewSize((current) => {
-          const next = {
-            width: Math.max(64, width),
-            height: Math.max(64, height)
-          };
-          return current.width === next.width && current.height === next.height ? current : next;
-        });
+        applySize(size);
       });
     };
-    syncSize();
     const observer = new ResizeObserver(syncSize);
     observer.observe(target);
     window.addEventListener("resize", syncSize);

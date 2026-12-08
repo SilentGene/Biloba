@@ -1,9 +1,11 @@
 import { FileJson, LoaderCircle, Plus, X } from "lucide-react";
 import { selectedTreeForFile } from "../../treeFiles.js";
 import { useAppContext } from "../AppContext.js";
+import { useLanguage } from "../../i18n.jsx";
 
 // One tab per open file.
 export function FileTabs() {
+  const { t } = useLanguage();
   const {
     activeFile,
     activeTreeId,
@@ -15,7 +17,7 @@ export function FileTabs() {
     updateEditor
   } = useAppContext();
   return (
-    <div className="tree-tabs" role="tablist" aria-label="Open tree files">
+    <div className="tree-tabs" role="tablist" aria-label={t("Open tree files")}>
       {fileTabs.map((file) => {
         const tab = selectedTreeForFile(file, activeTreeId, selectedTreeByFileRef.current.get(file.id));
         const isActive = file.id === activeFile?.id;
@@ -41,13 +43,13 @@ export function FileTabs() {
                 <LoaderCircle className="tab-saving-icon" size={14} aria-label={`Saving ${tabName}`} />
               ) : (
                 <>
-                  {isDirty && <span className="tab-dot" title="Modified, not saved" aria-label="Modified, not saved" />}
+                  {isDirty && <span className="tab-dot" title={t("Modified, not saved")} aria-label={t("Modified, not saved")} />}
                   <span
                     className="tab-close"
                     role="button"
                     tabIndex={0}
-                    aria-label={`Close ${tabName}`}
-                    title={`Close ${tabName}`}
+                    aria-label={t("Close {name}", { name: tabName })}
+                    title={t("Close {name}", { name: tabName })}
                     onClick={(event) => {
                       event.stopPropagation();
                       requestCloseTreeTab(tab.id);
@@ -67,7 +69,7 @@ export function FileTabs() {
           </button>
         );
       })}
-      <button className="tree-tab-add" aria-label="Open another tree" title="Open another tree" onClick={openFiles}>
+      <button className="tree-tab-add" aria-label={t("Open another tree")} title={t("Open another tree")} onClick={openFiles}>
         <Plus size={16} />
       </button>
     </div>

@@ -1,7 +1,9 @@
 import { useCanvasContext } from "../CanvasContext.js";
+import { useLanguage } from "../../../i18n.jsx";
 
 // The small form for setting the scale bar length.
 export function ScaleBarMenu() {
+  const { t } = useLanguage();
   const { applyScaleBarDraft, resetScaleBarValue, scaleMenu, setScaleMenu, viewHeight, viewWidth } = useCanvasContext();
   return (
     <form
@@ -10,7 +12,7 @@ export function ScaleBarMenu() {
       onSubmit={applyScaleBarDraft}
     >
       <label>
-        <span>Scale value</span>
+        <span>{t("Scale value")}</span>
         <input
           autoFocus
           type="number"
@@ -24,8 +26,8 @@ export function ScaleBarMenu() {
         />
       </label>
       <div className="scale-menu-actions">
-        <button type="button" onClick={resetScaleBarValue}>Auto</button>
-        <button type="submit">Apply</button>
+        <button type="button" onClick={resetScaleBarValue}>{t("Auto")}</button>
+        <button type="submit">{t("Apply")}</button>
       </div>
     </form>
   );

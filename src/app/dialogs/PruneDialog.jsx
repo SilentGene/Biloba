@@ -1,5 +1,6 @@
 import { InputNumber, Modal } from "antd";
 import { useAppContext } from "../AppContext.js";
+import { useLanguage } from "../../i18n.jsx";
 
 // Treemmer pruning options.
 export function PruneDialog() {
@@ -12,21 +13,24 @@ export function PruneDialog() {
     setPruneDraft,
     treeStats
   } = useAppContext();
+  // The modal renders outside #root, so its text is translated here.
+  const { t } = useLanguage();
   return (
     <Modal
-      title="Reduce"
+      title={t("Reduce")}
       open={Boolean(pruneDialog)}
-      okText="Reduce"
+      okText={t("Reduce")}
+      cancelText={t("Cancel")}
       onOk={pruneActiveTree}
       onCancel={() => setPruneDialog(null)}
       okButtonProps={{ disabled: !hasActiveTree || treeStats.leaves <= 3 }}
       destroyOnHidden
     >
       <div className="prune-dialog">
-        <p>Current tree: {treeStats.leaves.toLocaleString()} tips. At least 3 tips will be retained.</p>
+        <p>{t("Current tree: {count} tips. At least 3 tips will be retained.", { count: treeStats.leaves.toLocaleString() })}</p>
         {pruneDialog === "percent" ? (
           <label>
-            <span>Tree length to retain (%)</span>
+            <span>{t("Tree length to retain (%)")}</span>
             <InputNumber
               value={pruneDraft.percent}
               min={1}
@@ -38,7 +42,7 @@ export function PruneDialog() {
           </label>
         ) : (
           <label>
-            <span>Keep tips</span>
+            <span>{t("Keep tips")}</span>
             <InputNumber
               value={pruneDraft.tips}
               min={3}
@@ -48,6 +52,18 @@ export function PruneDialog() {
             />
           </label>
         )}
+        <label>
+          <span>{t("Random seed (optional)")}</span>
+          <InputNumber
+            value={pruneDraft.seed}
+            min={0}
+            max={4294967295}
+            precision={0}
+            placeholder={t("Different each time")}
+            onChange={(seed) => setPruneDraft((value) => ({ ...value, seed }))}
+          />
+        </label>
+        <p>{t("Treemmer drops one tip of each closest pair at random. Enter a seed to get the same result every time.")}</p>
       </div>
     </Modal>
   );

@@ -26,9 +26,9 @@ export function AboutDialog() {
       onCancel={() => setAboutOpen(false)}
     >
       <div className="about-content">
-        <img src="./logo-360px.png" alt="Biloba application icon" />
+        <img src="./logo-360px.png" alt={t("Biloba application icon")} />
         <h2>Biloba</h2>
-        <p className="about-platform">{currentPlatformName()} · Version {appVersion}</p>
+        <p className="about-platform">{currentPlatformName()} · {t("Version {version}", { version: appVersion })}</p>
         <Button
           className="about-github"
           icon={<GitHubMark />}

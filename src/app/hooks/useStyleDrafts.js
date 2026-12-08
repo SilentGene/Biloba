@@ -14,6 +14,7 @@ import {
   withColoredRangeRowForNode
 } from "../../datasets/manual.js";
 import { styleDraftUpdate } from "../../state/styleDraftUpdates.js";
+import { t } from "../../i18nCore.js";
 
 // Applying the node style dialog's drafts (ranges, strips, branches, labels, nodes, clade names).
 // Every style goes into a dataset, with the node named by its tips, so it applies to every tree of
@@ -39,7 +40,7 @@ export function useStyleDrafts({
       return items.map((item) => item.id === target.id ? updated : item);
     });
     setSelectedDataset(dataset.id);
-    setStatus(`Added colored range ${range.label} to ${manualColoredRangeDatasetName}`);
+    setStatus(t("Added colored range {label} to {dataset}", { label: range.label, dataset: manualColoredRangeDatasetName }));
     setStyleDialog(null);
   }
 
@@ -57,7 +58,7 @@ export function useStyleDrafts({
       return items.map((item) => item.id === target.id ? updated : item);
     });
     setSelectedDataset(dataset.id);
-    setStatus(`Added colored strip ${dataset.rows.at(-1)?.label || "strip"} to ${manualColoredStripDatasetName}`);
+    setStatus(t("Added colored strip {label} to {dataset}", { label: dataset.rows.at(-1)?.label || t("strip"), dataset: manualColoredStripDatasetName }));
     setStyleDialog(null);
   }
 
@@ -70,7 +71,7 @@ export function useStyleDrafts({
         ? withColoredRangeRowForNode(item, range.sourceRowIndex, rowTarget(node)) || item
         : item
     )));
-    setStatus(`Added ${node.name || node.id} to ${range.label || "colored range"}`);
+    setStatus(t("Added {name} to {range}", { name: node.name || node.id, range: range.label || t("colored range") }));
   }
 
   // Branch, node symbol, leaf label, text and clade name dialogs: the same update the tree shows
@@ -90,7 +91,9 @@ export function useStyleDrafts({
   function applyBranchDraft(draft) {
     const scope = styleDialog?.scope === "clade" ? "clade" : "node";
     const node = applyEditorDraft(draft);
-    if (node) setStatus(`Updated branches for ${scope} ${node.name || node.id} in ${manualBranchStyleDatasetName}`);
+    if (node) setStatus((scope === "clade"
+      ? t("Updated branches for clade {name} in {dataset}", { name: node.name || node.id, dataset: manualBranchStyleDatasetName })
+      : t("Updated branches for node {name} in {dataset}", { name: node.name || node.id, dataset: manualBranchStyleDatasetName })));
   }
 
   function applyLabelDraft(draft) {
@@ -102,18 +105,20 @@ export function useStyleDrafts({
     });
     if (!node) return;
     setStatus(isClade
-      ? `Updated leaf labels of clade ${node.name || node.id} in ${manualLeafLabelDatasetName}`
-      : `Updated leaf label ${node.name || node.id} in ${manualLeafLabelDatasetName}`);
+      ? t("Updated leaf labels of clade {name} in {dataset}", { name: node.name || node.id, dataset: manualLeafLabelDatasetName })
+      : t("Updated leaf label {name} in {dataset}", { name: node.name || node.id, dataset: manualLeafLabelDatasetName }));
   }
 
   function applyNodeDraft(draft) {
     const scope = styleDialog?.scope === "clade" ? "clade" : "node";
     const node = applyEditorDraft(draft);
-    if (node) setStatus(`Updated node style for ${scope} ${node.name || node.id} in ${manualNodeSymbolDatasetName}`);
+    if (node) setStatus((scope === "clade"
+      ? t("Updated node style for clade {name} in {dataset}", { name: node.name || node.id, dataset: manualNodeSymbolDatasetName })
+      : t("Updated node style for node {name} in {dataset}", { name: node.name || node.id, dataset: manualNodeSymbolDatasetName })));
   }
 
   function applyCladeTextDraft(draft) {
-    if (applyEditorDraft(draft)) setStatus("Updated collapsed triangle");
+    if (applyEditorDraft(draft)) setStatus(t("Updated collapsed triangle"));
   }
 
   return {

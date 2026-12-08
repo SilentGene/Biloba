@@ -6,6 +6,7 @@ import { MaskedIcon } from "../toolbar/controls.jsx";
 import { useSectionNavigation } from "./useSectionNavigation.js";
 import { createSectionResets } from "./sectionResets.js";
 import { buildInspectorSections } from "./inspectorSections.jsx";
+import { useLanguage } from "../../i18n.jsx";
 
 const sectionKeys = ["layout", "tips", "branch", "node-labels", "node-symbol", "datasets", "legend"];
 
@@ -32,6 +33,7 @@ export function AppearancePanel({
   onDeleteLegend,
   onAlignLegends
 }) {
+  const { t } = useLanguage();
   const update = (patch) => setSettings((value) => ({ ...value, ...patch }));
 
   const { resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols, resetTipLabels } = createSectionResets({ nodeLabelRange, nodeLabelRanges, update });
@@ -43,7 +45,7 @@ export function AppearancePanel({
     onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
     onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
     onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-    resetTipLabels, selectedLegendId, settings, tipCount, update, updateColor
+    resetTipLabels, selectedLegendId, settings, t, tipCount, update, updateColor
   });
 
   const navigation = useSectionNavigation(sectionKeys, { storageKey: "biloba.inspectorScrollTop" });
@@ -60,7 +62,7 @@ export function AppearancePanel({
 
   return (
     <aside className="inspector appearance-panel">
-      <nav className="inspector-rail" aria-label="Panel sections">
+      <nav className="inspector-rail" aria-label={t("Panel sections")}>
         {sections.map((section) => (
           <Fragment key={section.key}>
             {section.key === "datasets" && <span className="inspector-rail-divider" aria-hidden="true" />}

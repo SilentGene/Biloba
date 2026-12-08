@@ -1,4 +1,5 @@
 import { treeTasks } from "./treeTasks.js";
+import { msg } from "../i18nCore.js";
 
 export class TaskCancelledError extends Error {
   constructor() {
@@ -44,7 +45,7 @@ export function runTreeTask(task, args, { onProgress } = {}) {
     };
     worker.onerror = (event) => {
       worker.terminate();
-      reject(new Error(event.message || "The background task failed"));
+      reject(new Error(event.message || msg("The background task failed")));
     };
     worker.postMessage({ task, args });
   });

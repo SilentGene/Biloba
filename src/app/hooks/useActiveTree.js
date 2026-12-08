@@ -4,6 +4,7 @@ import { groupTreeFiles } from "../../treeFiles.js";
 import { resolveStateUpdate } from "../../state/editorState.js";
 import { cachedNewickTree } from "../../io/newick.js";
 import { nodeIdsFromRefs, refsWithIdChanges } from "../../state/nodeSets.js";
+import { t } from "../../i18nCore.js";
 
 // The active file and tree tab, their names and paths, and the nodes collapsed or rotated in it.
 export function useActiveTree({ activeTreeId, collapsedNodes, rotatedNodes, treeTabs, updateEditor }) {
@@ -52,7 +53,7 @@ export function useActiveTree({ activeTreeId, collapsedNodes, rotatedNodes, tree
   const cladeAnnotations = useMemo(() => normalizeCladeAnnotations(activeTree?.cladeAnnotations ?? annotationsFromNewick(newick)), [activeTree?.cladeAnnotations, newick]);
 
 
-  const treeName = activeTree?.name || "No tree open";
+  const treeName = activeTree?.name || t("No tree open");
 
   const treeSource = activeTree?.source || "";
 

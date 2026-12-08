@@ -1,4 +1,5 @@
 import { ChevronDown, X } from "lucide-react";
+import { useLanguage } from "../../i18n.jsx";
 
 export function IconButton({ icon: Icon, label, onClick, variant = "default", disabled = false }) {
   return <button className={`icon-button ${variant === "plain" ? "plain" : ""}`} aria-label={label} title={label} onClick={onClick} disabled={disabled}><Icon size={17} /></button>;
@@ -24,7 +25,8 @@ export function prepareMenuLabelScroll(event) {
   label.style.setProperty("--scroll-distance", `${distance}px`);
 }
 
-export function DropdownTool({ icon: Icon, iconSrc, label, open, onToggle, items, onSelect, onRemove, selectedId, disabled = false, emptyText = "No items", menuClassName = "" }) {
+export function DropdownTool({ icon: Icon, iconSrc, label, open, onToggle, items, onSelect, onRemove, selectedId, disabled = false, emptyText, menuClassName = "" }) {
+  const { t } = useLanguage();
   const selectedItem = items.find((item) => item.id === selectedId);
   const buttonIconSrc = selectedItem?.iconSrc || iconSrc;
 
@@ -53,7 +55,7 @@ export function DropdownTool({ icon: Icon, iconSrc, label, open, onToggle, items
                       >
                         <span className="menu-item-label-text">{item.label}</span>
                       </span>
-                      {selectedId === item.id && <span className="menu-check">Selected</span>}
+                      {selectedId === item.id && <span className="menu-check">{t("Selected")}</span>}
                     </strong>
                     {item.detail && <span className="menu-item-detail">{item.detail}</span>}
                     <span className="menu-item-hint">{item.extensions || item.hint}</span>
@@ -64,8 +66,8 @@ export function DropdownTool({ icon: Icon, iconSrc, label, open, onToggle, items
                 <button
                   className="toolbar-menu-remove"
                   type="button"
-                  aria-label={`Remove ${item.label} from recent files`}
-                  title="Remove from Recent"
+                  aria-label={t("Remove {name} from recent files", { name: item.label })}
+                  title={t("Remove from Recent")}
                   onClick={(event) => {
                     event.stopPropagation();
                     onRemove(item.id);
@@ -76,7 +78,7 @@ export function DropdownTool({ icon: Icon, iconSrc, label, open, onToggle, items
               )}
             </div>
           )) : (
-            <div className="toolbar-menu-empty">{emptyText}</div>
+            <div className="toolbar-menu-empty">{emptyText ?? t("No items")}</div>
           )}
         </div>
       )}

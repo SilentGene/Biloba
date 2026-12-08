@@ -11,41 +11,58 @@ import { useEffect, useState } from "react";
 import { AppearanceControlRow } from "./controls.jsx";
 import { FloatingStyleColorPicker } from "../ColorPicker.jsx";
 import { colorToHex } from "../../utils/color.js";
+import { msg, translateOptions, useLanguage } from "../../i18n.jsx";
 
 export const heatmapCellShapeOptions = [
-  { value: "rectangle", label: "Rectangle" },
-  { value: "rectangle_rounded", label: "Rounded rectangle" },
-  { value: "square", label: "Square" },
-  { value: "circle", label: "Circle" },
-  { value: "triangle", label: "Triangle" }
+  { value: "rectangle", label: msg("Rectangle") },
+  { value: "rectangle_rounded", label: msg("Rounded rectangle") },
+  { value: "square", label: msg("Square") },
+  { value: "circle", label: msg("Circle") },
+  { value: "triangle", label: msg("Triangle") }
 ];
 
 export const barStyleOptions = [
-  { value: "stacked", label: "Stacked" },
-  { value: "grouped", label: "Grouped" },
-  { value: "percent-stacked", label: "Percent stacked" },
-  { value: "faceted", label: "Faceted" }
+  { value: "stacked", label: msg("Stacked") },
+  { value: "grouped", label: msg("Grouped") },
+  { value: "percent-stacked", label: msg("Percent stacked") },
+  { value: "faceted", label: msg("Faceted") }
 ];
 
 export const barValuePositionOptions = [
-  "inside-top", "inside-center", "inside-bottom", "outside-top", "outside-bottom"
-].map((value) => ({ value, label: value.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ") }));
+  { value: "inside-top", label: msg("Inside Top") },
+  { value: "inside-center", label: msg("Inside Center") },
+  { value: "inside-bottom", label: msg("Inside Bottom") },
+  { value: "outside-top", label: msg("Outside Top") },
+  { value: "outside-bottom", label: msg("Outside Bottom") }
+];
 
 export const binaryShapeOptions = [
-  "square", "circle", "star", "triangle-up", "triangle-down", "triangle-left", "triangle-right",
-  "checkmark", "cross", "arrow-up", "arrow-down", "arrow-left", "arrow-right"
-].map((value) => ({ value, label: value.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ") }));
+  { value: "square", label: msg("Square") },
+  { value: "circle", label: msg("Circle") },
+  { value: "star", label: msg("Star") },
+  { value: "triangle-up", label: msg("Triangle Up") },
+  { value: "triangle-down", label: msg("Triangle Down") },
+  { value: "triangle-left", label: msg("Triangle Left") },
+  { value: "triangle-right", label: msg("Triangle Right") },
+  { value: "checkmark", label: msg("Checkmark") },
+  { value: "cross", label: msg("Cross") },
+  { value: "arrow-up", label: msg("Arrow Up") },
+  { value: "arrow-down", label: msg("Arrow Down") },
+  { value: "arrow-left", label: msg("Arrow Left") },
+  { value: "arrow-right", label: msg("Arrow Right") }
+];
 
 export function datasetConfigValue(dataset, section, key, fallback) {
   return Object.hasOwn(dataset.config?.[section] || {}, key) ? dataset.config[section][key] : fallback;
 }
 
 export function DatasetNameControl({ dataset, onChange }) {
+  const { t } = useLanguage();
   const [draft, setDraft] = useState(dataset.name || "");
   const invalid = !draft.trim();
   useEffect(() => setDraft(dataset.name || ""), [dataset.id, dataset.name]);
   return (
-    <AppearanceControlRow label="Name">
+    <AppearanceControlRow label={t("Name")}>
       <Input
         value={draft}
         status={invalid ? "error" : undefined}
@@ -121,6 +138,7 @@ export function DatasetColorControl({ label, value, onChange, fallback = "#00000
 }
 
 export function DatasetPaletteEditor({ values, onChange }) {
+  const { t } = useLanguage();
   const palette = Array.isArray(values) && values.length ? values : ["#1f77b4"];
   const updateAt = (index, color) => onChange(palette.map((value, itemIndex) => itemIndex === index ? color : value));
   const move = (index, offset) => {
@@ -135,17 +153,18 @@ export function DatasetPaletteEditor({ values, onChange }) {
       {palette.map((color, index) => (
         <div className="dataset-list-row" key={`${index}-${color}`}>
           <FloatingStyleColorPicker value={color} onChange={(next) => updateAt(index, colorToHex(next, color))} />
-          <Button size="small" disabled={index === 0} onClick={() => move(index, -1)} aria-label={`Move color ${index + 1} up`}>↑</Button>
-          <Button size="small" disabled={index === palette.length - 1} onClick={() => move(index, 1)} aria-label={`Move color ${index + 1} down`}>↓</Button>
-          <Button size="small" danger disabled={palette.length === 1} onClick={() => onChange(palette.filter((_, itemIndex) => itemIndex !== index))} aria-label={`Remove color ${index + 1}`}>−</Button>
+          <Button size="small" disabled={index === 0} onClick={() => move(index, -1)} aria-label={t("Move color {number} up", { number: index + 1 })}>↑</Button>
+          <Button size="small" disabled={index === palette.length - 1} onClick={() => move(index, 1)} aria-label={t("Move color {number} down", { number: index + 1 })}>↓</Button>
+          <Button size="small" danger disabled={palette.length === 1} onClick={() => onChange(palette.filter((_, itemIndex) => itemIndex !== index))} aria-label={t("Remove color {number}", { number: index + 1 })}>−</Button>
         </div>
       ))}
-      <Button size="small" icon={<Plus size={13} />} onClick={() => onChange([...palette, "#356638"])}>Add color</Button>
+      <Button size="small" icon={<Plus size={13} />} onClick={() => onChange([...palette, "#356638"])}>{t("Add color")}</Button>
     </div>
   );
 }
 
 export function DatasetShapeEditor({ values, onChange }) {
+  const { t } = useLanguage();
   const shapes = Array.isArray(values) && values.length ? values : ["square"];
   const updateAt = (index, shape) => onChange(shapes.map((value, itemIndex) => itemIndex === index ? shape : value));
   const move = (index, offset) => {
@@ -159,13 +178,13 @@ export function DatasetShapeEditor({ values, onChange }) {
     <div className="dataset-list-editor">
       {shapes.map((shape, index) => (
         <div className="dataset-list-row dataset-shape-row" key={`${index}-${shape}`}>
-          <Select value={shape} options={binaryShapeOptions} onChange={(next) => updateAt(index, next)} />
-          <Button size="small" disabled={index === 0} onClick={() => move(index, -1)} aria-label={`Move shape ${index + 1} up`}>↑</Button>
-          <Button size="small" disabled={index === shapes.length - 1} onClick={() => move(index, 1)} aria-label={`Move shape ${index + 1} down`}>↓</Button>
-          <Button size="small" danger disabled={shapes.length === 1} onClick={() => onChange(shapes.filter((_, itemIndex) => itemIndex !== index))} aria-label={`Remove shape ${index + 1}`}>−</Button>
+          <Select value={shape} options={translateOptions(binaryShapeOptions, t)} onChange={(next) => updateAt(index, next)} />
+          <Button size="small" disabled={index === 0} onClick={() => move(index, -1)} aria-label={t("Move shape {number} up", { number: index + 1 })}>↑</Button>
+          <Button size="small" disabled={index === shapes.length - 1} onClick={() => move(index, 1)} aria-label={t("Move shape {number} down", { number: index + 1 })}>↓</Button>
+          <Button size="small" danger disabled={shapes.length === 1} onClick={() => onChange(shapes.filter((_, itemIndex) => itemIndex !== index))} aria-label={t("Remove shape {number}", { number: index + 1 })}>−</Button>
         </div>
       ))}
-      <Button size="small" icon={<Plus size={13} />} onClick={() => onChange([...shapes, "square"])}>Add shape</Button>
+      <Button size="small" icon={<Plus size={13} />} onClick={() => onChange([...shapes, "square"])}>{t("Add shape")}</Button>
     </div>
   );
 }

@@ -1,8 +1,10 @@
 import { X } from "lucide-react";
 import { useCanvasContext } from "../CanvasContext.js";
+import { useLanguage } from "../../../i18n.jsx";
 
 // The frame and alignment buttons around the selected legend.
 export function LegendSelectionFrame() {
+  const { t } = useLanguage();
   const { focusedLegend, focusedLegendMetrics, onLegendDelete, setFocusedLegendId, setHoveredLegendId } = useCanvasContext();
   return (
     <div
@@ -17,8 +19,8 @@ export function LegendSelectionFrame() {
       <button
         type="button"
         className="legend-selection-close"
-        aria-label={`Delete legend ${focusedLegend.title}`}
-        title="Delete legend"
+        aria-label={t("Delete legend {name}", { name: focusedLegend.title })}
+        title={t("Delete legend")}
         onPointerDown={(event) => event.stopPropagation()}
         onClick={() => {
           setFocusedLegendId(null);

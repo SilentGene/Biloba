@@ -1,11 +1,12 @@
 import { parseNewickTree as readNewick, writeNewickTree as writeNewick } from "./io/newickText.js";
+import { msg } from "./i18nCore.js";
 
 const EPSILON = 1e-12;
 
 export const rerootMethods = [
-  { id: "midpoint", label: "Midpoint (MP)", hint: "Longest tip-to-tip midpoint" },
-  { id: "minvar", label: "Minimum Variance (MinVAR)", hint: "Lowest root-to-tip variance" },
-  { id: "mad", label: "Minimal ancestor deviation (MAD)", hint: "Lowest ancestor deviation" }
+  { id: "midpoint", label: msg("Midpoint (MP)"), hint: msg("Longest tip-to-tip midpoint") },
+  { id: "minvar", label: msg("Minimum Variance (MinVAR)"), hint: msg("Lowest root-to-tip variance") },
+  { id: "mad", label: msg("Minimal ancestor deviation (MAD)"), hint: msg("Lowest ancestor deviation") }
 ];
 
 const methodNames = {
@@ -23,10 +24,10 @@ export function rerootNewickByMethod(source, method, { onProgress } = {}) {
   if (method === "midpoint") result = findMidpointRoot(graph);
   else if (method === "minvar") result = findMinvarRoot(graph, onProgress);
   else if (method === "mad") result = findMadRoot(graph, onProgress);
-  else throw new Error("Unknown rerooting method");
+  else throw new Error(msg("Unknown rerooting method"));
 
   const edgeBaseNode = tree.getNode(result.edgeBaseNodeId);
-  if (!edgeBaseNode) throw new Error("Could not resolve reroot edge");
+  if (!edgeBaseNode) throw new Error(msg("Could not resolve reroot edge"));
   tree.reroot(edgeBaseNode, result.prop);
   return {
     newick: writeNewick(tree),
@@ -41,8 +42,8 @@ export function rerootNewickByMethod(source, method, { onProgress } = {}) {
 function buildTreeGraph(tree) {
   const nodes = tree.nodeList;
   const leaves = tree.leafList;
-  if (leaves.length < 3) throw new Error("Automatic rerooting requires at least 3 tips");
-  if (tree.isNetwork?.()) throw new Error("Automatic rerooting is not available for networks");
+  if (leaves.length < 3) throw new Error(msg("Automatic rerooting requires at least 3 tips"));
+  if (tree.isNetwork?.()) throw new Error(msg("Automatic rerooting is not available for networks"));
 
   const adjacency = new Map(nodes.map((node) => [node.id, []]));
   const edges = [];
@@ -52,8 +53,8 @@ function buildTreeGraph(tree) {
   for (const node of nodes) {
     if (!node.parent) continue;
     const length = node.branchLength;
-    if (!Number.isFinite(length)) throw new Error("Automatic rerooting requires branch lengths on every branch");
-    if (length < 0) throw new Error("Automatic rerooting requires non-negative branch lengths");
+    if (!Number.isFinite(length)) throw new Error(msg("Automatic rerooting requires branch lengths on every branch"));
+    if (length < 0) throw new Error(msg("Automatic rerooting requires non-negative branch lengths"));
     if (length > EPSILON) positiveLengths += 1;
     totalLength += length;
     const edge = {
@@ -66,7 +67,7 @@ function buildTreeGraph(tree) {
     adjacency.get(node.parent.id).push({ nodeId: node.id, length, edge });
   }
 
-  if (positiveLengths < 1 || totalLength <= EPSILON) throw new Error("Automatic rerooting requires a non-zero length tree");
+  if (positiveLengths < 1 || totalLength <= EPSILON) throw new Error(msg("Automatic rerooting requires a non-zero length tree"));
   return {
     tree,
     nodes,
@@ -82,7 +83,7 @@ function findMidpointRoot(graph) {
   const a = farthestLeafFrom(graph, first).nodeId;
   const farthest = farthestLeafFrom(graph, a);
   const b = farthest.nodeId;
-  if (farthest.distance <= EPSILON) throw new Error("Could not find a positive tip-to-tip diameter");
+  if (farthest.distance <= EPSILON) throw new Error(msg("Could not find a positive tip-to-tip diameter"));
   const path = pathBetween(graph, a, b);
   return rootOnPath(graph, path, farthest.distance / 2, {
     score: farthest.distance,
@@ -222,7 +223,7 @@ function findMinvarRoot(graph, onProgress) {
       if (!best || score < best.score) best = { edge, x, score };
     }
   }
-  if (!best) throw new Error("Could not find a positive branch for MinVAR rooting");
+  if (!best) throw new Error(msg("Could not find a positive branch for MinVAR rooting"));
   return {
     edgeBaseNodeId: best.edge.childId,
     prop: best.x / best.edge.length,
@@ -341,7 +342,7 @@ function findMadRoot(graph, onProgress) {
     }
   }
 
-  if (pairCount < 3) throw new Error("MAD rooting requires at least 3 informative tip pairs");
+  if (pairCount < 3) throw new Error(msg("MAD rooting requires at least 3 informative tip pairs"));
   let best = null;
   for (const edge of graph.edges) {
     if (edge.length <= EPSILON) continue;
@@ -353,7 +354,7 @@ function findMadRoot(graph, onProgress) {
     if (!best || score < best.score) best = { edge, x, score };
   }
 
-  if (!best) throw new Error("Could not find a positive branch for MAD rooting");
+  if (!best) throw new Error(msg("Could not find a positive branch for MAD rooting"));
   return {
     edgeBaseNodeId: best.edge.childId,
     prop: best.x / best.edge.length,
@@ -405,7 +406,7 @@ function pathBetween(graph, startId, endId) {
       });
     }
   }
-  throw new Error("Could not trace the tree diameter path");
+  throw new Error(msg("Could not trace the tree diameter path"));
 }
 
 function rootOnPath(graph, path, targetDistance, extra = {}) {
@@ -428,7 +429,7 @@ function rootOnPath(graph, path, targetDistance, extra = {}) {
     }
     traversed = nextTraversed;
   }
-  throw new Error("Could not locate the reroot point on the diameter");
+  throw new Error(msg("Could not locate the reroot point on the diameter"));
 }
 
 function sameEdge(a, b) {

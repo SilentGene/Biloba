@@ -1,7 +1,12 @@
 import { useEffect } from "react";
 
 // Keyboard shortcuts.
-export function useShortcuts({ activeTreeId, openFilesAs, requestCloseTreeTab, saveCurrentFile, saveProject, toggleFullscreen }) {
+// Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z; Cmd on macOS) undo and redo editor changes, except in text
+// fields, which keep their own text undo.
+export function useShortcuts({
+  activeTreeId, canRedo, canUndo, onRedo, onUndo, openFilesAs, requestCloseTreeTab, saveCurrentFile,
+  saveProject, toggleFullscreen
+}) {
   useEffect(() => {
     const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
     const handleShortcut = (event) => {
@@ -16,7 +21,16 @@ export function useShortcuts({ activeTreeId, openFilesAs, requestCloseTreeTab, s
       }
       if (!primaryModifier || hasUnexpectedModifier) return;
 
-      if (key === "o" && !event.shiftKey) {
+      if (key === "z" || key === "y") {
+        if (isTextEditingTarget(event.target)) return;
+        const redo = key === "y" ? !event.shiftKey : event.shiftKey;
+        event.preventDefault();
+        if (redo) {
+          if (canRedo) onRedo();
+        } else if (canUndo) {
+          onUndo();
+        }
+      } else if (key === "o" && !event.shiftKey) {
         event.preventDefault();
         void openFilesAs("project");
       } else if (key === "s") {
@@ -42,4 +56,14 @@ export function useShortcuts({ activeTreeId, openFilesAs, requestCloseTreeTab, s
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
   });
+}
+
+function isTextEditingTarget(target) {
+  if (!target || typeof target !== "object") return false;
+  if (target.isContentEditable) return true;
+  const tag = target.tagName;
+  if (tag === "TEXTAREA" || tag === "SELECT") return true;
+  if (tag !== "INPUT") return false;
+  const type = (target.type || "text").toLowerCase();
+  return !["button", "checkbox", "color", "radio", "range", "reset", "submit"].includes(type);
 }

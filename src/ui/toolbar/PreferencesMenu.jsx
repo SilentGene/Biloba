@@ -10,16 +10,16 @@ import {
   Settings
 } from "lucide-react";
 import { IconButton } from "./controls.jsx";
-import { languageOptions, useLanguage } from "../../i18n.jsx";
+import { languageOptions, msg, useLanguage } from "../../i18n.jsx";
 import { documentationPage } from "../../desktopApi.js";
 
 export const preferenceMenuItems = [
-  { id: "documentation", label: "Documentation", icon: BookOpen },
-  { id: "dataset-guide", label: "Dataset guide", icon: Database },
-  { id: "ai-connection", label: "AI connection", icon: Bot },
-  { id: "language", label: "Language", icon: Languages },
-  { id: "updates", label: "Check for Updates", icon: RotateCw },
-  { id: "about", label: "About Biloba", icon: Info }
+  { id: "documentation", label: msg("Documentation"), icon: BookOpen },
+  { id: "dataset-guide", label: msg("Dataset guide"), icon: Database },
+  { id: "ai-connection", label: msg("AI connection"), icon: Bot },
+  { id: "language", label: msg("Language"), icon: Languages },
+  { id: "updates", label: msg("Check for Updates"), icon: RotateCw },
+  { id: "about", label: msg("About Biloba"), icon: Info }
 ];
 
 export function PreferencesMenu({ open, onToggle, onAbout, onAiConnection, onDatasetGuide, onUpdates }) {

@@ -1,7 +1,9 @@
 import { read } from "phylojs";
-import { collectTree, countLeaves } from "../model/tree.js";
+import { collectLeaves, collectTree, countLeaves } from "../model/tree.js";
 import { newickProblem } from "./newickCheck.js";
+import { readNexusTrees } from "./nexusTrees.js";
 import { nodeSupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
+import { t } from "../i18nCore.js";
 
 /**
  * Parse Newick text into Biloba's tree shape (children ladderised).
@@ -139,23 +141,23 @@ export function splitNewickTrees(source) {
  */
 export function checkedNewick(treeSource, label) {
   const problem = newickProblem(treeSource);
-  if (problem) throw new Error(`${label} is not a valid Newick tree: ${problem}`);
+  if (problem) throw new Error(t("{label} is not a valid Newick tree: {problem}", { label, problem }));
   let tipCount;
   try {
     tipCount = countLeaves(cachedNewickTree(treeSource));
   } catch (error) {
-    throw new Error(`${label} is not a valid Newick tree: ${error.message}`);
+    throw new Error(t("{label} is not a valid Newick tree: {message}", { label, message: error.message }));
   }
-  if (tipCount < 2) throw new Error(`${label} has fewer than 2 tips`);
+  if (tipCount < 2) throw new Error(t("{label} has fewer than 2 tips", { label }));
   return treeSource;
 }
 
 export function convertTreeFileToTabs(file, format) {
   const baseName = file.name.replace(/\.[^.]+$/, "");
-  const treeLabel = (index, count) => (count > 1 ? `Tree ${index + 1} in ${file.name}` : file.name);
+  const treeLabel = (index, count) => (count > 1 ? t("Tree {number} in {name}", { number: index + 1, name: file.name }) : file.name);
   if (format === "newick") {
     const trees = splitNewickTrees(file.content);
-    if (!trees.length) throw new Error("No Newick tree found");
+    if (!trees.length) throw new Error(t("No Newick tree found"));
     trees.forEach((treeSource, index) => checkedNewick(treeSource, treeLabel(index, trees.length)));
     return trees.map((treeSource, index) => ({
       name: trees.length > 1 ? `Tree ${index + 1}` : baseName,
@@ -168,17 +170,17 @@ export function convertTreeFileToTabs(file, format) {
     }));
   }
 
-  const trees = read(file.content, format);
-  if (!trees.length) throw new Error(`No ${format} tree found`);
-  return trees.map((phyloTree, index) => ({
-    // phylojs does not keep Nexus tree names, so this is always empty for now.
-    name: /** @type {any} */ (phyloTree).name || /** @type {any} */ (phyloTree).label || (trees.length > 1 ? `Tree ${index + 1}` : baseName),
+  const trees = format === "nexus" ? readNexusTrees(file.content) : read(file.content, format).map((tree) => ({ name: "", rooted: null, tree }));
+  if (!trees.length) throw new Error(t("No {format} tree found", { format }));
+  return trees.map(({ name, rooted, tree: phyloTree }, index) => ({
+    name: name || /** @type {any} */ (phyloTree).name || /** @type {any} */ (phyloTree).label || (trees.length > 1 ? `Tree ${index + 1}` : baseName),
     source: file.path,
     fileName: file.name,
     filePath: file.path,
     fileFormat: format,
     newick: checkedNewick(writeNewickTree(phyloTree), treeLabel(index, trees.length)),
-    rooted: phyloTree.root.children.length === 2
+    // Same rule as Newick text: an [&R] / [&U] mark wins, else rooted when the root has two children.
+    rooted: rooted ?? phyloTree.root.children.length === 2
   }));
 }
 
@@ -190,6 +192,21 @@ export function countNewickNodes(source) {
 export function totalTreeTabNodes(tabs) {
   const counts = tabs.map((tab) => countNewickNodes(tab.newick)).filter(Number.isFinite);
   return counts.length ? counts.reduce((sum, count) => sum + count, 0) : null;
+}
+
+/**
+ * Tip names that more than one tip of a tree has, with how many have each, in tree order. A dataset
+ * row or a saved node that names such a tip cannot tell them apart (a row styles only the last
+ * one; tip name patterns still match all).
+ * @param {string} source Newick text.
+ * @returns {{ name: string, count: number }[]}
+ */
+export function duplicateTipNames(source) {
+  const counts = new Map();
+  for (const leaf of collectLeaves(cachedNewickTree(source))) {
+    if (leaf.name) counts.set(leaf.name, (counts.get(leaf.name) || 0) + 1);
+  }
+  return [...counts].filter(([, count]) => count > 1).map(([name, count]) => ({ name, count }));
 }
 
 export function countNewickLeaves(source) {
@@ -219,23 +236,23 @@ export function normalizePhyloNode(node) {
 
 export function rerootNewickAtNodeId(source, normalizedNodeId) {
   const nodeId = Number(String(normalizedNodeId).replace(/^n-/, ""));
-  if (!Number.isFinite(nodeId)) throw new Error("Invalid node id");
+  if (!Number.isFinite(nodeId)) throw new Error(t("Invalid node id"));
   const phyloTree = readNewick(source.trim());
   const targetNode = phyloTree.getNode(nodeId);
-  if (!targetNode) throw new Error("Node not found");
+  if (!targetNode) throw new Error(t("Node not found"));
   phyloTree.reroot(targetNode);
   return writeNewickTree(phyloTree);
 }
 
 export function pruneNewickAtNodeId(source, normalizedNodeId) {
   const nodeId = Number(String(normalizedNodeId).replace(/^n-/, ""));
-  if (!Number.isFinite(nodeId)) throw new Error("Invalid node id");
+  if (!Number.isFinite(nodeId)) throw new Error(t("Invalid node id"));
   const phyloTree = readNewick(source.trim());
   const targetNode = phyloTree.getNode(nodeId);
-  if (!targetNode) throw new Error("Node not found");
-  if (!targetNode.parent) throw new Error("Cannot prune the root node");
+  if (!targetNode) throw new Error(t("Node not found"));
+  if (!targetNode.parent) throw new Error(t("Cannot prune the root node"));
   const prunedTipCount = targetNode.applyPreOrder((node) => (node.isLeaf() ? 1 : 0)).reduce((sum, value) => sum + value, 0);
-  if (phyloTree.leafList.length - prunedTipCount < 2) throw new Error("Cannot prune below 2 remaining tips");
+  if (phyloTree.leafList.length - prunedTipCount < 2) throw new Error(t("Cannot prune below 2 remaining tips"));
 
   let cursor = targetNode.parent;
   cursor.removeChild(targetNode);

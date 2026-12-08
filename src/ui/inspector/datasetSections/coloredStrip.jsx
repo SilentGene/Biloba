@@ -10,48 +10,49 @@ import {
   defaultColoredStripWidth,
   parseDatasetBoolean
 } from "../../../datasets/config.js";
+import { translateOptions } from "../../../i18n.jsx";
 
 // Settings sections for a colored strip dataset.
-export function addColoredStripSections({ commonName, config, dataset, marginControl, sections, update }) {
+export function addColoredStripSections({ commonName, config, dataset, marginControl, sections, update, t }) {
   if (dataset.type === "COLORED_STRIP") {
     const style = coloredStripStyle(dataset.config?.general, dataset.config?.strip);
     const startPosition = coloredStripStartPosition(dataset.config?.general);
     sections.push(
       {
-        key: "general", label: "General", children: (
+        key: "general", label: t("General"), children: (
           <div className="appearance-form">
             {commonName}{marginControl}
-            <AppearanceControlRow label="Style"><Select value={style} options={coloredStripStyleOptions} onChange={(value) => update("general", "strip_style", value)} /></AppearanceControlRow>
-            <AppearanceControlRow label="Start position"><Select value={startPosition} options={coloredStripStartOptions} onChange={(value) => update("general", "start_position", value)} /></AppearanceControlRow>
+            <AppearanceControlRow label={t("Style")}><Select value={style} options={translateOptions(coloredStripStyleOptions, t)} onChange={(value) => update("general", "strip_style", value)} /></AppearanceControlRow>
+            <AppearanceControlRow label={t("Start position")}><Select value={startPosition} options={coloredStripStartOptions} onChange={(value) => update("general", "start_position", value)} /></AppearanceControlRow>
           </div>
         )
       },
       {
-        key: "strip", label: "Strip", children: (
+        key: "strip", label: t("Strip"), children: (
           <div className="appearance-form">
-            <DatasetNumberControl label="Width" value={config("strip", "strip_width", defaultColoredStripWidth)} min={1} step={1} suffix="px" onChange={(value) => update("strip", "strip_width", value)} />
+            <DatasetNumberControl label={t("Width")} value={config("strip", "strip_width", defaultColoredStripWidth)} min={1} step={1} suffix="px" onChange={(value) => update("strip", "strip_width", value)} />
             {style === "box" ? <>
-              <CompactRow label="Border">
-                <DatasetNumberInput label="Border width" value={config("strip", "box_border_width", 1)} min={0} step={0.5} suffix="px" onChange={(value) => update("strip", "box_border_width", value)} />
-                <DatasetSwatch label="Border color" outline value={config("strip", "box_border_color", "#000000")} onChange={(value) => update("strip", "box_border_color", value)} />
+              <CompactRow label={t("Border")}>
+                <DatasetNumberInput label={t("Border width")} value={config("strip", "box_border_width", 1)} min={0} step={0.5} suffix="px" onChange={(value) => update("strip", "box_border_width", value)} />
+                <DatasetSwatch label={t("Border color")} outline value={config("strip", "box_border_color", "#000000")} onChange={(value) => update("strip", "box_border_color", value)} />
               </CompactRow>
-            </> : <DatasetNumberControl label="Line width" value={config("strip", "line_width", 2)} min={1} step={0.5} suffix="px" onChange={(value) => update("strip", "line_width", value)} />}
+            </> : <DatasetNumberControl label={t("Line width")} value={config("strip", "line_width", 2)} min={1} step={0.5} suffix="px" onChange={(value) => update("strip", "line_width", value)} />}
           </div>
         )
       },
       {
-        key: "label", label: "Label", children: (
+        key: "label", label: t("Label"), children: (
           <div className="appearance-form">
-            <Checkbox checked={parseDatasetBoolean(config("label", "show_labels", true), true)} onChange={(event) => update("label", "show_labels", event.target.checked)}>Show labels</Checkbox>
-            <CompactRow label="Text">
-              <DatasetNumberInput label="Font size" value={config("label", "label_font_size", 10)} min={1} suffix="px" onChange={(value) => update("label", "label_font_size", value)} />
-              <DatasetSwatch label="Color" value={config("label", "label_color", "#000000")} onChange={(value) => update("label", "label_color", value)} />
+            <Checkbox checked={parseDatasetBoolean(config("label", "show_labels", true), true)} onChange={(event) => update("label", "show_labels", event.target.checked)}>{t("Show labels")}</Checkbox>
+            <CompactRow label={t("Text")}>
+              <DatasetNumberInput label={t("Font size")} value={config("label", "label_font_size", 10)} min={1} suffix="px" onChange={(value) => update("label", "label_font_size", value)} />
+              <DatasetSwatch label={t("Color")} value={config("label", "label_color", "#000000")} onChange={(value) => update("label", "label_color", value)} />
             </CompactRow>
-            <Checkbox checked={parseDatasetBoolean(config("label", "label_color_auto", false), false)} onChange={(event) => update("label", "label_color_auto", event.target.checked)}>Automatic text color</Checkbox>
-            <AppearanceControlRow label="Position"><Select value={config("label", "label_position", "inside")} options={coloredStripLabelPositionOptions} onChange={(value) => update("label", "label_position", value)} /></AppearanceControlRow>
+            <Checkbox checked={parseDatasetBoolean(config("label", "label_color_auto", false), false)} onChange={(event) => update("label", "label_color_auto", event.target.checked)}>{t("Automatic text color")}</Checkbox>
+            <AppearanceControlRow label={t("Position")}><Select value={config("label", "label_position", "inside")} options={translateOptions(coloredStripLabelPositionOptions, t)} onChange={(value) => update("label", "label_position", value)} /></AppearanceControlRow>
             <FieldPair items={[
-              { label: "Rotation", children: <DatasetNumberInput label="Rotation" value={config("label", "label_rotation", 90)} min={-360} max={360} suffix="°" onChange={(value) => update("label", "label_rotation", value)} /> },
-              { label: "Shift", children: <DatasetNumberInput label="Shift" value={config("label", "label_shift", 0)} step={0.5} suffix="px" onChange={(value) => update("label", "label_shift", value)} /> }
+              { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config("label", "label_rotation", 90)} min={-360} max={360} suffix="°" onChange={(value) => update("label", "label_rotation", value)} /> },
+              { label: t("Shift"), children: <DatasetNumberInput label={t("Shift")} value={config("label", "label_shift", 0)} step={0.5} suffix="px" onChange={(value) => update("label", "label_shift", value)} /> }
             ]} />
           </div>
         )

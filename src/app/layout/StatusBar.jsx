@@ -40,7 +40,7 @@ export function StatusBar() {
         />
         <span className="status-message">{status}</span>
       </div>
-      <div className="statusbar-metrics" aria-label="Tree information">
+      <div className="statusbar-metrics" aria-label={t("Tree information")}>
         <span>{t("Tips: {value}", { value: treeStats.leaves.toLocaleString() })}</span>
         <span>{t("Nodes: {value}", { value: treeStats.rows.length.toLocaleString() })}</span>
         <span>{t("Max depth: {value}", { value: branchStats.maxDepth.toFixed(3) })}</span>

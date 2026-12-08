@@ -16,7 +16,7 @@ export function buildInspectorSections({
   onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
   onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
   onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-  resetTipLabels, selectedLegendId, settings, tipCount, update, updateColor
+  resetTipLabels, selectedLegendId, settings, t, tipCount, update, updateColor
 }) {
   const sectionIcons = {
     layout: "./tool-icons/icon-layout.svg",
@@ -27,20 +27,20 @@ export function buildInspectorSections({
   };
 
   const sections = [
-    { key: "layout", label: "Layout", iconSrc: sectionIcons.layout, onReset: resetLayout, content: <LayoutControls settings={settings} update={update} /> },
+    { key: "layout", label: t("Layout"), iconSrc: sectionIcons.layout, onReset: resetLayout, content: <LayoutControls settings={settings} update={update} /> },
     {
       key: "tips",
-      label: "Leaf Text",
+      label: t("Leaf Text"),
       iconSrc: sectionIcons.tips,
       onReset: resetTipLabels,
       checked: settings.showLabels,
       onToggle: (showLabels) => update({ showLabels }),
       content: <TipLabelControls settings={settings} tipCount={tipCount} update={update} updateColor={updateColor} />
     },
-    { key: "branch", label: "Branch", iconSrc: sectionIcons.branch, onReset: resetBranches, content: <BranchControls settings={settings} update={update} updateColor={updateColor} /> },
+    { key: "branch", label: t("Branch"), iconSrc: sectionIcons.branch, onReset: resetBranches, content: <BranchControls settings={settings} update={update} updateColor={updateColor} /> },
     {
       key: "node-labels",
-      label: "Branch Label",
+      label: t("Branch Label"),
       iconSrc: sectionIcons["node-labels"],
       onReset: resetBranchLabels,
       checked: settings.showBootstrap,
@@ -49,14 +49,14 @@ export function buildInspectorSections({
     },
     {
       key: "node-symbol",
-      label: "Node Symbol",
+      label: t("Node Symbol"),
       iconSrc: sectionIcons["node-symbol"],
       onReset: resetNodeSymbols,
       content: <NodeSymbolControls settings={settings} update={update} />
     },
     {
       key: "datasets",
-      label: "Datasets",
+      label: t("Datasets"),
       Icon: Database,
       content: (
         <DatasetEditorListPanel
@@ -72,7 +72,7 @@ export function buildInspectorSections({
     },
     {
       key: "legend",
-      label: "Legend",
+      label: t("Legend"),
       Icon: LegendIcon,
       content: (
         <LegendPanel

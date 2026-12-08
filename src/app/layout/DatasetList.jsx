@@ -9,9 +9,11 @@ import {
 import { useRef } from "react";
 import { useAppContext } from "../AppContext.js";
 import { datasetShownInLayout } from "../../datasets/tracks.js";
+import { useLanguage } from "../../i18n.jsx";
 
 // The datasets of the current file: show/hide, reorder, delete, edit.
 export function DatasetList() {
+  const { t } = useLanguage();
   const {
     datasetDropTarget,
     datasets,
@@ -75,20 +77,20 @@ export function DatasetList() {
     <section className={`sidebar-section sidebar-section--datasets ${datasets.length === 0 ? "sidebar-section--empty" : ""}`}>
       <div className="sidebar-section-title">
         <ChevronDown size={14} />
-        <h2>Datasets</h2>
-        <button type="button" aria-label="Import dataset" title="Import dataset" onClick={openDatasetFiles}>
+        <h2>{t("Datasets")}</h2>
+        <button type="button" aria-label={t("Import dataset")} title={t("Import dataset")} onClick={openDatasetFiles}>
           <Plus size={15} />
         </button>
       </div>
       <div className="sidebar-list dataset-list">
         {datasets.length === 0 && (
-          <div className="dataset-empty">No datasets imported</div>
+          <div className="dataset-empty">{t("No datasets imported")}</div>
         )}
         {datasets.map((dataset) => {
           const layoutDisabled = !datasetShownInLayout(dataset, settings.layout);
           const visibilityTitle = layoutDisabled
-            ? dataset.type === "MSA" ? "Alignments are shown only in the Rectangular layout" : "Dataset is hidden in Unrooted layout"
-            : dataset.enabled ? "Hide dataset" : "Show dataset";
+            ? dataset.type === "MSA" ? t("Alignments are shown only in the Rectangular layout") : t("Dataset is hidden in Unrooted layout")
+            : dataset.enabled ? t("Hide dataset") : t("Show dataset");
           const handleVisibilityToggle = (event) => {
             event.stopPropagation();
             if (layoutDisabled) return;
@@ -104,8 +106,8 @@ export function DatasetList() {
                 className="dataset-drag-handle"
                 role="button"
                 tabIndex={0}
-                title={`Drag to reorder ${dataset.name}`}
-                aria-label={`Drag to reorder ${dataset.name}. Use arrow keys to move it.`}
+                title={t("Drag to reorder {name}", { name: dataset.name })}
+                aria-label={t("Drag to reorder {name}. Use arrow keys to move it.", { name: dataset.name })}
                 onClick={(event) => event.stopPropagation()}
                 onKeyDown={(event) => {
                   if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
@@ -131,11 +133,11 @@ export function DatasetList() {
                   event.preventDefault();
                   selectDatasetForEditing(dataset);
                 }}
-                title={`Edit ${dataset.name} in Dataset Editor`}
+                title={t("Edit {name} in Dataset Editor", { name: dataset.name })}
               >
               <span className="sidebar-row-copy dataset-row-copy">
                 <strong>{dataset.name}</strong>
-                <small>{dataset.type} · {dataset.items || dataset.matched || 0} values</small>
+                <small>{dataset.type} · {t("{count} values", { count: dataset.items || dataset.matched || 0 })}</small>
               </span>
               <span className="dataset-actions">
                 <span
@@ -158,8 +160,8 @@ export function DatasetList() {
                   className="dataset-icon-button dataset-delete-button"
                   role="button"
                   tabIndex={0}
-                  title="Delete dataset"
-                  aria-label="Delete dataset"
+                  title={t("Delete dataset")}
+                  aria-label={t("Delete dataset")}
                   onClick={(event) => {
                     event.stopPropagation();
                     deleteDataset(dataset.id);

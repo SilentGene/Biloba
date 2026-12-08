@@ -7,6 +7,7 @@ import {
   normalizeLegend
 } from "../../model/legends.js";
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
+import { t } from "../../i18nCore.js";
 
 // Adding, inferring, editing, deleting and aligning legends.
 export function useLegendActions({ datasets, legends, selectedDataset, setLegends, setStatus }) {
@@ -20,19 +21,19 @@ export function useLegendActions({ datasets, legends, selectedDataset, setLegend
     const legend = createManualLegend(legends.length, nextLegendPosition(legends));
     setLegends((items) => [...items, legend]);
     setSelectedLegendId(legend.id);
-    setStatus("Added a manual legend group");
+    setStatus(t("Added a manual legend group"));
   }
 
   function addInferredLegend(datasetId = selectedDataset) {
     const sourceDataset = datasets.find((dataset) => dataset.id === datasetId) || null;
     const legend = inferLegendFromDataset(sourceDataset, legends.length, nextLegendPosition(legends));
     if (!legend) {
-      setStatus("Select a dataset before inferring a legend");
+      setStatus(t("Select a dataset before inferring a legend"));
       return;
     }
     setLegends((items) => [...items, legend]);
     setSelectedLegendId(legend.id);
-    setStatus(`Added a legend inferred from ${sourceDataset.name}`);
+    setStatus(t("Added a legend inferred from {name}", { name: sourceDataset.name }));
   }
 
   function updateLegend(legendId, patch) {
@@ -41,12 +42,12 @@ export function useLegendActions({ datasets, legends, selectedDataset, setLegend
 
   function deleteLegend(legendId) {
     setLegends((items) => items.filter((legend) => legend.id !== legendId));
-    setStatus("Removed legend group");
+    setStatus(t("Removed legend group"));
   }
 
   function alignLegends(mode) {
     if (legends.length < 2) {
-      setStatus("Add at least two legend groups to align them");
+      setStatus(t("Add at least two legend groups to align them"));
       return;
     }
     const measured = legends.map((legend) => ({ legend, ...legendDimensions(legend) }));
@@ -78,7 +79,7 @@ export function useLegendActions({ datasets, legends, selectedDataset, setLegend
       });
     }
     setLegends((items) => items.map((legend) => ({ ...legend, ...(nextPosition.get(legend.id) || {}) })));
-    setStatus(`Aligned ${legends.length} legend groups`);
+    setStatus(t("Aligned {count} legend groups", { count: legends.length }));
   }
 
   return {

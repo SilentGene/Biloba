@@ -120,10 +120,10 @@ export const automationTools = [
   },
   {
     name: "prune",
-    description: "Remove tips from the active tree: at removes the clade below a node; treemmer reduces the tree to a number of tips (tips) or to a share of its total branch length (keep_percent), dropping the most redundant tips first (random among ties, so results vary).",
+    description: "Remove tips from the active tree: at removes the clade below a node; treemmer reduces the tree to a number of tips (tips) or to a share of its total branch length (keep_percent), dropping the most redundant tips first (which tip of the closest pair goes is random, so results vary; give seed to make a run repeatable).",
     inputSchema: object({
       at: node,
-      treemmer: object({ tips: { type: "integer", minimum: 3 }, keep_percent: { type: "number", minimum: 1, maximum: 99 } }),
+      treemmer: object({ tips: { type: "integer", minimum: 3 }, keep_percent: { type: "number", minimum: 1, maximum: 99 }, seed: { type: "integer" } }),
       dataset_ids: datasetIds
     })
   },

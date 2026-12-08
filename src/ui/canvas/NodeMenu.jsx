@@ -1,6 +1,7 @@
 import { Check, ChevronRight, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { MaskedIcon } from "../toolbar/controls.jsx";
+import { useLanguage } from "../../i18n.jsx";
 
 export function NodeMenuButton({ icon: Icon, iconSrc, imageSrc, label, onClick, hasSubmenu = false, swatch, copied = false }) {
   return (
@@ -52,6 +53,7 @@ export function CopyNodeMenuButton({ icon, label, onCopy }) {
 }
 
 export function NodeMenuTitle({ title, onCopy }) {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const resetTimerRef = useRef(null);
 
@@ -80,8 +82,8 @@ export function NodeMenuTitle({ title, onCopy }) {
       <button
         className={`node-menu-copy ${copied ? "copied" : ""}`}
         type="button"
-        aria-label={copied ? `${title} copied` : `Copy ${title}`}
-        title={copied ? "Copied" : "Copy"}
+        aria-label={copied ? t("{name} copied", { name: title }) : t("Copy {name}", { name: title })}
+        title={copied ? t("Copied") : t("Copy")}
         onClick={handleCopy}
       >
         {copied ? <Check size={13} /> : <Copy size={13} />}

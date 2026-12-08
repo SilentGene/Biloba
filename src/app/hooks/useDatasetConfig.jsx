@@ -4,9 +4,11 @@ import { barColorPalette, binaryColorPalette } from "../../datasets/config.js";
 import { datasetEditableText } from "../../datasets/editing.js";
 import { datasetElementSetting, setDatasetElementSetting } from "../../datasets/elementSettings.js";
 import { readSkipDatasetElementWarning, writeSkipDatasetElementWarning } from "../../state/preferences.js";
+import { useLanguage } from "../../i18n.jsx";
 
 // Changing a dataset's settings from the panel.
 export function useDatasetConfig({ datasets, setStatus, updateEditor }) {
+  const { t } = useLanguage();
   const [datasetElementModeById, setDatasetElementModeById] = useState({});
 
   const [skipDatasetElementWarning, setSkipDatasetElementWarning] = useState(readSkipDatasetElementWarning);
@@ -54,20 +56,20 @@ export function useDatasetConfig({ datasets, setStatus, updateEditor }) {
         ...present,
         datasets: present.datasets.map((dataset) => dataset.id === datasetId ? nextDataset : dataset)
       }));
-      setStatus(`Updated dataset ${nextName}`);
+      setStatus(t("Updated dataset {name}", { name: nextName }));
     };
     if (elementSetting && overwriteAll && !skipDatasetElementWarning && current.rows?.length && !Object.is(current.config?.[section]?.[settingKey], settingValue)) {
       let skipFutureWarnings = false;
       Modal.confirm({
-        title: "Apply setting to all dataset elements?",
+        title: t("Apply setting to all dataset elements?"),
         content: (
           <div>
-            <p>Changing {elementSetting.label} will replace that setting for all {current.rows.length} elements in {current.name}. Continue?</p>
-            <Checkbox onChange={(event) => { skipFutureWarnings = event.target.checked; }}>Don't ask again</Checkbox>
+            <p>{t("Changing {setting} will replace that setting for all {count} elements in {name}. Continue?", { setting: t(elementSetting.label), count: current.rows.length, name: current.name })}</p>
+            <Checkbox onChange={(event) => { skipFutureWarnings = event.target.checked; }}>{t("Don't ask again")}</Checkbox>
           </div>
         ),
-        okText: "Apply to all",
-        cancelText: "Cancel",
+        okText: t("Apply to all"),
+        cancelText: t("Cancel"),
         onOk: () => {
           applyChange();
           if (skipFutureWarnings) {

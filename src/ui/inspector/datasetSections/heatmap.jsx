@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Checkbox, InputNumber, Select, Tooltip } from "antd";
 import { AppearanceControlRow, CompactRow, FieldPair } from "../controls.jsx";
-import { useLanguage } from "../../../i18n.jsx";
+import { translateOptions, useLanguage } from "../../../i18n.jsx";
 import { FloatingStyleColorPicker } from "../../ColorPicker.jsx";
 import { colorToHex } from "../../../utils/color.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
@@ -36,12 +36,12 @@ function BinaryThresholdControl({ dataset, value, onChange }) {
       >
         {/* Tooltips render outside #root, so their text is translated here. */}
         <Tooltip title={t("Shows each cell as 1 when its value is above the threshold and 0 otherwise, so the heatmap only tells which values pass it. Turn off to show the values themselves.")}>
-          <span className="binary-threshold-text">Binary threshold</span>
+          <span className="binary-threshold-text">{t("Binary threshold")}</span>
         </Tooltip>
       </Checkbox>
     }>
       <InputNumber
-        aria-label="Binary threshold"
+        aria-label={t("Binary threshold")}
         value={enabled ? value : lastValue.current ?? undefined}
         disabled={!enabled}
         step={0.1}
@@ -56,6 +56,7 @@ function BinaryThresholdControl({ dataset, value, onChange }) {
 // background_color with a checkbox: off removes it, so no background is drawn behind the cells.
 // The last color is remembered while the panel is open, so turning it back on restores it.
 function HeatmapBackgroundControl({ value, onChange }) {
+  const { t } = useLanguage();
   const color = String(value || "").trim();
   const enabled = Boolean(color);
   const lastColor = useRef(enabled ? color : "#ffffff");
@@ -63,7 +64,7 @@ function HeatmapBackgroundControl({ value, onChange }) {
   return (
     <AppearanceControlRow label={
       <Checkbox className="dataset-row-checkbox" checked={enabled} onChange={(event) => onChange(event.target.checked ? lastColor.current : undefined)}>
-        Background
+        {t("Background")}
       </Checkbox>
     }>
       <FloatingStyleColorPicker
@@ -77,62 +78,62 @@ function HeatmapBackgroundControl({ value, onChange }) {
 }
 
 // Settings sections for a heatmap dataset.
-export function addHeatmapSections({ commonName, config, dataset, marginControl, sections, update }) {
+export function addHeatmapSections({ commonName, config, dataset, marginControl, sections, update, t }) {
   if (dataset.type === "HEATMAP") {
     const shape = config("cell", "shape", "rectangle");
     const hasMidColor = Boolean(config("cell", "color_mid", ""));
     sections.push(
-      { key: "general", label: "General", children: <div className="appearance-form">{commonName}{marginControl}<HeatmapBackgroundControl value={config("general", "background_color", undefined)} onChange={(value) => update("general", "background_color", value)} /></div> },
+      { key: "general", label: t("General"), children: <div className="appearance-form">{commonName}{marginControl}<HeatmapBackgroundControl value={config("general", "background_color", undefined)} onChange={(value) => update("general", "background_color", value)} /></div> },
       {
-        key: "value", label: "Values", children: (
+        key: "value", label: t("Values"), children: (
           <div className="appearance-form">
-            <Checkbox checked={parseDatasetBoolean(config("value", "show_values", false), false)} onChange={(event) => update("value", "show_values", event.target.checked)}>Show values</Checkbox>
-            <DatasetNumberControl label="Round digits" value={config("value", "round_values", undefined)} min={0} max={12} placeholder="Off" onChange={(value) => update("value", "round_values", value)} />
-            <Checkbox checked={parseDatasetBoolean(config("value", "values_sci_notation", false), false)} onChange={(event) => update("value", "values_sci_notation", event.target.checked)}>Scientific notation</Checkbox>
+            <Checkbox checked={parseDatasetBoolean(config("value", "show_values", false), false)} onChange={(event) => update("value", "show_values", event.target.checked)}>{t("Show values")}</Checkbox>
+            <DatasetNumberControl label={t("Round digits")} value={config("value", "round_values", undefined)} min={0} max={12} placeholder={t("Off")} onChange={(value) => update("value", "round_values", value)} />
+            <Checkbox checked={parseDatasetBoolean(config("value", "values_sci_notation", false), false)} onChange={(event) => update("value", "values_sci_notation", event.target.checked)}>{t("Scientific notation")}</Checkbox>
             <BinaryThresholdControl dataset={dataset} value={config("value", "binary_threshold", undefined)} onChange={(value) => update("value", "binary_threshold", value)} />
-            <Checkbox checked={parseDatasetBoolean(config("value", "value_auto_color", true), true)} onChange={(event) => update("value", "value_auto_color", event.target.checked)}>Automatic text color</Checkbox>
+            <Checkbox checked={parseDatasetBoolean(config("value", "value_auto_color", true), true)} onChange={(event) => update("value", "value_auto_color", event.target.checked)}>{t("Automatic text color")}</Checkbox>
           </div>
         )
       },
       {
-        key: "cell", label: "Cells", children: (
+        key: "cell", label: t("Cells"), children: (
           <div className="appearance-form">
-            <AppearanceControlRow label="Shape"><Select value={shape} options={heatmapCellShapeOptions} onChange={(value) => update("cell", "shape", value)} /></AppearanceControlRow>
-            {["rectangle", "rectangle_rounded"].includes(shape) && <DatasetNumberControl label="Width factor" value={config("cell", "width_factor", 1)} min={0.1} step={0.1} onChange={(value) => update("cell", "width_factor", value)} />}
+            <AppearanceControlRow label={t("Shape")}><Select value={shape} options={translateOptions(heatmapCellShapeOptions, t)} onChange={(value) => update("cell", "shape", value)} /></AppearanceControlRow>
+            {["rectangle", "rectangle_rounded"].includes(shape) && <DatasetNumberControl label={t("Width factor")} value={config("cell", "width_factor", 1)} min={0.1} step={0.1} onChange={(value) => update("cell", "width_factor", value)} />}
             <FieldPair items={[
-              { label: "Column spacing", children: <DatasetNumberInput label="Column spacing" value={config("cell", "col_spacing", 0)} step={0.5} suffix="px" onChange={(value) => update("cell", "col_spacing", value)} /> },
-              { label: "Row spacing", children: <DatasetNumberInput label="Row spacing" value={config("cell", "row_spacing", 0)} step={0.5} suffix="px" onChange={(value) => update("cell", "row_spacing", value)} /> }
+              { label: t("Column spacing"), children: <DatasetNumberInput label={t("Column spacing")} value={config("cell", "col_spacing", 0)} step={0.5} suffix="px" onChange={(value) => update("cell", "col_spacing", value)} /> },
+              { label: t("Row spacing"), children: <DatasetNumberInput label={t("Row spacing")} value={config("cell", "row_spacing", 0)} step={0.5} suffix="px" onChange={(value) => update("cell", "row_spacing", value)} /> }
             ]} />
             {/* Minimum, optional midpoint, maximum, and the color for missing values. */}
-            <CompactRow label="Colors">
-              <DatasetSwatch label="Minimum color" value={config("cell", "color_min", "#DAEAD2")} onChange={(value) => update("cell", "color_min", value)} />
-              {hasMidColor && <DatasetSwatch label="Midpoint color" value={config("cell", "color_mid", "#ffffff")} onChange={(value) => update("cell", "color_mid", value)} />}
-              <DatasetSwatch label="Maximum color" value={config("cell", "color_max", dataset.color || "#C10077")} onChange={(value) => update("cell", "color_max", value)} />
-              <DatasetSwatch label="NaN color" value={config("cell", "color_nan", "#000000")} onChange={(value) => update("cell", "color_nan", value)} />
+            <CompactRow label={t("Colors")}>
+              <DatasetSwatch label={t("Minimum color")} value={config("cell", "color_min", "#DAEAD2")} onChange={(value) => update("cell", "color_min", value)} />
+              {hasMidColor && <DatasetSwatch label={t("Midpoint color")} value={config("cell", "color_mid", "#ffffff")} onChange={(value) => update("cell", "color_mid", value)} />}
+              <DatasetSwatch label={t("Maximum color")} value={config("cell", "color_max", dataset.color || "#C10077")} onChange={(value) => update("cell", "color_max", value)} />
+              <DatasetSwatch label={t("NaN color")} value={config("cell", "color_nan", "#000000")} onChange={(value) => update("cell", "color_nan", value)} />
             </CompactRow>
-            <Checkbox checked={hasMidColor} onChange={(event) => update("cell", "color_mid", event.target.checked ? "#ffffff" : undefined)}>Use midpoint color</Checkbox>
-            <CompactRow label="Border">
-              <DatasetNumberInput label="Border width" value={config("cell", "border_width", 0)} min={0} step={0.5} suffix="px" onChange={(value) => update("cell", "border_width", value)} />
-              <DatasetSwatch label="Border color" outline value={config("cell", "border_color", "#000000")} onChange={(value) => update("cell", "border_color", value)} />
+            <Checkbox checked={hasMidColor} onChange={(event) => update("cell", "color_mid", event.target.checked ? "#ffffff" : undefined)}>{t("Use midpoint color")}</Checkbox>
+            <CompactRow label={t("Border")}>
+              <DatasetNumberInput label={t("Border width")} value={config("cell", "border_width", 0)} min={0} step={0.5} suffix="px" onChange={(value) => update("cell", "border_width", value)} />
+              <DatasetSwatch label={t("Border color")} outline value={config("cell", "border_color", "#000000")} onChange={(value) => update("cell", "border_color", value)} />
             </CompactRow>
           </div>
         )
       },
       {
-        key: "colname", label: "Column labels", children: (
+        key: "colname", label: t("Column labels"), children: (
           <div className="appearance-form">
-            <Checkbox checked={parseDatasetBoolean(config("colname", "show_colname", true), true)} onChange={(event) => update("colname", "show_colname", event.target.checked)}>Show column labels</Checkbox>
-            <CompactRow label="Text">
-              <DatasetNumberInput label="Font size" value={config("colname", "colname_size", 10)} min={1} suffix="px" onChange={(value) => update("colname", "colname_size", value)} />
-              <DatasetSwatch label="Color" value={config("colname", "colname_color", "#000000")} onChange={(value) => update("colname", "colname_color", value)} />
+            <Checkbox checked={parseDatasetBoolean(config("colname", "show_colname", true), true)} onChange={(event) => update("colname", "show_colname", event.target.checked)}>{t("Show column labels")}</Checkbox>
+            <CompactRow label={t("Text")}>
+              <DatasetNumberInput label={t("Font size")} value={config("colname", "colname_size", 10)} min={1} suffix="px" onChange={(value) => update("colname", "colname_size", value)} />
+              <DatasetSwatch label={t("Color")} value={config("colname", "colname_color", "#000000")} onChange={(value) => update("colname", "colname_color", value)} />
             </CompactRow>
-            <AppearanceControlRow label="Position"><Select value={config("colname", "colname_position", "top")} options={[{ value: "top", label: "Top" }, { value: "bottom", label: "Bottom" }]} onChange={(value) => update("colname", "colname_position", value)} /></AppearanceControlRow>
+            <AppearanceControlRow label={t("Position")}><Select value={config("colname", "colname_position", "top")} options={[{ value: "top", label: t("Top") }, { value: "bottom", label: t("Bottom") }]} onChange={(value) => update("colname", "colname_position", value)} /></AppearanceControlRow>
             <FieldPair items={[
-              { label: "Rotation", children: <DatasetNumberInput label="Rotation" value={config("colname", "colname_rotation", 0)} min={-360} max={360} suffix="°" onChange={(value) => update("colname", "colname_rotation", value)} /> },
-              { label: "Shift", children: <DatasetNumberInput label="Shift" value={config("colname", "colname_shift", 0)} step={0.5} suffix="px" onChange={(value) => update("colname", "colname_shift", value)} /> }
+              { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config("colname", "colname_rotation", 0)} min={-360} max={360} suffix="°" onChange={(value) => update("colname", "colname_rotation", value)} /> },
+              { label: t("Shift"), children: <DatasetNumberInput label={t("Shift")} value={config("colname", "colname_shift", 0)} step={0.5} suffix="px" onChange={(value) => update("colname", "colname_shift", value)} /> }
             ]} />
             <FieldPair items={[
-              { label: "Distance", children: <DatasetNumberInput label="Distance" value={config("colname", "colname_distance", 8)} step={0.5} suffix="px" onChange={(value) => update("colname", "colname_distance", value)} /> }
+              { label: t("Distance"), children: <DatasetNumberInput label={t("Distance")} value={config("colname", "colname_distance", 8)} step={0.5} suffix="px" onChange={(value) => update("colname", "colname_distance", value)} /> }
             ]} />
           </div>
         )

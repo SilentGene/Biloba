@@ -25,6 +25,7 @@ import { addHeatmapSections } from "./datasetSections/heatmap.jsx";
 import { addBarSections } from "./datasetSections/bar.jsx";
 import { addBinarySections } from "./datasetSections/binary.jsx";
 import { addMsaSections } from "./datasetSections/msa.jsx";
+import { useLanguage } from "../../i18n.jsx";
 export function DatasetEditorListPanel({
   datasets = [],
   selectedDatasetId,
@@ -34,6 +35,7 @@ export function DatasetEditorListPanel({
   onDatasetElementModeChange,
   onOpenManualEditor
 }) {
+  const { t } = useLanguage();
   const [openDatasetId, setOpenDatasetId] = useState(null);
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export function DatasetEditorListPanel({
   }, [datasets, openDatasetId]);
 
   if (!datasets.length) {
-    return <div className="dataset-editor-placeholder">No dataset has been added.</div>;
+    return <div className="dataset-editor-placeholder">{t("No dataset has been added.")}</div>;
   }
 
   return (
@@ -72,8 +74,8 @@ export function DatasetEditorListPanel({
             <button
               type="button"
               className="dataset-manual-edit-button"
-              title="Edit Dataset TOML manually"
-              aria-label="Edit Dataset TOML manually"
+              title={t("Edit Dataset TOML manually")}
+              aria-label={t("Edit Dataset TOML manually")}
               onClick={(event) => { event.stopPropagation(); onOpenManualEditor(dataset); }}
               onKeyDown={(event) => event.stopPropagation()}
             >
@@ -95,6 +97,7 @@ export function DatasetEditorListPanel({
 }
 
 export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onElementModeChange }) {
+  const { t } = useLanguage();
   const config = (section, key, fallback) => datasetConfigValue(dataset, section, key, fallback);
 
   const update = (section, key, value) => onConfigChange(section, { [key]: value });
@@ -103,23 +106,23 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
 
   const marginControl = (
     <>
-      <DatasetNumberControl label="Left margin" value={config("general", "margin_left", 0)} step={0.25} onChange={(value) => update("general", "margin_left", value)} />
+      <DatasetNumberControl label={t("Left margin")} value={config("general", "margin_left", 0)} step={0.25} onChange={(value) => update("general", "margin_left", value)} />
       {labelAttachableTypes.includes(dataset.type) && (
-        <Checkbox checked={parseDatasetBoolean(config("general", "attach_to_labels", false), false)} onChange={(event) => update("general", "attach_to_labels", event.target.checked)}>Attach to tip labels</Checkbox>
+        <Checkbox checked={parseDatasetBoolean(config("general", "attach_to_labels", false), false)} onChange={(event) => update("general", "attach_to_labels", event.target.checked)}>{t("Attach to tip labels")}</Checkbox>
       )}
     </>
   );
 
   const labelControls = (section = "label") => (
     <div className="appearance-form">
-      <Checkbox checked={parseDatasetBoolean(config(section, "show_labels", true), true)} onChange={(event) => update(section, "show_labels", event.target.checked)}>Show labels</Checkbox>
-      <CompactRow label="Text">
-        <DatasetNumberInput label="Font size" value={config(section, "label_font_size", 10)} min={1} max={200} suffix="px" onChange={(value) => update(section, "label_font_size", value)} />
-        <DatasetSwatch label="Color" value={config(section, "label_color", "#000000")} onChange={(value) => update(section, "label_color", value)} />
+      <Checkbox checked={parseDatasetBoolean(config(section, "show_labels", true), true)} onChange={(event) => update(section, "show_labels", event.target.checked)}>{t("Show labels")}</Checkbox>
+      <CompactRow label={t("Text")}>
+        <DatasetNumberInput label={t("Font size")} value={config(section, "label_font_size", 10)} min={1} max={200} suffix="px" onChange={(value) => update(section, "label_font_size", value)} />
+        <DatasetSwatch label={t("Color")} value={config(section, "label_color", "#000000")} onChange={(value) => update(section, "label_color", value)} />
       </CompactRow>
       <FieldPair items={[
-        { label: "Rotation", children: <DatasetNumberInput label="Rotation" value={config(section, "label_rotation", 90)} min={-360} max={360} suffix="°" onChange={(value) => update(section, "label_rotation", value)} /> },
-        { label: "Shift", children: <DatasetNumberInput label="Shift" value={config(section, "label_shift", 0)} step={0.5} suffix="px" onChange={(value) => update(section, "label_shift", value)} /> }
+        { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config(section, "label_rotation", 90)} min={-360} max={360} suffix="°" onChange={(value) => update(section, "label_rotation", value)} /> },
+        { label: t("Shift"), children: <DatasetNumberInput label={t("Shift")} value={config(section, "label_shift", 0)} step={0.5} suffix="px" onChange={(value) => update(section, "label_shift", value)} /> }
       ]} />
     </div>
   );
@@ -127,24 +130,24 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
   const sections = [];
 
   if (dataset.type === "LEAF_LABEL") {
-    sections.push({ key: "general", label: "General", children: <div className="appearance-form">{commonName}</div> });
+    sections.push({ key: "general", label: t("General"), children: <div className="appearance-form">{commonName}</div> });
   }
 
-  addNodeSections({ commonName, config, dataset, sections, update });
+  addNodeSections({ commonName, config, dataset, sections, t, update });
 
-  addBranchSections({ commonName, config, dataset, sections, update });
+  addBranchSections({ commonName, config, dataset, sections, t, update });
 
-  addColoredRangeSections({ commonName, config, dataset, sections, update });
+  addColoredRangeSections({ commonName, config, dataset, sections, t, update });
 
-  addColoredStripSections({ commonName, config, dataset, marginControl, sections, update });
+  addColoredStripSections({ commonName, config, dataset, marginControl, sections, t, update });
 
-  addHeatmapSections({ commonName, config, dataset, marginControl, sections, update });
+  addHeatmapSections({ commonName, config, dataset, marginControl, sections, t, update });
 
-  addBarSections({ commonName, config, dataset, labelControls, marginControl, sections, update });
+  addBarSections({ commonName, config, dataset, labelControls, marginControl, sections, t, update });
 
-  addBinarySections({ commonName, config, dataset, labelControls, marginControl, sections, update });
+  addBinarySections({ commonName, config, dataset, labelControls, marginControl, sections, t, update });
 
-  addMsaSections({ commonName, config, dataset, marginControl, sections, update });
+  addMsaSections({ commonName, config, dataset, marginControl, sections, t, update });
 
   const showsOverrideWarning = ["NODE", "BRANCH", "COLORED_RANGE", "COLORED_STRIP"].includes(dataset.type);
 
@@ -154,11 +157,11 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
         <Alert
           type="info"
           showIcon
-          title="Dataset element settings"
+          title={t("Dataset element settings")}
           description={(
             <Radio.Group className="dataset-element-mode" value={elementMode} onChange={(event) => onElementModeChange(event.target.value)}>
-              <Radio value="all">Overwrite all settings</Radio>
-              <Radio value="defaults">Only update unset settings</Radio>
+              <Radio value="all">{t("Overwrite all settings")}</Radio>
+              <Radio value="defaults">{t("Only update unset settings")}</Radio>
             </Radio.Group>
           )}
         />

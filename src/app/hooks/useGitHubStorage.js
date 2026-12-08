@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "../../i18nCore.js";
 
 // Opening files from, and saving projects to, the user's own GitHub repository.
 // The dialog (GitHubDialog.jsx) handles sign-in and browsing; this hook only opens it and
@@ -14,7 +15,7 @@ export function useGitHubStorage({ importPayloads, saveProjectToGitHub, setOpenM
 
   // Errors are thrown to the dialog, which shows them next to the file list.
   async function openFromGitHub(fullPath) {
-    setStatus(`Opening ${fullPath}`);
+    setStatus(t("Opening {path}", { path: fullPath }));
     const files = await window.biloba.github.readFiles([fullPath]);
     setGitHubDialog(null);
     await importPayloads(files);

@@ -2,6 +2,7 @@
 // a block of colored residues beside the tips, with an optional consensus row and conservation
 // graph below the tree and a position ruler above it.
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "./config.js";
+import { t } from "../i18nCore.js";
 
 // Residue colors of the usual alignment color schemes (as in Jalview and ClustalX). Residues not
 // listed have no background.
@@ -44,7 +45,7 @@ export function isMsaGap(residue) {
  */
 export function parseAlignedFasta(text, { firstLine = 0, section = "[[dataset.MSA]]" } = {}) {
   const rows = [];
-  const where = (lineNumber) => firstLine ? `Line ${firstLine + lineNumber - 1}` : `Line ${lineNumber} of ${section} data`;
+  const where = (lineNumber) => firstLine ? t("Line {line}", { line: firstLine + lineNumber - 1 }) : t("Line {line} of {section} data", { line: lineNumber, section });
   const lines = String(text ?? "").split(/\r\n|\r|\n/);
   let current = null;
   lines.forEach((line, index) => {
@@ -53,28 +54,28 @@ export function parseAlignedFasta(text, { firstLine = 0, section = "[[dataset.MS
     if (!trimmed || trimmed.startsWith("#")) return;
     if (trimmed.startsWith(">")) {
       const id = trimmed.slice(1).trim();
-      if (!id) throw new Error(`${where(lineNumber)}: a sequence name is missing after >`);
+      if (!id) throw new Error(t("{value}: a sequence name is missing after >", { value: where(lineNumber) }));
       current = { id, parts: [], lineNumber, fileLine: firstLine ? firstLine + lineNumber - 1 : 0 };
       rows.push(current);
       return;
     }
-    if (!current) throw new Error(`${where(lineNumber)}: residues before the first >name line`);
+    if (!current) throw new Error(t("{value}: residues before the first >name line", { value: where(lineNumber) }));
     current.parts.push(trimmed.replace(/\s+/g, ""));
   });
-  if (!rows.length) throw new Error(`${section} data has no sequences (each starts with a >name line)`);
+  if (!rows.length) throw new Error(t("{section} data has no sequences (each starts with a >name line)", { section }));
   const seen = new Map();
   const result = rows.map(({ id, parts, lineNumber, fileLine }) => {
     const sequence = parts.join("");
     const key = id.toLowerCase();
-    if (seen.has(key)) throw new Error(`${where(lineNumber)}: sequence ${id} is listed twice`);
+    if (seen.has(key)) throw new Error(t("{value}: sequence {id} is listed twice", { value: where(lineNumber), id }));
     seen.set(key, true);
-    if (!sequence) throw new Error(`${where(lineNumber)}: sequence ${id} has no residues`);
+    if (!sequence) throw new Error(t("{value}: sequence {id} has no residues", { value: where(lineNumber), id }));
     return { id, sequence, lineNumber, fileLine };
   });
   const length = result[0].sequence.length;
   const uneven = result.find((row) => row.sequence.length !== length);
   if (uneven) {
-    throw new Error(`${where(uneven.lineNumber)}: sequence ${uneven.id} has ${uneven.sequence.length} positions, ${result[0].id} has ${length}; aligned sequences must all be equally long`);
+    throw new Error(t("{value}: sequence {id} has {count} positions, {value2} has {count2}; aligned sequences must all be equally long", { value: where(uneven.lineNumber), id: uneven.id, count: uneven.sequence.length, value2: result[0].id, count2: length }));
   }
   return result;
 }

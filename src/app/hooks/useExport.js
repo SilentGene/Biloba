@@ -1,5 +1,6 @@
 import { rasterizeSvg } from "../../render/raster.js";
 import { defaultExportFileName } from "../../io/exportFileName.js";
+import { t } from "../../i18nCore.js";
 
 // Exporting the drawing as SVG, PNG, JPG or PDF.
 export function useExport({ activeTree, setOpenMenu, setStatus, svgRef }) {
@@ -7,7 +8,7 @@ export function useExport({ activeTree, setOpenMenu, setStatus, svgRef }) {
     if (!activeTree) return;
     const svg = svgRef.current?.exportSvg?.();
     const saved = await window.biloba?.exportSvg(svg, defaultExportFileName(activeTree, "svg"));
-    if (saved) setStatus(`Exported SVG ${saved}`);
+    if (saved) setStatus(t("Exported SVG {saved}", { saved }));
   }
 
   async function exportRaster(format) {
@@ -15,7 +16,7 @@ export function useExport({ activeTree, setOpenMenu, setStatus, svgRef }) {
     const svg = svgRef.current?.exportSvg?.();
     const dataUrl = svg ? await rasterizeSvg(svg, format) : null;
     const saved = dataUrl ? await window.biloba?.exportImage(dataUrl, format, defaultExportFileName(activeTree, format)) : null;
-    if (saved) setStatus(`Exported ${format.toUpperCase()} ${saved}`);
+    if (saved) setStatus(t("Exported {format} {saved}", { format: format.toUpperCase(), saved }));
   }
 
   async function exportAs(format) {
@@ -31,14 +32,14 @@ export function useExport({ activeTree, setOpenMenu, setStatus, svgRef }) {
     if (format === "pdf") {
       const svg = svgRef.current?.exportSvg?.();
       if (!svg) {
-        setStatus("Could not prepare the tree for PDF export");
+        setStatus(t("Could not prepare the tree for PDF export"));
         return;
       }
       try {
         const saved = await window.biloba?.exportPdf(svg, defaultExportFileName(activeTree, "pdf"));
-        if (saved) setStatus(`Exported PDF ${saved}`);
+        if (saved) setStatus(t("Exported PDF {saved}", { saved }));
       } catch (error) {
-        setStatus(`Could not export PDF: ${error.message}`);
+        setStatus(t("Could not export PDF: {message}", { message: error.message }));
       }
     }
   }

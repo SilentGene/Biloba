@@ -73,11 +73,11 @@ export function useAppUpdates({ t }) {
       setUpdate(result);
       // Quiet: no notice when up to date, offline or the check failed.
       if (result.phase !== "available") return;
-      const translate = tRef.current;
+      const t = tRef.current;
       notice.info({
         key: "biloba-update",
-        message: translate("Biloba {version} is available", { version: result.version }),
-        description: translate("Click here, or open Preferences → Check for Updates, to install it."),
+        message: t("Biloba {version} is available", { version: result.version }),
+        description: t("Click here, or open Preferences → Check for Updates, to install it."),
         placement: "bottomLeft",
         duration: 12,
         onClick: () => {

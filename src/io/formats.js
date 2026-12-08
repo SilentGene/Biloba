@@ -1,5 +1,6 @@
 import { contentWithoutByteOrderMark } from "../datasets/table.js";
 import { isBilobaDataset, isColoredRangeDataset, isLeafLabelDataset, isNodeDataset } from "../datasets/parse.js";
+import { msg } from "../i18nCore.js";
 
 export const importFormats = [
   { id: "newick", label: "Newick", extensions: ".nwk, .newick, .tree" },
@@ -11,21 +12,21 @@ export const importFormats = [
 ];
 
 export const exportFormats = [
-  { id: "jpg", label: "JPG", hint: "Compressed bitmap image" },
-  { id: "png", label: "PNG", hint: "Lossless bitmap image with transparency" },
-  { id: "svg", label: "SVG", hint: "Editable vector graphic" },
-  { id: "pdf", label: "PDF", hint: "Publication-ready vector document" }
+  { id: "jpg", label: "JPG", hint: msg("Compressed bitmap image") },
+  { id: "png", label: "PNG", hint: msg("Lossless bitmap image with transparency") },
+  { id: "svg", label: "SVG", hint: msg("Editable vector graphic") },
+  { id: "pdf", label: "PDF", hint: msg("Publication-ready vector document") }
 ];
 
 export const saveFormats = [
-  { id: "toml", label: "TOML", hint: "Biloba project file" },
-  { id: "nwk", label: "NWK", hint: "Newick tree structure format" },
-  { id: "biloba-nexus", label: "NEXUS", hint: "Project file with a private BILOBA block" }
+  { id: "toml", label: "TOML", hint: msg("Biloba project file") },
+  { id: "nwk", label: "NWK", hint: msg("Newick tree structure format") },
+  { id: "biloba-nexus", label: "NEXUS", hint: msg("Project file with a private BILOBA block") }
 ];
 
 // Added to the Open and Save As menus in the desktop app.
-export const gitHubOpenItem = { id: "github", label: "GitHub…", hint: "From your own GitHub repository" };
-export const gitHubSaveItem = { id: "github", label: "GitHub…", hint: "Project file in your own GitHub repository" };
+export const gitHubOpenItem = { id: "github", label: msg("GitHub…"), hint: msg("From your own GitHub repository") };
+export const gitHubSaveItem = { id: "github", label: msg("GitHub…"), hint: msg("Project file in your own GitHub repository") };
 
 export function hasBilobaNexusBlock(content) {
   return /\bbegin\s+biloba\s*;/i.test(contentWithoutByteOrderMark(content));

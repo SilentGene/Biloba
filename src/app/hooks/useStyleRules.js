@@ -7,6 +7,7 @@ import {
   rulesFromRows,
   rulesToRows
 } from "../../datasets/labelRules.js";
+import { t } from "../../i18nCore.js";
 
 // The parts of rule rows that matter, for telling whether applying changes anything.
 function rowsKey(rows) {
@@ -85,7 +86,7 @@ export function useStyleRules({ activeFileId, datasets, setStatus, updateEditor 
     if (changed(labelDataset, rows.labelRows) || changed(symbolDataset, rows.symbolRows)) {
       updateEditor((present) => ({ ...present, datasets: datasetsWithStyleRules(present.datasets, rows) }));
       const count = styleRules.filter((rule) => rule.text).length;
-      setStatus(rows.labelRows.length || rows.symbolRows.length ? `Applied ${count} style rules` : "Removed the style rules");
+      setStatus(rows.labelRows.length || rows.symbolRows.length ? t("Applied {value} style rules", { value: count }) : t("Removed the style rules"));
     }
     setStyleRules(null);
   }

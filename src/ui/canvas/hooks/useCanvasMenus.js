@@ -1,3 +1,4 @@
+import { t } from "../../../i18nCore.js";
 // Node menu actions, the scale bar menu, dropping datasets on the canvas, and copying.
 export function useCanvasMenus({
   dragDepthRef, menuMeta, onDatasetDrop, onError, onNodeMenuAction, onScaleBarValueChange, onStatus,
@@ -19,18 +20,18 @@ export function useCanvasMenus({
     event.preventDefault();
     const value = Number(scaleMenu?.draft);
     if (!Number.isFinite(value) || value <= 0) {
-      onStatus?.("Scale bar value must be a positive number");
+      onStatus?.(t("Scale bar value must be a positive number"));
       return;
     }
     onScaleBarValueChange?.(value);
     setScaleMenu(null);
-    onStatus?.(`Scale bar: ${Number(value.toPrecision(6))}`);
+    onStatus?.(t("Scale bar: {value}", { value: Number(value.toPrecision(6)) }));
   }
 
   function resetScaleBarValue() {
     onScaleBarValueChange?.(null);
     setScaleMenu(null);
-    onStatus?.("Scale bar reset to automatic value");
+    onStatus?.(t("Scale bar reset to automatic value"));
   }
 
   function hasDraggedFiles(event) {
@@ -65,23 +66,23 @@ export function useCanvasMenus({
     setDatasetDragActive(false);
     const files = [...(event.dataTransfer?.files || [])];
     if (!files.length) {
-      onStatus?.("Drop a dataset file to apply its styles");
+      onStatus?.(t("Drop a dataset file to apply its styles"));
       return;
     }
     try {
       await onDatasetDrop?.(files);
     } catch (error) {
-      onError?.(`Could not import dropped dataset: ${error.message}`);
+      onError?.(t("Could not import dropped dataset: {message}", { message: error.message }));
     }
   }
 
-  async function copyNodeMenuText(text, message = "Copied to clipboard") {
+  async function copyNodeMenuText(text, message = t("Copied to clipboard")) {
     try {
       await navigator.clipboard.writeText(text);
       onStatus?.(message);
       return true;
     } catch (error) {
-      onStatus?.(`Could not copy to clipboard: ${error.message}`);
+      onStatus?.(t("Could not copy to clipboard: {message}", { message: error.message }));
       return false;
     }
   }

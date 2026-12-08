@@ -78,7 +78,7 @@ export function TipSearch() {
           ref={inputRef}
           id="leaf-label-search"
           value={tipSearch}
-          placeholder="Search leaf names..."
+          placeholder={t("Search leaf names...")}
           autoComplete="off"
           onChange={(event) => {
             const value = event.target.value;
@@ -94,8 +94,8 @@ export function TipSearch() {
           <button
             type="button"
             className="search-box-clear"
-            aria-label="Clear search"
-            title="Clear search"
+            aria-label={t("Clear search")}
+            title={t("Clear search")}
             onMouseDown={(event) => event.preventDefault()}
             onClick={(event) => {
               event.preventDefault();
@@ -107,7 +107,7 @@ export function TipSearch() {
         )}
       </label>
       {resultsOpen && resultsPosition && (
-        <div className="tip-search-results" role="listbox" aria-label="Matching leaf labels" style={resultsPosition}>
+        <div className="tip-search-results" role="listbox" aria-label={t("Matching leaf labels")} style={resultsPosition}>
           <div className="tip-search-count">
             {tipSearchMatchCount > TIP_SEARCH_HIGHLIGHT_LIMIT
               ? t("{count} matching leaves, too many to highlight on the tree (at most {limit})", {
@@ -134,8 +134,8 @@ export function TipSearch() {
           <span>{selectedTipSearch.label}</span>
           <button
             type="button"
-            aria-label="Clear selected leaf label"
-            title="Clear selected leaf label"
+            aria-label={t("Clear selected leaf label")}
+            title={t("Clear selected leaf label")}
             onClick={() => {
               clearSelection();
               setTipSearch("");

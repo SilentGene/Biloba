@@ -1,6 +1,7 @@
 import { Modal } from "antd";
 import { useState } from "react";
 import { datasetEditableText, datasetWithEditedText } from "../../datasets/editing.js";
+import { t } from "../../i18nCore.js";
 
 // Editing a dataset's TOML by hand, and the unmatched-rows report.
 export function useDatasetSourceEditor({
@@ -35,12 +36,17 @@ export function useDatasetSourceEditor({
         ...present,
         datasets: present.datasets.map((dataset) => dataset.id === current.id ? nextDataset : dataset)
       }));
-      setStatus(`Applied dataset changes to ${nextDataset.name}${result ? `: ${result.matched}/${nextDataset.items} rules matched` : ""}`);
+      setStatus(result
+        ? t("Applied dataset changes to {name}: {matched}/{total} rules matched", { name: nextDataset.name, matched: result.matched, total: nextDataset.items })
+        : t("Applied dataset changes to {name}", { name: nextDataset.name }));
       setDatasetEditor(null);
       if (result?.unmatchedRows?.length) {
         Modal.warning({
-          title: "Dataset applied with unmatched IDs",
-          content: `${result.unmatchedRows.length} row${result.unmatchedRows.length === 1 ? "" : "s"} could not be matched to the current tree.`
+          title: t("Dataset applied with unmatched IDs"),
+          content: result.unmatchedRows.length === 1
+            ? t("1 row could not be matched to the current tree.")
+            : t("{count} rows could not be matched to the current tree.", { count: result.unmatchedRows.length }),
+          okText: t("OK")
         });
       }
     } catch (error) {

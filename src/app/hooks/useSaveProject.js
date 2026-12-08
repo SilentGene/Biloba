@@ -3,6 +3,7 @@ import { projectToNexus, projectToToml } from "../../io/projectFile.js";
 import { projectFromEditor } from "../../state/projectEditor.js";
 import { totalTreeTabLeaves, totalTreeTabNodes } from "../../io/newick.js";
 import { defaultExportFileName } from "../../io/exportFileName.js";
+import { t } from "../../i18nCore.js";
 
 // Saving the active file, with all its trees, as a Biloba project (TOML or Nexus).
 // The project with the tree's position on the canvas, as shown now, in its view settings.
@@ -64,7 +65,7 @@ export function useSaveProject({
 
   async function saveProject(forceSaveAs = false) {
     if (!activeTree) {
-      setStatus("Open a tree before saving a project");
+      setStatus(t("Open a tree before saving a project"));
       return false;
     }
     const project = withTreePosition(projectFromEditor(editorState.present, fileTrees()), canvasViewportStore?.get());
@@ -79,7 +80,7 @@ export function useSaveProject({
     if (saved) {
       const savedName = markFileSaved(saved, "toml");
       rememberRecentFile({ path: saved, name: savedName }, "toml", fileCounts());
-      setStatus(`Saved project ${saved}`);
+      setStatus(t("Saved project {saved}", { saved }));
     }
     return Boolean(saved);
   }
@@ -95,7 +96,7 @@ export function useSaveProject({
     if (saved) {
       const savedName = markFileSaved(saved, "toml");
       rememberRecentFile({ path: saved, name: savedName }, "toml", fileCounts());
-      setStatus(`Saved project ${saved}`);
+      setStatus(t("Saved project {saved}", { saved }));
     }
     return Boolean(saved);
   }
@@ -109,7 +110,7 @@ export function useSaveProject({
     if (saved) {
       const savedName = markFileSaved(saved, "biloba-nexus");
       rememberRecentFile({ path: saved, name: savedName }, "biloba-nexus", fileCounts());
-      setStatus(`Saved NEXUS project ${saved}`);
+      setStatus(t("Saved NEXUS project {saved}", { saved }));
     }
   }
 

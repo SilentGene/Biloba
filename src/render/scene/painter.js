@@ -1,4 +1,5 @@
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
+import { knownItemBounds } from "./itemBounds.js";
 // Painting the paper.js scene to the canvas faster than paper's own `view.update()`.
 //
 // Most of a repaint's cost is paper walking every item, not drawing pixels. So:
@@ -97,7 +98,8 @@ export function createScenePainter({ background, contentGroup, project, scope, v
   // Items never move once drawn (hovering adds new items instead), so their bounds can be kept.
   const boundsCache = new WeakMap();
   function boundsOf(item) {
-    let bounds = boundsCache.get(item);
+    // Branches and circle symbols record their bounds when drawn (itemBounds.js).
+    let bounds = boundsCache.get(item) || knownItemBounds(item);
     if (!bounds) {
       const b = item.strokeBounds;
       bounds = { left: b.left, top: b.top, right: b.right, bottom: b.bottom };

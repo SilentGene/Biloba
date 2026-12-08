@@ -1,3 +1,4 @@
+import { t } from "../i18nCore.js";
 export function contentWithoutByteOrderMark(content) {
   return String(content || "").replace(/^\uFEFF/, "");
 }
@@ -22,10 +23,9 @@ function hasIdColumn(cells) {
 }
 
 function headerError(section, sawCommentedHeader) {
-  const message = `The data of ${section} must start with a header row containing an id column`;
   return sawCommentedHeader
-    ? `${message}. Lines starting with # are ignored, so remove the # in front of the header row.`
-    : message;
+    ? t("The data of {section} must start with a header row containing an id column. Lines starting with # are ignored, so remove the # in front of the header row.", { section })
+    : t("The data of {section} must start with a header row containing an id column", { section });
 }
 
 // Older Biloba versions wrote the header row as "#id ...". If a table has no plain header with an

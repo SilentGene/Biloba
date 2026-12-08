@@ -5,9 +5,11 @@ import { FileTools } from "./FileTools.jsx";
 import { TreeTools } from "./TreeTools.jsx";
 import { useAppContext } from "../AppContext.js";
 import { WindowControls, windowChrome } from "./WindowControls.jsx";
+import { translateOptions, useLanguage } from "../../i18n.jsx";
 
 // The top toolbar: files, undo, zoom and tree tools.
 export function Toolbar() {
+  const { t } = useLanguage();
   const {
     activeHistory,
     hasActiveTree,
@@ -26,7 +28,7 @@ export function Toolbar() {
     <header className={`toolbar window-chrome-${windowChrome}`} ref={toolbarRef} data-tauri-drag-region>
       <div className="toolbar-brand" data-tauri-drag-region>
         <img className="brand-mark" src="./logo-360px.png" alt="Biloba logo" />
-        <strong>Biloba</strong>
+        <strong>{t("Biloba")}</strong>
       </div>
       <span className="toolbar-divider" data-tauri-drag-region />
       <FileTools />
@@ -34,19 +36,19 @@ export function Toolbar() {
       <div className="toolbar-group">
         <ToolButton
           icon={RotateCcw}
-          label="Undo"
+          label={t("Undo")}
           onClick={() => {
             undoEditor();
-            setStatus("Undid last adjustment");
+            setStatus(t("Undid last adjustment"));
           }}
           disabled={!hasActiveTree || !activeHistory.past.length}
         />
         <ToolButton
           icon={RotateCw}
-          label="Redo"
+          label={t("Redo")}
           onClick={() => {
             redoEditor();
-            setStatus("Redid adjustment");
+            setStatus(t("Redid adjustment"));
           }}
           disabled={!hasActiveTree || !activeHistory.future.length}
         />
@@ -58,7 +60,7 @@ export function Toolbar() {
         <div className="dropdown-tool replace-tool">
           <ToolButton
             iconSrc="./tool-icons/replace-icon.svg"
-            label="Replace"
+            label={t("Replace")}
             active={openMenu === "replace"}
             onClick={toggleReplacePopover}
             disabled={!hasActiveTree}
@@ -66,10 +68,10 @@ export function Toolbar() {
         </div>
         <DropdownTool
           icon={Scissors}
-          label="Reduce"
+          label={t("Reduce")}
           open={openMenu === "prune"}
           onToggle={() => setOpenMenu((value) => (value === "prune" ? null : "prune"))}
-          items={pruneModes}
+          items={translateOptions(pruneModes, t)}
           onSelect={openPruneDialog}
           disabled={!hasActiveTree}
         />
@@ -78,7 +80,7 @@ export function Toolbar() {
       <div className="toolbar-group style-rules-tool">
         <ToolButton
           icon={Paintbrush}
-          label="Style Editor"
+          label={t("Style Editor")}
           active={styleRulesOpen}
           onClick={() => openStyleRules()}
           disabled={!hasActiveTree}

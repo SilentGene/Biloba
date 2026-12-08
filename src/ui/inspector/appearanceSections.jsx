@@ -33,18 +33,20 @@ import {
 } from "../../model/settings.js";
 import { nodeLabelSourceHasRange } from "../../model/tree.js";
 import { clampNumber, coerceNumber } from "../../utils/numbers.js";
+import { msg, translateOptions, useLanguage } from "../../i18n.jsx";
 
 const collapsedStyleOptions = [
-  { value: "normal", label: "Normal" },
-  { value: "isosceles", label: "Isosceles" }
+  { value: "normal", label: msg("Normal") },
+  { value: "isosceles", label: msg("Isosceles") }
 ];
 
 export function LayoutControls({ settings, update }) {
+  const { t } = useLanguage();
   const updateUniformScale = (scale) => update({ layoutScaleX: scale, layoutScaleY: scale });
   const slanted = settings.layout === "rectangular" && settings.rectangularLayoutStyle === "slanted";
   const branchLengths = (
     <Checkbox disabled={slanted} checked={!slanted && settings.useBranchLengths} onChange={(event) => update({ useBranchLengths: event.target.checked })}>
-      Use branch lengths
+      {t("Use branch lengths")}
     </Checkbox>
   );
 
@@ -52,24 +54,24 @@ export function LayoutControls({ settings, update }) {
     <Form layout="vertical" className="appearance-form">
       {settings.layout === "radial" && (
         <>
-          <AppearanceControlRow label="Scaling factor">
+          <AppearanceControlRow label={t("Scaling factor")}>
             <ScaleInput value={settings.layoutScaleX} onChange={updateUniformScale} />
           </AppearanceControlRow>
           <FieldPair items={[
-            { label: "Rotation", children: <DegreeInput value={settings.radialRotation} min={-360} step={10} onChange={(radialRotation) => update({ radialRotation })} /> },
-            { label: "Arc", children: <DegreeInput value={settings.radialArc} min={10} max={360} step={10} onChange={(radialArc) => update({ radialArc })} /> }
+            { label: t("Rotation"), children: <DegreeInput value={settings.radialRotation} min={-360} step={10} onChange={(radialRotation) => update({ radialRotation })} /> },
+            { label: t("Arc"), children: <DegreeInput value={settings.radialArc} min={10} max={360} step={10} onChange={(radialArc) => update({ radialArc })} /> }
           ]} />
           <CheckboxRow>
             {branchLengths}
             <Checkbox checked={settings.radialClockwise} onChange={(event) => update({ radialClockwise: event.target.checked })}>
-              Clockwise
+              {t("Clockwise")}
             </Checkbox>
           </CheckboxRow>
         </>
       )}
       {settings.layout === "rectangular" && (
         <>
-          <AppearanceControlRow label="Scaling factor">
+          <AppearanceControlRow label={t("Scaling factor")}>
             <Space.Compact block>
               <span className="compact-prefix">H</span>
               <ScaleInput value={settings.layoutScaleX} onChange={(layoutScaleX) => update({ layoutScaleX })} />
@@ -78,15 +80,15 @@ export function LayoutControls({ settings, update }) {
             </Space.Compact>
           </AppearanceControlRow>
           <FieldPair items={[
-            { label: "Rotation", children: <DegreeInput value={settings.rectangularRotation} step={45} onChange={(rectangularRotation) => update({ rectangularRotation })} /> },
+            { label: t("Rotation"), children: <DegreeInput value={settings.rectangularRotation} step={45} onChange={(rectangularRotation) => update({ rectangularRotation })} /> },
             {
-              label: "Variants",
+              label: t("Variants"),
               children: (
                 <Select
                   value={settings.rectangularLayoutStyle}
                   options={[
-                    { value: "normal", label: "Normal" },
-                    { value: "slanted", label: "Slanted" }
+                    { value: "normal", label: t("Normal") },
+                    { value: "slanted", label: t("Slanted") }
                   ]}
                   onChange={(rectangularLayoutStyle) => update({ rectangularLayoutStyle })}
                 />
@@ -96,7 +98,7 @@ export function LayoutControls({ settings, update }) {
           <CheckboxRow>
             {branchLengths}
             <Checkbox checked={settings.invertTree} onChange={(event) => update({ invertTree: event.target.checked })}>
-              Invert tree
+              {t("Invert tree")}
             </Checkbox>
           </CheckboxRow>
         </>
@@ -104,14 +106,14 @@ export function LayoutControls({ settings, update }) {
       {settings.layout === "unrooted" && (
         <>
           <FieldPair items={[
-            { label: "Scaling factor", children: <ScaleInput value={settings.layoutScaleX} onChange={updateUniformScale} /> },
-            { label: "Rotation", children: <DegreeInput value={settings.unrootedRotation} step={10} onChange={(unrootedRotation) => update({ unrootedRotation })} /> }
+            { label: t("Scaling factor"), children: <ScaleInput value={settings.layoutScaleX} onChange={updateUniformScale} /> },
+            { label: t("Rotation"), children: <DegreeInput value={settings.unrootedRotation} step={10} onChange={(unrootedRotation) => update({ unrootedRotation })} /> }
           ]} />
           <CheckboxRow>{branchLengths}</CheckboxRow>
         </>
       )}
-      <AppearanceControlRow label="Collapsed style">
-        <Select value={settings.collapsedStyle} options={collapsedStyleOptions} onChange={(collapsedStyle) => update({ collapsedStyle })} />
+      <AppearanceControlRow label={t("Collapsed style")}>
+        <Select value={settings.collapsedStyle} options={translateOptions(collapsedStyleOptions, t)} onChange={(collapsedStyle) => update({ collapsedStyle })} />
       </AppearanceControlRow>
     </Form>
   );
@@ -120,18 +122,19 @@ export function LayoutControls({ settings, update }) {
 // Only every n-th tip label is drawn on big trees unless sampling is turned off. The numbers
 // beside the checkbox say how many labels are drawn out of how many tips.
 function SampleLabelsRow({ settings, tipCount, update }) {
+  const { t } = useLanguage();
   const applies = Number.isFinite(tipCount) && tipCount > tipLabelSamplingThreshold;
   const sampling = applies ? tipLabelSamplingInfo(tipCount, settings.layout) : null;
   const shown = sampling && settings.sampleTipLabels !== false ? sampling.visibleCount : tipCount;
   return (
-    <Tooltip title="Trees with more than 1,000 tips show only some tip labels, to keep drawing fast. Turn off to show every label.">
+    <Tooltip title={t("Trees with more than 1,000 tips show only some tip labels, to keep drawing fast. Turn off to show every label.")}>
       <div className="sample-labels-row">
         <Checkbox
           checked={settings.sampleTipLabels !== false}
           disabled={!applies || !settings.showLabels}
           onChange={(event) => update({ sampleTipLabels: event.target.checked })}
         >
-          Sample labels
+          {t("Sample labels")}
         </Checkbox>
         {applies && <span className="sample-labels-count">{shown.toLocaleString()} / {tipCount.toLocaleString()}</span>}
       </div>
@@ -140,24 +143,25 @@ function SampleLabelsRow({ settings, tipCount, update }) {
 }
 
 export function TipLabelControls({ settings, tipCount, update, updateColor }) {
+  const { t } = useLanguage();
   return (
     <Form layout="vertical" className="appearance-form">
-      <CompactRow label="Font">
+      <CompactRow label={t("Font")}>
         <Space.Compact block>
           <Select value={settings.labelFont} options={fontOptions} onChange={(labelFont) => update({ labelFont })} />
           <PtInput value={settings.labelSize} onChange={(labelSize) => update({ labelSize })} />
         </Space.Compact>
-        <SwatchPicker label="Color" value={settings.labelColor} onChange={updateColor("labelColor")} />
+        <SwatchPicker label={t("Color")} value={settings.labelColor} onChange={updateColor("labelColor")} />
       </CompactRow>
-      <AppearanceControlRow label="Shift">
+      <AppearanceControlRow label={t("Shift")}>
         <PxInput value={settings.labelShift} onChange={(labelShift) => update({ labelShift })} />
       </AppearanceControlRow>
       <Checkbox checked={settings.alignTips} onChange={(event) => update({ alignTips: event.target.checked })}>
-        Align tips
+        {t("Align tips")}
       </Checkbox>
       {/* The dashed line drawn from each tip to its aligned label. */}
-      <CompactRow label="Guide line" disabled={!settings.alignTips}>
-        <SwatchPicker label="Guide line color" value={settings.guideColor} disabled={!settings.alignTips} onChange={updateColor("guideColor")} />
+      <CompactRow label={t("Guide line")} disabled={!settings.alignTips}>
+        <SwatchPicker label={t("Guide line color")} value={settings.guideColor} disabled={!settings.alignTips} onChange={updateColor("guideColor")} />
         <PxInput value={settings.guideWidth} min={0.5} step={0.5} onChange={(guideWidth) => update({ guideWidth })} />
       </CompactRow>
       <SampleLabelsRow settings={settings} tipCount={tipCount} update={update} />
@@ -166,19 +170,20 @@ export function TipLabelControls({ settings, tipCount, update, updateColor }) {
 }
 
 export function BranchControls({ settings, update, updateColor }) {
+  const { t } = useLanguage();
   return (
     <Form layout="vertical" className="appearance-form">
-      <CompactRow label="Line">
-        <SwatchPicker label="Branch color" value={settings.branchColor} onChange={updateColor("branchColor")} />
+      <CompactRow label={t("Line")}>
+        <SwatchPicker label={t("Branch color")} value={settings.branchColor} onChange={updateColor("branchColor")} />
         <PxInput value={settings.branchWidth} min={0.5} step={0.5} onChange={(branchWidth) => update({ branchWidth })} />
       </CompactRow>
-      <AppearanceControlRow label="Leaf sorting">
+      <AppearanceControlRow label={t("Leaf sorting")}>
         <Select
           value={settings.leafSorting}
           options={[
-            { value: "sorted", label: "Sorted" },
-            { value: "reverse-sorted", label: "Reverse sorted" },
-            { value: "not-sorted", label: "Not sorted" }
+            { value: "sorted", label: t("Sorted") },
+            { value: "reverse-sorted", label: t("Reverse sorted") },
+            { value: "not-sorted", label: t("Not sorted") }
           ]}
           onChange={(leafSorting) => update({ leafSorting })}
         />
@@ -188,6 +193,7 @@ export function BranchControls({ settings, update, updateColor }) {
 }
 
 export function NodeLabelControls({ settings, update, updateColor, nodeLabelRange, nodeLabelRanges }) {
+  const { t } = useLanguage();
   const symbolRules = settings.symbolRules?.length ? settings.symbolRules : defaultSettings.symbolRules;
   const selectedPreset = bootstrapSymbolPresets.find((preset) =>
     preset.rules.length === symbolRules.length && preset.rules.every((presetRule, index) =>
@@ -259,21 +265,21 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
   return (
     <Form layout="vertical" className="appearance-form">
       <FieldPair items={[
-        { label: "Source", children: <Select value={settings.nodeLabelSource} options={sourceOptions} popupMatchSelectWidth={false} onChange={updateNodeLabelSource} /> },
-        { label: "Style", children: <Select value={settings.nodeLabelStyle} options={nodeLabelStyleOptions} popupMatchSelectWidth={false} onChange={(nodeLabelStyle) => update({ nodeLabelStyle })} /> }
+        { label: t("Source"), children: <Select value={settings.nodeLabelSource} options={translateOptions(sourceOptions, t)} popupMatchSelectWidth={false} onChange={updateNodeLabelSource} /> },
+        { label: t("Style"), children: <Select value={settings.nodeLabelStyle} options={translateOptions(nodeLabelStyleOptions, t)} popupMatchSelectWidth={false} onChange={(nodeLabelStyle) => update({ nodeLabelStyle })} /> }
       ]} />
       {(settings.nodeLabelSource === "bootstrap" || settings.nodeLabelSource === "sh-alrt") && settings.nodeLabelStyle === "different-symbols" && (
-        <AppearanceControlRow label="Preset">
+        <AppearanceControlRow label={t("Preset")}>
           <Select
             value={selectedPreset?.value}
-            placeholder="Custom"
+            placeholder={t("Custom")}
             options={bootstrapSymbolPresets.map(({ value, label }) => ({ value, label }))}
             onChange={applySymbolPreset}
           />
         </AppearanceControlRow>
       )}
       {showDisplayRange && (
-        <AppearanceControlRow label="Display range">
+        <AppearanceControlRow label={t("Display range")}>
           <Space.Compact block>
             <InputNumber min={possibleMin} max={possibleMax} value={settings.nodeLabelMin} onChange={(nodeLabelMin) => update({ nodeLabelMin: clampRuleValue(nodeLabelMin, settings.nodeLabelMin) })} />
             <InputNumber min={possibleMin} max={possibleMax} value={settings.nodeLabelMax} onChange={(nodeLabelMax) => update({ nodeLabelMax: clampRuleValue(nodeLabelMax, settings.nodeLabelMax) })} />
@@ -281,10 +287,10 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
         </AppearanceControlRow>
       )}
       {settings.nodeLabelStyle === "text" && (
-        <CompactRow label="Text">
-          <SwatchPicker label="Color" value={settings.nodeLabelColor} onChange={updateColor("nodeLabelColor")} />
-          <Tooltip title="Size">
-            <InputNumber aria-label="Size" min={1} step={1} changeOnWheel value={settings.nodeLabelSize} onChange={(nodeLabelSize) => update({ nodeLabelSize: coerceNumber(nodeLabelSize, settings.nodeLabelSize) })} />
+        <CompactRow label={t("Text")}>
+          <SwatchPicker label={t("Color")} value={settings.nodeLabelColor} onChange={updateColor("nodeLabelColor")} />
+          <Tooltip title={t("Size")}>
+            <InputNumber aria-label={t("Size")} min={1} step={1} changeOnWheel value={settings.nodeLabelSize} onChange={(nodeLabelSize) => update({ nodeLabelSize: coerceNumber(nodeLabelSize, settings.nodeLabelSize) })} />
           </Tooltip>
         </CompactRow>
       )}
@@ -299,16 +305,16 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
               rule={rule}
               update={(patch) => updateSymbolRule(index, patch)}
               onRemove={index > 0 ? () => removeSymbolRule(index) : null}
-              title={`Rule ${index + 1}`}
+              title={t("Rule {number}", { number: index + 1 })}
               range={{ min: possibleMin, max: possibleMax }}
             />
           ))}
           <Button size="small" type="dashed" onClick={addSymbolRule}>
-            Add rule
+            {t("Add rule")}
           </Button>
         </>
       )}
-      <AppearanceControlRow label="Position on branch">
+      <AppearanceControlRow label={t("Position on branch")}>
         <div className="branch-label-position-control">
           <Slider
             min={0}
@@ -317,13 +323,13 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
             value={clampNumber(settings.nodeLabelPosition, 0, 100, defaultSettings.nodeLabelPosition)}
             onChange={(nodeLabelPosition) => update({ nodeLabelPosition })}
             tooltip={{ formatter: (value) => `${value}%` }}
-            aria-label="Position on branch"
+            aria-label={t("Position on branch")}
           />
           <span>{clampNumber(settings.nodeLabelPosition, 0, 100, defaultSettings.nodeLabelPosition)}%</span>
         </div>
       </AppearanceControlRow>
       {/* Moves labels across the branch; positive is up (towards the top of the text). */}
-      <AppearanceControlRow label="Vertical offset">
+      <AppearanceControlRow label={t("Vertical offset")}>
         <div className="branch-label-position-control">
           <Slider
             min={-40}
@@ -332,7 +338,7 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
             value={clampNumber(settings.nodeLabelOffset, -40, 40, defaultSettings.nodeLabelOffset)}
             onChange={(nodeLabelOffset) => update({ nodeLabelOffset })}
             tooltip={{ formatter: (value) => `${value}px` }}
-            aria-label="Vertical offset"
+            aria-label={t("Vertical offset")}
           />
           <span>{clampNumber(settings.nodeLabelOffset, -40, 40, defaultSettings.nodeLabelOffset)}px</span>
         </div>
@@ -342,10 +348,11 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
 }
 
 export function NodeSymbolControls({ settings, update }) {
+  const { t } = useLanguage();
   return (
     <Form layout="vertical" className="appearance-form">
       <Checkbox checked={settings.showLeafSymbol} onChange={(event) => update({ showLeafSymbol: event.target.checked })}>
-        Show Leaf symbol
+        {t("Show Leaf symbol")}
       </Checkbox>
       {settings.showLeafSymbol && (
         <SymbolStyleStrip
@@ -366,7 +373,7 @@ export function NodeSymbolControls({ settings, update }) {
         />
       )}
       <Checkbox checked={settings.showInternalSymbol} onChange={(event) => update({ showInternalSymbol: event.target.checked })}>
-        Show Internal symbol
+        {t("Show Internal symbol")}
       </Checkbox>
       {settings.showInternalSymbol && (
         <SymbolStyleStrip

@@ -1,27 +1,28 @@
+import { msg } from "../i18nCore.js";
 export const fontOptions = ["Arial", "Inter", "Segoe UI", "Helvetica", "Georgia", "Times New Roman", "Courier New"].map((font) => ({
   value: font,
   label: font
 }));
 
 export const labelSourceOptions = [
-  { value: "bootstrap", label: "Bootstrap" },
-  { value: "sh-alrt", label: "SH-aLRT" },
-  { value: "original", label: "Original label" },
-  { value: "node-id", label: "Node ID" },
-  { value: "branch-length", label: "Branch length" }
+  { value: "bootstrap", label: msg("Bootstrap") },
+  { value: "sh-alrt", label: msg("SH-aLRT") },
+  { value: "original", label: msg("Original label") },
+  { value: "node-id", label: msg("Node ID") },
+  { value: "branch-length", label: msg("Branch length") }
 ];
 
 export const nodeLabelStyleOptions = [
-  { value: "text", label: "Text" },
-  { value: "symbol", label: "Symbol" },
-  { value: "different-symbols", label: "Different symbols" }
+  { value: "text", label: msg("Text") },
+  { value: "symbol", label: msg("Symbol") },
+  { value: "different-symbols", label: msg("Different symbols") }
 ];
 
 export const symbolShapeOptions = [
-  { value: "circle", label: "Circle" },
-  { value: "triangle", label: "Triangle" },
-  { value: "star", label: "Star" },
-  { value: "rectangle", label: "Rectangle" }
+  { value: "circle", label: msg("Circle") },
+  { value: "triangle", label: msg("Triangle") },
+  { value: "star", label: msg("Star") },
+  { value: "rectangle", label: msg("Rectangle") }
 ];
 
 export const bootstrapSymbolPresets = [
@@ -142,9 +143,9 @@ export function symbolRulesForRange(range, currentRules = defaultSettings.symbol
 }
 
 export const layoutOptions = [
-  { id: "rectangular", label: "Rectangular", hint: "Horizontal branches", iconSrc: "./layout-icons/Rectangular.svg" },
-  { id: "radial", label: "Circular", hint: "Circular tree", iconSrc: "./layout-icons/Radial.svg" },
-  { id: "unrooted", label: "Unrooted", hint: "Free topology", iconSrc: "./layout-icons/Unrooted.svg" }
+  { id: "rectangular", label: msg("Rectangular"), hint: msg("Horizontal branches"), iconSrc: "./layout-icons/Rectangular.svg" },
+  { id: "radial", label: msg("Circular"), hint: msg("Circular tree"), iconSrc: "./layout-icons/Radial.svg" },
+  { id: "unrooted", label: msg("Unrooted"), hint: msg("Free topology"), iconSrc: "./layout-icons/Unrooted.svg" }
 ];
 
 export const tipLabelSamplingThreshold = 1000;

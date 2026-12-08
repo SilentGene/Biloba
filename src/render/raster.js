@@ -1,4 +1,5 @@
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "./canvasSize.js";
+import { t } from "../i18nCore.js";
 
 export function svgSize(svg) {
   const width = Number.parseFloat(svg.match(/\bwidth="([^"]+)"/)?.[1]);
@@ -26,7 +27,7 @@ export function rasterizeSvg(svg, format, { width: targetWidth = null } = {}) {
       const context = canvas.getContext("2d");
       if (!context) {
         URL.revokeObjectURL(url);
-        reject(new Error("Could not create export canvas"));
+        reject(new Error(t("Could not create export canvas")));
         return;
       }
       if (format === "jpg") {
@@ -39,7 +40,7 @@ export function rasterizeSvg(svg, format, { width: targetWidth = null } = {}) {
     };
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error("Could not rasterize SVG export"));
+      reject(new Error(t("Could not rasterize SVG export")));
     };
     image.src = url;
   });

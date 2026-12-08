@@ -6,13 +6,14 @@ import { datasetRootByType, datasetTypeColor, describeDataset, isDatasetDisabled
 import { datasetRootOf } from "../datasets/toml.js";
 import { datasetRowsForEditor } from "../datasets/editing.js";
 import { resolveDatasetLeafTargets, resolveDatasetNodeTargets } from "../datasets/matching.js";
+import { t } from "../i18nCore.js";
 
 // A dataset stored in a project: the text of its [[dataset.<type>]] table. parseText is the same
 // text moved down to its line in the project file, so errors name file lines.
 export function datasetFromProjectContent(content, datasetIndex, parseText = content) {
   try {
     const root = datasetRootOf(content);
-    if (!Object.values(datasetRootByType).includes(root)) throw new Error(`unknown dataset type [[dataset.${root}]]`);
+    if (!Object.values(datasetRootByType).includes(root)) throw new Error(t("unknown dataset type [[dataset.{root}]]", { root }));
     /** @type {Record<string, any>} */
     const parsed = describeDataset(upgradeLegacyDatasetHeaders(parseText));
     return {
@@ -26,7 +27,7 @@ export function datasetFromProjectContent(content, datasetIndex, parseText = con
       sourceContent: withoutEnabledLine(content)
     };
   } catch (error) {
-    throw new Error(`Could not read dataset ${datasetIndex + 1}: ${error.message}`);
+    throw new Error(t("Could not read dataset {value}: {message}", { value: datasetIndex + 1, message: error.message }));
   }
 }
 

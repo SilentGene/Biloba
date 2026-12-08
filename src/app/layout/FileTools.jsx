@@ -8,9 +8,11 @@ import {
 import { DropdownTool, ToolButton } from "../../ui/toolbar/controls.jsx";
 import { exportFormats, gitHubOpenItem, gitHubSaveItem, importFormats, saveFormats } from "../../io/formats.js";
 import { useAppContext } from "../AppContext.js";
+import { translateOptions, useLanguage } from "../../i18n.jsx";
 
 // Open, recent files, save, save as and export.
 export function FileTools() {
+  const { t } = useLanguage();
   const {
     exportAs,
     gitHubAvailable,
@@ -28,39 +30,39 @@ export function FileTools() {
     <div className="toolbar-group file-tools">
       <DropdownTool
         icon={FolderOpen}
-        label="Open"
+        label={t("Open")}
         open={openMenu === "open"}
         onToggle={() => setOpenMenu((value) => (value === "open" ? null : "open"))}
-        items={gitHubAvailable ? [...importFormats, gitHubOpenItem] : importFormats}
+        items={translateOptions(gitHubAvailable ? [...importFormats, gitHubOpenItem] : importFormats, t)}
         onSelect={openFilesAs}
       />
       <DropdownTool
         icon={History}
-        label="Recent"
+        label={t("Recent")}
         open={openMenu === "recent"}
         onToggle={() => setOpenMenu((value) => (value === "recent" ? null : "recent"))}
         items={recentMenuItems}
         onSelect={openRecentFile}
         onRemove={removeRecentFile}
-        emptyText="No recent files"
+        emptyText={t("No recent files")}
         menuClassName="recent-menu"
       />
-      <ToolButton icon={Save} label="Save" onClick={saveCurrentFile} disabled={!hasActiveTree} />
+      <ToolButton icon={Save} label={t("Save")} onClick={saveCurrentFile} disabled={!hasActiveTree} />
       <DropdownTool
         icon={HardDriveDownload}
-        label="Save As"
+        label={t("Save As")}
         open={openMenu === "save-as"}
         onToggle={() => setOpenMenu((value) => (value === "save-as" ? null : "save-as"))}
-        items={gitHubAvailable ? [...saveFormats, gitHubSaveItem] : saveFormats}
+        items={translateOptions(gitHubAvailable ? [...saveFormats, gitHubSaveItem] : saveFormats, t)}
         onSelect={saveAs}
         disabled={!hasActiveTree}
       />
       <DropdownTool
         icon={SquareArrowRight}
-        label="Export"
+        label={t("Export")}
         open={openMenu === "export"}
         onToggle={() => setOpenMenu((value) => (value === "export" ? null : "export"))}
-        items={exportFormats}
+        items={translateOptions(exportFormats, t)}
         onSelect={exportAs}
         disabled={!hasActiveTree}
       />

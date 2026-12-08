@@ -1,8 +1,10 @@
 import { Regex, X } from "lucide-react";
 import { useAppContext } from "../AppContext.js";
+import { useLanguage } from "../../i18n.jsx";
 
 // Find and replace for leaf labels.
 export function ReplacePopover() {
+  const { t } = useLanguage();
   const {
     closeReplacePopover,
     isReplacePopoverClosing,
@@ -16,22 +18,22 @@ export function ReplacePopover() {
     <div
       className={`replace-popover ${isReplacePopoverClosing ? "closing" : "open"}`}
       role="dialog"
-      aria-label="Replace leaf labels"
+      aria-label={t("Replace leaf labels")}
     >
       <button
         type="button"
         className="replace-popover-close"
-        aria-label="Close replace"
-        title="Close"
+        aria-label={t("Close replace")}
+        title={t("Close")}
         onClick={closeReplacePopover}
       >
         <X size={15} />
       </button>
       <label>
-        <span>Find</span>
+        <span>{t("Find")}</span>
         <input
           value={replaceDraft.find}
-          placeholder={replaceDraft.regex ? "Regular expression" : "Label text"}
+          placeholder={replaceDraft.regex ? t("Regular expression") : t("Label text")}
           autoComplete="off"
           onChange={(event) => {
             setReplaceDraft((value) => ({ ...value, find: event.target.value }));
@@ -44,10 +46,10 @@ export function ReplacePopover() {
         />
       </label>
       <label>
-        <span>Replace with</span>
+        <span>{t("Replace with")}</span>
         <input
           value={replaceDraft.replacement}
-          placeholder="Target label"
+          placeholder={t("Target label")}
           autoComplete="off"
           onChange={(event) => {
             setReplaceDraft((value) => ({ ...value, replacement: event.target.value }));
@@ -64,7 +66,7 @@ export function ReplacePopover() {
           type="button"
           className={`regex-toggle ${replaceDraft.regex ? "active" : ""}`}
           aria-pressed={replaceDraft.regex}
-          title="Use regular expression"
+          title={t("Use regular expression")}
           onClick={() => {
             setReplaceDraft((value) => ({ ...value, regex: !value.regex }));
             setReplaceCursorId(null);
@@ -73,10 +75,10 @@ export function ReplacePopover() {
           <Regex size={16} />
         </button>
         <button type="button" className="replace-action" onClick={replaceNextTipLabel}>
-          Replace
+          {t("Replace")}
         </button>
         <button type="button" className="replace-action primary" onClick={replaceAllTipLabels}>
-          Replace All
+          {t("Replace All")}
         </button>
       </div>
     </div>

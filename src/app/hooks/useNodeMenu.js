@@ -1,6 +1,7 @@
 import { defaultColoredRangeBorderOpacity, defaultColoredRangeBorderWidth, defaultColoredRangeFillOpacity, defaultColoredRangeLabelFontSize } from "../../datasets/config.js";
 import { defaultColoredRangeLabel, leafLabelDraftForTip } from "../../datasets/manual.js";
 import { pruneNewickAtNodeId, rerootNewickAtNodeId } from "../../io/newick.js";
+import { t } from "../../i18nCore.js";
 
 // What each item of the node menu on the canvas does.
 export function useNodeMenu({
@@ -29,7 +30,7 @@ export function useNodeMenu({
         else next.add(node.id);
         return next;
       });
-      setStatus(`${node.collapsed ? "Expanded" : "Collapsed"} clade ${node.name || node.id}`);
+      setStatus(node.collapsed ? t("Expanded clade {name}", { name: node.name || node.id }) : t("Collapsed clade {name}", { name: node.name || node.id }));
       return;
     }
     if (action === "rotate") {
@@ -39,19 +40,19 @@ export function useNodeMenu({
         else next.add(node.id);
         return next;
       });
-      setStatus(`Rotated children for ${node.name || node.id}`);
+      setStatus(t("Rotated children for {name}", { name: node.name || node.id }));
       return;
     }
     if (action === "reroot") {
       try {
         const nextNewick = rerootNewickAtNodeId(newick, node.id);
         if (!(await updateActiveTreeNewick(nextNewick, `${treeSource} (rerooted)`, { rooted: true }))) {
-          setStatus("Rerooting cancelled");
+          setStatus(t("Rerooting cancelled"));
           return;
         }
-        setStatus(`Rerooted tree at ${node.name || node.id}`);
+        setStatus(t("Rerooted tree at {name}", { name: node.name || node.id }));
       } catch (error) {
-        setStatus(`Could not reroot at ${node.name || node.id}: ${error.message}`);
+        setStatus(t("Could not reroot at {name}: {message}", { name: node.name || node.id, message: t(error.message) }));
         return;
       }
       return;
@@ -60,12 +61,12 @@ export function useNodeMenu({
       try {
         const nextNewick = pruneNewickAtNodeId(newick, node.id);
         if (!(await updateActiveTreeNewick(nextNewick, `${treeSource} (pruned)`))) {
-          setStatus("Pruning cancelled");
+          setStatus(t("Pruning cancelled"));
           return;
         }
-        setStatus(`Pruned subtree ${node.name || node.id}`);
+        setStatus(t("Pruned subtree {name}", { name: node.name || node.id }));
       } catch (error) {
-        setStatus(`Could not prune ${node.name || node.id}: ${error.message}`);
+        setStatus(t("Could not prune {name}: {message}", { name: node.name || node.id, message: t(error.message) }));
       }
       return;
     }
@@ -159,7 +160,7 @@ export function useNodeMenu({
       });
       return;
     }
-    setStatus(`${action} editing selected for ${node.name || node.id}`);
+    setStatus(t("{action} editing selected for {name}", { action, name: node.name || node.id }));
   }
 
   return { handleNodeMenuAction };

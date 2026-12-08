@@ -34,10 +34,9 @@ import { datasetFileParts, datasetRootByType, datasetTypeColor, describeDataset,
 import { tomlTextBlock } from "../datasets/toml.js";
 import { contentWithoutByteOrderMark } from "../datasets/table.js";
 import { inferImportFormat } from "../io/formats.js";
-import { cachedNewickTree, checkedNewick, convertTreeFileToTabs, inferNewickRooted, pruneNewickAtNodeId, rerootNewickAtNodeId, withoutRootingComment } from "../io/newick.js";
-import { writeNewickTree } from "../io/newickText.js";
+import { cachedNewickTree, checkedNewick, convertTreeFileToTabs, duplicateTipNames, inferNewickRooted, pruneNewickAtNodeId, rerootNewickAtNodeId, withoutRootingComment } from "../io/newick.js";
 import { projectToNexus, projectToToml, readProjectNexus, readProjectToml } from "../io/projectFile.js";
-import { treeWithSaveableEdits, writeMultiTreeNexus } from "../io/treeWriters.js";
+import { treeWithSaveableEdits, writeMultiTreeNexus, writeNewickWithRooting } from "../io/treeWriters.js";
 import { createManualLegend, inferLegendFromDataset, legendShapeOptions, nextLegendPosition, normalizeLegend, normalizeLegends } from "../model/legends.js";
 import { buildReplacePattern, matchingReplaceTargets, replaceLabelText } from "../model/labelReplace.js";
 import { createDefaultSettings, defaultSettings, fontOptions, labelSourceOptions, layoutOptions, mergeSettings, nodeLabelStyleOptions, symbolShapeOptions } from "../model/settings.js";
@@ -328,7 +327,11 @@ export function openFileContent(present, file, format = "auto") {
   }
   if (treeFormats.includes(kind)) {
     const tabs = convertTreeFileToTabs(named, kind);
-    return navigate(...addTreeTabsUpdate(tabs, { opened: kind }));
+    // Tips sharing a name cannot be told apart by datasets: report them, as the app warns.
+    const duplicates = tabs
+      .map((tab) => ({ tree: tab.name, tips: duplicateTipNames(tab.newick) }))
+      .filter((entry) => entry.tips.length);
+    return navigate(...addTreeTabsUpdate(tabs, { opened: kind, ...(duplicates.length ? { duplicate_tip_names: duplicates } : {}) }));
   }
   if (kind === "dataset") return addDatasetText(present, named.content, file.name);
   return fail(`Could not tell what ${file.name} is; give format.`);
@@ -398,10 +401,10 @@ export function fileContentForSave(present, as) {
     const tree = cachedNewickTree(tab.newick);
     const { labelStyles } = datasetEffects({ datasets: present.datasets, tree, settings: present.settings });
     const annotations = normalizeCladeAnnotations(tab.cladeAnnotations ?? annotationsFromNewick(tab.newick));
-    return { name: tab.name, phyloTree: treeWithSaveableEdits(tab.newick, labelStyles, nodeIdsFromRefs(tree, present.rotatedNodes), annotations) };
+    return { name: tab.name, phyloTree: treeWithSaveableEdits(tab.newick, labelStyles, nodeIdsFromRefs(tree, present.rotatedNodes), annotations), rooted: tab.rooted === true };
   });
   if (as === "nexus") return writeMultiTreeNexus(edited);
-  return `${edited.map(({ phyloTree }) => writeNewickTree(phyloTree)).join("\n")}\n`;
+  return `${edited.map(({ phyloTree, rooted }) => writeNewickWithRooting(phyloTree, rooted)).join("\n")}\n`;
 }
 
 async function save(present, args, ctx) {
@@ -477,7 +480,7 @@ async function prune(present, args, ctx) {
     return rebuildResult(present, args, nextNewick, { source: `${tab.source || tab.name} (pruned)` }, { removed: describeNode(context, node) });
   }
   const leaves = context.leaves.length;
-  const { tips, keep_percent: keepPercent } = args.treemmer || {};
+  const { tips, keep_percent: keepPercent, seed } = args.treemmer || {};
   if ((tips === undefined) === (keepPercent === undefined)) fail("treemmer needs either tips or keep_percent.");
   let options;
   if (tips !== undefined) {
@@ -486,6 +489,10 @@ async function prune(present, args, ctx) {
     options = { targetTips: target };
   } else {
     options = { targetRelativeTreeLength: number(keepPercent, "treemmer.keep_percent", { min: 1, max: 99 }) / 100 };
+  }
+  if (seed !== undefined && seed !== null) {
+    if (!Number.isInteger(seed)) fail("treemmer.seed must be an integer.");
+    options.seed = seed;
   }
   const outcome = ctx.runTreeTask
     ? await ctx.runTreeTask("prune", { newick: tab.newick, options })

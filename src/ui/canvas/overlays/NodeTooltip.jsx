@@ -1,8 +1,10 @@
 import { labelTextFromStyle } from "../../../model/styles.js";
 import { useCanvasContext } from "../CanvasContext.js";
+import { useLanguage } from "../../../i18n.jsx";
 
 // Details of the node or leaf under the pointer.
 export function NodeTooltip() {
+  const { t } = useLanguage();
   const {
     labelStyleForNode,
     positions,
@@ -30,14 +32,14 @@ export function NodeTooltip() {
       }}
     >
       <strong>{tooltipIsTip ? shownTipLabel : tooltipTitle}</strong>
-      {tipLabelChanged && <span className="node-tooltip-wrap"><span>Original label</span>: {originalTipLabel}</span>}
-      {!tooltipIsTip && tooltipMeta.node.name && <span className="node-tooltip-wrap">Label: {tooltipMeta.node.name}</span>}
-      {tooltipCladeName.trim() && <span className="node-tooltip-wrap">Clade name: {tooltipCladeName}</span>}
-      <span>Node ID: {tooltipMeta.node.id}</span>
-      <span>Children: {tooltipMeta.node.children.length}</span>
-      <span>Leaves: {tooltipMeta.leafCount}</span>
-      <span>Branch length: {tooltipMeta.node.length.toFixed(6)}</span>
-      <span>Distance: {(positions.get(tooltipMeta.node.id)?.distance || 0).toFixed(6)}</span>
+      {tipLabelChanged && <span className="node-tooltip-wrap"><span>{t("Original label")}</span>: {originalTipLabel}</span>}
+      {!tooltipIsTip && tooltipMeta.node.name && <span className="node-tooltip-wrap"><span>{t("Label")}</span>: {tooltipMeta.node.name}</span>}
+      {tooltipCladeName.trim() && <span className="node-tooltip-wrap"><span>{t("Clade name")}</span>: {tooltipCladeName}</span>}
+      <span>{t("Node ID: {id}", { id: tooltipMeta.node.id })}</span>
+      <span>{t("Children: {count}", { count: tooltipMeta.node.children.length })}</span>
+      <span>{t("Leaves: {count}", { count: tooltipMeta.leafCount })}</span>
+      <span>{t("Branch length: {value}", { value: tooltipMeta.node.length.toFixed(6) })}</span>
+      <span>{t("Distance: {value}", { value: (positions.get(tooltipMeta.node.id)?.distance || 0).toFixed(6) })}</span>
     </div>
   );
 }

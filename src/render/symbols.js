@@ -1,3 +1,5 @@
+import { rememberCircleBounds } from "./scene/itemBounds.js";
+
 export function drawSymbol(scope, addContent, point, options) {
   const size = Math.max(0.5, options.size ?? 5);
   const borderWidth = Math.max(0, options.borderWidth ?? 1);
@@ -14,11 +16,15 @@ export function drawSymbol(scope, addContent, point, options) {
       radius: 1
     });
   } else {
-    shape = new scope.Path.Circle({ center: point, radius: size });
+    // The positional form: the object-literal one parses its properties far more slowly.
+    shape = new scope.Path.Circle(new scope.Point(point), size);
   }
   shape.fillColor = options.fillColor || "#ffffff";
   shape.strokeColor = borderWidth > 0 ? options.borderColor || "#000000" : null;
   shape.strokeWidth = borderWidth;
+  if (options.shape !== "triangle" && options.shape !== "star" && options.shape !== "rectangle") {
+    rememberCircleBounds(shape, [shape.position.x, shape.position.y], size, borderWidth);
+  }
   addContent(shape);
   return shape;
 }

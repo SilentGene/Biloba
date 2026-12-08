@@ -14,7 +14,7 @@ export function useViewportFitting({
   autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
   focusedTipIdRef, getContentBounds, isRectangular, incomingLinkByChildId, isUnrooted, leafLabelTargets, legends,
   nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
-  setViewport, settings, showScale, viewHeight, viewKey, viewWidth, viewport
+  setViewport, settings, showScale, viewHeight, viewKey, viewSizeMeasured = true, viewWidth, viewport
 }) {
   const lastFitRef = useRef(null);
 
@@ -110,14 +110,23 @@ export function useViewportFitting({
 
   // A tree tab is first shown where the project put it ([view] x, y, zoom), else fitted; later
   // changes of the layout fit it again. A repeated run for the same key changes nothing.
+  // The viewport to move to is worked out while rendering, so the scene built in this same render
+  // is painted there at once (`shownViewport`). Setting it only in the effect painted the scene
+  // first at the old viewport, and then showed that picture shrunk or moved until a second paint.
+  // Nothing is fitted before the canvas size is measured: a fit for the default size would be
+  // drawn small first, and would use up the project's saved position.
+  const fitKey = String(autoFitKey);
+  const lastFit = lastFitRef.current;
+  const fitPending = !lastFit || lastFit.viewKey !== viewKey || lastFit.fitKey !== fitKey;
+  const pendingViewport = fitPending && viewSizeMeasured
+    ? (((!lastFit || lastFit.viewKey !== viewKey) && savedViewport(settings)) || fitViewport())
+    : null;
   useEffect(() => {
-    const fitKey = String(autoFitKey);
-    const last = lastFitRef.current;
-    if (last && last.viewKey === viewKey && last.fitKey === fitKey) return;
+    if (!pendingViewport) return;
     lastFitRef.current = { viewKey, fitKey };
-    const firstShown = !last || last.viewKey !== viewKey;
-    setViewport((firstShown && savedViewport(settings)) || fitViewport());
-  }, [autoFitKey, viewKey]);
+    setViewport(pendingViewport);
+  }, [autoFitKey, viewKey, viewSizeMeasured]);
+  const shownViewport = pendingViewport || viewport;
 
   useEffect(() => {
     onViewportMove?.(viewport);
@@ -178,5 +187,5 @@ export function useViewportFitting({
     return rotateBoardPoint([(point[0] - viewport.x) / viewport.scale, (point[1] - viewport.y) / viewport.scale], -contentRotation);
   }
 
-  return { canvasPoint, fitViewport, getExportBounds, screenToWorld, zoomViewport };
+  return { canvasPoint, fitViewport, getExportBounds, screenToWorld, shownViewport, zoomViewport };
 }

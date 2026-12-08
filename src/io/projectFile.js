@@ -25,6 +25,7 @@ import {
   viewSettingsFromValues
 } from "./project.js";
 import { ensureNewickTerminator, quoteNexusName } from "./treeWriters.js";
+import { t } from "../i18nCore.js";
 
 /**
  * @typedef {object} ProjectTree
@@ -290,19 +291,19 @@ class ProjectError extends Error {}
 
 function expectTable(value, where) {
   if (value === undefined) return {};
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new ProjectError(`${where} must be a table`);
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new ProjectError(t("{where} must be a table", { where }));
   return value;
 }
 
 function expectArray(value, where) {
   if (value === undefined) return [];
-  if (!Array.isArray(value)) throw new ProjectError(`${where} must be a list`);
+  if (!Array.isArray(value)) throw new ProjectError(t("{where} must be a list", { where }));
   return value;
 }
 
 function expectText(value, where, { required = false } = {}) {
   if (value === undefined && !required) return "";
-  if (typeof value !== "string") throw new ProjectError(`${where} ${value === undefined ? "is missing" : "must be text"}`);
+  if (typeof value !== "string") throw new ProjectError(value === undefined ? t("{where} is missing", { where }) : t("{where} must be text", { where }));
   return value;
 }
 
@@ -315,9 +316,9 @@ function readLegendEntries(text, sep, where) {
   const header = splitDatasetRow(lines[0], sep).map((cell) => cell.toLowerCase());
   const unknown = header.filter((column) => !known.has(column));
   if (unknown.length) {
-    throw new ProjectError(`${where}: unknown data column ${unknown.map((column) => `"${column}"`).join(", ")} (columns: ${legendEntryColumns.map(([column]) => column).join(", ")})`);
+    throw new ProjectError(t("{where}: unknown data column {unknown} (columns: {columns})", { where, unknown: unknown.map((column) => `"${column}"`).join(", "), columns: legendEntryColumns.map(([column]) => column).join(", ") }));
   }
-  if (!header.includes("label")) throw new ProjectError(`${where}: the data must start with a header row with a label column`);
+  if (!header.includes("label")) throw new ProjectError(t("{where}: the data must start with a header row with a label column", { where }));
   return lines.slice(1).map((line) => {
     const cells = splitDatasetRow(line, sep);
     const entry = {};
@@ -352,7 +353,9 @@ function readEditRefs(table, key, trees, warnings) {
   ));
   const kept = refs.filter((ref) => resolvers.some((refs) => refs.fromRefExact(ref)));
   const lost = expectArray(table[key], "").length - kept.length;
-  if (lost) warnings.push(`[edits] ${key}: ${lost} ${lost === 1 ? "node matches" : "nodes match"} no tree and ${lost === 1 ? "was" : "were"} skipped`);
+  if (lost) warnings.push(lost === 1
+    ? t("[edits] {key}: 1 node matches no tree and was skipped", { key })
+    : t("[edits] {key}: {count} nodes match no tree and were skipped", { key, count: lost }));
   return kept;
 }
 
@@ -380,13 +383,13 @@ function readProjectDocument(doc, source) {
     datasetFromProjectContent(part.text, index, "\n".repeat(part.line) + part.text)
   ));
   const treeEntries = Object.entries(expectTable(doc.trees, "[trees]"));
-  if (!treeEntries.length) throw new ProjectError("the project has no [trees]");
+  if (!treeEntries.length) throw new ProjectError(t("the project has no [trees]"));
   const trees = treeEntries.map(([name, newick], index) => readTree(name, newick, index));
   const edits = expectTable(doc.edits, "[edits]");
   const legends = expectArray(doc.legends, "[[legends]]").map((raw, index) => {
     const where = `[[legends]] ${index + 1}`;
     const { name, show_name: showName, sep, data, ...rest } = expectTable(raw, where);
-    if (sep !== undefined && typeof sep !== "string") throw new ProjectError(`${where}: sep must be text, like "\\t", "," or '\\s'`);
+    if (sep !== undefined && typeof sep !== "string") throw new ProjectError(t("{where} sep must be text, like \"\\t\", \",\" or '\\s'", { where: `${where}:` }));
     return {
       ...fromFileValue(rest),
       title: expectText(name, `${where}: name`),
@@ -418,12 +421,12 @@ export function readProjectToml(content) {
   try {
     doc = parseToml(source);
   } catch (error) {
-    throw new Error(`This project file is not valid TOML: ${error.message}`);
+    throw new Error(t("This project file is not valid TOML: {message}", { message: error.message }));
   }
   try {
     return readProjectDocument(doc, source);
   } catch (error) {
-    if (error instanceof ProjectError) throw new Error(`Biloba project: ${error.message}`);
+    if (error instanceof ProjectError) throw new Error(t("Biloba project: {message}", { message: error.message }));
     throw error;
   }
 }
@@ -436,6 +439,6 @@ export function readProjectToml(content) {
 export function readProjectNexus(content) {
   const block = contentWithoutByteOrderMark(content).match(/\bbegin\s+biloba\s*;([\s\S]*?)\bend\s*;/i)?.[1] || "";
   const data = block.match(/\bdata\s+([\s\S]*?)\s*;/i)?.[1];
-  if (!data) throw new Error("Biloba block is missing project data");
+  if (!data) throw new Error(t("Biloba block is missing project data"));
   return readProjectToml(decodeBase64(data));
 }

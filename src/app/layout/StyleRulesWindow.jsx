@@ -7,21 +7,22 @@ import { collectLeaves } from "../../model/tree.js";
 import { symbolShapeOptions } from "../../model/settings.js";
 import { colorToHex } from "../../utils/color.js";
 import { labelRuleHasStyle, labelRuleMatchCount } from "../../datasets/labelRules.js";
+import { msg, translateOptions } from "../../i18n.jsx";
 
 const operatorOptions = [
-  { value: "CONTAINS", label: "contains" },
-  { value: "NOT_CONTAINS", label: "does not contain" },
-  { value: "STARTS_WITH", label: "starts with" },
-  { value: "ENDS_WITH", label: "ends with" },
-  { value: "EQUALS", label: "is" },
-  { value: "REGEX", label: "matches regex" }
+  { value: "CONTAINS", label: msg("contains") },
+  { value: "NOT_CONTAINS", label: msg("does not contain") },
+  { value: "STARTS_WITH", label: msg("starts with") },
+  { value: "ENDS_WITH", label: msg("ends with") },
+  { value: "EQUALS", label: msg("is") },
+  { value: "REGEX", label: msg("matches regex") }
 ];
 
 const fontStyleOptions = [
-  { value: "Normal", label: "Regular" },
-  { value: "Bold", label: "Bold" },
-  { value: "Italic", label: "Italic" },
-  { value: "Bold-Italic", label: "Bold italic" }
+  { value: "Normal", label: msg("Regular") },
+  { value: "Bold", label: msg("Bold") },
+  { value: "Italic", label: msg("Italic") },
+  { value: "Bold-Italic", label: msg("Bold italic") }
 ];
 
 // Colors a property starts with when it is switched on.
@@ -74,28 +75,28 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
   return (
     <section className="style-rule" aria-label={t("Rule {number}", { number: index + 1 })}>
       <div className="style-rule-match">
-        <span className="style-rule-when">Tip name</span>
+        <span className="style-rule-when">{t("Tip name")}</span>
         <Select
           className="style-rule-operator"
           size="small"
           value={rule.operator}
-          options={operatorOptions.map((option) => ({ ...option, label: t(option.label) }))}
+          options={translateOptions(operatorOptions, t)}
           popupMatchSelectWidth={false}
           onChange={(operator) => update({ operator })}
         />
         <input
           className="style-rule-text"
           value={rule.text}
-          placeholder={rule.operator === "REGEX" ? "Regular expression" : "Text"}
+          placeholder={rule.operator === "REGEX" ? t("Regular expression") : t("Text")}
           autoComplete="off"
           spellCheck={false}
           onChange={(event) => update({ text: event.target.value })}
         />
-        <Tooltip title={t(rule.ignoreCase ? "Upper and lower case are treated alike" : "Upper and lower case must match")}>
+        <Tooltip title={rule.ignoreCase ? t("Upper and lower case are treated alike") : t("Upper and lower case must match")}>
           <button
             type="button"
             className={`style-rule-icon-button ${rule.ignoreCase ? "" : "active"}`}
-            aria-label="Match case"
+            aria-label={t("Match case")}
             aria-pressed={!rule.ignoreCase}
             onClick={() => update({ ignoreCase: !rule.ignoreCase })}
           >
@@ -107,17 +108,17 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
         <span className={error ? "error" : ""}>{matchText}</span>
         <span className="style-rule-order">
           <Tooltip title={t("Move up")}>
-            <button type="button" className="style-rule-icon-button" aria-label="Move up" disabled={isFirst} onClick={() => moveStyleRule(rule.key, -1)}>
+            <button type="button" className="style-rule-icon-button" aria-label={t("Move up")} disabled={isFirst} onClick={() => moveStyleRule(rule.key, -1)}>
               <ArrowUp size={14} />
             </button>
           </Tooltip>
           <Tooltip title={t("Move down")}>
-            <button type="button" className="style-rule-icon-button" aria-label="Move down" disabled={isLast} onClick={() => moveStyleRule(rule.key, 1)}>
+            <button type="button" className="style-rule-icon-button" aria-label={t("Move down")} disabled={isLast} onClick={() => moveStyleRule(rule.key, 1)}>
               <ArrowDown size={14} />
             </button>
           </Tooltip>
           <Tooltip title={t("Delete rule")}>
-            <button type="button" className="style-rule-icon-button danger" aria-label="Delete rule" onClick={() => removeStyleRule(rule.key)}>
+            <button type="button" className="style-rule-icon-button danger" aria-label={t("Delete rule")} onClick={() => removeStyleRule(rule.key)}>
               <Trash2 size={14} />
             </button>
           </Tooltip>
@@ -125,15 +126,15 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
       </div>
 
       <div className="style-rule-group">
-        <span className="style-rule-group-name">Label</span>
+        <span className="style-rule-group-name">{t("Label")}</span>
         <div className="style-rule-fields">
-          <OptionalColor field="fontColor" label="Text" rule={rule} t={t} update={update} />
+          <OptionalColor field="fontColor" label={t("Text")} rule={rule} t={t} update={update} />
           <Select
             className="style-rule-select"
             size="small"
-            aria-label="Font style"
+            aria-label={t("Font style")}
             value={rule.fontStyle ?? ""}
-            options={[unchanged, ...fontStyleOptions.map((option) => ({ ...option, label: t(option.label) }))]}
+            options={[unchanged, ...translateOptions(fontStyleOptions, t)]}
             popupMatchSelectWidth={false}
             onChange={(fontStyle) => update({ fontStyle: fontStyle || undefined })}
           />
@@ -141,7 +142,7 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
             <InputNumber
               className="style-rule-number"
               size="small"
-              aria-label="Font size"
+              aria-label={t("Font size")}
               min={1}
               step={1}
               placeholder={t("Size")}
@@ -149,21 +150,21 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
               onChange={(fontSize) => update({ fontSize: Number.isFinite(fontSize) && fontSize > 0 ? fontSize : undefined })}
             />
           </Tooltip>
-          <OptionalColor field="backgroundColor" label="Background" rule={rule} t={t} update={update} />
+          <OptionalColor field="backgroundColor" label={t("Background")} rule={rule} t={t} update={update} />
         </div>
       </div>
 
       <div className="style-rule-group">
-        <span className="style-rule-group-name">Symbol</span>
+        <span className="style-rule-group-name">{t("Symbol")}</span>
         {/* Shape and size on the first row, colors and border width on the second. */}
         <div className="style-rule-field-rows">
           <div className="style-rule-fields">
             <Select
               className="style-rule-select"
               size="small"
-              aria-label="Shape"
+              aria-label={t("Shape")}
               value={rule.nodeShape ?? ""}
-              options={[unchanged, ...symbolShapeOptions.map((option) => ({ ...option, label: t(option.label) }))]}
+              options={[unchanged, ...translateOptions(symbolShapeOptions, t)]}
               popupMatchSelectWidth={false}
               onChange={(nodeShape) => update({ nodeShape: nodeShape || undefined })}
             />
@@ -171,7 +172,7 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
               <InputNumber
                 className="style-rule-number"
                 size="small"
-                aria-label="Symbol size"
+                aria-label={t("Symbol size")}
                 min={0.5}
                 step={0.5}
                 placeholder={t("Size")}
@@ -181,10 +182,10 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
             </Tooltip>
           </div>
           <div className="style-rule-fields">
-            <OptionalColor field="nodeFill" label="Fill" rule={rule} t={t} update={update} />
+            <OptionalColor field="nodeFill" label={t("Fill")} rule={rule} t={t} update={update} />
             <OptionalColor
               field="nodeBorderColor"
-              label="Border"
+              label={t("Border")}
               outline
               rule={rule}
               t={t}
@@ -196,7 +197,7 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
               <InputNumber
                 className="style-rule-number"
                 size="small"
-                aria-label="Border width"
+                aria-label={t("Border width")}
                 min={0}
                 step={0.5}
                 placeholder={t("Width")}
@@ -209,7 +210,7 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
           </div>
         </div>
       </div>
-      {rule.text && !labelRuleHasStyle(rule) && <p className="style-rule-hint">Pick at least one style for this rule.</p>}
+      {rule.text && !labelRuleHasStyle(rule) && <p className="style-rule-hint">{t("Pick at least one style for this rule.")}</p>}
     </section>
   );
 }
@@ -267,7 +268,7 @@ export function StyleRulesWindow() {
       ref={windowRef}
       className="style-rules-window"
       role="dialog"
-      aria-label="Style Editor"
+      aria-label={t("Style Editor")}
       style={position ? { left: position.left, top: position.top, right: "auto" } : undefined}
       onKeyDown={(event) => {
         if (event.key === "Escape") closeStyleRules();
@@ -275,13 +276,13 @@ export function StyleRulesWindow() {
     >
       <header className="style-rules-header" onPointerDown={startDrag}>
         <GripHorizontal size={15} className="style-rules-grip" aria-hidden="true" />
-        <strong>Style Editor</strong>
-        <button type="button" className="style-rule-icon-button" aria-label="Close" title="Close" onClick={closeStyleRules}>
+        <strong>{t("Style Editor")}</strong>
+        <button type="button" className="style-rule-icon-button" aria-label={t("Close")} title={t("Close")} onClick={closeStyleRules}>
           <X size={15} />
         </button>
       </header>
       <p className="style-rules-help">
-        Rules match the original tip names and update when the tree changes. Lower rules win over higher ones; styles set on a single tip win over rules.
+        {t("Rules match the original tip names and update when the tree changes. Lower rules win over higher ones; styles set on a single tip win over rules.")}
       </p>
       <div className="style-rules-list">
         {styleRules.map((rule, index) => (
@@ -296,16 +297,16 @@ export function StyleRulesWindow() {
             ruleActions={ruleActions}
           />
         ))}
-        {!styleRules.length && <p className="style-rules-empty">No rules yet.</p>}
+        {!styleRules.length && <p className="style-rules-empty">{t("No rules yet.")}</p>}
       </div>
       <footer className="style-rules-footer">
         <button type="button" className="replace-action" onClick={addStyleRule}>
           <Plus size={14} />
-          <span>Add rule</span>
+          <span>{t("Add rule")}</span>
         </button>
         <span className="style-rules-footer-spacer" />
-        <button type="button" className="replace-action" onClick={closeStyleRules}>Cancel</button>
-        <button type="button" className="replace-action primary" onClick={applyStyleRules}>Apply</button>
+        <button type="button" className="replace-action" onClick={closeStyleRules}>{t("Cancel")}</button>
+        <button type="button" className="replace-action primary" onClick={applyStyleRules}>{t("Apply")}</button>
       </footer>
     </div>
   );

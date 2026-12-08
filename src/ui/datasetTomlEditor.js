@@ -3,6 +3,7 @@ import { Decoration, EditorView, ViewPlugin, WidgetType } from "@codemirror/view
 import { lintGutter, linter } from "@codemirror/lint";
 import { parse as parseToml } from "smol-toml";
 import { toml as tomlMode } from "@codemirror/legacy-modes/mode/toml";
+import { t } from "../i18nCore.js";
 
 export const datasetTomlLanguage = StreamLanguage.define(tomlMode);
 
@@ -17,7 +18,7 @@ export const datasetTomlLinter = linter((view) => {
     const line = view.state.doc.line(lineNumber);
     const columnOffset = Math.min(Math.max((Number(error?.column) || 1) - 1, 0), line.length);
     const from = line.from + columnOffset;
-    const message = String(error?.message || "Invalid TOML syntax")
+    const message = String(error?.message || t("Invalid TOML syntax"))
       .split(/\r?\n/, 1)[0]
       .replace(/^Invalid TOML document:\s*/i, "");
     return [{

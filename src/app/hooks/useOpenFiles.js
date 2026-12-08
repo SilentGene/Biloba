@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { t } from "../../i18nCore.js";
 
 let openParamHandled = false;
 
@@ -27,7 +28,7 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
     const name = decodeURIComponent(url.pathname.split("/").pop() || "file");
     fetch(url)
       .then((response) => {
-        if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+        if (!response.ok) throw new Error(t("{name}: HTTP {status}", { name, status: response.status }));
         return response.text();
       })
       // No path: the file is not added to Recent and Ctrl+S asks where to save.
@@ -37,7 +38,7 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
         ext: name.includes(".") ? name.slice(name.lastIndexOf(".")).toLowerCase() : "",
         content
       }]))
-      .catch((error) => showCanvasError(`Could not open file: ${error.message}`));
+      .catch((error) => showCanvasError(t("Could not open file: {message}", { message: error.message })));
     // Runs once on start; importPayloads changes every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -48,7 +49,7 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
       const files = await window.biloba.openFiles();
       await importPayloads(files);
     } catch (error) {
-      showCanvasError(`Could not import file: ${error.message}`);
+      showCanvasError(t("Could not import file: {message}", { message: error.message }));
     }
   }
 
@@ -63,7 +64,7 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
       const files = await window.biloba.openFiles(format);
       await importPayloads(files, format);
     } catch (error) {
-      showCanvasError(`Could not import file: ${error.message}`);
+      showCanvasError(t("Could not import file: {message}", { message: error.message }));
     }
   }
 
@@ -72,10 +73,10 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
     try {
       const files = await window.biloba.openFiles("dataset");
       const invalidFile = files.find((file) => !file.name?.toLowerCase().endsWith(".toml"));
-      if (invalidFile) throw new Error("Dataset files must use the .toml extension");
+      if (invalidFile) throw new Error(t("Dataset files must use the .toml extension"));
       await importPayloads(files, "dataset");
     } catch (error) {
-      showCanvasError(`Could not import dataset: ${error.message}`);
+      showCanvasError(t("Could not import dataset: {message}", { message: error.message }));
     }
   }
 
@@ -86,7 +87,7 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
       const files = await window.biloba.readFiles([path]);
       await importPayloads(files);
     } catch (error) {
-      showCanvasError(`Could not open recent file: ${error.message}`);
+      showCanvasError(t("Could not open recent file: {message}", { message: error.message }));
     }
   }
 
@@ -127,14 +128,14 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
     event.preventDefault();
     const files = [...(event.dataTransfer?.files || [])];
     if (!files.length) {
-      setStatus("Drop a tree, dataset, or project file to import it");
+      setStatus(t("Drop a tree, dataset, or project file to import it"));
       return;
     }
     try {
       const payloads = await readDroppedFiles(files);
       await importPayloads(payloads);
     } catch (error) {
-      showCanvasError(`Could not import dropped file: ${error.message}`);
+      showCanvasError(t("Could not import dropped file: {message}", { message: error.message }));
     }
   }
 

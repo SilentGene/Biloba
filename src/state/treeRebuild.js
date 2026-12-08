@@ -18,6 +18,7 @@ import { nodeIdsFromRefs, refsAfterRebuild } from "./nodeSets.js";
  * @returns {{
  *   datasetChanges: { name: string, changed: number, removed: number }[],
  *   dropped: string | null,
+ *   droppedCounts: { collapsed: number, rotated: number },
  *   update: (present: any) => any
  * }} dropped: a sentence about collapsed / rotated nodes no longer shown (null when none).
  */
@@ -60,9 +61,11 @@ export function planTreeRebuild(current, nextNewick, options = {}) {
   } catch (error) {
     console.error("Could not read the changed tree", error);
   }
+  const droppedCounts = countDroppedEdits(shownBefore, shownAfter);
   return {
     datasetChanges: remapDatasetNodeIds(current.datasets, match, oldNodeIds).changes,
-    dropped: describeDroppedEdits(countDroppedEdits(shownBefore, shownAfter)),
+    dropped: describeDroppedEdits(droppedCounts),
+    droppedCounts,
     update: (present) => ({
       ...present,
       datasets: remapDatasetNodeIds(present.datasets, match, oldNodeIds).datasets,

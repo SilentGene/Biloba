@@ -1,3 +1,4 @@
+import { t } from "../i18nCore.js";
 // PDF export: the drawing's SVG to PDF bytes (jsPDF + svg2pdf.js, loaded when first needed).
 
 function svgExportSize(svgElement) {
@@ -38,7 +39,7 @@ export async function svgToPdfBytes(svgContent) {
   await import("svg2pdf.js");
   const parsed = new DOMParser().parseFromString(String(svgContent || ""), "image/svg+xml");
   if (parsed.querySelector("parsererror") || parsed.documentElement.localName !== "svg") {
-    throw new Error("Could not parse the SVG for PDF export");
+    throw new Error(t("Could not parse the SVG for PDF export"));
   }
   const svgElement = parsed.documentElement;
   sanitizeSvgForPdf(svgElement);

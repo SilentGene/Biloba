@@ -1,4 +1,5 @@
 import { collectLeaves, lcaForTips } from "../model/tree.js";
+import { t } from "../i18nCore.js";
 
 /**
  * The tip name patterns a dataset id can be, e.g. `CONTAINS==GCA` or `REGEX_I==^ref`. `_I` before
@@ -25,7 +26,7 @@ export function parseLabelPattern(token) {
       const regex = new RegExp(text, ignoreCase ? "i" : "");
       return { ...pattern, test: (name) => regex.test(name) };
     } catch (error) {
-      return { ...pattern, error: `Invalid regular expression: ${error.message}` };
+      return { ...pattern, error: t("Invalid regular expression: {message}", { message: error.message }) };
     }
   }
   const fold = (value) => (ignoreCase ? value.toLowerCase() : value);

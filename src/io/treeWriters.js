@@ -1,23 +1,37 @@
 import { annotationsFromNewick, applyCladeAnnotations } from "../cladeAnnotations.js";
 import { nodeSupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
+import { t } from "../i18nCore.js";
 
 export function quoteNexusName(value) {
   const name = String(value || "Biloba_tree").trim() || "Biloba_tree";
   return `'${name.replace(/'/g, "''")}'`;
 }
 
-// Every tree of a file in one Nexus trees block (also used for a single tree).
+// Every tree of a file in one Nexus trees block (also used for a single tree), each marked
+// [&R] or [&U] as its tab is rooted or not (rooted when not given).
 export function writeMultiTreeNexus(namedTrees) {
-  const lines = namedTrees.map(({ name, phyloTree }) => {
+  const lines = namedTrees.map(({ name, phyloTree, rooted }) => {
     const newickText = writeNewickTree(phyloTree).replace(/;$/, "");
-    return `\ttree ${quoteNexusName(name)} = [&R] ${newickText};`;
+    return `\ttree ${quoteNexusName(name)} = [&${rooted === false ? "U" : "R"}] ${newickText};`;
   });
   return `#NEXUS\n\nbegin trees;\n${lines.join("\n")}\nend;`;
 }
 
+/**
+ * Newick text for a tree file, starting with [&R] / [&U] only when reading the text back would
+ * otherwise guess wrong (a root with two children is read as rooted, any other as unrooted).
+ * @param {any} phyloTree
+ * @param {boolean} rooted
+ */
+export function writeNewickWithRooting(phyloTree, rooted) {
+  const text = writeNewickTree(phyloTree);
+  const guessed = phyloTree.root.children.length === 2;
+  return guessed === Boolean(rooted) ? text : `[&${rooted ? "R" : "U"}] ${text}`;
+}
+
 export function ensureNewickTerminator(value) {
   const trimmed = String(value || "").trim();
-  if (!trimmed) throw new Error("There is no tree to save");
+  if (!trimmed) throw new Error(t("There is no tree to save"));
   return trimmed.endsWith(";") ? trimmed : `${trimmed};`;
 }
 

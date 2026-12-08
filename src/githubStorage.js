@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { gitHubPath, parseGitHubPath } from "./io/githubPaths.js";
+import { t } from "./i18nCore.js";
 
 // The GitHub side of window.biloba (desktop app only). Requests and the access token stay in
 // the Rust side (src-tauri/src/github.rs); this file only remembers which version of each
@@ -18,7 +19,7 @@ function extension(name) {
 
 async function readFile(fullPath) {
   const location = parseGitHubPath(fullPath);
-  if (!location) throw new Error(`Not a GitHub file: ${fullPath}`);
+  if (!location) throw new Error(t("Not a GitHub file: {path}", { path: fullPath }));
   const file = await invoke("github_read", location);
   versionByPath.set(fullPath, file.sha);
   const name = fileName(location.path);
@@ -27,7 +28,7 @@ async function readFile(fullPath) {
 
 async function writeFile(fullPath, content, { overwrite = false } = {}) {
   const location = parseGitHubPath(fullPath);
-  if (!location) throw new Error(`Not a GitHub file: ${fullPath}`);
+  if (!location) throw new Error(t("Not a GitHub file: {path}", { path: fullPath }));
   const sha = await invoke("github_write", {
     request: {
       ...location,

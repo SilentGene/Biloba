@@ -1,7 +1,10 @@
 import paper from "paper/dist/paper-core.js";
+import { rememberLineBounds } from "./itemBounds.js";
 
 // Lines and text in the tree scene, including leaf label text and its measured bounds.
 const SEARCH_MATCH_BACKGROUND = "#ffd84d";
+
+const pointCoordinates = (point) => [point.x, point.y];
 
 export function createDrawingPrimitives({
   contentGroup, labelStyleForNode, leafLabelGeometry, scope, selectedTipIds, settings
@@ -26,34 +29,52 @@ export function createDrawingPrimitives({
     return items;
   }
 
+  // createLine / createText put the new item into the active layer, as paper does by default
+  // (scale bar, legends and notes rely on that). drawLine / drawText build items that are not
+  // inserted anywhere until addContent places them, and set their properties directly: paper's
+  // object-literal constructors parse every property name generically, which made building the
+  // scene of a 50,000-tip tree several times slower. Both give the same items.
+  function buildLine(from, to, options) {
+    const line = new scope.Path({ segments: [from, to], insert: false });
+    line.strokeColor = options.strokeColor || "#000000";
+    line.strokeWidth = options.strokeWidth ?? settings.branchWidth;
+    line.strokeCap = options.strokeCap || "round";
+    line.opacity = options.opacity ?? 0.92;
+    if (options.dashArray !== undefined) line.dashArray = options.dashArray;
+    return line;
+  }
+
   function createLine(from, to, options = {}) {
-    return new scope.Path.Line({
-      from,
-      to,
-      strokeColor: options.strokeColor || "#000000",
-      strokeWidth: options.strokeWidth ?? settings.branchWidth,
-      strokeCap: options.strokeCap || "round",
-      opacity: options.opacity ?? 0.92,
-      dashArray: options.dashArray
-    });
+    return insertIntoActiveLayer(buildLine(from, to, options));
   }
 
   function drawLine(from, to, options = {}) {
-    return addContent(createLine(from, to, options));
+    const line = buildLine(from, to, options);
+    rememberLineBounds(line, pointCoordinates(line.firstSegment.point), pointCoordinates(line.lastSegment.point), line.strokeWidth);
+    return addContent(line);
+  }
+
+  function buildText(content, point, options) {
+    const fontWeight = options.fontWeight || "normal";
+    const fontStyle = options.fontStyle || "normal";
+    const text = new scope.PointText({ insert: false });
+    text.point = point;
+    text.content = content;
+    text.fillColor = options.fillColor || settings.labelColor;
+    text.fontFamily = options.fontFamily || settings.labelFont || "Arial";
+    text.fontSize = options.fontSize || settings.labelSize;
+    text.fontWeight = fontStyle === "italic" ? `italic ${fontWeight}` : fontWeight;
+    text.justification = options.justification || "left";
+    return text;
   }
 
   function createText(content, point, options = {}) {
-    const fontWeight = options.fontWeight || "normal";
-    const fontStyle = options.fontStyle || "normal";
-    return new scope.PointText({
-      point,
-      content,
-      fillColor: options.fillColor || settings.labelColor,
-      fontFamily: options.fontFamily || settings.labelFont || "Arial",
-      fontSize: options.fontSize || settings.labelSize,
-      fontWeight: fontStyle === "italic" ? `italic ${fontWeight}` : fontWeight,
-      justification: options.justification || "left"
-    });
+    return insertIntoActiveLayer(buildText(content, point, options));
+  }
+
+  function insertIntoActiveLayer(item) {
+    scope.project.activeLayer.addChild(item);
+    return item;
   }
 
   const leafTextBounds = new Map();
@@ -80,7 +101,7 @@ export function createDrawingPrimitives({
     if (cached) return cached;
     const target = leafLabelGeometry(leaf);
     const options = leafTextOptions(target);
-    const text = createText(target.label, target.textPoint, options);
+    const text = buildText(target.label, target.textPoint, options);
     if (options.rotation) text.rotate(options.rotation, options.rotationCenter);
     const bounds = {
       left: text.bounds.left,
@@ -89,13 +110,12 @@ export function createDrawingPrimitives({
       bottom: text.bounds.bottom,
       backgroundPadding: options.background ? 5 : 0
     };
-    text.remove();
     leafTextBounds.set(leaf.id, bounds);
     return bounds;
   }
 
   function drawText(content, point, options = {}) {
-    const text = createText(content, point, options);
+    const text = buildText(content, point, options);
     let group = null;
     if (options.background) {
       const bounds = text.bounds.expand(5, 3);
