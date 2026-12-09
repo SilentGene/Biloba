@@ -1,4 +1,22 @@
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
+
+// Within this many degrees of vertical, a name in the opening of a circular layout reads towards
+// the tree (its end nearest the tips) even if it leans a little past upright.
+const VERTICAL_TOLERANCE = 10;
+
+// Rotation in degrees of a track name written along the circle at `labelAngle` (radians) in the
+// opening next to the tip at `edgeTipAngle`. outsideDirection: +1 when the opening lies at larger
+// angles than that tip, -1 when at smaller ones (angles grow clockwise on screen). The name reads
+// towards the tree unless that turns it upside down; whether it does is judged at the tip's angle,
+// so the name's own offset into the opening does not decide it. When the text stands about
+// vertical, as when the opening's edge is a vertical line, it keeps reading towards the tree.
+export function radialTrackNameRotation(labelAngle, edgeTipAngle, outsideDirection) {
+  const towardTree = -outsideDirection * 90;
+  const atTip = (((edgeTipAngle * 180) / Math.PI + towardTree) % 360 + 360) % 360;
+  const upsideDown = atTip > 90 + VERTICAL_TOLERANCE && atTip < 270 - VERTICAL_TOLERANCE;
+  return (labelAngle * 180) / Math.PI + towardTree + (upsideDown ? 180 : 0);
+}
+
 // Heatmap column names.
 export function createHeatmapLabelDrawing({
   addContent, createText, drawText, leaves, positions, radialLayoutScale, radialLeafAngularGap,
@@ -81,10 +99,8 @@ export function createHeatmapLabelDrawing({
     const offsetAngle = Math.atan2(halfAlong, inner) + Math.asin(Math.min(1, distance / hypot));
     const labelAngle = boundaryAngle + outsideDirection * offsetAngle;
     const point = radialTrackPoint(labelAngle, radius);
-    let rotation = (labelAngle * 180) / Math.PI + (settings.radialClockwise ? 90 : -90);
-    const normalized = ((rotation % 360) + 360) % 360;
-    if (normalized > 90 && normalized < 270) rotation += 180;
-    rotation += extra;
+    const edgeTipAngle = boundaryAngle - outsideDirection * radialLeafAngularGap() / 2;
+    const rotation = radialTrackNameRotation(labelAngle, edgeTipAngle, outsideDirection) + extra;
     drawText(column, point, {
       fillColor: options.fillColor,
       fontSize: options.fontSize,
