@@ -173,7 +173,7 @@ export const datasetConfigSections = {
   },
   bar: {
     value: valueKey,
-    bar: listed("border_width", "border_color", "height_factor", "show_baseline", "show_y_axis", "show_grid", "color_palette", "max_width"),
+    bar: listed("border_width", "border_color", "width_factor", "show_baseline", "show_y_axis", "show_grid", "color_palette", "height_factor"),
     label: labelKey
   },
   binary: {

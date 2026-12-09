@@ -5,7 +5,7 @@ import {
   heatmapConfigNumber,
   heatmapConfigValue
 } from "../../datasets/config.js";
-import { barDatasetTrackWidth, barMaxWidth } from "../../datasets/tracks.js";
+import { barDatasetTrackWidth, barMaxHeight } from "../../datasets/tracks.js";
 import { barAxisFontSize, barAxisPanels, barAxisTicks, barScaleMax } from "../../datasets/barAxis.js";
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
 
@@ -112,10 +112,10 @@ export function createBarDrawing({
     const barConfig = dataset.config?.bar || {};
     const borderWidth = Math.max(0, heatmapConfigNumber(barConfig, "border_width", 0));
     const borderColor = heatmapConfigValue(barConfig, "border_color", "#000000");
-    const heightFactor = Math.max(0.05, heatmapConfigNumber(barConfig, "height_factor", 1));
-    const trackWidth = barMaxWidth(dataset, settings.ringGap);
+    const widthFactor = Math.max(0.05, heatmapConfigNumber(barConfig, "width_factor", 1));
+    const trackWidth = barMaxHeight(dataset, settings.ringGap);
     const facetGap = Math.max(4, settings.ringGap * 0.28);
-    const fullHeight = Math.max(2, Math.min(leafGap * heightFactor, leafGap - 1));
+    const fullHeight = Math.max(2, Math.min(leafGap * widthFactor, leafGap - 1));
     const showBaseline = heatmapConfigBoolean(barConfig, "show_baseline", true);
     const showAxis = heatmapConfigBoolean(barConfig, "show_y_axis", false);
     const showGrid = heatmapConfigBoolean(barConfig, "show_grid", false);

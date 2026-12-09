@@ -5,7 +5,7 @@ import {
   heatmapConfigNumber,
   heatmapConfigValue
 } from "../../datasets/config.js";
-import { barDatasetTrackWidth, barMaxWidth, barValueStats } from "../../datasets/tracks.js";
+import { barDatasetTrackWidth, barMaxHeight, barValueStats } from "../../datasets/tracks.js";
 import { barAxisFontSize, barAxisPanels, barAxisTicks, barScaleMax } from "../../datasets/barAxis.js";
 import {
   BAR_AXIS_COLOR,
@@ -105,13 +105,13 @@ export function createRadialBarDrawing({
     const style = barStyle(dataset);
     const palette = barColorPalette(dataset.config?.bar || {});
     const barConfig = dataset.config?.bar || {};
-    const heightFactor = Math.max(0.05, heatmapConfigNumber(barConfig, "height_factor", 1));
-    const trackWidth = barMaxWidth(dataset, settings.ringGap);
+    const widthFactor = Math.max(0.05, heatmapConfigNumber(barConfig, "width_factor", 1));
+    const trackWidth = barMaxHeight(dataset, settings.ringGap);
     const facetGap = Math.max(4, settings.ringGap * 0.28);
     const showBaseline = heatmapConfigBoolean(barConfig, "show_baseline", true);
     const showAxis = heatmapConfigBoolean(barConfig, "show_y_axis", false);
     const showGrid = heatmapConfigBoolean(barConfig, "show_grid", false);
-    const fullHalfAngleFactor = Math.min(0.48, Math.max(0.04, heightFactor * 0.42));
+    const fullHalfAngleFactor = Math.min(0.48, Math.max(0.04, widthFactor * 0.42));
     const trackSpan = barDatasetTrackWidth(dataset, settings.ringGap);
     const panels = barAxisPanels(dataset, stats, trackStart, trackWidth, facetGap);
     const axisFontSize = barAxisFontSize(dataset);

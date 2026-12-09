@@ -142,16 +142,18 @@ export function barTrackSlotCount(dataset) {
   return barStyle(dataset) === "faceted" ? Math.max(dataset.columns?.length || 0, 1) : 1;
 }
 
-export function barMaxWidth(dataset, ringGap) {
-  const configuredWidth = heatmapConfigNumber(dataset.config?.bar || {}, "max_width", null);
-  if (Number.isFinite(configuredWidth) && configuredWidth > 0) return configuredWidth;
-  return Math.max(48, Math.min(120, ringGap * 3.6));
+// Length in pixels of the longest bar (along the value axis): the automatic length, which follows
+// the gap between tracks, times height_factor.
+export function barMaxHeight(dataset, ringGap) {
+  const factor = heatmapConfigNumber(dataset.config?.bar || {}, "height_factor", 1);
+  const automatic = Math.max(48, Math.min(120, ringGap * 3.6));
+  return automatic * (Number.isFinite(factor) && factor > 0 ? factor : 1);
 }
 
 export function barDatasetTrackWidth(dataset, ringGap) {
   const columns = Math.max(dataset.columns?.length || 0, 1);
   const style = barStyle(dataset);
-  const baseWidth = barMaxWidth(dataset, ringGap);
+  const baseWidth = barMaxHeight(dataset, ringGap);
   if (style === "faceted") return columns * baseWidth + Math.max(columns - 1, 0) * Math.max(4, ringGap * 0.28);
   return baseWidth;
 }

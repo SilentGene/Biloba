@@ -326,8 +326,8 @@ def main():
         size = round(int(row["genome_size"]) / 1e6, 2)
         return [size if p == column else 0 for p in bar_phyla]
     sections.append(dataset("bar", {
-        "name": "Genome size (Mb)", "bar_style": "stacked", "margin_left": 2, "max_width": 60,
-        "height_factor": 0.9, "border_width": 0, "show_baseline": False, "show_values": False,
+        "name": "Genome size (Mb)", "bar_style": "stacked", "margin_left": 2, "height_factor": 1.25,
+        "width_factor": 0.9, "border_width": 0, "show_baseline": False, "show_values": False,
         "show_labels": False, "color_palette": [colors.get(p, OTHER_COLOR) for p in bar_phyla],
     }, table(["id", *bar_phyla], [[a, *bar_cells(rows[a])] for a in order])))
 

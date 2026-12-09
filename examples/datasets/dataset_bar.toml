@@ -23,7 +23,8 @@ round_values = 0  # Round the display values to this number of decimal points. I
 
 border_width = 0  # The width of the border, in pixels. Set to 0 to remove the border.
 border_color = "#000000"
-height_factor = 1  # The factor to adjust the bar height.
+height_factor = 1  # Height of the longest bar, as a multiple of the automatic height.
+width_factor = 1  # Bar width (thickness) relative to the tip spacing.
 show_baseline = true  # Whether to draw a light line along the base of the bars
 show_y_axis = false  # Whether to draw the value axis (black, with short ticks and their values) below the bars
 show_grid = false  # Whether to draw gray grid lines across the chart at the axis ticks

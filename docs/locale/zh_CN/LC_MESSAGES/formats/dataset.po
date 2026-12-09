@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 17:50+1000\n"
+"POT-Creation-Date: 2026-12-09 23:29+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -1270,7 +1270,7 @@ msgid ""
 "Default rectangle."
 msgstr "格子形状：rectangle、rectangle_rounded、square、circle 或 triangle。默认 rectangle。"
 
-#: ../../formats/dataset.md:366
+#: ../../formats/dataset.md:366 ../../formats/dataset.md:427
 msgid "`width_factor`"
 msgstr "`width_factor`"
 
@@ -1439,22 +1439,19 @@ msgid "Color drawn behind the chart. Default: none."
 msgstr "柱状图背后的底色。默认：无。"
 
 #: ../../formats/dataset.md:426
-msgid "`max_width`"
-msgstr "`max_width`"
-
-#: ../../formats/dataset.md:427
-msgid ""
-"Length of the longest bar (the width of one chart), in pixels. Default: "
-"follows the gap between tracks."
-msgstr "最长柱子的长度（即一个柱状图的宽度，像素）。默认：随轨道间距而定。"
-
-#: ../../formats/dataset.md:427
 msgid "`height_factor`"
 msgstr "`height_factor`"
 
+#: ../../formats/dataset.md:427
+msgid ""
+"Height of the longest bar (its length along the value axis, the size of "
+"one chart) as a multiple of the automatic height, which follows the gap "
+"between tracks. Default 1."
+msgstr "最长柱子的高度（沿数值方向的长度，即一个柱状图的大小），是自动高度的倍数；自动高度随轨道间距而定。默认 1。"
+
 #: ../../formats/dataset.md:428
-msgid "Bar thickness relative to the tip spacing. Default 1."
-msgstr "柱子粗细相对于末端间距的倍数。默认 1。"
+msgid "Bar width (its thickness) relative to the tip spacing. Default 1."
+msgstr "柱子宽度（粗细）相对于末端间距的倍数。默认 1。"
 
 #: ../../formats/dataset.md:429
 msgid "Bar outline width in pixels; 0 draws none. Default 0."

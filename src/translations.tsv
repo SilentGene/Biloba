@@ -121,7 +121,6 @@ Midpoint color	中间值颜色	中間值顏色	中間値の色	중간값 색상	
 NaN color	缺失值颜色	缺失值顏色	欠損値の色	결측값 색상	Color de NaN	Couleur des NaN	Farbe für NaN
 Fill opacity	填充不透明度	填充不透明度	塗りの不透明度	채우기 불투명도	Opacidad de relleno	Opacité du remplissage	Füllungsdeckkraft
 Border opacity	边框不透明度	邊框不透明度	枠線の不透明度	테두리 불투명도	Opacidad del borde	Opacité de la bordure	Rahmendeckkraft
-Maximum width	最大宽度	最大寬度	最大幅	최대 너비	Ancho máximo	Largeur maximale	Maximale Breite
 Height factor	高度系数	高度係數	高さ係数	높이 배율	Factor de altura	Facteur de hauteur	Höhenfaktor
 Size factor	大小系数	大小係數	サイズ係数	크기 배율	Factor de tamaño	Facteur de taille	Größenfaktor
 Spacing factor	间距系数	間距係數	間隔係数	간격 배율	Factor de espaciado	Facteur d'espacement	Abstandsfaktor

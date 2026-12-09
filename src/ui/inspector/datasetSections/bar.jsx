@@ -38,8 +38,8 @@ export function addBarSections({ commonName, config, dataset, labelControls, mar
         key: "bar", label: t("Bars"), children: (
           <div className="appearance-form">
             <FieldPair items={[
-              { label: t("Maximum width"), children: <DatasetNumberInput label={t("Maximum width")} value={config("bar", "max_width", undefined)} min={1} placeholder={t("Auto")} suffix="px" onChange={(value) => update("bar", "max_width", value)} /> },
-              { label: t("Height factor"), children: <DatasetNumberInput label={t("Height factor")} value={config("bar", "height_factor", 1)} min={0.05} step={0.05} onChange={(value) => update("bar", "height_factor", value)} /> }
+              { label: t("Height factor"), children: <DatasetNumberInput label={t("Height factor")} value={config("bar", "height_factor", 1)} min={0.05} step={0.05} onChange={(value) => update("bar", "height_factor", value)} /> },
+              { label: t("Width factor"), children: <DatasetNumberInput label={t("Width factor")} value={config("bar", "width_factor", 1)} min={0.05} step={0.05} onChange={(value) => update("bar", "width_factor", value)} /> }
             ]} />
             <CompactRow label={t("Border")}>
               <DatasetNumberInput label={t("Border width")} value={config("bar", "border_width", 0)} min={0} step={0.5} suffix="px" onChange={(value) => update("bar", "border_width", value)} />

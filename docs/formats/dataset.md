@@ -424,8 +424,8 @@ Bars beside the tips, one bar (or bar segment) per column, for values such as ge
 | `bar_style` | How the columns are combined: stacked (one bar of segments), grouped (thinner bars side by side), percent-stacked (segments as shares of the row's total) or faceted (one chart per column, next to each other). Default stacked. |
 | `margin_left` | Empty space before the track, in multiples of the gap between tracks (for example 0.5). Default 0. |
 | `background_color` | Color drawn behind the chart. Default: none. |
-| `max_width` | Length of the longest bar (the width of one chart), in pixels. Default: follows the gap between tracks. |
-| `height_factor` | Bar thickness relative to the tip spacing. Default 1. |
+| `height_factor` | Height of the longest bar (its length along the value axis, the size of one chart) as a multiple of the automatic height, which follows the gap between tracks. Default 1. |
+| `width_factor` | Bar width (its thickness) relative to the tip spacing. Default 1. |
 | `border_width` | Bar outline width in pixels; 0 draws none. Default 0. |
 | `border_color` | Bar outline color, also used for the baseline. Default #000000. |
 | `show_baseline` | true draws a light line along the base of the bars. Default true. |
