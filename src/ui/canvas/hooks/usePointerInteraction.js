@@ -1,7 +1,7 @@
 // Hover, wheel zoom, panning, clicking nodes and dataset tracks, and dragging legends.
 export function usePointerInteraction({
   canvasPoint, datasetAt, hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt, legendDragRef, onLegendChange,
-  onDatasetSelect, onLegendSelect, panRef, pointerStartRef, scaleBarValue, screenToWorld, setActiveNodeSubmenu,
+  onDatasetSelect, onLegendOpen, onLegendSelect, panRef, pointerStartRef, scaleBarValue, screenToWorld, setActiveNodeSubmenu,
   setFocusedLegendId, setHoveredLeafId, setHoveredLegendId, setHoveredNodeId, setHoveredScaleBar,
   setNodeMenu, setScaleMenu, setTooltip, setViewport, viewport, zoomViewport
 }) {
@@ -111,8 +111,12 @@ export function usePointerInteraction({
   }
 
   function onPointerUp(event) {
-    if (legendDragRef.current?.pointerId === event.pointerId) {
+    const legendDrag = legendDragRef.current;
+    if (legendDrag?.pointerId === event.pointerId) {
       legendDragRef.current = null;
+      // A click rather than a drag: show the legend's settings.
+      const [x, y] = canvasPoint(event);
+      if (Math.hypot(x - legendDrag.screenX, y - legendDrag.screenY) < 4) onLegendOpen?.(legendDrag.id);
       return;
     }
     if (panRef.current?.pointerId === event.pointerId) {

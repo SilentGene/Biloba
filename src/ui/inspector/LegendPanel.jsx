@@ -22,6 +22,7 @@ export function LegendPanel({
   datasets = [],
   legends = [],
   selectedLegendId,
+  openRequest,
   onSelectLegend,
   onAddManualLegend,
   onAddInferredLegend,
@@ -36,6 +37,10 @@ export function LegendPanel({
   useEffect(() => {
     if (selectedLegendId && legends.some((legend) => legend.id === selectedLegendId)) setOpenLegendId(selectedLegendId);
   }, [selectedLegendId]);
+  // A click on a legend on the canvas opens its card again, even when it is already the chosen one.
+  useEffect(() => {
+    if (openRequest?.legendId && legends.some((legend) => legend.id === openRequest.legendId)) setOpenLegendId(openRequest.legendId);
+  }, [openRequest]);
   useEffect(() => {
     if (openLegendId && !legends.some((legend) => legend.id === openLegendId)) setOpenLegendId(null);
   }, [legends, openLegendId]);
@@ -115,7 +120,7 @@ export function LegendPanel({
           items={legends.map((legend, index) => ({
             key: legend.id,
             label: (
-              <span className="legend-collapse-label">
+              <span className="legend-collapse-label" data-legend-id={legend.id}>
                 <span>{index + 1}</span>
                 <strong>{legend.title}</strong>
                 <small>{legend.entries.length}</small>

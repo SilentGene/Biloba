@@ -10,12 +10,18 @@ import { arrayMax, arrayMin } from "../../utils/numbers.js";
 import { t } from "../../i18nCore.js";
 
 // Adding, inferring, editing, deleting and aligning legends.
-export function useLegendActions({ datasets, legends, selectedDataset, setLegends, setStatus }) {
+export function useLegendActions({ datasets, legends, requestPanelScroll, selectedDataset, setLegends, setStatus }) {
   const [selectedLegendId, setSelectedLegendId] = useState(null);
 
   useEffect(() => {
     if (selectedLegendId && !legends.some((legend) => legend.id === selectedLegendId)) setSelectedLegendId(legends[0]?.id || null);
   }, [legends, selectedLegendId]);
+
+  // A click on a legend on the canvas: choose it and show its settings in the right-hand panel.
+  function selectLegendForEditing(legendId) {
+    setSelectedLegendId(legendId);
+    requestPanelScroll({ section: "legend", legendId });
+  }
 
   function addManualLegend() {
     const legend = createManualLegend(legends.length, nextLegendPosition(legends));
@@ -84,6 +90,6 @@ export function useLegendActions({ datasets, legends, selectedDataset, setLegend
 
   return {
     addInferredLegend, addManualLegend, alignLegends, deleteLegend, selectedLegendId,
-    setSelectedLegendId, updateLegend
+    selectLegendForEditing, setSelectedLegendId, updateLegend
   };
 }

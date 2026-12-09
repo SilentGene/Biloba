@@ -45,7 +45,7 @@ export function AppearancePanel({
     onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
     onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
     onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-    resetTipLabels, selectedLegendId, settings, t, tipCount, update, updateColor
+    resetTipLabels, scrollRequest, selectedLegendId, settings, t, tipCount, update, updateColor
   });
 
   const navigation = useSectionNavigation(sectionKeys, { storageKey: "biloba.inspectorScrollTop" });
@@ -57,10 +57,13 @@ export function AppearancePanel({
     if (!scrollRequest?.section) return undefined;
     // Wait a frame so a section that is opening (such as the chosen dataset) has its final height.
     const frame = requestAnimationFrame(() => {
-      // A chosen dataset's own card, when the request names one.
-      const item = scrollRequest.datasetId
-        ? [...document.querySelectorAll(".inspector [data-dataset-id]")]
-          .find((element) => element.dataset.datasetId === scrollRequest.datasetId)
+      // A chosen dataset's or legend's own card, when the request names one.
+      const [attribute, key, id] = scrollRequest.datasetId
+        ? ["data-dataset-id", "datasetId", scrollRequest.datasetId]
+        : ["data-legend-id", "legendId", scrollRequest.legendId];
+      const item = id
+        ? [...document.querySelectorAll(`.inspector [${attribute}]`)]
+          .find((element) => element.dataset[key] === id)
           ?.closest(".ant-collapse-item")
         : null;
       scrollToSection(scrollRequest.section, { item });

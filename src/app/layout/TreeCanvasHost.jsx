@@ -21,6 +21,7 @@ export function TreeCanvasHost() {
     datasets,
     readDroppedFiles,
     selectDatasetForEditing,
+    selectLegendForEditing,
     selectedTipSearchId,
     tipSearchHighlightStore,
     canvasScaleStore,
@@ -66,6 +67,7 @@ export function TreeCanvasHost() {
       onScaleBarValueChange={(scaleBarValue) => setSettings((value) => ({ ...value, scaleBarValue }))}
       onLegendChange={updateLegend}
       onLegendSelect={setSelectedLegendId}
+      onLegendOpen={selectLegendForEditing}
       onLegendDelete={deleteLegend}
       onDatasetSelect={(datasetId) => {
         // Drafts drawn while a dialog is open are not in the list.

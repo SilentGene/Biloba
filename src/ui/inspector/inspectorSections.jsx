@@ -16,7 +16,7 @@ export function buildInspectorSections({
   onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
   onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
   onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-  resetTipLabels, selectedLegendId, settings, t, tipCount, update, updateColor
+  resetTipLabels, scrollRequest, selectedLegendId, settings, t, tipCount, update, updateColor
 }) {
   const sectionIcons = {
     layout: "./tool-icons/icon-layout.svg",
@@ -80,6 +80,7 @@ export function buildInspectorSections({
           datasets={datasets}
           legends={legends}
           selectedLegendId={selectedLegendId}
+          openRequest={scrollRequest?.legendId ? scrollRequest : null}
           onSelectLegend={onSelectLegend}
           onAddManualLegend={onAddManualLegend}
           onAddInferredLegend={onAddInferredLegend}

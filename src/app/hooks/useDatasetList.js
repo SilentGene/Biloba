@@ -2,9 +2,7 @@ import { useState } from "react";
 import { t } from "../../i18nCore.js";
 
 // The dataset list: show/hide, reorder, delete, choose for editing.
-export function useDatasetList({ datasets, setDatasets, setSelectedDataset, setStatus, updateEditor }) {
-  const [panelScrollRequest, setPanelScrollRequest] = useState(null);
-
+export function useDatasetList({ datasets, requestPanelScroll, setDatasets, setSelectedDataset, setStatus, updateEditor }) {
   const [draggedDatasetId, setDraggedDatasetId] = useState(null);
 
   const [datasetDropTarget, setDatasetDropTarget] = useState(null);
@@ -66,12 +64,12 @@ export function useDatasetList({ datasets, setDatasets, setSelectedDataset, setS
 
   function selectDatasetForEditing(dataset) {
     setSelectedDataset(dataset.id);
-    setPanelScrollRequest({ section: "datasets", datasetId: dataset.id, id: crypto.randomUUID() });
+    requestPanelScroll({ section: "datasets", datasetId: dataset.id });
   }
 
   return {
     datasetDropTarget, deleteDataset, draggedDatasetId, finishDatasetDrag, moveDataset,
-    moveDatasetByOffset, panelScrollRequest, selectDatasetForEditing, setDatasetDropTarget,
+    moveDatasetByOffset, selectDatasetForEditing, setDatasetDropTarget,
     setDraggedDatasetId, toggleDatasetVisibility
   };
 }
