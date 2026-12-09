@@ -309,6 +309,11 @@ A strip, line or bracket beside the tip labels marking groups of tips (habitat, 
 | `label_position` | inside (on the strip) or outside (beyond it). Default inside. |
 | `label_rotation` | Rotation in degrees. Default 90. |
 | `label_shift` | Moves the text outward, in pixels. Default 0. |
+| `show_name` | true writes the dataset's name before the first tip, like a bar chart's name. Default false. |
+| `name_font_size` | Size of the name. Default 10. |
+| `name_color` | Color of the name. Default #000000. |
+| `name_rotation` | Degrees the text is turned clockwise, as iTOL's LABEL_ROTATION: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0. |
+| `name_shift` | Moves the name away from the track, in pixels. Default 0. |
 | `sep` | Column separator: '\s' (any spaces and tabs), "\t", "," or ";". Default '\s'. |
 
 #### Data format
@@ -372,7 +377,7 @@ A grid of colored cells beside the tips, one column per sample or variable, colo
 | `colname_size` | Size of the column names. Default 10. |
 | `colname_color` | Color of the column names. Default #000000. |
 | `colname_position` | top (above the first tip) or bottom (below the last tip). Default top. |
-| `colname_rotation` | Rotation in degrees (in the circular layout, relative to the text running along the arc). Default 0. |
+| `colname_rotation` | Degrees the text is turned clockwise, as iTOL's LABEL_ROTATION: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0. |
 | `colname_distance` | Space between the names and the heatmap, in pixels. Default 8. |
 | `colname_shift` | Moves the names along the heatmap edge, in pixels: sideways in the rectangular layout, outward along the radius in the circular layout. Default 0. |
 | `sep` | Column separator: '\s' (any spaces and tabs), "\t", "," or ";". Default '\s'. |
@@ -422,8 +427,10 @@ Bars beside the tips, one bar (or bar segment) per column, for values such as ge
 | `max_width` | Length of the longest bar (the width of one chart), in pixels. Default: follows the gap between tracks. |
 | `height_factor` | Bar thickness relative to the tip spacing. Default 1. |
 | `border_width` | Bar outline width in pixels; 0 draws none. Default 0. |
-| `border_color` | Bar outline color, also used for the axis. Default #000000. |
-| `show_y_axis` | true draws a line along the base of the bars. Default true. |
+| `border_color` | Bar outline color, also used for the baseline. Default #000000. |
+| `show_baseline` | true draws a light line along the base of the bars. Default true. |
+| `show_y_axis` | true draws the value axis in black below the last tip (in the circular layout, along the radius after the last tip), with short ticks at round values and the values beside them (in percent for percent-stacked; one axis per chart when faceted). The numbers use label_font_size. Default false. |
+| `show_grid` | true draws gray grid lines across the chart at the axis ticks: straight lines in the rectangular layout, arcs (rings when the tips go all around) in the circular layout. Default false. |
 | `color_palette` | Colors of the columns, in order, as a list: ["#1f77b4", "#ff7f0e"]. Default: blue, orange, green, red. |
 | `show_values` | true writes each value on its bar. Default false. |
 | `value_font_size` | Size of the values. Default 10. |
@@ -436,7 +443,7 @@ Bars beside the tips, one bar (or bar segment) per column, for values such as ge
 | `show_labels` | true writes the chart's title (the dataset name, or each column name when faceted) above the track. Default true. |
 | `label_font_size` | Text size. Default 10. |
 | `label_color` | Text color. Default #000000. |
-| `label_rotation` | Rotation in degrees. Default 90. |
+| `label_rotation` | Degrees the text is turned clockwise, as iTOL's LABEL_ROTATION: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0. |
 | `label_shift` | Moves the text away from the track, in pixels. Default 0. |
 | `sep` | Column separator: '\s' (any spaces and tabs), "\t", "," or ";". Default '\s'. |
 
@@ -478,7 +485,7 @@ One symbol per trait beside each tip: filled when present, outlined when absent,
 |---|---|
 | `margin_left` | Empty space before the track, in multiples of the gap between tracks (for example 0.5). Default 0. |
 | `attach_to_labels` | true draws the track right behind each tip label instead of in the aligned column after the longest label (rectangular layout only; no column names or background). Default false. |
-| `shape` | Symbol of each column, as a list used in turn: ["circle", "star"]. square, circle, star, triangle-up, triangle-down, triangle-left, triangle-right, checkmark, cross, arrow-up, arrow-down, arrow-left or arrow-right. Default square. |
+| `shape` | Symbol of each column, as a list used in turn: ["circle", "star"]. square, circle, star, triangle-up, triangle-down, triangle-left, triangle-right, checkmark, cross, arrow-up, arrow-down, arrow-left or arrow-right. In the circular layout each symbol turns with its tip, so right means outward. Default square. |
 | `size_factor` | Symbol size relative to the tip spacing. Default 1. |
 | `spacing_factor` | Gap between symbols, relative to the symbol size. Default 0.2. |
 | `border_width` | Symbol outline width in pixels. Default 1. |
@@ -486,7 +493,7 @@ One symbol per trait beside each tip: filled when present, outlined when absent,
 | `show_labels` | true writes the column names above the track. Default true. |
 | `label_font_size` | Text size. Default 10. |
 | `label_color` | Text color. Default #000000. |
-| `label_rotation` | Rotation in degrees. Default 90. |
+| `label_rotation` | Degrees the text is turned clockwise, as iTOL's LABEL_ROTATION: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0. |
 | `label_shift` | Moves the text away from the track, in pixels. Default 0. |
 | `sep` | Column separator: '\s' (any spaces and tabs), "\t", "," or ";". Default '\s'. |
 

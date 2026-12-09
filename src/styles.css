@@ -2604,8 +2604,15 @@ textarea {
   transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
 }
 
-.preferences-language-item:hover > .language-submenu,
-.preferences-language-item:focus-within > .language-submenu {
+.preferences-menu .preferences-language-item.open > button {
+  color: var(--brand-green);
+  background: var(--brand-green-soft);
+}
+
+/* Opened by PreferencesMenu.jsx (useSubmenuAim), not :hover, so that the pointer can cross the
+   gap and the neighbouring items on its way to the submenu. */
+.preferences-language-item.open > .language-submenu,
+.preferences-language-item:has(:focus-visible) > .language-submenu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;

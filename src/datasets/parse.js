@@ -173,7 +173,7 @@ export const datasetConfigSections = {
   },
   bar: {
     value: valueKey,
-    bar: listed("border_width", "border_color", "height_factor", "show_y_axis", "color_palette", "max_width"),
+    bar: listed("border_width", "border_color", "height_factor", "show_baseline", "show_y_axis", "show_grid", "color_palette", "max_width"),
     label: labelKey
   },
   binary: {
@@ -182,7 +182,8 @@ export const datasetConfigSections = {
   },
   colored_strip: {
     label: labelKey,
-    strip: listed("strip_width", "box_width", "box_border_width", "box_border_color", "line_width")
+    strip: listed("strip_width", "box_width", "box_border_width", "box_border_color", "line_width"),
+    title: (key) => key.startsWith("name_") || key === "show_name"
   },
   MSA: {
     highlight: listed("highlight", "references", "highlight_disagreements", "colored_dots", "mark_references", "reference_fill", "reference_border_color", "reference_border_width"),

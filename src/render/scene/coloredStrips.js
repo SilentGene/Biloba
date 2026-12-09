@@ -1,12 +1,12 @@
-import { coloredStripConfigTrackWidth, coloredStripRowConfig } from "../../datasets/tracks.js";
-import { coloredStripStartPosition, coloredStripStyle, heatmapConfigNumber, heatmapConfigValue } from "../../datasets/config.js";
+import { coloredStripConfigTrackWidth, coloredStripRowConfig, coloredStripTrackWidth } from "../../datasets/tracks.js";
+import { coloredStripStartPosition, coloredStripStyle, heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../datasets/config.js";
 import { datasetTypeColor } from "../../datasets/parse.js";
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
 
 // A whole colored strip dataset track.
 export function createColoredStripDrawing({
   addContent, coloredStripEntries, cx, cy, drawColoredStripLabel, drawRadialColoredStripSector,
-  drawRadialStrokeArc, drawRectangularColoredStripShape, isRectangular, isUnrooted, leafGap, leaves,
+  drawRadialStrokeArc, drawTrackTitle, drawRectangularColoredStripShape, isRectangular, isUnrooted, leafGap, leaves,
   measuredLeafTextBounds, positions, radialLayoutScale, radialLeafAngularGap, radialTrackPoint,
   radialTrackRadiusAtOffset, rectDatasetStartX, rectPoint, scope, settings
 }) {
@@ -56,8 +56,22 @@ export function createColoredStripDrawing({
     addContent(path);
   }
 
+  // The dataset's name, like a bar chart's (off unless show_name = true).
+  function drawColoredStripTitle(dataset, trackStart) {
+    const titleConfig = dataset.config?.title || {};
+    const name = String(dataset.config?.general?.name || dataset.name || "").trim();
+    if (!name || !heatmapConfigBoolean(titleConfig, "show_name", false)) return;
+    drawTrackTitle(name, trackStart, coloredStripTrackWidth(dataset), {
+      fillColor: heatmapConfigValue(titleConfig, "name_color", "#000000"),
+      fontSize: Math.max(1, heatmapConfigNumber(titleConfig, "name_font_size", 10)),
+      rotation: heatmapConfigNumber(titleConfig, "name_rotation", 0),
+      shift: heatmapConfigNumber(titleConfig, "name_shift", 0)
+    });
+  }
+
   function drawColoredStripDataset(dataset, trackStart) {
     if (isUnrooted) return;
+    drawColoredStripTitle(dataset, trackStart);
     const entries = coloredStripEntries(dataset);
     const leafOrder = new Map(leaves.map((leaf, index) => [leaf.id, index]));
     entries.forEach(({ row, leaves: targetLeaves }) => {

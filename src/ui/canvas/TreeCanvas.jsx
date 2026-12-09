@@ -51,7 +51,8 @@ export function TreeCanvas({
   onScaleBarValueChange,
   onLegendChange,
   onLegendSelect,
-  onLegendDelete
+  onLegendDelete,
+  onDatasetSelect
 }) {
   const { t } = useLanguage();
   const {
@@ -151,6 +152,8 @@ export function TreeCanvas({
 
   const { onPointerDown, onPointerLeave, onPointerMove, onPointerUp, onWheel, updateHover } = usePointerInteraction({
     canvasPoint, hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt, legendDragRef,
+    // Called on a click, after the scene renderer below has run.
+    datasetAt: (screenPoint) => sceneDatasetAt(screenPoint), onDatasetSelect,
     onLegendChange, onLegendSelect, panRef, pointerStartRef, scaleBarValue, screenToWorld,
     setActiveNodeSubmenu, setFocusedLegendId, setHoveredLeafId, setHoveredLegendId, setHoveredNodeId,
     setHoveredScaleBar, setNodeMenu, setScaleMenu, setTooltip, setViewport, viewport, zoomViewport
@@ -176,7 +179,7 @@ export function TreeCanvas({
     onStatus, scaleMenu, setActiveNodeSubmenu, setDatasetDragActive, setNodeMenu, setScaleMenu
   });
 
-  useSceneRenderer({
+  const { datasetAt: sceneDatasetAt } = useSceneRenderer({
     branchLabelAnchor, branchLabelTextPlacement, branchStyleForLink, branchStyles, canvasRef,
     cladeAnnotations, cladeLabelBounds, collapsedDescriptionGeometry, collapsedMarkerPoints,
     coloredRanges, contentRotation, cx, cy, datasetTrackBaseRadius, datasets, fitViewport,

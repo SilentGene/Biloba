@@ -56,7 +56,15 @@ export function AppearancePanel({
   useEffect(() => {
     if (!scrollRequest?.section) return undefined;
     // Wait a frame so a section that is opening (such as the chosen dataset) has its final height.
-    const frame = requestAnimationFrame(() => scrollToSection(scrollRequest.section));
+    const frame = requestAnimationFrame(() => {
+      // A chosen dataset's own card, when the request names one.
+      const item = scrollRequest.datasetId
+        ? [...document.querySelectorAll(".inspector [data-dataset-id]")]
+          .find((element) => element.dataset.datasetId === scrollRequest.datasetId)
+          ?.closest(".ant-collapse-item")
+        : null;
+      scrollToSection(scrollRequest.section, { item });
+    });
     return () => cancelAnimationFrame(frame);
   }, [scrollRequest, scrollToSection]);
 

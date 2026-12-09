@@ -67,7 +67,7 @@ export function DatasetEditorListPanel({
       items={datasets.map((dataset, index) => ({
         key: dataset.id,
         label: (
-          <span className="dataset-collapse-label">
+          <span className="dataset-collapse-label" data-dataset-id={dataset.id}>
             <span style={{ "--dataset-color": dataset.color }}>{index + 1}</span>
             <strong>{dataset.name}</strong>
             <small>{dataset.type} · {dataset.items || dataset.matched || 0}</small>
@@ -121,7 +121,7 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
         <DatasetSwatch label={t("Color")} value={config(section, "label_color", "#000000")} onChange={(value) => update(section, "label_color", value)} />
       </CompactRow>
       <FieldPair items={[
-        { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config(section, "label_rotation", 90)} min={-360} max={360} suffix="°" onChange={(value) => update(section, "label_rotation", value)} /> },
+        { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config(section, "label_rotation", 0)} min={-360} max={360} suffix="°" onChange={(value) => update(section, "label_rotation", value)} /> },
         { label: t("Shift"), children: <DatasetNumberInput label={t("Shift")} value={config(section, "label_shift", 0)} step={0.5} suffix="px" onChange={(value) => update(section, "label_shift", value)} /> }
       ]} />
     </div>

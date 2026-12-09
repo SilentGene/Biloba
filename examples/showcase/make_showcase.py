@@ -327,7 +327,7 @@ def main():
         return [size if p == column else 0 for p in bar_phyla]
     sections.append(dataset("bar", {
         "name": "Genome size (Mb)", "bar_style": "stacked", "margin_left": 2, "max_width": 60,
-        "height_factor": 0.9, "border_width": 0, "show_y_axis": False, "show_values": False,
+        "height_factor": 0.9, "border_width": 0, "show_baseline": False, "show_values": False,
         "show_labels": False, "color_palette": [colors.get(p, OTHER_COLOR) for p in bar_phyla],
     }, table(["id", *bar_phyla], [[a, *bar_cells(rows[a])] for a in order])))
 

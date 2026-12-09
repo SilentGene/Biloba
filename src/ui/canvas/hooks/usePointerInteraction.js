@@ -1,7 +1,7 @@
-// Hover, wheel zoom, panning, clicking nodes and dragging legends.
+// Hover, wheel zoom, panning, clicking nodes and dataset tracks, and dragging legends.
 export function usePointerInteraction({
-  canvasPoint, hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt, legendDragRef, onLegendChange,
-  onLegendSelect, panRef, pointerStartRef, scaleBarValue, screenToWorld, setActiveNodeSubmenu,
+  canvasPoint, datasetAt, hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt, legendDragRef, onLegendChange,
+  onDatasetSelect, onLegendSelect, panRef, pointerStartRef, scaleBarValue, screenToWorld, setActiveNodeSubmenu,
   setFocusedLegendId, setHoveredLeafId, setHoveredLegendId, setHoveredNodeId, setHoveredScaleBar,
   setNodeMenu, setScaleMenu, setTooltip, setViewport, viewport, zoomViewport
 }) {
@@ -135,6 +135,10 @@ export function usePointerInteraction({
         setActiveNodeSubmenu(null);
         setHoveredLeafId(hitLeafLabel.leaf.id);
         setTooltip(null);
+      } else if (moved < 4 && onDatasetSelect) {
+        // A strip, heatmap cell, bar, binary symbol or alignment: edit its dataset.
+        const datasetId = datasetAt?.([x, y]);
+        if (datasetId) onDatasetSelect(datasetId);
       }
       panRef.current = null;
       pointerStartRef.current = null;

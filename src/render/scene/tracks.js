@@ -13,14 +13,14 @@ import { msaTrackWidth } from "../../datasets/msa.js";
 // All dataset tracks, and the halo drawn around the hovered node.
 export function createTrackDrawing({
   addContent, datasets, drawBarDataset, drawBinaryDataset, drawColoredStripDataset,
-  drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap, outer,
-  rectDatasetStartX, rectHeight, rectTop, scope, settings
+  drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap,
+  markDataset = (_dataset, draw) => draw(), outer, rectDatasetStartX, rectHeight, rectTop, scope, settings
 }) {
   const attachEnabled = !isUnrooted && !(isRectangular && settings.invertTree);
 
   function drawDatasetTracks() {
     let trackOffset = 0;
-    datasets.forEach((dataset, index) => {
+    datasets.forEach((dataset, index) => markDataset(dataset, () => {
       if (attachEnabled && datasetAttachedToLabels(dataset)) {
         // Drawn right behind each tip label; takes no room in the aligned track column.
         const margin = datasetTrackMarginSlots(dataset) * settings.ringGap;
@@ -79,7 +79,7 @@ export function createTrackDrawing({
         );
       }
       trackOffset += settings.ringGap;
-    });
+    }));
   }
 
   function drawNodeHalo(node) {

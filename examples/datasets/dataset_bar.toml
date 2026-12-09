@@ -24,14 +24,16 @@ round_values = 0  # Round the display values to this number of decimal points. I
 border_width = 0  # The width of the border, in pixels. Set to 0 to remove the border.
 border_color = "#000000"
 height_factor = 1  # The factor to adjust the bar height.
-show_y_axis = true  # Whether to show the y-axis. If set to false, the y-axis will be hidden
+show_baseline = true  # Whether to draw a light line along the base of the bars
+show_y_axis = false  # Whether to draw the value axis (black, with short ticks and their values) below the bars
+show_grid = false  # Whether to draw gray grid lines across the chart at the axis ticks
 color_palette = [ "#1f77b4", "#ff7f0e" ]  # The color palette used for the bars. Colors can be specified in hex format
 
 # Labels
 show_labels = true  # show bar labels (i.e., the column names in the data table)
 label_font_size = 10
 label_color = "#000000"
-label_rotation = 90  # Rotation of the label, in degree. 0 means horizontal, and positive values mean rotating counter-clockwise.
+label_rotation = 0  # Degrees the label is turned clockwise, as in iTOL: 0 stands it upright along the column, 90 lays it flat.
 label_shift = 0  # Shift the label position
 
 sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).

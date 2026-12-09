@@ -59,11 +59,19 @@ export function useSectionNavigation(keys, { storageKey } = {}) {
     requestAnimationFrame(() => requestAnimationFrame(() => setFlashKey((current) => (current === key ? null : current))));
   };
 
-  const scrollToSection = useCallback((key) => {
+  // `item` (optional) is an element inside the section, such as one dataset's card, to bring to
+  // the top instead of the section's header.
+  const scrollToSection = useCallback((key, { item } = {}) => {
     const container = containerRef.current;
     const element = sectionElements.current.get(key);
     if (!container || !element) return;
-    const target = targetScrollTop(element.offsetTop, headerGap, container.scrollHeight - container.clientHeight);
+    const targetNow = () => {
+      const top = item?.isConnected
+        ? item.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop
+        : element.offsetTop;
+      return targetScrollTop(top, headerGap, container.scrollHeight - container.clientHeight);
+    };
+    const target = targetNow();
     // Starting from wherever the list is now lets a second click re-aim a scroll in progress.
     const from = container.scrollTop;
     const distance = target - from;
@@ -85,7 +93,9 @@ export function useSectionNavigation(keys, { storageKey } = {}) {
     const startedAt = performance.now();
     const step = (now) => {
       const progress = Math.min(1, (now - startedAt) / duration);
-      container.scrollTop = from + distance * easeOutCubic(progress);
+      // Re-aimed every frame: the card above may still be closing (the dataset list is an accordion).
+      const goal = item ? targetNow() : target;
+      container.scrollTop = from + (goal - from) * easeOutCubic(progress);
       if (progress < 1) animationRef.current = { frame: requestAnimationFrame(step) };
       else finish();
     };

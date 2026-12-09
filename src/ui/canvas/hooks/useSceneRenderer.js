@@ -1,5 +1,5 @@
 import paper from "paper/dist/paper-core.js";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { arrayMax } from "../../../utils/numbers.js";
 import { createBarDrawing } from "../../../render/scene/bars.js";
 import { createBarLabelDrawing } from "../../../render/scene/barLabels.js";
@@ -19,6 +19,7 @@ import { createLinkHelpers } from "../../../render/scene/linkHelpers.js";
 import { createRadialBarDrawing } from "../../../render/scene/radialBars.js";
 import { createRadialTrackGeometry } from "../../../render/scene/radialTracks.js";
 import { createTrackDrawing } from "../../../render/scene/tracks.js";
+import { createDatasetHitIndex } from "../../../render/scene/datasetHits.js";
 import { createBranchAndNodeDrawing } from "../../../render/scene/drawBranchesAndNodes.js";
 import { drawCladeHighlight, drawColoredRanges } from "../../../render/scene/cladeHighlightAndRanges.js";
 import { createLeafLabelDrawing, drawTreeLabels } from "../../../render/scene/drawTreeLabels.js";
@@ -130,8 +131,8 @@ export function useSceneRenderer({
     });
 
     const { drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, radialHeatmapBoundaryAngle } = createHeatmapLabelDrawing({
-      addContent, createText, drawText, leaves, positions, radialLeafAngularGap, radialTrackPoint,
-      scope, settings
+      addContent, createText, drawText, leaves, positions, radialLayoutScale, radialLeafAngularGap,
+      radialTrackPoint, scope, settings
     });
 
     // Where a tip's attached dataset starts: right behind that tip's own label, measured from the
@@ -165,22 +166,22 @@ export function useSceneRenderer({
       radialLeafStartRadius, rectDatasetStartX, rectHeight, rectLeafStartX, rectPoint, rectTop, scope, settings
     });
 
+    const { drawBarColumnLabel, drawBarValueLabel, drawTrackTitle } = createBarLabelDrawing({
+      drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular,
+      radialHeatmapBoundaryAngle, radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX,
+      rectTop, settings
+    });
+
     const {
       drawColoredStripLabel, drawRadialColoredStripSector, drawRadialStrokeArc,
       drawRectangularColoredStripShape
     } = createColoredStripShapes({ addContent, drawLine, drawText, isRectangular, radialTrackPoint, scope, settings });
 
     const { drawColoredStripDataset } = createColoredStripDrawing({
-      addContent, coloredStripEntries, cx, cy, drawColoredStripLabel, drawRadialColoredStripSector,
+      addContent, coloredStripEntries, cx, cy, drawColoredStripLabel, drawRadialColoredStripSector, drawTrackTitle,
       drawRadialStrokeArc, drawRectangularColoredStripShape, isRectangular, isUnrooted, leafGap,
       leaves, measuredLeafTextBounds, positions, radialLayoutScale, radialLeafAngularGap,
       radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX, rectPoint, scope, settings
-    });
-
-    const { drawBarColumnLabel, drawBarValueLabel } = createBarLabelDrawing({
-      drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular,
-      radialHeatmapBoundaryAngle, radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX,
-      rectTop, settings
     });
 
     const { drawBinaryDataset } = createBinaryDrawing({
@@ -191,25 +192,27 @@ export function useSceneRenderer({
 
     const { drawRadialBarSegment, drawRectangularBarDataset } = createBarDrawing({
       addContent, drawBarColumnLabel, drawBarValueLabel, drawHeatmapBackground, drawLine,
-      drawRadialAnnularSector, heatmapRowForLeaf, leafGap, leafHeatmapRowMap, leaves, positions,
+      drawRadialAnnularSector, drawText, heatmapRowForLeaf, leafGap, leafHeatmapRowMap, leaves, positions,
       rectDatasetStartX, rectHeight, rectPoint, rectTop, scope, settings
     });
 
     const { drawBarDataset } = createRadialBarDrawing({
-      drawBarColumnLabel, drawBarValueLabel, drawHeatmapBackground, drawRadialBarSegment,
-      drawRadialRing, drawRectangularBarDataset, heatmapRowForLeaf, isRectangular, isUnrooted,
-      leafHeatmapRowMap, leaves, positions, radialLeafAngularGap, radialTrackPoint,
-      radialTrackRadiusAtOffset, settings
+      drawBarColumnLabel, drawBarValueLabel, drawHeatmapBackground, drawLine, drawRadialBarSegment,
+      drawRadialStrokeArc, drawRectangularBarDataset, drawText, heatmapRowForLeaf,
+      isRectangular, isUnrooted, leafHeatmapRowMap, leaves, positions, radialHeatmapBoundaryAngle,
+      radialLeafAngularGap, radialTrackPoint, radialTrackRadiusAtOffset, settings
     });
 
     const { drawMsaDataset } = createMsaDrawing({
       addContent, isRectangular, leafGap, leaves, positions, rectDatasetStartX, rectPoint, scope
     });
 
+    const datasetHits = createDatasetHitIndex(contentGroup);
+
     const { drawDatasetTracks, drawNodeHalo } = createTrackDrawing({
       addContent, datasets, drawBarDataset, drawBinaryDataset, drawColoredStripDataset,
-      drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap, outer,
-      rectDatasetStartX, rectHeight, rectTop, scope, settings
+      drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap,
+      markDataset: datasetHits.mark, outer, rectDatasetStartX, rectHeight, rectTop, scope, settings
     });
 
     const { drawBranchesAndNodes, drawLink, drawNodeSymbol } = createBranchAndNodeDrawing({
@@ -432,6 +435,10 @@ export function useSceneRenderer({
       },
       searchChanged(state) {
         if (applySearch(state)) painter.regionsChanged(takeChangedRegions());
+      },
+      datasetAt(screenPoint) {
+        const scale = latestRef.current.viewport?.scale || 1;
+        return datasetHits.datasetAt(screenPoint, 3 / scale);
       }
     };
 
@@ -462,4 +469,9 @@ export function useSceneRenderer({
   useEffect(() => {
     sceneRef.current?.searchChanged(latestRef.current);
   }, [searchLeafIds]);
+
+  // The dataset track drawn at a canvas point (for a click), or null.
+  const datasetAt = useCallback((screenPoint) => sceneRef.current?.datasetAt(screenPoint) ?? null, []);
+
+  return { datasetAt };
 }

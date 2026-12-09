@@ -47,22 +47,33 @@ export function createBarLabelDrawing({
     });
   }
 
-  function drawBarColumnLabel(dataset, column, trackOffset, trackWidth) {
-    const labelConfig = dataset.config?.label || {};
-    if (!heatmapConfigBoolean(labelConfig, "show_labels", true)) return;
-    const fontSize = Math.max(1, heatmapConfigNumber(labelConfig, "label_font_size", 10));
-    const shift = heatmapConfigNumber(labelConfig, "label_shift", 0);
-    const rotation = heatmapConfigNumber(labelConfig, "label_rotation", 90);
-    const fillColor = heatmapConfigValue(labelConfig, "label_color", "#000000");
+  // A name written before the first tip of a track (or of one column of it): above it in the
+  // rectangular layout, in the circle's opening past the first tip in circular ones, kept clear of
+  // the track. `rotation` as iTOL's LABEL_ROTATION: degrees clockwise from upright along the column
+  // (rectangular) or from along the ring (circular). `markHalfWidth` as in
+  // drawRadialHeatmapColumnName.
+  function drawTrackTitle(text, trackOffset, trackWidth, { fillColor, fontSize, markHalfWidth = 0, rotation, shift }) {
     const centerOffset = trackOffset + trackWidth / 2;
     if (isRectangular) {
       const x = rectDatasetStartX + centerOffset;
-      drawAlignedHeatmapColumnName(column, x, rectTop - 8 - shift, "top", { fillColor, fontSize, rotation });
+      drawAlignedHeatmapColumnName(text, x, rectTop - 8 - shift, "top", { fillColor, fontSize, rotation });
       return;
     }
     const radius = radialTrackRadiusAtOffset(centerOffset, 0) + shift;
-    drawRadialHeatmapColumnName(column, radius, radialHeatmapBoundaryAngle("top"), "top", { fillColor, fontSize });
+    drawRadialHeatmapColumnName(text, radius, radialHeatmapBoundaryAngle("top"), "top", { fillColor, fontSize, markHalfWidth, rotation });
   }
 
-  return { drawBarColumnLabel, drawBarValueLabel };
+  function drawBarColumnLabel(dataset, column, trackOffset, trackWidth, markHalfWidth = 0) {
+    const labelConfig = dataset.config?.label || {};
+    if (!heatmapConfigBoolean(labelConfig, "show_labels", true)) return;
+    drawTrackTitle(column, trackOffset, trackWidth, {
+      fillColor: heatmapConfigValue(labelConfig, "label_color", "#000000"),
+      fontSize: Math.max(1, heatmapConfigNumber(labelConfig, "label_font_size", 10)),
+      markHalfWidth,
+      rotation: heatmapConfigNumber(labelConfig, "label_rotation", 0),
+      shift: heatmapConfigNumber(labelConfig, "label_shift", 0)
+    });
+  }
+
+  return { drawBarColumnLabel, drawBarValueLabel, drawTrackTitle };
 }

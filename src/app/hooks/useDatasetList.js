@@ -66,7 +66,7 @@ export function useDatasetList({ datasets, setDatasets, setSelectedDataset, setS
 
   function selectDatasetForEditing(dataset) {
     setSelectedDataset(dataset.id);
-    setPanelScrollRequest({ section: "datasets", id: crypto.randomUUID() });
+    setPanelScrollRequest({ section: "datasets", datasetId: dataset.id, id: crypto.randomUUID() });
   }
 
   return {

@@ -1090,6 +1090,7 @@ margin_left = 2
 show_labels = false
 strip_width = 14
 box_border_width = 0
+show_name = true
 sep = "\t"
 data = """
 id	strip_label	color	strip_style	start_position	margin_left	show_labels	label_font_size	label_color	label_color_auto	label_position	label_rotation	label_shift	strip_width	box_border_width	box_border_color	line_width
@@ -1148,7 +1149,7 @@ border_width = 0
 color_min = "#d73027"
 color_mid = "#fee08b"
 color_max = "#66bd63"
-show_colname = false
+show_colname = true
 sep = "\t"
 data = """
 id	Completeness
@@ -1561,7 +1562,7 @@ border_width = 0
 color_min = "#fff5f0"
 color_mid = "#fb6a4a"
 color_max = "#67000d"
-show_colname = false
+show_colname = true
 sep = "\t"
 data = """
 id	Contamination
@@ -1971,9 +1972,12 @@ show_values = false
 max_width = 60
 height_factor = 0.9
 border_width = 0
-show_y_axis = false
+show_baseline = false
 color_palette = ["#1e7b34", "#8b1a1a", "#ffb6c1", "#f4a582", "#7b68ee", "#e8141b", "#1b2a7a", "#c9a6e4", "#6fb7e8", "#ef6f5a", "#f49ac2", "#7a1c7a", "#2c8c7a", "#c7c400", "#f6b52e", "#b5651d", "#00a6a6", "#d4479a", "#5d4037", "#8c6bb1", "#4a7bd0", "#8cc63f", "#9e9e9e"]
-show_labels = false
+show_y_axis = true
+show_grid = true
+show_labels = true
+label_font_size = 10
 sep = "\t"
 data = """
 id	Spirochaetota	Cyanobacteriota	Fusobacteriota	Bacillota_I	Thermotogota	Deinococcota	Chloroflexota	Patescibacteriota	Actinomycetota	Bacillota	Planctomycetota	Chlamydiota	Verrucomicrobiota	Gemmatimonadota	Bacteroidota	Acidobacteriota	Aquificota	Myxococcota_A	Nitrospirota	Desulfobacterota	Campylobacterota	Pseudomonadota	Other phyla
@@ -2383,7 +2387,7 @@ size_factor = 0.85
 spacing_factor = 0.2
 border_width = 1
 color_palette = ["#6a3d9a", "#e66101"]
-show_labels = false
+show_labels = true
 sep = "\t"
 data = """
 id	Type material	16S rRNA

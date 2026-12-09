@@ -56,6 +56,21 @@ export function addColoredStripSections({ commonName, config, dataset, marginCon
             ]} />
           </div>
         )
+      },
+      {
+        key: "title", label: t("Dataset name"), children: (
+          <div className="appearance-form">
+            <Checkbox checked={parseDatasetBoolean(config("title", "show_name", false), false)} onChange={(event) => update("title", "show_name", event.target.checked)}>{t("Show dataset name")}</Checkbox>
+            <CompactRow label={t("Text")}>
+              <DatasetNumberInput label={t("Font size")} value={config("title", "name_font_size", 10)} min={1} max={200} suffix="px" onChange={(value) => update("title", "name_font_size", value)} />
+              <DatasetSwatch label={t("Color")} value={config("title", "name_color", "#000000")} onChange={(value) => update("title", "name_color", value)} />
+            </CompactRow>
+            <FieldPair items={[
+              { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config("title", "name_rotation", 0)} min={-360} max={360} suffix="°" onChange={(value) => update("title", "name_rotation", value)} /> },
+              { label: t("Shift"), children: <DatasetNumberInput label={t("Shift")} value={config("title", "name_shift", 0)} step={0.5} suffix="px" onChange={(value) => update("title", "name_shift", value)} /> }
+            ]} />
+          </div>
+        )
       }
     );
   }

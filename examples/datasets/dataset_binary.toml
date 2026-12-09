@@ -30,7 +30,7 @@ spacing_factor = 0.2  # The spacing between symbols, as a fraction of the symbol
 show_labels = true  # show bar labels (i.e., the column names in the data table)
 label_font_size = 10
 label_color = "#000000"
-label_rotation = 90  # Rotation of the label, in degree. 0 means horizontal, and positive values mean rotating counter-clockwise.
+label_rotation = 0  # Degrees the label is turned clockwise, as in iTOL: 0 stands it upright along the column, 90 lays it flat.
 label_shift = 0  # Shift the label position
 
 sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).

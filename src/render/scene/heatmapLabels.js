@@ -1,9 +1,13 @@
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
 // Heatmap column names.
 export function createHeatmapLabelDrawing({
-  addContent, createText, drawText, leaves, positions, radialLeafAngularGap, radialTrackPoint, scope,
-  settings
+  addContent, createText, drawText, leaves, positions, radialLayoutScale, radialLeafAngularGap,
+  radialTrackPoint, scope, settings
 }) {
+  // A column or track name in the rectangular layout, its edge nearest the tips at boundaryY
+  // (above the tips for "top", below them for "bottom"). As in iTOL, `options.rotation` turns the
+  // text clockwise from upright, reading upwards: 0 stands it on end along the column, 90 lays it
+  // flat.
   function drawAlignedHeatmapColumnName(column, x, boundaryY, position, options) {
     const text = createText(column, [0, 0], {
       fillColor: options.fillColor,
@@ -12,7 +16,8 @@ export function createHeatmapLabelDrawing({
       justification: "center"
     });
     const initialBounds = text.bounds;
-    const radians = (options.rotation || 0) * (Math.PI / 180);
+    const rotation = -90 + (options.rotation || 0);
+    const radians = rotation * (Math.PI / 180);
     const rotatePoint = (point) => ({
       x: point.x * Math.cos(radians) - point.y * Math.sin(radians),
       y: point.x * Math.sin(radians) + point.y * Math.cos(radians)
@@ -24,19 +29,15 @@ export function createHeatmapLabelDrawing({
       rotatePoint({ x: initialBounds.right, y: initialBounds.bottom })
     ];
     addContent(text);
-    if (options.rotation) text.rotate(options.rotation, new scope.Point(0, 0));
-    const normalizedRotation = ((options.rotation % 180) + 180) % 180;
-    const isHorizontal = normalizedRotation === 0;
+    if (rotation) text.rotate(rotation, new scope.Point(0, 0));
     const targetEdgeY = position === "bottom"
       ? arrayMin(rotatedCorners.map((corner) => corner.y))
       : arrayMax(rotatedCorners.map((corner) => corner.y));
-    const centerX = (arrayMin(rotatedCorners.map((corner) => corner.x)) + arrayMax(rotatedCorners.map((corner) => corner.x))) / 2;
-    const anchor = isHorizontal
-      ? { x: centerX, y: targetEdgeY }
-      : rotatedCorners
-          .filter((corner) => Math.abs(corner.y - targetEdgeY) < 0.001)
-          .sort((a, b) => Math.abs(a.x) - Math.abs(b.x))[0];
-    text.translate(new scope.Point(x - anchor.x, boundaryY - anchor.y));
+    // The middle of the edge facing the tips (one corner when the text is slanted) goes over the
+    // column.
+    const edgeCorners = rotatedCorners.filter((corner) => Math.abs(corner.y - targetEdgeY) < 0.001);
+    const anchorX = edgeCorners.reduce((sum, corner) => sum + corner.x, 0) / edgeCorners.length;
+    text.translate(new scope.Point(x - anchorX, boundaryY - targetEdgeY));
   }
 
   function radialHeatmapBoundaryAngle(position) {
@@ -51,21 +52,34 @@ export function createHeatmapLabelDrawing({
       : firstAngle - direction * gap / 2;
   }
 
+  // A track's name in the opening of a circular layout, written along the circle at `radius` (in
+  // layout units) past the boundary of the first or last tip. Its nearest corner keeps `distance`
+  // pixels (default 8) from that boundary, whatever its length and rotation. markHalfWidth: half the
+  // on-screen width, round the circle, of the marks drawn on the edge tip (binary symbols have a
+  // fixed size and can reach past the boundary), so the gap is kept from them too.
   function drawRadialHeatmapColumnName(column, radius, boundaryAngle, position, options) {
     const direction = settings.radialClockwise ? 1 : -1;
     const outsideDirection = position === "bottom" ? direction : -direction;
-    // Without a distance (bar charts) the label sits fontSize * 0.8 beside the boundary. With one,
-    // the label's nearest edge is `distance` pixels from the boundary, whatever its rotation.
     const extra = Number.isFinite(options.rotation) ? options.rotation : 0;
-    let offset = options.fontSize * 0.8;
-    if (Number.isFinite(options.distance)) {
-      const probe = createText(column, [0, 0], { fontSize: options.fontSize, fontWeight: "bold", justification: "center" });
-      const { width, height } = probe.bounds;
-      probe.remove();
-      const radians = extra * (Math.PI / 180);
-      offset = options.distance + (width * Math.abs(Math.cos(radians)) + height * Math.abs(Math.sin(radians))) / 2;
-    }
-    const labelAngle = boundaryAngle + outsideDirection * (offset / Math.max(radius, 1));
+    const probe = createText(column, [0, 0], { fontSize: options.fontSize, fontFamily: settings.labelFont, fontWeight: "bold", justification: "center" });
+    const { width, height } = probe.bounds;
+    probe.remove();
+    const radians = extra * (Math.PI / 180);
+    const cos = Math.abs(Math.cos(radians));
+    const sin = Math.abs(Math.sin(radians));
+    // Half the label's extent round the circle and along the radius.
+    const halfAlong = (width * cos + height * sin) / 2;
+    const halfAcross = (width * sin + height * cos) / 2;
+    // On screen; the layout is drawn scaled around its center.
+    const screenRadius = Math.max(radius * radialLayoutScale, 1);
+    const edgeOverhang = Math.max(0, (options.markHalfWidth || 0) - (radialLeafAngularGap() / 2) * screenRadius);
+    const distance = (Number.isFinite(options.distance) ? options.distance : 8) + edgeOverhang;
+    // The label's centre is at angle a past the boundary. Its corner nearest the boundary line is
+    // (R - halfAcross)·sin(a) - halfAlong·cos(a) from it; solve that for `distance`.
+    const inner = Math.max(screenRadius - halfAcross, 1);
+    const hypot = Math.hypot(inner, halfAlong);
+    const offsetAngle = Math.atan2(halfAlong, inner) + Math.asin(Math.min(1, distance / hypot));
+    const labelAngle = boundaryAngle + outsideDirection * offsetAngle;
     const point = radialTrackPoint(labelAngle, radius);
     let rotation = (labelAngle * 180) / Math.PI + (settings.radialClockwise ? 90 : -90);
     const normalized = ((rotation % 360) + 360) % 360;

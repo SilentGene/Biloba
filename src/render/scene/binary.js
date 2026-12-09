@@ -54,7 +54,12 @@ export function createBinaryDrawing({
     drawBinaryStroke(points, center, "#ffffff", innerWidth, rotation);
   }
 
-  function drawBinarySymbol(dataset, point, value, columnIndex) {
+  // `turn`: degrees to turn the symbol by. In circular layouts it is the direction of the tip's
+  // radius, so a symbol is drawn as in the rectangular layout (where the track runs to the right)
+  // and turned with its tip, as iTOL does: squares follow the ring like heatmap cells and
+  // right-pointing shapes point outward. A checkmark is turned the other way up where it would
+  // stand on its head.
+  function drawBinarySymbol(dataset, point, value, columnIndex, turn = 0) {
     if (value !== 0 && value !== 1) return;
     const metrics = binarySymbolMetrics(dataset, leafGap);
     const radius = metrics.radius;
@@ -64,7 +69,7 @@ export function createBinaryDrawing({
     const fillColor = value === 1 ? color : "#ffffff";
     const strokeWidth = metrics.borderWidth;
     const strokeColor = color;
-    const rotation = binaryShapeRotation(shape);
+    const rotation = binaryShapeRotation(shape) + turn;
     if (shape === "circle") {
       addContent(new scope.Path.Circle({
         center: point,
@@ -80,22 +85,24 @@ export function createBinaryDrawing({
       star.fillColor = fillColor;
       star.strokeColor = strokeWidth > 0 ? strokeColor : null;
       star.strokeWidth = strokeWidth;
-      star.rotate(-90, new scope.Point(point));
+      star.rotate(-90 + turn, new scope.Point(point));
       addContent(star);
       return;
     }
     if (shape === "checkmark") {
+      const normalized = ((turn % 360) + 360) % 360;
+      const upright = normalized > 90 && normalized < 270 ? turn + 180 : turn;
       drawBinaryGlyphStroke([
         [-radius * 0.78, radius * 0.02],
         [-radius * 0.18, radius * 0.68],
         [radius * 0.84, -radius * 0.72]
-      ], point, strokeColor, Math.max(strokeWidth, radius * 0.34), value === 0);
+      ], point, strokeColor, Math.max(strokeWidth, radius * 0.34), value === 0, upright);
       return;
     }
     if (shape === "cross") {
       const glyphWidth = Math.max(strokeWidth, radius * 0.26);
-      drawBinaryGlyphStroke([[-radius * 0.72, -radius * 0.72], [radius * 0.72, radius * 0.72]], point, strokeColor, glyphWidth, value === 0);
-      drawBinaryGlyphStroke([[-radius * 0.72, radius * 0.72], [radius * 0.72, -radius * 0.72]], point, strokeColor, glyphWidth, value === 0);
+      drawBinaryGlyphStroke([[-radius * 0.72, -radius * 0.72], [radius * 0.72, radius * 0.72]], point, strokeColor, glyphWidth, value === 0, turn);
+      drawBinaryGlyphStroke([[-radius * 0.72, radius * 0.72], [radius * 0.72, -radius * 0.72]], point, strokeColor, glyphWidth, value === 0, turn);
       return;
     }
     if (shape.startsWith("arrow")) {
@@ -118,14 +125,23 @@ export function createBinaryDrawing({
       ], point, fillColor, strokeColor, strokeWidth, rotation);
       return;
     }
-    addContent(new scope.Path.Rectangle({
+    const square = new scope.Path.Rectangle({
       from: [point[0] - radius, point[1] - radius],
       to: [point[0] + radius, point[1] + radius],
       radius: Math.min(1, radius * 0.12),
       fillColor,
       strokeColor: strokeWidth > 0 ? strokeColor : null,
       strokeWidth
-    }));
+    });
+    if (turn) square.rotate(turn, new scope.Point(point));
+    addContent(square);
+  }
+
+  // The direction of the radius through `angle` on screen, in degrees.
+  function radialDirectionDegrees(angle) {
+    const [x0, y0] = radialTrackPoint(angle, 1);
+    const [x1, y1] = radialTrackPoint(angle, 2);
+    return (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
   }
 
   // `attached`: each row starts right behind its own tip label so there are
@@ -139,7 +155,8 @@ export function createBinaryDrawing({
     columns.forEach((column, columnIndex) => {
       const trackOffset = trackStart + columnIndex * step;
       const centerOffset = trackOffset + metrics.size / 2;
-      if (!attached) drawBarColumnLabel(dataset, column, trackOffset, metrics.size);
+      // Symbols have a fixed size and can reach past the first tip's sector.
+      if (!attached) drawBarColumnLabel(dataset, column, trackOffset, metrics.size, metrics.radius + metrics.borderWidth / 2);
       leaves.forEach((leaf) => {
         if (leaf.collapsed) return;
         const row = heatmapRowForLeaf(leaf, rowMap);
@@ -151,7 +168,8 @@ export function createBinaryDrawing({
           drawBinarySymbol(dataset, [(attached ? rectLeafStartX(leaf) : rectDatasetStartX) + centerOffset, y], value, columnIndex);
           return;
         }
-        drawBinarySymbol(dataset, radialTrackPoint(pos.angle, radialTrackRadiusAtOffset(centerOffset, 0) + (attached ? radialLeafStartRadius(leaf) - radialTrackRadiusAtOffset(0, 0) : 0)), value, columnIndex);
+        const radius = radialTrackRadiusAtOffset(centerOffset, 0) + (attached ? radialLeafStartRadius(leaf) - radialTrackRadiusAtOffset(0, 0) : 0);
+        drawBinarySymbol(dataset, radialTrackPoint(pos.angle, radius), value, columnIndex, radialDirectionDegrees(pos.angle));
       });
     });
   }

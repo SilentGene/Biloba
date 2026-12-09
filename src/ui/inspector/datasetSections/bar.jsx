@@ -45,7 +45,9 @@ export function addBarSections({ commonName, config, dataset, labelControls, mar
               <DatasetNumberInput label={t("Border width")} value={config("bar", "border_width", 0)} min={0} step={0.5} suffix="px" onChange={(value) => update("bar", "border_width", value)} />
               <DatasetSwatch label={t("Border color")} outline value={config("bar", "border_color", "#000000")} onChange={(value) => update("bar", "border_color", value)} />
             </CompactRow>
-            <Checkbox checked={parseDatasetBoolean(config("bar", "show_y_axis", true), true)} onChange={(event) => update("bar", "show_y_axis", event.target.checked)}>{t("Show Y axis")}</Checkbox>
+            <Checkbox checked={parseDatasetBoolean(config("bar", "show_baseline", true), true)} onChange={(event) => update("bar", "show_baseline", event.target.checked)}>{t("Show baseline")}</Checkbox>
+            <Checkbox checked={parseDatasetBoolean(config("bar", "show_y_axis", false), false)} onChange={(event) => update("bar", "show_y_axis", event.target.checked)}>{t("Show Y axis")}</Checkbox>
+            <Checkbox checked={parseDatasetBoolean(config("bar", "show_grid", false), false)} onChange={(event) => update("bar", "show_grid", event.target.checked)}>{t("Show grid lines")}</Checkbox>
             <AppearanceControlRow label={t("Color palette")}><DatasetPaletteEditor values={config("bar", "color_palette", barColorPalette())} onChange={(value) => update("bar", "color_palette", value)} /></AppearanceControlRow>
           </div>
         )

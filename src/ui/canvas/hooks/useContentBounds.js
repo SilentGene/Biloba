@@ -1,6 +1,7 @@
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../../datasets/config.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
 import { msaExtraExtent } from "../../../datasets/msa.js";
+import { barAxisFontSize } from "../../../datasets/barAxis.js";
 
 // The area the drawing covers, including labels and dataset tracks.
 export function useContentBounds({
@@ -18,13 +19,22 @@ export function useContentBounds({
       if (configuredPosition !== position) return max;
       const fontSize = Math.max(1, heatmapConfigNumber(colnameConfig, "colname_size", 10));
       const shift = Math.max(0, heatmapConfigNumber(colnameConfig, "colname_distance", 8) - 8);
-      const rotation = Math.abs(heatmapConfigNumber(colnameConfig, "colname_rotation", 0) % 180);
+      // Drawn upright at rotation 0 (see drawAlignedHeatmapColumnName).
+      const radians = ((heatmapConfigNumber(colnameConfig, "colname_rotation", 0) - 90) * Math.PI) / 180;
       const columns = dataset.columns?.length ? dataset.columns : ["value"];
       const longest = Math.max(arrayMax(columns.map((column) => String(column).length)), 1);
       const textWidth = longest * fontSize * 0.62;
       const textHeight = fontSize * 1.25;
-      const verticalExtent = rotation > 45 && rotation < 135 ? textWidth : textHeight;
+      const verticalExtent = textWidth * Math.abs(Math.sin(radians)) + textHeight * Math.abs(Math.cos(radians));
       return Math.max(max, verticalExtent + shift + 12);
+    }, 0);
+  }
+
+  // Bar charts' value axes sit below the last tip, with their numbers under the ticks.
+  function barAxisBoundsPadding() {
+    return datasets.reduce((max, dataset) => {
+      if (dataset.type !== "BAR" || !heatmapConfigBoolean(dataset.config?.bar || {}, "show_y_axis", false)) return max;
+      return Math.max(max, leafGap / 2 + barAxisFontSize(dataset) * 1.2 + 12);
     }, 0);
   }
 
@@ -141,7 +151,7 @@ export function useContentBounds({
         rectLeft - 12,
         rectTop - 52 - Math.max(heatmapColnameBoundsPadding("top"), msaBoundsPadding("top")),
         rectDatasetStartX + datasetTrackSpan + 64,
-        rectTop + rectHeight + 24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"))
+        rectTop + rectHeight + 24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"), barAxisBoundsPadding())
       );
     } else if (isUnrooted) {
       nodes.forEach((node) => addBox(node.x - 16, node.y - 16, node.x + 16, node.y + 16));

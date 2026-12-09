@@ -18,7 +18,9 @@ export function TreeCanvasHost() {
     liveColoredRanges,
     liveVisualDatasets,
     notes,
+    datasets,
     readDroppedFiles,
+    selectDatasetForEditing,
     selectedTipSearchId,
     tipSearchHighlightStore,
     canvasScaleStore,
@@ -65,6 +67,11 @@ export function TreeCanvasHost() {
       onLegendChange={updateLegend}
       onLegendSelect={setSelectedLegendId}
       onLegendDelete={deleteLegend}
+      onDatasetSelect={(datasetId) => {
+        // Drafts drawn while a dialog is open are not in the list.
+        const dataset = datasets.find((item) => item.id === datasetId);
+        if (dataset) selectDatasetForEditing(dataset);
+      }}
     />
   );
 }
