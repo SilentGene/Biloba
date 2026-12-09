@@ -9,6 +9,7 @@
     "dev": "tauri dev",
     "dev:vite": "vite --host 127.0.0.1 --strictPort",
     "build": "vite build",
+    "build:pages": "vite build --outDir dist/app && node scripts/build-site.js",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test \"tests/*.test.js\"",
     "lint": "eslint .",

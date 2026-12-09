@@ -7,8 +7,9 @@
 <p align="center">
   <a href="README.md"><b>English</b></a> ·
   <a href="README.zh-CN.md">中文</a> ·
+  <a href="https://silentgene.github.io/Biloba/">Website</a> ·
   <a href="https://silentgene.github.io/Biloba/docs/">Documentation</a> ·
-  <a href="https://silentgene.github.io/Biloba/">Web version</a> ·
+  <a href="https://silentgene.github.io/Biloba/app/">Web version</a> ·
   <a href="https://github.com/SilentGene/Biloba/issues">Feedback</a>
 </p>
 
@@ -21,7 +22,7 @@
   <a href="https://silentgene.github.io/Biloba/docs/"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-2f6f9f"></a>
   <a href="#-features"><img alt="Platforms: Windows, macOS, Linux, Web" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Web-4c7a34"></a>
   <a href="#-ai-assistants-mcp"><img alt="MCP server built in" src="https://img.shields.io/badge/MCP-built--in-6b4fbb"></a>
-  <a href="https://silentgene.github.io/Biloba/"><img alt="Try it in your browser" src="https://img.shields.io/badge/try%20it-in%20your%20browser-336633"></a>
+  <a href="https://silentgene.github.io/Biloba/app/"><img alt="Try it in your browser" src="https://img.shields.io/badge/try%20it-in%20your%20browser-336633"></a>
   <a href="https://tauri.app"><img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white"></a>
   <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black"></a>
   <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-5fa04e?logo=nodedotjs&logoColor=white">
@@ -32,7 +33,7 @@
 - **Your data stays yours**: trees and datasets are handled on your own computer, never on a server; they leave it only when you save them to your GitHub.
 - **Keeps your work in GitHub if you like**: open and save trees and projects in your own (private) GitHub repository, with every save a commit.
 - **Shows a tree many ways**: several layouts, and annotation with styles, clade names, colored ranges, heatmaps, bar charts, alignments and more.
-- **Lets AI do the clicking**: a built-in MCP server lets assistants such as Claude Code open, annotate, check and export trees for you, while you watch and undo.
+- **Lets AI do the clicking**: a built-in MCP server lets assistants such as Claude and Codex open, annotate, check and export trees for you, while you watch and undo.
 
 ## ⬇️ Download
 
@@ -40,30 +41,30 @@ Installers for Windows, macOS and Linux are on the [Releases page](https://githu
 
 <p align="center">
   <a href="https://github.com/SilentGene/Biloba/releases/latest"><img alt="Download the desktop app" src="https://img.shields.io/badge/%E2%AC%87%20Download-desktop%20app-4c7a34?style=for-the-badge"></a>
-  <a href="https://silentgene.github.io/Biloba/"><img alt="Open the web version" src="https://img.shields.io/badge/%F0%9F%8C%90%20Open-web%20version-2f6f9f?style=for-the-badge"></a>
+  <a href="https://silentgene.github.io/Biloba/app/"><img alt="Open the web version" src="https://img.shields.io/badge/%F0%9F%8C%90%20Open-web%20version-2f6f9f?style=for-the-badge"></a>
 </p>
 
 <p align="center">
-  <a href="https://silentgene.github.io/Biloba/?open=examples/showcase/showcase.toml"><img src="examples/showcase/Biloba_showcase.jpg" alt="Biloba showing a circular GTDB bacterial tree with phylum colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and binary traits" width="100%"></a>
+  <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="examples/showcase/Biloba_showcase.jpg" alt="Biloba showing a circular GTDB bacterial tree with phylum colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and binary traits" width="100%"></a>
 </p>
 <p align="center"><sub>The GTDB R232 bacterial tree, pruned to 396 species representatives, with phylum branch colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and type material / 16S traits. Open <a href="examples/showcase/showcase.toml"><code>examples/showcase/showcase.toml</code></a> to explore it.</sub></p>
 <p align="center">
-  <a href="https://silentgene.github.io/Biloba/?open=examples/showcase/showcase.toml"><img alt="Try this tree online" src="https://img.shields.io/badge/%E2%96%B6%20Try%20this%20tree%20online-web%20version-2f6f9f?style=for-the-badge"></a>
+  <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img alt="Try this tree online" src="https://img.shields.io/badge/%E2%96%B6%20Try%20this%20tree%20online-web%20version-2f6f9f?style=for-the-badge"></a>
 </p>
 
 ## ✨ Features
 
 - **Tree formats**: Newick, Nexus, phyloXML, NeXML and phyJSON; several trees per file, each in its own tab.
-- **Layouts**: rectangular, slanted, circular and unrooted.
+- **Layouts**: rectangular, circular and unrooted.
 - **Tree editing**: collapse, rotate, prune (Treemmer) and reroot (by hand, or midpoint, MinVAR or MAD), with full undo.
 - **Node styling**: label, symbol and branch styles for single nodes or whole clades, clade names, and style rules by tip name pattern.
-- **Datasets**: nine types, from label styles to heatmaps and sequence alignments (see [Supported datasets](#-supported-datasets)). They follow the tree through rerooting and pruning.
+- **Datasets**: many types, from label styles to heatmaps and sequence alignments (see [Supported datasets](#-supported-datasets)). They follow the tree through rerooting and pruning.
 - **Legends and scale bar**: written by hand or inferred from a dataset, placed anywhere on the canvas.
 - **Large trees**: trees with tens of thousands of tips; rerooting and pruning run in the background with progress and cancel.
 - **Export**: SVG, PNG, JPG and PDF.
 - **Projects**: everything in one readable `.toml` file (or Nexus with the project embedded), with nodes saved by tip names.
 - **GitHub storage**: sign in once, then open and save files in your own repositories; Ctrl+S commits (desktop app).
-- **AI assistants (MCP)**: 32 tools for Claude Code, Claude Desktop and other MCP clients, live in the running app or as a standalone server (see [below](#-ai-assistants-mcp)).
+- **AI assistants (MCP)**: dozens of tools for Claude, Codex, Gemini and other MCP clients, live in the running app or as a standalone server (see [below](#-ai-assistants-mcp)).
 - **Desktop and web**: Windows, macOS and Linux desktop app built with Tauri, plus a web version on GitHub Pages; both do all the work on your own computer.
 - **Languages**: English, Chinese (simplified and traditional), Japanese, Korean, Spanish, French and German.
 
@@ -174,7 +175,7 @@ Rows name tips by `id`: a tip name, `TipA|TipB` for the clade the two tips span,
 
 ## 🤖 AI assistants (MCP)
 
-Biloba offers its operations to AI assistants (Claude Code, Claude Desktop and other [MCP](https://modelcontextprotocol.io) clients): opening trees, finding nodes, rerooting and pruning, styling nodes and clades, colored ranges and strips, datasets, legends, view settings, screenshots, image export and saving projects. There are 32 tools in all.
+Biloba offers its operations to AI assistants (Claude Code, Claude Desktop and other [MCP](https://modelcontextprotocol.io) clients): opening trees, finding nodes, rerooting and pruning, styling nodes and clades, colored ranges and strips, datasets, legends, view settings, screenshots, image export and saving projects.
 
 - **Live, in the desktop app**: Preferences → **AI connection** → switch on **Allow AI connections**. The app then listens on `http://127.0.0.1:52718/mcp` (only on this computer, with a token), and the dialog shows the command to register it, for example:
 
@@ -198,13 +199,13 @@ The tools, the ways to name nodes and the security rules are described in [Conne
 
 ## 🌐 Web version
 
-The same app runs in a plain browser at **[silentgene.github.io/Biloba](https://silentgene.github.io/Biloba/)**, with these differences:
+The same app runs in a plain browser at **[silentgene.github.io/Biloba/app](https://silentgene.github.io/Biloba/app/)**, with these differences:
 
 - Files are opened and saved through the browser. In Chrome and Edge, Ctrl+S writes back to a file you opened or saved before; in other browsers saving downloads a copy.
 - Files can still be dragged onto the window. GitHub storage and the AI connection need the desktop app.
 - Everything still runs locally in the browser: trees and datasets are not uploaded anywhere.
 
-The workflow `.github/workflows/pages.yml` builds the web version and the documentation and deploys them to GitHub Pages on every push to `main`. To turn it on in a fork, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
+The workflow `.github/workflows/pages.yml` builds the [website](https://silentgene.github.io/Biloba/) (`site/`), the web version (in `app/`) and the documentation (in `docs/`) and deploys them to GitHub Pages on every push to `main`; `npm run build:pages` builds the first two locally. To turn it on in a fork, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
 
 ## 🛠️ Development
 
@@ -223,6 +224,7 @@ npm install
 | `npm run typecheck` | Check the JSDoc types in `model/`, `io/` and `state/` |
 | `npm run check` | Lint, type check, test and build in one go |
 | `npm run build` | Build the front end into `dist/` |
+| `npm run build:pages` | Build the website: the home page in `dist/`, the web version in `dist/app/` |
 | `npm run tauri:build` | Build installable desktop packages |
 | `npm run mcp` | Start the standalone MCP server (stdio) for AI assistants |
 

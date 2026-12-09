@@ -1,8 +1,9 @@
 name: Deploy web version and docs to GitHub Pages
 
-# Builds the front end (the same code as the desktop app, using browser file APIs)
-# and the Sphinx documentation, and publishes them together to GitHub Pages:
-#   https://<owner>.github.io/<repo>/              the web version
+# Builds the home page, the front end (the same code as the desktop app, using browser
+# file APIs) and the Sphinx documentation, and publishes them together to GitHub Pages:
+#   https://<owner>.github.io/<repo>/              the home page (site/)
+#   https://<owner>.github.io/<repo>/app/          the web version
 #   https://<owner>.github.io/<repo>/docs/         documentation (English)
 #   https://<owner>.github.io/<repo>/docs/zh_CN/   documentation (Simplified Chinese)
 # Enable it once under Settings → Pages → Build and deployment → Source: GitHub Actions.
@@ -32,10 +33,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
-      # The showcase project, opened by the README's "Try it online" link
-      # (?open=examples/showcase/showcase.toml).
-      - run: mkdir -p dist/examples/showcase && cp examples/showcase/showcase.toml dist/examples/showcase/
+      # The web version into dist/app, the home page and its images around it, and the
+      # showcase project opened by app/?open=examples/showcase/showcase.toml
+      # (scripts/build-site.js).
+      - run: npm run build:pages
       # The documentation goes into dist/docs after the front end, because
       # vite empties dist/ when it builds.
       - uses: actions/setup-python@v7

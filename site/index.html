@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biloba · Phylogenetic tree viewer and annotator</title>
+<meta name="description" content="View, annotate and export phylogenetic trees on Windows, macOS, Linux or in your browser, with a built-in MCP server for AI assistants.">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:title" content="Biloba">
+<meta property="og:description" content="View, annotate and export phylogenetic trees on Windows, macOS, Linux or in your browser.">
+<meta property="og:image" content="https://silentgene.github.io/Biloba/images/showcase.jpg">
+<script>
+  // Links made before the web version moved to app/ (…/Biloba/?open=…) still open it there.
+  if (/[?&]open=/.test(location.search)) location.replace("app/" + location.search + location.hash);
+  // The language: the one chosen on this page before, else the browser's.
+  (function () {
+    var lang = null;
+    try { lang = localStorage.getItem("biloba-site-lang"); } catch (e) {}
+    if (!lang) lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+    if (lang === "zh") {
+      document.documentElement.classList.add("zh");
+      document.documentElement.lang = "zh-CN";
+    }
+  })();
+</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./"><img src="images/logo.png" alt="" width="32" height="32"><span>Biloba</span></a>
+    <nav class="nav">
+      <a href="#features"><span class="en">Features</span><span class="zh">功能</span></a>
+      <a href="#datasets"><span class="en">Datasets</span><span class="zh">数据集</span></a>
+      <a href="#ai"><span class="en">MCP</span><span class="zh">原生 MCP</span></a>
+      <a data-docs="" href="docs/"><span class="en">Docs</span><span class="zh">文档</span></a>
+      <a href="https://github.com/SilentGene/Biloba">GitHub</a>
+    </nav>
+    <button class="lang-switch" type="button" id="lang-switch">
+      <span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>
+      <span class="en">Beautiful phylogenetic trees, made easy</span>
+      <span class="zh">轻松查看和美化系统发育树</span>
+    </h1>
+    <p class="lead">
+      <span class="en">A fast, lightweight app for Windows, macOS and Linux, or straight from your browser. Its built-in MCP server lets AI assistants build complex figures for you.</span>
+      <span class="zh">全平台（Windows、macOS、Linux）极速轻量客户端，或在浏览器中直接使用。内置 MCP 让 AI 助手帮你进行复杂可视化。</span>
+    </p>
+    <div class="cta">
+      <a class="button primary" href="app/">
+        <span class="en">Open the web version</span><span class="zh">打开网页版</span>
+      </a>
+      <a class="button secondary" href="https://github.com/SilentGene/Biloba/releases/latest">
+        <span class="en">Download the desktop app</span><span class="zh">下载桌面版</span>
+      </a>
+    </div>
+    <p class="fineprint">
+      <span class="en">Windows · macOS · Linux · Web — free and open source (AGPL-3.0)</span>
+      <span class="zh">Windows · macOS · Linux · 网页端 — 免费开源（AGPL-3.0）</span>
+    </p>
+    <figure class="showcase">
+      <a href="app/?open=examples/showcase/showcase.toml" class="window">
+        <img src="images/showcase.jpg" width="1800" height="1146"
+          alt="Biloba showing a circular GTDB bacterial tree with phylum colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and binary traits">
+      </a>
+      <figcaption>
+        <span class="en">The GTDB R232 bacterial tree, pruned to 396 species representatives. Branches are colored by phylum, colored ranges mark genera, tip symbols show genome quality, heatmaps show completeness and contamination, bars show genome size, and filled or hollow symbols show type material and 16S genes.</span>
+        <span class="zh">GTDB R232 细菌树，剪枝到 396 个物种代表。分支按门着色、彩色范围代表不同的属、末端节点符号表示不同基因组质量、热图展示完整度和污染度、柱状图表示基因组大小，实心/空心符号表示模式基因组与 16S 有无。</span>
+        <a href="app/?open=examples/showcase/showcase.toml"><span class="en">Open this tree in the web version →</span><span class="zh">在网页端版本打开这棵树 →</span></a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="highlights">
+  <div class="wrap grid five">
+    <div class="card">
+      <h3><span class="en">Every platform</span><span class="zh">全平台支持</span></h3>
+      <p><span class="en">Windows, macOS and Linux. Rather not install anything? Open it in your browser.</span><span class="zh">Windows、macOS 和 Linux 全平台可用。不想安装？直接在浏览器中打开。</span></p>
+    </div>
+    <div class="card">
+      <h3><span class="en">Your data stays local</span><span class="zh">数据在本地</span></h3>
+      <p><span class="en">Trees and datasets are processed only on your own computer, never on a server (unless you choose to save your files to GitHub).</span><span class="zh">树和数据集都只在个人电脑上处理，不会经过服务器（除非主动选择把文件保存至 GitHub）。</span></p>
+    </div>
+    <div class="card">
+      <h3><span class="en">GitHub built in</span><span class="zh">内置 GitHub 存取支持</span></h3>
+      <p><span class="en">Open and save trees and projects in your own GitHub repositories, private or public, and keep the history of every version.</span><span class="zh">在你自己的（私有或公共）GitHub 仓库中打开和保存树与项目文件，追踪文件版本历史。</span></p>
+    </div>
+    <div class="card">
+      <h3><span class="en">Many ways to visualize</span><span class="zh">多种可视化选项</span></h3>
+      <p><span class="en">Several layouts, and annotation with styles, clade names, colored ranges, heatmaps, bar charts, alignments and more. More are on the way.</span><span class="zh">多种布局，并可用样式、分支名称、彩色范围、热图、柱状图、序列比对等进行注释。更多可视化选项敬请期待。</span></p>
+    </div>
+    <div class="card">
+      <h3><span class="en">Native MCP server</span><span class="zh">原生 MCP 服务</span></h3>
+      <p><span class="en">AI assistants such as Claude Code and Codex open, annotate, check and export trees for you through the built-in MCP server, while you watch and undo.</span><span class="zh">内置的 MCP 接口让 Claude Code、Codex 等 AI 助手替你打开、注释、检查和导出树，你可以在一旁看着，随时撤销。</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="wrap">
+    <h2><span class="en">Features</span><span class="zh">功能</span></h2>
+    <dl class="features">
+      <div><dt><span class="en">Tree formats</span><span class="zh">树格式</span></dt>
+        <dd><span class="en">Newick, Nexus, phyloXML, NeXML and phyJSON; several trees per file, each in its own tab.</span><span class="zh">Newick、Nexus、phyloXML、NeXML 和 phyJSON；一个文件可以包含多棵树，每棵树一个标签页。</span></dd></div>
+      <div><dt><span class="en">Layouts</span><span class="zh">布局</span></dt>
+        <dd><span class="en">Rectangular, slanted, circular and unrooted.</span><span class="zh">矩形、斜线、圆形和无根。</span></dd></div>
+      <div><dt><span class="en">Tree editing</span><span class="zh">编辑树</span></dt>
+        <dd><span class="en">Collapse, rotate, prune (Treemmer) and reroot (by hand, or midpoint, MinVAR or MAD).</span><span class="zh">折叠、旋转、剪枝（Treemmer）和重定根（手动，或用中点法、MinVAR、MAD）。</span></dd></div>
+      <div><dt><span class="en">Node styling</span><span class="zh">节点样式</span></dt>
+        <dd><span class="en">Label, symbol and branch styles for single nodes or whole clades, clade names, and style rules by tip name pattern.</span><span class="zh">给单个节点或整个分支设置标签、符号和分支样式，命名分支，还可以按叶子名模式设置样式规则。</span></dd></div>
+      <div><dt><span class="en">Datasets</span><span class="zh">数据集</span></dt>
+        <dd><span class="en">Many types, from label styles to heatmaps and sequence alignments, with more in development.</span><span class="zh">多种类型，从标签样式到热图和序列比对。更多类型在开发中。</span></dd></div>
+      <div><dt><span class="en">Legends and scale bar</span><span class="zh">图例和比例尺</span></dt>
+        <dd><span class="en">Written by hand or inferred from a dataset, placed anywhere on the canvas.</span><span class="zh">手动编写或从数据集推断，可以放在画布上任何位置。</span></dd></div>
+      <div><dt><span class="en">Large trees</span><span class="zh">大型树</span></dt>
+        <dd><span class="en">Trees with tens of thousands of tips open in seconds and stay easy to work with.</span><span class="zh">支持数万个叶子的树秒级显示，轻松操作。</span></dd></div>
+      <div><dt><span class="en">Export</span><span class="zh">导出</span></dt>
+        <dd><span class="en">PNG and JPG, and vector SVG and PDF that you can keep editing anywhere.</span><span class="zh">不仅有 PNG 和 JPG，还有矢量 SVG 和 PDF 格式，让修改更自由。</span></dd></div>
+      <div><dt><span class="en">Projects</span><span class="zh">项目</span></dt>
+        <dd><span class="en">Everything in one readable <code>.toml</code> file (or Nexus with the project embedded), with nodes saved by tip names.</span><span class="zh">所有内容保存在一个可读的 <code>.toml</code> 文件中（也可以是嵌入了项目的 Nexus 文件），节点按叶子名保存。</span></dd></div>
+      <div><dt><span class="en">GitHub storage</span><span class="zh">GitHub 存储</span></dt>
+        <dd><span class="en">Sign in once, then open and save files in your own repositories; every save is a commit (desktop app only).</span><span class="zh">登录一次，即可在自己的仓库中打开和保存文件；每次保存就是一次提交（*只有桌面版支持）。</span></dd></div>
+      <div><dt><span class="en">AI assistants (MCP)</span><span class="zh">AI 助手（MCP）</span></dt>
+        <dd><span class="en">Dozens of tools for Claude, Codex, Gemini and other MCP clients, live in the running app or as a standalone server.</span><span class="zh">为 Claude、Codex、Gemini 和其他 MCP 客户端提供几十种工具，可以连接正在运行的应用，也可以作为独立服务运行。</span></dd></div>
+      <div><dt><span class="en">Multilingual</span><span class="zh">多语言</span></dt>
+        <dd><span class="en">English, Chinese (simplified and traditional), Japanese, Korean, Spanish, French and German.</span><span class="zh">英语、中文（简体和繁体）、日语、韩语、西班牙语、法语和德语。</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="datasets" class="section tinted">
+  <div class="wrap">
+    <h2><span class="en">Supported datasets</span><span class="zh">支持的数据集</span></h2>
+    <p class="section-lead"><span class="en">A dataset adds information to the tree. Click a type for its columns and settings.</span><span class="zh">数据集给树添加信息。点击一种类型可查看它的列和设置。</span></p>
+    <div class="grid three datasets">
+      <a class="dataset" data-docs="formats/dataset.html#dataset-leaf-label" href="docs/formats/dataset.html#dataset-leaf-label">
+        <img src="images/datasets/leaf_label.svg" alt="" loading="lazy">
+        <h3><span class="en">Leaf labels</span><span class="zh">标签样式</span> <code>leaf_label</code></h3>
+        <p><span class="en">Color, background, size, bold or italic tip labels, or replace their text.</span><span class="zh">给叶子标签设置颜色、背景、大小、粗体或斜体，或者替换标签文字。</span></p>
+      </a>
+      <a class="dataset" data-docs="formats/dataset.html#dataset-node" href="docs/formats/dataset.html#dataset-node">
+        <img src="images/datasets/node.svg" alt="" loading="lazy">
+        <h3><span class="en">Node symbols</span><span class="zh">节点符号</span> <code>node</code></h3>
+        <p><span class="en">Symbols on tips or internal nodes, e.g. to mark key genomes or well-supported clades.</span><span class="zh">在叶子或内部节点上画符号，例如标出关键基因组或支持度高的分支。</span></p>
+      </a>
+      <a class="dataset" data-docs="formats/dataset.html#dataset-branch" href="docs/formats/dataset.html#dataset-branch">
+        <img src="images/datasets/branch.svg" alt="" loading="lazy">
+        <h3><span class="en">Branch styles</span><span class="zh">分支样式</span> <code>branch</code></h3>
+        <p><span class="en">Color, dash or thicken branches to mark a lineage; also the look of collapsed clades.</span><span class="zh">给分支着色、画虚线或加粗以标出一个谱系；也决定折叠分支的外观。</span></p>
+      </a>
+      <a class="dataset" data-docs="formats/dataset.html#dataset-colored-range" href="docs/formats/dataset.html#dataset-colored-range">
+        <img src="images/datasets/colored_range.svg" alt="" loading="lazy">
+        <h3><span class="en">Colored ranges</span><span class="zh">彩色范围</span> <code>colored_range</code></h3>
+        <p><span class="en">Shade the area behind a clade and name it, to show orders, families or other groups.</span><span class="zh">给分支背后的区域着色并命名，用来表示目、科或其他类群。</span></p>
+      </a>
+      <a class="dataset" data-docs="formats/dataset.html#dataset-colored-strip" href="docs/formats/dataset.html#dataset-colored-strip">
+        <img src="images/datasets/colored_strip.svg" alt="" loading="lazy">
+        <h3><span class="en">Colored strips</span><span class="zh">彩色条带</span> <code>colored_strip</code></h3>
+        <p><span class="en">A strip, line or bracket beside the labels marking groups of tips, with optional text.</span><span class="zh">在标签旁用条带、线条或括号标出一组叶子，可以附加文字。</span></p>
+      </a>
+      <a class="dataset" data-docs="formats/dataset.html#dataset-heatmap" href="docs/formats/dataset.html#dataset-heatmap">
+        <img src="images/datasets/heatmap.svg" alt="" loading="lazy">
+        <h3><span class="en">Heatmaps</span><span class="zh">热图</span> <code>heatmap</code></h3>
+        <p><span class="en">A grid of cells beside the tips, one column per sample or variable, colored by value.</span><span class="zh">叶子旁的一格格单元，每个样本或变量一列，按数值着色。</span></p>
+      </a>
+      <a class="dataset" data-docs="formats/dataset.html#dataset-bar" href="docs/formats/dataset.html#dataset-bar">
+        <img src="images/datasets/bar.svg" alt="" loading="lazy">
+        <h3><span class="en">Bar charts</span><span class="zh">柱状图</span> <code>bar</code></h3>
+        <p><span class="en">Bars beside the tips for values such as genome size or quality, single or stacked.</span><span class="zh">叶子旁的柱子，表示基因组大小或质量等数值，可以是单个或堆叠的。</span></p>
+      </a>
+      <a class="dataset" data-docs="formats/dataset.html#dataset-binary" href="docs/formats/dataset.html#dataset-binary">
+        <img src="images/datasets/binary.svg" alt="" loading="lazy">
+        <h3><span class="en">Binary traits</span><span class="zh">二元性状</span> <code>binary</code></h3>
+        <p><span class="en">One symbol per trait: filled when present, outlined when absent. Good for genes or traits.</span><span class="zh">每个性状一个符号：存在时实心，不存在时空心。适合表示基因或性状。</span></p>
+      </a>
+      <a class="dataset" data-docs="formats/dataset.html#dataset-msa" href="docs/formats/dataset.html#dataset-msa">
+        <img src="images/datasets/MSA.svg" alt="" loading="lazy">
+        <h3><span class="en">Sequence alignments</span><span class="zh">序列比对</span> <code>MSA</code></h3>
+        <p><span class="en">An alignment beside the tips, colored by residue, with consensus and conservation.</span><span class="zh">叶子旁的序列比对，按残基着色，并显示一致序列和保守性。</span></p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section">
+  <div class="wrap split">
+    <div>
+      <h2><span class="en">Plain-text projects</span><span class="zh">纯文本项目</span></h2>
+      <p><span class="en">Biloba reads the usual tree formats and saves trees as Newick or Nexus. To keep <strong>everything</strong> about a tree, save it as a Biloba project: a plain-text TOML file built from ready-made blocks. Open it again later and it comes back exactly as you left it.</span><span class="zh">Biloba 能读取常见的树格式，并能把树保存为 Newick 或 Nexus。要保留一棵树的<strong>全部</strong>内容，请把它保存为 Biloba 项目：一个由现成的块组成的纯文本 TOML 文件。以后再打开，它会和你离开时一模一样。</span></p>
+      <p><span class="en">Nodes are saved by tip names, never by internal ids, so a project still fits its trees if they are re-written in another order.</span><span class="zh">节点按叶子名保存，从不使用内部 id，所以即使树以另一种顺序重写，项目仍然能对上。</span></p>
+      <p><a data-docs="formats/project.html" href="docs/formats/project.html"><span class="en">Project files →</span><span class="zh">项目文件 →</span></a></p>
+    </div>
+    <pre class="code"><code><span class="c"># Biloba project file</span>
+
+<span class="k">[trees]</span>
+tree_1 = <span class="s">'((A:0.1,B:0.2):0.3,(C:0.15,D:0.25):0.1);'</span>
+
+<span class="k">[view]</span>
+layout = <span class="s">"radial"</span>
+
+<span class="k">[[dataset.heatmap]]</span>
+name = <span class="s">"Completeness (%)"</span>
+sep = <span class="s">"\t"</span>
+data = <span class="s">"""
+id	Completeness
+A	99.98
+B	69.79
+C	94.82
+D	87.21
+"""</span></code></pre>
+  </div>
+</section>
+
+<section id="ai" class="section tinted">
+  <div class="wrap split">
+    <div>
+      <h2><span class="en">AI assistants (MCP)</span><span class="zh">AI 助手（MCP）</span></h2>
+      <p><span class="en">Biloba hands its operations to Claude, Codex, Gemini and other MCP clients: opening trees, finding nodes, rerooting and pruning, styling nodes and clades, datasets, legends, view settings, screenshots, image export and saving projects.</span><span class="zh">Biloba 把自己的操作提供给 Claude、Codex、Gemini 和其他 MCP 客户端：打开树、查找节点、重定根和剪枝、设置节点和分支样式、数据集、图例、视图设置、截图、导出图片以及保存项目。</span></p>
+      <ul class="ticks">
+        <li><span class="en"><strong>Live, in the desktop app</strong>: switch on Preferences → AI connection. You see every change the assistant makes, and Ctrl+Z undoes it.</span><span class="zh"><strong>实时连接桌面应用</strong>：在偏好设置 → AI 连接中打开。助手做的每一处改动你都能看到，按 Ctrl+Z 就能撤销。</span></li>
+        <li><span class="en"><strong>Standalone</strong>: a stdio server run from the source folder, which also draws screenshots and images with the app's own code.</span><span class="zh"><strong>独立运行</strong>：在源码目录中运行的 stdio 服务，同样可以用应用自己的代码绘制截图和图片。</span></li>
+      </ul>
+      <p><a data-docs="development/mcp.html" href="docs/development/mcp.html"><span class="en">Connecting AI assistants →</span><span class="zh">连接 AI 助手 →</span></a></p>
+    </div>
+    <pre class="code"><code><span class="c"># Register the running desktop app with Claude Code</span>
+claude mcp add --transport http biloba \
+  http://127.0.0.1:52718/mcp \
+  --header <span class="s">"Authorization: Bearer &lt;token&gt;"</span></code></pre>
+  </div>
+</section>
+
+<section id="get" class="section">
+  <div class="wrap">
+    <h2><span class="en">Desktop app or web version</span><span class="zh">桌面独立应用 / 网页版</span></h2>
+    <div class="grid two">
+      <div class="card choice">
+        <h3><span class="en">Desktop app</span><span class="zh">桌面应用</span></h3>
+        <p class="muted">Windows · macOS · Linux</p>
+        <ul class="ticks">
+          <li><span class="en">Opens and saves files directly, with recent files and plenty of keyboard shortcuts</span><span class="zh">直接打开和保存文件，有最近文件和多种快捷键支持</span></li>
+          <li><span class="en">GitHub storage and the live AI connection</span><span class="zh">GitHub 存储和实时 AI 连接</span></li>
+          <li><span class="en">Updates itself from inside the app</span><span class="zh">在应用内自动更新</span></li>
+        </ul>
+        <a class="button primary" href="https://github.com/SilentGene/Biloba/releases/latest"><span class="en">Download</span><span class="zh">下载</span></a>
+        <p class="note"><span class="en">On macOS, see the</span><span class="zh">macOS 用户请看</span> <a data-docs="user-guide/installation.html" href="docs/user-guide/installation.html"><span class="en">installation notes</span><span class="zh">安装说明</span></a><span class="en">.</span><span class="zh">。</span></p>
+      </div>
+      <div class="card choice">
+        <h3><span class="en">Web version</span><span class="zh">网页版</span></h3>
+        <p class="muted"><span class="en">Any modern browser</span><span class="zh">任何现代浏览器</span></p>
+        <ul class="ticks">
+          <li><span class="en">Nothing to install; almost the same as the desktop app</span><span class="zh">无需安装；与桌面版几乎相同</span></li>
+          <li><span class="en">Files are opened and saved through the browser, or simply dragged in</span><span class="zh">文件通过浏览器打开和保存，甚至可以直接拖放</span></li>
+          <li><span class="en">It runs in the browser, yet everything stays on your computer: nothing is uploaded</span><span class="zh">虽然通过浏览器打开，但一切都在本地运行，不会上传任何内容</span></li>
+        </ul>
+        <a class="button secondary" href="app/"><span class="en">Open the web version</span><span class="zh">打开网页版</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand small"><img src="images/logo.png" alt="" width="24" height="24"><span>Biloba</span></div>
+    <nav>
+      <a href="app/"><span class="en">Web version</span><span class="zh">网页版</span></a>
+      <a data-docs="" href="docs/"><span class="en">Documentation</span><span class="zh">文档</span></a>
+      <a href="https://github.com/SilentGene/Biloba/releases/latest"><span class="en">Releases</span><span class="zh">下载</span></a>
+      <a href="https://github.com/SilentGene/Biloba">GitHub</a>
+      <a href="https://github.com/SilentGene/Biloba/issues"><span class="en">Feedback</span><span class="zh">反馈</span></a>
+    </nav>
+    <p class="muted"><span class="en">Licensed under the</span><span class="zh">许可证：</span> <a href="https://github.com/SilentGene/Biloba/blob/main/LICENSE">GNU AGPL v3.0</a></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

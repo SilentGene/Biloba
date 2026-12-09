@@ -61,6 +61,6 @@ installed from inside the app, and Biloba restarts when it is done.
 ## Web version
 
 The same app also runs in a browser, with nothing to install:
-[silentgene.github.io/Biloba](https://silentgene.github.io/Biloba/). Trees and datasets are
+[silentgene.github.io/Biloba/app](https://silentgene.github.io/Biloba/app/). Trees and datasets are
 handled on your own computer; files are opened and saved through the browser. GitHub storage
 needs the desktop app.

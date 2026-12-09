@@ -16,7 +16,8 @@ English goes to `docs/_build/html/`, Simplified Chinese to `docs/_build/html/zh_
 treats warnings as errors. `--out DIR` builds into another folder.
 
 On every push to `main`, `.github/workflows/pages.yml` builds the docs into `dist/docs` and
-publishes them with the web version: `https://<owner>.github.io/<repo>/docs/` and
+publishes them with the home page (`site/`) and the web version (`app/`):
+`https://<owner>.github.io/<repo>/docs/` and
 `.../docs/zh_CN/`. A build warning fails the deployment.
 
 ## Layout
@@ -28,7 +29,7 @@ publishes them with the web version: `https://<owner>.github.io/<repo>/docs/` an
 - `locale/zh_CN/LC_MESSAGES/`: Chinese translations, one `.po` file per page.
 - `conf.py`: configuration; `doc_languages` lists the languages in the sidebar switch.
 - `_templates/sidebar/languages.html`: the language switch; `_templates/sidebar/github.html`: the
-  Links section (GitHub, Releases, web version). `GITHUB_URL` in `conf.py` also sets the footer
+  Links section (GitHub, Releases, web version, website). `GITHUB_URL` in `conf.py` also sets the footer
   icon and the "view source" / "edit" buttons of each page.
 - `build.py`: builds every language, or updates the `.po` files.
 
