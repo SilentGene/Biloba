@@ -7,7 +7,7 @@
 <p align="center">
   <a href="README.md"><b>English</b></a> ·
   <a href="README.zh-CN.md">中文</a> ·
-  <a href="https://silentgene.github.io/Biloba/">Website</a> ·
+  <a href="https://silentgene.github.io/Biloba/">Home page</a> ·
   <a href="https://silentgene.github.io/Biloba/docs/">Documentation</a> ·
   <a href="https://silentgene.github.io/Biloba/app/">Web version</a> ·
   <a href="https://github.com/SilentGene/Biloba/issues">Feedback</a>
