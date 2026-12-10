@@ -282,6 +282,7 @@ export function mergeSettings(settings = {}) {
     timeScaleMode: oneOf(settings.timeScaleMode, ["factor", "root-age"]),
     timeDirection: oneOf(settings.timeDirection, ["age", "date"]),
     timeAxisPosition: oneOf(settings.timeAxisPosition, ["below", "above"]),
+    timeGridStyle: oneOf(settings.timeGridStyle, ["solid", "dashed", "bands"]),
     nodeBarStyle: oneOf(settings.nodeBarStyle, ["bar", "error-bar"])
   };
 }

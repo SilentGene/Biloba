@@ -12,7 +12,7 @@ There are two ways to connect:
 | Undo | Ctrl+Z in the app, or the `undo` tool | The `undo` tool |
 | Changes on disk | Only through `save` and `export_image` | The same; save before the server stops |
 
-Both offer the same 32 tools and the same resources.
+Both offer the same 33 tools and the same resources.
 
 ## Live connection
 
@@ -84,8 +84,8 @@ The server keeps its trees in memory for as long as it runs. Ask the assistant t
 
 | Tool | What it does |
 |---|---|
-| `get_session` | Open files and trees, the active file's datasets (with ids that match no node), legends, collapsed and rotated nodes |
-| `get_tree` | A tree as a summary, an indented outline with a ref for every node, a list of tips, or Newick; paged for large trees |
+| `get_session` | Open files and trees, the active file's datasets (with ids that match no node), legends, collapsed and rotated nodes, and whether the active tree is shown as a time tree (its root age, unit and age intervals) |
+| `get_tree` | A tree as a summary, an indented outline with a ref for every node (and its age in a time tree), a list of tips, or Newick; paged for large trees |
 | `find_nodes` | Nodes by name, pattern, kind or support value |
 | `get_dataset` | A dataset's full text and the ids that match no node |
 | `get_style_rules`, `get_view_settings` | The style rules and all view settings |
@@ -114,6 +114,7 @@ The server keeps its trees in memory for as long as it runs. Ask the assistant t
 | `replace_tip_labels` | Find and replace in the shown tip labels (the tree keeps the original names) |
 | `set_style_rules` | Styles for every tip whose name matches a pattern |
 | `add_dataset`, `update_dataset`, `remove_dataset` | Datasets of any type, from TOML text or a file; rename, change settings, add or change rows, show or hide |
+| `add_geological_timescale` | The geological time scale (ICS) for a time tree's ages, as a timescale dataset |
 | `add_legend`, `update_legend`, `remove_legend` | Legends, written by hand or inferred from a dataset |
 | `set_view_settings` | Layout, label sizes, colors and the other view settings |
 | `undo`, `redo` | Undo or redo edits of the active file |
@@ -141,6 +142,7 @@ The servers also offer documents the assistant can read when it needs them:
 |---|---|
 | `biloba://docs/dataset-format` | The dataset file format |
 | `biloba://docs/project-format` | The project file format |
+| `biloba://docs/time-trees` | Time trees: node ages, node bars, the time axis and the geological time scale |
 | `biloba://schema/view-settings` | Every view setting with its type and allowed values |
 | `biloba://examples/datasets/<file>.toml` | The example datasets of `examples/datasets/` |
 

@@ -10,7 +10,8 @@ export const serverInstructions = [
   "Biloba views and annotates phylogenetic trees; this connection operates the running app, so the user sees every change.",
   "Call get_session first, then get_tree (format outline) to see the tree and the refs that name its nodes; screenshot shows the drawing.",
   "Every edit applies to the active file and is one undo step (the user can undo it with Ctrl+Z); run_commands makes several edits one step. Files change on disk only through save and export_image.",
-  "Styles, ranges and strips are datasets (TOML tables); read biloba://docs/dataset-format before writing dataset text."
+  "Styles, ranges and strips are datasets (TOML tables); read biloba://docs/dataset-format before writing dataset text.",
+  "Time trees (dated trees): get_session's time_tree tells whether the tree is shown as one; node ages, node bars, the time axis and grid are view settings (their meanings are in biloba://docs/project-format, where keys are written in snake_case), the geological time scale is add_geological_timescale; read biloba://docs/time-trees."
 ].join(" ");
 
 /**

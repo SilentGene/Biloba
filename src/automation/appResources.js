@@ -5,7 +5,8 @@ import { viewSettingsSchema } from "./commands.js";
 
 const docs = {
   "biloba://docs/dataset-format": { name: "Dataset file format", mimeType: "text/markdown", load: () => import("../../docs/formats/dataset.md?raw") },
-  "biloba://docs/project-format": { name: "Project file format", mimeType: "text/markdown", load: () => import("../../docs/formats/project.md?raw") }
+  "biloba://docs/project-format": { name: "Project file format", mimeType: "text/markdown", load: () => import("../../docs/formats/project.md?raw") },
+  "biloba://docs/time-trees": { name: "Time trees (node ages, node bars, time axis, geological time scale)", mimeType: "text/markdown", load: () => import("../../docs/user-guide/time-trees.md?raw") }
 };
 
 const examples = import.meta.glob("../../examples/datasets/*.toml", { query: "?raw", import: "default" });

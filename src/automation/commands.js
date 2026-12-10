@@ -40,7 +40,20 @@ import { treeWithSaveableEdits, writeMultiTreeNexus, writeNewickWithRooting } fr
 import { createManualLegend, inferLegendFromDataset, legendShapeOptions, nextLegendPosition, normalizeLegend, normalizeLegends } from "../model/legends.js";
 import { buildReplacePattern, matchingReplaceTargets, replaceLabelText } from "../model/labelReplace.js";
 import { defaultSettings, fontOptions, labelSourceOptions, layoutOptions, mergeSettings, nodeLabelStyleOptions, symbolShapeOptions } from "../model/settings.js";
+import {
+  formatTimeValue,
+  intervalMismatch,
+  intervalsMismatched,
+  isTimeTree,
+  nodeAgeIntervals,
+  resolvedIntervalKey,
+  shownAgeRange,
+  timeScale,
+  timeTreeInfo
+} from "../model/timeTree.js";
 import { collectLeaves, collectTipSearchOptions, countLeaves } from "../model/tree.js";
+import { icsChartCredit, icsRanks } from "../datasets/icsChart.js";
+import { icsTimescaleText, icsUnitPattern } from "../datasets/icsTimescale.js";
 import { pruneNewickWithTreemmer } from "../pruning.js";
 import { rerootMethods, rerootNewickByMethod } from "../rerooting.js";
 import { nodeIdsFromRefs, refsWithIdChanges } from "../state/nodeSets.js";
@@ -127,6 +140,64 @@ function datasetSummary(dataset, tree) {
   };
 }
 
+/**
+ * A tree as a time tree under the active file's settings, as the app works it out
+ * (app/hooks/useTreeData.js): null when it is not shown as one.
+ */
+function timeTreeState(tree, settings = {}) {
+  const info = timeTreeInfo(tree);
+  if (!isTimeTree(info, settings.branchLengthsAreTime)) return null;
+  const scale = timeScale(info, settings);
+  const intervalKey = resolvedIntervalKey(info, settings.nodeBarSource);
+  return { info, scale, intervalKey, intervals: nodeAgeIntervals(tree, intervalKey), decimals: settings.nodeLabelDecimals ?? null };
+}
+
+const timeValue = (time, age) => Number(formatTimeValue(time.scale.value(age), time.decimals));
+
+/** What a client needs to know to work with time tree settings: get_session's and get_tree's time_tree. */
+function timeTreeSummary(tree, settings = {}) {
+  const info = timeTreeInfo(tree);
+  const time = timeTreeState(tree, settings);
+  const summary = {
+    shown_as_time_tree: Boolean(time),
+    recognised_by: info.reason || "none",
+    branch_lengths_are_time: settings.branchLengthsAreTime || "auto",
+    interval_attributes: info.intervalSources.map((source) => ({ key: source.key, nodes: source.count, looks_like_ages: source.age }))
+  };
+  if (!time) return summary;
+  const unit = String(settings.timeUnit || "").trim();
+  const range = shownAgeRange(time.info, time.scale, time.intervals);
+  return {
+    ...summary,
+    root_age: timeValue(time, info.height),
+    unit,
+    shown_age_range: [range.low, range.high].map((value) => Number(formatTimeValue(value, time.decimals))).sort((a, b) => a - b),
+    node_bar_interval: time.intervalKey,
+    intervals_match_ages: time.intervalKey ? !intervalsMismatched(intervalMismatch(tree, time.intervalKey)) : null,
+    geological_time_scale: settings.timeDirection === "date"
+      ? "not available: ages are shown as dates (timeDirection \"date\")"
+      : icsUnitPattern.test(unit) ? "available (add_geological_timescale)" : "set timeUnit to \"Ma\" first (ages must be in millions of years)"
+  };
+}
+
+/** A node's age (and age interval) in displayed units, for describeNode. */
+function nodeTime(time, node) {
+  if (!time) return {};
+  const age = time.info.ages.get(node.id);
+  const interval = time.intervals.get(node.id);
+  return {
+    ...(Number.isFinite(age) ? { age: timeValue(time, age) } : {}),
+    ...(interval ? { age_interval: interval.map((value) => timeValue(time, value)).sort((a, b) => a - b) } : {})
+  };
+}
+
+/** treeContext with the node ages of a time tree (describeNode reports them). */
+function timedTreeContext(present, tab) {
+  const context = treeContext(tab);
+  const time = timeTreeState(context.tree, present.settings);
+  return time ? { ...context, nodeTime: (node) => nodeTime(time, node) } : context;
+}
+
 // ---------------------------------------------------------------------------------------------
 // Reading
 
@@ -157,6 +228,7 @@ function getSession(present, args, ctx) {
       legends: (present.legends || []).map((legend) => ({ id: legend.id, title: legend.title, entries: legend.entries?.length || 0 })),
       collapsed_nodes: present.collapsedNodes?.length || 0,
       rotated_nodes: present.rotatedNodes?.length || 0,
+      ...(tree ? { time_tree: timeTreeSummary(tree, present.settings) } : {}),
       view_settings_changed: changedSettings,
       notes: present.notes || "",
       undo: ctx.history ? { can_undo: ctx.history.past.length > 0, can_redo: ctx.history.future.length > 0 } : undefined
@@ -174,7 +246,7 @@ function outlineLines(context, root, { maxDepth, collapsed, rotated }) {
     if (collapsed.has(node.id)) marks.push("collapsed");
     if (rotated.has(node.id)) marks.push("rotated");
     const text = node.children.length
-      ? `${info.clade_name ? `"${info.clade_name}" ` : ""}(${info.tips} tips) ref=${info.ref}${info.support !== undefined ? ` support=${info.support}` : ""}`
+      ? `${info.clade_name ? `"${info.clade_name}" ` : ""}(${info.tips} tips) ref=${info.ref}${info.support !== undefined ? ` support=${info.support}` : ""}${info.age !== undefined ? ` age=${info.age}` : ""}${info.age_interval ? ` age_interval=${info.age_interval.join("-")}` : ""}`
       : `${info.name || info.id}`;
     lines.push(`${"  ".repeat(depth)}${text}${info.length !== undefined ? ` :${info.length}` : ""}${marks.length ? ` [${marks.join(", ")}]` : ""}`);
     if (node.children.length && depth + 1 > maxDepth) {
@@ -195,7 +267,7 @@ function page(items, offset = 0, limit = 200) {
 
 function getTree(present, args) {
   const tab = findTab(present, args.tree);
-  const context = treeContext(tab);
+  const context = timedTreeContext(present, tab);
   const root = args.node !== undefined ? resolveOne(context, args.node) : context.tree;
   const format = args.format || "summary";
   if (format === "summary") {
@@ -224,6 +296,7 @@ function getTree(present, args) {
         max_depth: maxDepth,
         branch_lengths: withLengths > 0,
         internal_nodes_with_support: withSupport,
+        time_tree: timeTreeSummary(context.tree, present.settings),
         clade_names: [...context.cladeNameById.values()].slice(0, 50),
         example_tips: collectLeaves(root).slice(0, 10).map((leaf) => leaf.name)
       }
@@ -254,7 +327,7 @@ function getTree(present, args) {
 
 function findNodes(present, args) {
   const tab = findTab(present, args.tree);
-  const context = treeContext(tab);
+  const context = timedTreeContext(present, tab);
   const kind = oneOf(args.kind ?? "any", ["tip", "internal", "any"], "kind");
   const min = number(args.support_min, "support_min");
   const max = number(args.support_max, "support_max");
@@ -1039,6 +1112,29 @@ function removeLegend(present, args) {
   return setEdit((current) => ({ ...current, legends: current.legends.filter((item) => item.id !== legend.id) }), { removed: { id: legend.id, title: legend.title } });
 }
 
+function addGeologicalTimescale(present, args) {
+  const tab = activeTab(present) || fail("Open a tree first.");
+  const settings = present.settings || {};
+  const time = timeTreeState(cachedNewickTree(tab.newick), settings);
+  if (!time) fail("The tree is not shown as a time tree. If its branch lengths are time, set the view setting branchLengthsAreTime to \"yes\".");
+  if (settings.timeDirection === "date") fail("The geological time scale needs ages before present: set timeDirection to \"age\".");
+  if (!icsUnitPattern.test(String(settings.timeUnit || "").trim())) {
+    fail("The geological time scale needs ages in millions of years: set timeUnit to \"Ma\" (and timeScaleFactor or timeRootAge so the root's age is in Ma; get_session shows time_tree.root_age).");
+  }
+  const ranks = args.ranks === undefined ? ["era", "period"] : args.ranks;
+  if (!Array.isArray(ranks) || !ranks.length) fail(`ranks must be a list of ${icsRanks.join(", ")}.`);
+  ranks.forEach((rank) => oneOf(rank, icsRanks, "rank"));
+  const text = icsTimescaleText({ ranks, ...shownAgeRange(time.info, time.scale, time.intervals) });
+  if (!text) fail("No interval of these ranks falls within the tree's ages.");
+  const added = addDatasetText(present, text, text.match(/^name = "(.*)"$/m)?.[1] || "Geological time scale");
+  // The bands are drawn with the time axis.
+  const update = (current) => {
+    const next = added.update(current);
+    return next.settings?.showTimeAxis ? next : { ...next, settings: { ...next.settings, showTimeAxis: true } };
+  };
+  return setEdit(update, { ...added.result, show_time_axis: true, credit: icsChartCredit });
+}
+
 // ---------------------------------------------------------------------------------------------
 // View settings
 
@@ -1055,6 +1151,7 @@ const settingChoices = {
   timeScaleMode: ["factor", "root-age"],
   timeDirection: ["age", "date"],
   timeAxisPosition: ["below", "above"],
+  timeGridStyle: ["solid", "dashed", "bands"],
   nodeBarStyle: ["bar", "error-bar"]
 };
 
@@ -1130,6 +1227,7 @@ export const commands = {
   add_dataset: { kind: "edit", run: addDataset },
   update_dataset: { kind: "edit", run: updateDataset },
   remove_dataset: { kind: "edit", run: removeDataset },
+  add_geological_timescale: { kind: "edit", run: addGeologicalTimescale },
   add_legend: { kind: "edit", run: addLegend },
   update_legend: { kind: "edit", run: updateLegend },
   remove_legend: { kind: "edit", run: removeLegend },

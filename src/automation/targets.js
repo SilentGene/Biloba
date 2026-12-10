@@ -74,6 +74,7 @@ export function describeNode(context, node) {
     if (node.support !== undefined && node.support !== "") item.support = node.support;
   }
   if (node.length) item.length = node.length;
+  if (context.nodeTime) Object.assign(item, context.nodeTime(node));
   return item;
 }
 

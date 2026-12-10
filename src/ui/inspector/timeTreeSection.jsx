@@ -2,7 +2,7 @@ import { Button, Checkbox, Form, Input, InputNumber, Select } from "antd";
 import { useState } from "react";
 import { AppearanceControlRow, CheckboxRow, CompactRow, FieldPair, PtInput, PxInput, SwatchPicker } from "./controls.jsx";
 import { timeAxisProblem } from "../../model/timeAxis.js";
-import { formatTimeValue } from "../../model/timeTree.js";
+import { formatTimeValue, shownAgeRange } from "../../model/timeTree.js";
 import { icsChartVersion } from "../../datasets/icsChart.js";
 import { icsTimescaleText, icsUnitPattern } from "../../datasets/icsTimescale.js";
 import { msg, translateOptions, useLanguage } from "../../i18n.jsx";
@@ -136,16 +136,6 @@ function NodeBarControls({ settings, timeTree, update, updateColor }) {
   );
 }
 
-// The ages the tree spans, as shown on the axis: from the youngest tip to the root, or to the
-// oldest end of a node's age interval when one is older.
-function shownAgeRange(timeTree) {
-  let oldest = timeTree.info.height;
-  for (const [, high] of timeTree.intervals?.values() || []) {
-    if (high > oldest) oldest = high;
-  }
-  return { low: timeTree.scale.value(0), high: timeTree.scale.value(oldest) };
-}
-
 // Geological time scale: a timescale dataset made from the ICS chart for the tree's age range.
 function GeologicalTimescaleControls({ settings, timeTree, update, onAddDatasetText }) {
   const { t } = useLanguage();
@@ -156,7 +146,7 @@ function GeologicalTimescaleControls({ settings, timeTree, update, onAddDatasetT
   const ready = !isDate && inMa && Boolean(onAddDatasetText);
 
   function addTimescale() {
-    const text = icsTimescaleText({ ranks, ...shownAgeRange(timeTree) });
+    const text = icsTimescaleText({ ranks, ...shownAgeRange(timeTree.info, timeTree.scale, timeTree.intervals) });
     if (!text) {
       setMessage(t("No interval of these ranks falls within the tree's ages."));
       return;

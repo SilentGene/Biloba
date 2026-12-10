@@ -280,3 +280,39 @@ test("several open files keep their own edits and undo history", async () => {
   await session.run("undo");
   assert.deepEqual(session.present.collapsedNodes, []);
 });
+
+test("time trees: time_tree summary, node ages, geological time scale, grid style", async () => {
+  const { session } = await withTree("((A:10,B:10)[&height_95%_HPD={9,12}]:20,C:30)[&height_95%_HPD={28,35}];");
+  const summary = (await session.run("get_session")).time_tree;
+  assert.equal(summary.shown_as_time_tree, true);
+  assert.equal(summary.recognised_by, "intervals");
+  assert.equal(summary.root_age, 30);
+  assert.equal(summary.node_bar_interval, "height_95%_HPD");
+  assert.deepEqual(summary.shown_age_range, [0, 35]);
+  assert.match(summary.geological_time_scale, /Ma/);
+
+  const found = await session.run("find_nodes", { kind: "internal" });
+  const clade = found.nodes.find((node) => node.tips === 2);
+  assert.equal(clade.age, 10);
+  assert.deepEqual(clade.age_interval, [9, 12]);
+  const outline = (await session.run("get_tree", { format: "outline" })).outline;
+  assert.match(outline, /age=30 age_interval=28-35/);
+
+  await assert.rejects(session.run("add_geological_timescale", {}), /timeUnit/);
+  await session.run("set_view_settings", { settings: { timeUnit: "Ma", showTimeAxis: false } });
+  assert.match((await session.run("get_session")).time_tree.geological_time_scale, /^available/);
+  await assert.rejects(session.run("add_geological_timescale", { ranks: ["century"] }), /rank/);
+  const added = await session.run("add_geological_timescale", { ranks: ["era"] });
+  assert.equal(added.added[0].type, "timescale");
+  assert.equal(session.present.settings.showTimeAxis, true);
+  assert.match(session.present.datasets.at(-1).sourceContent, /Cenozoic/);
+
+  await session.run("set_view_settings", { settings: { timeGridStyle: "bands" } });
+  await assert.rejects(session.run("set_view_settings", { settings: { timeGridStyle: "wavy" } }), /timeGridStyle/);
+
+  const plain = await withTree();
+  const notTimed = (await plain.session.run("get_session")).time_tree;
+  assert.equal(notTimed.shown_as_time_tree, false);
+  assert.equal(notTimed.root_age, undefined);
+  assert.equal((await plain.session.run("find_nodes", { query: "A" })).nodes[0].age, undefined);
+});

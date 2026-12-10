@@ -330,3 +330,19 @@ export function nodeBarSpans(nodes, { intervals, ages, distanceOf, includeTips =
   });
   return spans;
 }
+
+/**
+ * The ages a time tree spans, as shown on the axis: from the youngest tip to the root, or to the
+ * oldest end of a node's age interval when one is older. In displayed time units.
+ * @param {TimeTreeInfo} info
+ * @param {TimeScale} scale
+ * @param {Map<string, number[]> | null | undefined} intervals
+ * @returns {{ low: number, high: number }}
+ */
+export function shownAgeRange(info, scale, intervals) {
+  let oldest = info.height;
+  for (const [, high] of intervals?.values() || []) {
+    if (high > oldest) oldest = high;
+  }
+  return { low: scale.value(0), high: scale.value(oldest) };
+}

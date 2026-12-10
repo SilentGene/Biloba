@@ -34,12 +34,12 @@ export const automationTools = [
   // Reading
   {
     name: "get_session",
-    description: "What is open: files and their trees (the active one marked), the active file's datasets (with how many rows match no node), legends, collapsed/rotated node counts, view settings that differ from the defaults, and whether undo/redo is possible. Start here.",
+    description: "What is open: files and their trees (the active one marked), the active file's datasets (with how many rows match no node), legends, collapsed/rotated node counts, view settings that differ from the defaults, the active tree's time_tree (whether it is shown as a time tree, its root age and unit, its age interval attributes, whether the geological time scale can be added), and whether undo/redo is possible. Start here.",
     inputSchema: object({})
   },
   {
     name: "get_tree",
-    description: "A tree's content. format summary (default): tip/node counts, depth, support, clade names, example tips. outline: an indented tree, one node per line with its ref (use refs to name nodes in other tools), support, branch length and [collapsed]/[rotated] marks. tips: the tip names. newick: the Newick text with clade names. Long output is paged with offset/limit (next_offset tells where to go on).",
+    description: "A tree's content. format summary (default): tip/node counts, depth, support, clade names, example tips. outline: an indented tree, one node per line with its ref (use refs to name nodes in other tools), support, branch length, age and age interval (time trees) and [collapsed]/[rotated] marks. tips: the tip names. newick: the Newick text with clade names. Long output is paged with offset/limit (next_offset tells where to go on).",
     inputSchema: object({
       tree,
       format: { type: "string", enum: ["summary", "outline", "tips", "newick"] },
@@ -273,6 +273,13 @@ export const automationTools = [
     name: "remove_dataset",
     description: "Remove a dataset from the active file.",
     inputSchema: object({ dataset: { type: "string" } }, ["dataset"])
+  },
+  {
+    name: "add_geological_timescale",
+    description: "Time trees: add the geological time scale (ICS International Chronostratigraphic Chart) for the tree's age range as a timescale dataset, as the Time Tree section's Add as dataset does, and show the time axis it is drawn with. Needs ages before present in Ma (view settings timeUnit \"Ma\", timeDirection \"age\"; get_session's time_tree says whether it is available). Its look (position below/above/behind, row height, labels) is in the dataset's settings (update_dataset); the time grid is in the view settings. See the resource biloba://docs/time-trees.",
+    inputSchema: object({
+      ranks: { type: "array", items: { type: "string", enum: ["eon", "era", "period", "epoch", "age"] }, description: "Ranks, one row of bands each (default era and period)." }
+    })
   },
   {
     name: "add_legend",

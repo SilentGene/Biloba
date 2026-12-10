@@ -105,7 +105,8 @@ const tools = [...automationTools, ...imageTools];
 const exampleDir = path.join(root, "examples", "datasets");
 const docResources = [
   { uri: "biloba://docs/dataset-format", name: "Dataset file format", file: path.join(root, "docs", "formats", "dataset.md"), mimeType: "text/markdown" },
-  { uri: "biloba://docs/project-format", name: "Project file format", file: path.join(root, "docs", "formats", "project.md"), mimeType: "text/markdown" }
+  { uri: "biloba://docs/project-format", name: "Project file format", file: path.join(root, "docs", "formats", "project.md"), mimeType: "text/markdown" },
+  { uri: "biloba://docs/time-trees", name: "Time trees (node ages, node bars, time axis, geological time scale)", file: path.join(root, "docs", "user-guide", "time-trees.md"), mimeType: "text/markdown" }
 ];
 
 async function listResources() {
@@ -134,6 +135,7 @@ const server = new Server(
       "Biloba views and annotates phylogenetic trees. Call get_session first, then get_tree (format outline) to see the tree and the refs that name its nodes; screenshot shows the drawing.",
       "Every edit applies to the active file and is one undo step; run_commands makes several edits one step. Nothing is written to disk until save.",
       "Styles, ranges and strips are datasets (TOML tables); read biloba://docs/dataset-format before writing dataset text.",
+      "Time trees (dated trees): get_session's time_tree tells whether the tree is shown as one; node ages, node bars, the time axis and grid are view settings (their meanings are in biloba://docs/project-format, where keys are written in snake_case), the geological time scale is add_geological_timescale; read biloba://docs/time-trees.",
       "Save as project (.toml) to keep everything; open the saved project in the Biloba app to see it."
     ].join(" ")
   }
