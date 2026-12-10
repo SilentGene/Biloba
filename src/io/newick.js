@@ -3,7 +3,7 @@ import { collectLeaves, collectTree, countLeaves } from "../model/tree.js";
 import { timeTreeInfo } from "../model/timeTree.js";
 import { newickProblem } from "./newickCheck.js";
 import { readNexusTrees } from "./nexusTrees.js";
-import { nodeSupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
+import { displaySupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
 import { t } from "../i18nCore.js";
 
 /**
@@ -245,7 +245,7 @@ export function normalizePhyloNode(node) {
     name: node.label || "",
     length: Number.isFinite(node.branchLength) ? node.branchLength : 0,
     annotation: node.annotation || {},
-    support: nodeSupport(node),
+    support: displaySupport(node),
     children: node.children.map(normalizePhyloNode)
   };
 }

@@ -257,6 +257,23 @@ export function nodeSupport(node) {
 }
 
 /**
+ * The support value shown for an internal node: as nodeSupport, else a Bayesian posterior
+ * probability (BEAST's posterior, MrBayes's prob). Only for showing: the Newick writer uses
+ * nodeSupport, so saving does not turn a posterior attribute into a label.
+ * @param {any} node A phylojs node.
+ * @returns {string | undefined}
+ */
+export function displaySupport(node) {
+  const support = nodeSupport(node);
+  if (support !== undefined || !node.children?.length) return support;
+  for (const key of ["posterior", "prob"]) {
+    const value = node.annotation?.[key];
+    if (typeof value === "string" && isSupportText(value)) return value.trim();
+  }
+  return undefined;
+}
+
+/**
  * The name of a node: its label, unless that label is an internal node's support value.
  * @param {any} node A phylojs node.
  * @returns {string}

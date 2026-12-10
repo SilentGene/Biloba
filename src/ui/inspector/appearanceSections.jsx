@@ -22,11 +22,11 @@ import {
   SymbolStyleStrip
 } from "./controls.jsx";
 import {
-  bootstrapSymbolPresets,
   defaultSettings,
   fontOptions,
   labelSourceOptions,
   nodeLabelStyleOptions,
+  symbolPresetsForRange,
   symbolRulesForRange,
   tipLabelSamplingInfo,
   tipLabelSamplingThreshold
@@ -196,7 +196,8 @@ export function BranchControls({ settings, update, updateColor }) {
 export function NodeLabelControls({ settings, update, updateColor, nodeLabelRange, nodeLabelRanges }) {
   const { t } = useLanguage();
   const symbolRules = settings.symbolRules?.length ? settings.symbolRules : defaultSettings.symbolRules;
-  const selectedPreset = bootstrapSymbolPresets.find((preset) =>
+  const symbolPresets = symbolPresetsForRange(nodeLabelRange);
+  const selectedPreset = symbolPresets.find((preset) =>
     preset.rules.length === symbolRules.length && preset.rules.every((presetRule, index) =>
       Object.entries(presetRule).every(([key, value]) =>
         key.endsWith("Color")
@@ -206,7 +207,7 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
     )
   );
   const applySymbolPreset = (presetValue) => {
-    const preset = bootstrapSymbolPresets.find((item) => item.value === presetValue);
+    const preset = symbolPresets.find((item) => item.value === presetValue);
     if (!preset) return;
     update({ symbolRules: preset.rules.map((rule) => ({ ...rule, id: crypto.randomUUID() })) });
   };
@@ -274,7 +275,7 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
           <Select
             value={selectedPreset?.value}
             placeholder={t("Custom")}
-            options={bootstrapSymbolPresets.map(({ value, label }) => ({ value, label }))}
+            options={symbolPresets.map(({ value, label }) => ({ value, label }))}
             onChange={applySymbolPreset}
           />
         </AppearanceControlRow>

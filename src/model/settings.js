@@ -54,6 +54,46 @@ export const bootstrapSymbolPresets = [
   }
 ];
 
+// The same presets for probabilities (0 to 1: BEAST posterior, MrBayes prob). Rules are tried in
+// order and the first that holds a value wins, so a value on a boundary takes the lower rule.
+export const probabilitySymbolPresets = [
+  {
+    value: "0~0.7~0.9~1",
+    label: "0~0.7~0.9~1",
+    rules: [
+      { min: 0, max: 0.7, shape: "circle", fillColor: "#e4e4e4", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 0.7, max: 0.9, shape: "circle", fillColor: "#828282", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 0.9, max: 1, shape: "circle", fillColor: "#000000", borderColor: "#000000", borderWidth: 1, size: 4 }
+    ]
+  },
+  {
+    value: "0.7~0.9~1",
+    label: "0.7~0.9~1",
+    rules: [
+      { min: 0.7, max: 0.9, shape: "circle", fillColor: "#e4e4e4", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 0.9, max: 1, shape: "circle", fillColor: "#000000", borderColor: "#000000", borderWidth: 1, size: 4 }
+    ]
+  },
+  {
+    value: "0.7~0.9~1~1",
+    label: "0.7~0.9~1~1",
+    rules: [
+      { min: 0.7, max: 0.9, shape: "circle", fillColor: "#e4e4e4", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 0.9, max: 0.9999, shape: "circle", fillColor: "#828282", borderColor: "#000000", borderWidth: 1, size: 4 },
+      { min: 1, max: 1, shape: "circle", fillColor: "#000000", borderColor: "#000000", borderWidth: 1, size: 4 }
+    ]
+  }
+];
+
+/**
+ * The symbol presets that fit a tree's support values: the probability ones when every value is
+ * between 0 and 1.
+ * @param {{ values?: number[], max?: number }} [range]
+ */
+export function symbolPresetsForRange(range) {
+  return range?.values?.length && range.max <= 1 ? probabilitySymbolPresets : bootstrapSymbolPresets;
+}
+
 export const defaultTipLabelSize = 12;
 
 export const defaultBranchLabelSize = 10;

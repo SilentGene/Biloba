@@ -65,3 +65,17 @@ test("deep ladder trees are written without overflowing the stack", () => {
   const written = writeNewickTree(parseNewickTree(`${text};`));
   assert.equal(written, `${text};`);
 });
+
+test("BEAST posterior and MrBayes prob are shown as support but saved as they were", async () => {
+  const { parseNewick } = await import("../src/io/newick.js");
+  const { collectNodeLabelRange } = await import("../src/model/tree.js");
+  const beast = "((A:1,B:1)[&posterior=0.98,height=1]:1,C:2)[&posterior=1.0,height=2];";
+  const tree = parseNewick(beast);
+  const range = collectNodeLabelRange(tree, "bootstrap");
+  assert.deepEqual(range.values, [0.98, 1]);
+  assert.equal(writeNewickTree(parseNewickTree(beast)), beast);
+  const mrbayes = "((A:1,B:1)[&prob=0.75,prob(percent)=\"75\"]:1,C:2)[&prob=1.000000e+00];";
+  assert.deepEqual(collectNodeLabelRange(parseNewick(mrbayes), "bootstrap").values, [0.75, 1]);
+  // An explicit support value wins over the posterior.
+  assert.deepEqual(collectNodeLabelRange(parseNewick("((A:1,B:1)90[&posterior=0.5]:1,C:2)100;"), "bootstrap").values, [90, 100]);
+});
