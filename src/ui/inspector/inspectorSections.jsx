@@ -14,7 +14,7 @@ import { LegendPanel } from "./LegendPanel.jsx";
 // The panel's sections in order: their titles, icons, toggles, reset actions and content.
 export function buildInspectorSections({
   dataset, datasetElementModeById, datasets, legends, nodeLabelRange, nodeLabelRanges,
-  onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
+  onAddDatasetText, onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
   onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
   onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
   resetTimeTree, resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor
@@ -61,7 +61,7 @@ export function buildInspectorSections({
       label: t("Time Tree"),
       iconSrc: sectionIcons["time-tree"],
       onReset: resetTimeTree,
-      content: <TimeTreeControls settings={settings} timeTree={timeTree} update={update} updateColor={updateColor} />
+      content: <TimeTreeControls settings={settings} timeTree={timeTree} update={update} updateColor={updateColor} onAddDatasetText={onAddDatasetText} />
     },
     {
       key: "datasets",

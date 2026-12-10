@@ -594,6 +594,8 @@ Named intervals of the time axis, such as geological periods, drawn as colored b
 
 Start and end are compared with the time axis as it is shown, so the same dataset fits a tree whose ages are scaled to Ma in the Time Tree section; rows outside the axis are not drawn. The bands are drawn with the time axis, so turn the axis on to see them.
 
+The Time Tree section makes such a dataset from the International Chronostratigraphic Chart of the International Commission on Stratigraphy (ICS, CC BY 4.0): choose the ranks (eon, era, period, epoch, age) and click Add as dataset. The ages must be ages before present in Ma (set Unit to Ma). It keeps the intervals that reach into the tree's ages, with the chart's colors and codes as `short_label`, the coarsest rank farthest from the tree.
+
 #### Settings
 
 | Setting | Meaning |

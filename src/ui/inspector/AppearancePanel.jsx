@@ -30,6 +30,7 @@ export function AppearancePanel({
   onSelectLegend,
   onAddManualLegend,
   onAddInferredLegend,
+  onAddDatasetText,
   onUpdateLegend,
   onDeleteLegend,
   onAlignLegends
@@ -43,7 +44,7 @@ export function AppearancePanel({
 
   const { sections } = buildInspectorSections({
     dataset, datasetElementModeById, datasets, legends, nodeLabelRange, nodeLabelRanges,
-    onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
+    onAddDatasetText, onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
     onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
     onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
     resetTimeTree, resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor

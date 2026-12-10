@@ -1,7 +1,10 @@
-import { Checkbox, Form, Input, InputNumber, Select } from "antd";
+import { Button, Checkbox, Form, Input, InputNumber, Select } from "antd";
+import { useState } from "react";
 import { AppearanceControlRow, CheckboxRow, CompactRow, FieldPair, PtInput, PxInput, SwatchPicker } from "./controls.jsx";
 import { timeAxisProblem } from "../../model/timeAxis.js";
 import { formatTimeValue } from "../../model/timeTree.js";
+import { icsChartVersion } from "../../datasets/icsChart.js";
+import { icsTimescaleText, icsUnitPattern } from "../../datasets/icsTimescale.js";
 import { msg, translateOptions, useLanguage } from "../../i18n.jsx";
 
 const branchLengthsAreTimeOptions = [
@@ -28,6 +31,14 @@ const axisPositionOptions = [
 const nodeBarStyleOptions = [
   { value: "bar", label: msg("Bar") },
   { value: "error-bar", label: msg("Error bar") }
+];
+
+const icsRankOptions = [
+  { value: "eon", label: msg("Eon") },
+  { value: "era", label: msg("Era") },
+  { value: "period", label: msg("Period") },
+  { value: "epoch", label: msg("Epoch") },
+  { value: "age", label: msg("Age (stage)") }
 ];
 
 const axisProblemText = {
@@ -119,9 +130,61 @@ function NodeBarControls({ settings, timeTree, update, updateColor }) {
   );
 }
 
+// The ages the tree spans, as shown on the axis: from the youngest tip to the root, or to the
+// oldest end of a node's age interval when one is older.
+function shownAgeRange(timeTree) {
+  let oldest = timeTree.info.height;
+  for (const [, high] of timeTree.intervals?.values() || []) {
+    if (high > oldest) oldest = high;
+  }
+  return { low: timeTree.scale.value(0), high: timeTree.scale.value(oldest) };
+}
+
+// Geological time scale: a timescale dataset made from the ICS chart for the tree's age range.
+function GeologicalTimescaleControls({ settings, timeTree, update, onAddDatasetText }) {
+  const { t } = useLanguage();
+  const [ranks, setRanks] = useState(["era", "period"]);
+  const [message, setMessage] = useState("");
+  const isDate = settings.timeDirection === "date";
+  const inMa = icsUnitPattern.test(String(settings.timeUnit || "").trim());
+  const ready = !isDate && inMa && Boolean(onAddDatasetText);
+
+  function addTimescale() {
+    const text = icsTimescaleText({ ranks, ...shownAgeRange(timeTree) });
+    if (!text) {
+      setMessage(t("No interval of these ranks falls within the tree's ages."));
+      return;
+    }
+    setMessage("");
+    onAddDatasetText(text, `Geological time scale (ICS ${icsChartVersion})`);
+    // The bands are drawn with the time axis.
+    if (!settings.showTimeAxis) update({ showTimeAxis: true });
+  }
+
+  return (
+    <>
+      <Subheading>{t("Geological time scale")}</Subheading>
+      {isDate && <Note>{t("The geological time scale needs ages before present, not dates.")}</Note>}
+      {!isDate && !inMa && <Note>{t("Set Unit to Ma to add the geological time scale: its ages are in millions of years.")}</Note>}
+      <AppearanceControlRow label={t("Ranks")}>
+        <Select
+          mode="multiple"
+          disabled={!ready}
+          value={ranks}
+          options={translateOptions(icsRankOptions, t)}
+          onChange={setRanks}
+        />
+      </AppearanceControlRow>
+      <Button disabled={!ready || !ranks.length} onClick={addTimescale}>{t("Add as dataset")}</Button>
+      {message && <Note warning>{message}</Note>}
+      <Note>{t("Ages and colors: International Chronostratigraphic Chart v{version}, © International Commission on Stratigraphy, CC BY 4.0.", { version: icsChartVersion })}</Note>
+    </>
+  );
+}
+
 // The Time Tree section: whether branch lengths are time and how ages are shown, the axis drawn
 // under (or over) the tree, and its grid.
-export function TimeTreeControls({ settings, timeTree, update, updateColor }) {
+export function TimeTreeControls({ settings, timeTree, update, updateColor, onAddDatasetText }) {
   const { t } = useLanguage();
   const info = timeTree?.info;
   const active = Boolean(timeTree?.active);
@@ -173,6 +236,7 @@ export function TimeTreeControls({ settings, timeTree, update, updateColor }) {
             <Note warning>{t("Many age intervals do not contain their node's age: the branch lengths may not be in the same units as the intervals.")}</Note>
           )}
           <NodeBarControls settings={settings} timeTree={timeTree} update={update} updateColor={updateColor} />
+          <GeologicalTimescaleControls settings={settings} timeTree={timeTree} update={update} onAddDatasetText={onAddDatasetText} />
         </>
       ) : (
         <Note>{t("Ages and node bars are shown only when branch lengths are time; until then the axis measures distance from the root.")}</Note>

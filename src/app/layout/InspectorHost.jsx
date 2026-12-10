@@ -5,7 +5,7 @@ import { useAppContext } from "../AppContext.js";
 export function InspectorHost() {
   const {
     addInferredLegend, addManualLegend, alignLegends, datasetElementModeById, datasets, deleteLegend,
-    legends, nodeLabelRange, nodeLabelRanges, openDatasetEditor, panelScrollRequest, selected,
+    importPayloads, legends, nodeLabelRange, nodeLabelRanges, openDatasetEditor, panelScrollRequest, selected,
     selectedLegendId, setDatasetElementModeById, setSelectedDataset, setSelectedLegendId,
     setSettings, settings, timeTree, treeStats, updateDatasetConfig, updateLegend
   } = useAppContext();
@@ -30,6 +30,7 @@ export function InspectorHost() {
       onSelectLegend={setSelectedLegendId}
       onAddManualLegend={addManualLegend}
       onAddInferredLegend={addInferredLegend}
+      onAddDatasetText={(content, name) => importPayloads([{ path: "", name, ext: "", content }])}
       onUpdateLegend={updateLegend}
       onDeleteLegend={deleteLegend}
       onAlignLegends={alignLegends}

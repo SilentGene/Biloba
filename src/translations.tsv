@@ -905,3 +905,15 @@ Bands	色带	色帶	帯	띠	Bandas	Bandes	Bänder
 Row height	行高	行高	行の高さ	행 높이	Altura de fila	Hauteur de ligne	Zeilenhöhe
 Row gap	行间距	行間距	行の間隔	행 간격	Espacio entre filas	Espacement des lignes	Zeilenabstand
 Black or white text, whichever reads better	自动选择黑色或白色文字，以便看清	自動選擇黑色或白色文字，以便看清	読みやすい方の黒または白の文字	더 잘 보이는 검정 또는 흰색 글자	Texto negro o blanco, el que se lea mejor	Texte noir ou blanc, le plus lisible	Schwarzer oder weißer Text, je nachdem, was besser lesbar ist
+Geological time scale	地质年代表	地質年代表	地質年代表	지질 연대표	Escala de tiempo geológico	Échelle des temps géologiques	Geologische Zeitskala
+Eon	宙	宙	累代	누대	Eón	Éon	Äon
+Era	代	代	代	대	Era	Ère	Ära
+Period	纪	紀	紀	기	Período	Période	Periode
+Epoch	世	世	世	세	Época	Époque	Epoche
+Age (stage)	期（阶）	期（階）	期（階）	절(층)	Edad (piso)	Âge (étage)	Alter (Stufe)
+Ranks	层级	層級	階級	계급	Rangos	Rangs	Ränge
+Add as dataset	添加为数据集	新增為資料集	データセットとして追加	데이터셋으로 추가	Añadir como conjunto de datos	Ajouter comme jeu de données	Als Datensatz hinzufügen
+No interval of these ranks falls within the tree's ages.	树的年龄范围内没有这些层级的区间。	樹的年齡範圍內沒有這些層級的區間。	樹の年代範囲にこれらの階級の区間はありません。	트리의 연대 범위에 이 계급의 구간이 없습니다.	Ningún intervalo de estos rangos cae dentro de las edades del árbol.	Aucun intervalle de ces rangs ne tombe dans les âges de l’arbre.	Kein Intervall dieser Ränge liegt im Altersbereich des Baums.
+The geological time scale needs ages before present, not dates.	地质年代表需要距今年龄，而不是日期。	地質年代表需要距今年齡，而不是日期。	地質年代表には暦年ではなく現在からの年代が必要です。	지질 연대표에는 연도가 아니라 현재 기준 연대가 필요합니다.	La escala de tiempo geológico necesita edades antes del presente, no fechas.	L’échelle des temps géologiques demande des âges avant le présent, pas des dates.	Die geologische Zeitskala braucht Alter vor heute, keine Jahreszahlen.
+Set Unit to Ma to add the geological time scale: its ages are in millions of years.	把“单位”设为 Ma 才能添加地质年代表：它的年龄以百万年计。	把「單位」設為 Ma 才能新增地質年代表：它的年齡以百萬年計。	地質年代表を追加するには「単位」を Ma にしてください。年代は百万年単位です。	지질 연대표를 추가하려면 '단위'를 Ma로 설정하세요. 연대는 백만 년 단위입니다.	Ponga Unidad en Ma para añadir la escala de tiempo geológico: sus edades están en millones de años.	Réglez Unité sur Ma pour ajouter l’échelle des temps géologiques : ses âges sont en millions d’années.	Stellen Sie Einheit auf Ma, um die geologische Zeitskala hinzuzufügen: ihre Alter sind in Millionen Jahren.
+Ages and colors: International Chronostratigraphic Chart v{version}, © International Commission on Stratigraphy, CC BY 4.0.	年龄和颜色：国际年代地层表 v{version}，© 国际地层委员会，CC BY 4.0。	年齡與顏色：國際年代地層表 v{version}，© 國際地層委員會，CC BY 4.0。	年代と色：国際年代層序表 v{version}、© 国際層序委員会、CC BY 4.0。	연대와 색: 국제 연대층서표 v{version}, © 국제층서위원회, CC BY 4.0.	Edades y colores: Tabla Cronoestratigráfica Internacional v{version}, © Comisión Internacional de Estratigrafía, CC BY 4.0.	Âges et couleurs : Charte chronostratigraphique internationale v{version}, © Commission internationale de stratigraphie, CC BY 4.0.	Alter und Farben: Internationale Chronostratigraphische Tabelle v{version}, © Internationale Kommission für Stratigraphie, CC BY 4.0.

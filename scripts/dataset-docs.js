@@ -124,6 +124,9 @@ export function datasetDocs() {
     timescale: [[
       "Start and end are compared with the time axis as it is shown, so the same dataset fits a tree whose ages are scaled to Ma in the Time Tree section; rows outside the axis are not drawn. The bands are drawn with the time axis, so turn the axis on to see them.",
       "start 和 end 按时间轴上显示的数值比较，所以同一个数据集适用于在“时间树”分区中换算成 Ma 的树；超出时间轴范围的行不绘制。色带随时间轴一起绘制，需要打开时间轴才能看到。",
+    ], [
+      "The Time Tree section makes such a dataset from the International Chronostratigraphic Chart of the International Commission on Stratigraphy (ICS, CC BY 4.0): choose the ranks (eon, era, period, epoch, age) and click Add as dataset. The ages must be ages before present in Ma (set Unit to Ma). It keeps the intervals that reach into the tree's ages, with the chart's colors and codes as `short_label`, the coarsest rank farthest from the tree.",
+      "“时间树”分区可以用国际地层委员会（ICS）的国际年代地层表（CC BY 4.0）生成这样的数据集：选择层级（宙、代、纪、世、期）后点“添加为数据集”。年龄必须是以 Ma 为单位的距今年龄（把“单位”设为 Ma）。它只保留与树的年龄范围有交集的区间，颜色用年代表的颜色，`short_label` 用年代表的代号，最粗的层级离树最远。",
     ]],
     MSA: [[
       "`data` holds aligned sequences in FASTA form instead of a table, so there is no `sep`. A line starting with `>` names a sequence (a tip name); the lines up to the next `>` are its residues, spaces dropped. `-`, `.` and `~` are gaps. Lines starting with `#` are ignored. All sequences must be equally long, and a name may appear once.",
