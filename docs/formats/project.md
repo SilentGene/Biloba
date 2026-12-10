@@ -164,6 +164,9 @@ The settings of the right-hand panel and where the tree was shown. Only settings
 | `symbol_shape`, `symbol_fill_color`, `symbol_border_color`, `symbol_border_width`, `symbol_size` | The symbol of the symbol style: circle, triangle, star or rectangle, and its colors and sizes. Default circle, #A1A1A1, #000000, 1, 4. |
 | `show_leaf_symbol`, `leaf_symbol_shape`, `leaf_symbol_fill_color`, `leaf_symbol_border_color`, `leaf_symbol_border_width`, `leaf_symbol_size` | A symbol at every tip. Default true, circle, #000000, #000000, 0, 2. |
 | `show_internal_symbol`, `internal_symbol_shape`, `internal_symbol_fill_color`, `internal_symbol_border_color`, `internal_symbol_border_width`, `internal_symbol_size` | A symbol at every internal node. Default false, circle, #000000, #000000, 0, 2. |
+| `branch_lengths_are_time` | Whether branch lengths are time: auto (when the tree has node age intervals such as BEAST's `height_95%_HPD` or MCMCTree's `95%`, or all tips are equally far from the root), yes or no. Node ages and the time axis are offered only for time trees. Default auto. |
+| `time_scale_mode`, `time_scale_factor`, `time_root_age` | How node ages are shown: factor multiplies them by `time_scale_factor` (for example 100 when MCMCTree's time unit is 100 million years); root-age scales them so the root's age, counted from the youngest tip, is `time_root_age`. Default factor, 1, none. |
+| `time_direction`, `time_offset`, `time_unit` | age counts back from the youngest tip, which is `time_offset`; date counts forward, the youngest tip being `time_offset` (a year such as 2020.5). `time_unit` is the unit written on the axis, such as Ma. Default age, 0, empty. |
 | `background` | Canvas background color. Default #ffffff. |
 
 (project-branch-label)=

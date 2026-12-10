@@ -127,6 +127,17 @@ export const defaultSettings = {
   internalSymbolBorderColor: "#000000",
   internalSymbolBorderWidth: 0,
   internalSymbolSize: 2,
+  // Time trees (model/timeTree.js): whether branch lengths are time ("auto": when the tree has node
+  // age intervals or is ultrametric; "yes" / "no"), and how node ages are shown: multiplied by
+  // timeScaleFactor, or scaled so the root's age (counted from the youngest tip) is timeRootAge,
+  // then counted from timeOffset as ages before present ("age") or as dates ("date").
+  branchLengthsAreTime: "auto",
+  timeScaleMode: "factor",
+  timeScaleFactor: 1,
+  timeRootAge: null,
+  timeDirection: "age",
+  timeOffset: 0,
+  timeUnit: "",
   background: "#ffffff"
 };
 
@@ -193,6 +204,14 @@ export function mergeSettings(settings = {}) {
     rectangularStyle: defaultSettings.rectangularStyle,
     rectangularLayoutStyle: ["slanted", "rounded"].includes(settings.rectangularLayoutStyle) ? settings.rectangularLayoutStyle : "normal",
     unrootedStyle: defaultSettings.unrootedStyle,
-    collapsedStyle: settings.collapsedStyle === "isosceles" ? "isosceles" : defaultSettings.collapsedStyle
+    collapsedStyle: settings.collapsedStyle === "isosceles" ? "isosceles" : defaultSettings.collapsedStyle,
+    branchLengthsAreTime: oneOf(settings.branchLengthsAreTime, ["auto", "yes", "no"]),
+    timeScaleMode: oneOf(settings.timeScaleMode, ["factor", "root-age"]),
+    timeDirection: oneOf(settings.timeDirection, ["age", "date"])
   };
+}
+
+// The value if it is one of the allowed ones, else the first (the default).
+function oneOf(value, allowed) {
+  return allowed.includes(value) ? value : allowed[0];
 }

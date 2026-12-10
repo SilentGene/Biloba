@@ -1,5 +1,6 @@
 import { read } from "phylojs";
 import { collectLeaves, collectTree, countLeaves } from "../model/tree.js";
+import { timeTreeInfo } from "../model/timeTree.js";
 import { newickProblem } from "./newickCheck.js";
 import { readNexusTrees } from "./nexusTrees.js";
 import { nodeSupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
@@ -166,22 +167,37 @@ export function convertTreeFileToTabs(file, format) {
       filePath: file.path,
       fileFormat: format,
       newick: withoutRootingComment(treeSource),
-      rooted: inferNewickRooted(treeSource)
+      rooted: inferNewickRooted(treeSource) || isRecognisedTimeTree(treeSource)
     }));
   }
 
   const trees = format === "nexus" ? readNexusTrees(file.content) : read(file.content, format).map((tree) => ({ name: "", rooted: null, tree }));
   if (!trees.length) throw new Error(t("No {format} tree found", { format }));
-  return trees.map(({ name, rooted, tree: phyloTree }, index) => ({
-    name: name || /** @type {any} */ (phyloTree).name || /** @type {any} */ (phyloTree).label || (trees.length > 1 ? `Tree ${index + 1}` : baseName),
-    source: file.path,
-    fileName: file.name,
-    filePath: file.path,
-    fileFormat: format,
-    newick: checkedNewick(writeNewickTree(phyloTree), treeLabel(index, trees.length)),
-    // Same rule as Newick text: an [&R] / [&U] mark wins, else rooted when the root has two children.
-    rooted: rooted ?? phyloTree.root.children.length === 2
-  }));
+  return trees.map(({ name, rooted, tree: phyloTree }, index) => {
+    const newick = checkedNewick(writeNewickTree(phyloTree), treeLabel(index, trees.length));
+    return {
+      name: name || /** @type {any} */ (phyloTree).name || /** @type {any} */ (phyloTree).label || (trees.length > 1 ? `Tree ${index + 1}` : baseName),
+      source: file.path,
+      fileName: file.name,
+      filePath: file.path,
+      fileFormat: format,
+      newick,
+      // Same rule as Newick text: an [&R] / [&U] mark wins, else rooted when the root has two children.
+      // A tree with node age intervals is rooted whatever it is marked (MCMCTree writes UTREE).
+      rooted: (rooted ?? phyloTree.root.children.length === 2) || isRecognisedTimeTree(newick)
+    };
+  });
+}
+
+// Trees with node age intervals (BEAST, MCMCTree) come from a dated, rooted analysis and are rooted
+// even when the program marks them unrooted. Being ultrametric alone is not enough: a tree with
+// equal branch lengths, or one saved unrooted on purpose, keeps its mark.
+function isRecognisedTimeTree(source) {
+  try {
+    return timeTreeInfo(cachedNewickTree(withoutRootingComment(source))).reason === "intervals";
+  } catch {
+    return false;
+  }
 }
 
 export function countNewickNodes(source) {

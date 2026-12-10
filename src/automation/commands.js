@@ -1049,10 +1049,13 @@ const settingChoices = {
   symbolShape: shapeValues,
   leafSymbolShape: shapeValues,
   internalSymbolShape: shapeValues,
-  leafSorting: ["sorted", "reverse-sorted", "not-sorted"]
+  leafSorting: ["sorted", "reverse-sorted", "not-sorted"],
+  branchLengthsAreTime: ["auto", "yes", "no"],
+  timeScaleMode: ["factor", "root-age"],
+  timeDirection: ["age", "date"]
 };
 
-const nullableSettings = new Set(["treeX", "treeY", "treeZoom", "scaleBarValue"]);
+const nullableSettings = new Set(["treeX", "treeY", "treeZoom", "scaleBarValue", "timeRootAge"]);
 
 /** The view settings a client can set: key, type, default and allowed values. */
 export function viewSettingsSchema() {

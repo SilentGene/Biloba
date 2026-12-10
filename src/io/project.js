@@ -95,6 +95,13 @@ export const projectViewSettingFields = [
   ["internal_symbol_border_color", "internalSymbolBorderColor"],
   ["internal_symbol_border_width", "internalSymbolBorderWidth"],
   ["internal_symbol_size", "internalSymbolSize"],
+  ["branch_lengths_are_time", "branchLengthsAreTime"],
+  ["time_scale_mode", "timeScaleMode"],
+  ["time_scale_factor", "timeScaleFactor"],
+  ["time_root_age", "timeRootAge"],
+  ["time_direction", "timeDirection"],
+  ["time_offset", "timeOffset"],
+  ["time_unit", "timeUnit"],
   ["background", "background"]
 ];
 
