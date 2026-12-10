@@ -252,7 +252,7 @@ export const automationTools = [
   // Datasets and legends
   {
     name: "add_dataset",
-    description: "Add datasets to the active file from TOML text or a dataset file: one or more [[dataset.<type>]] tables (types leaf_label, node, branch, colored_range, colored_strip, heatmap, bar, binary, MSA). Read the resource biloba://docs/dataset-format for the format and biloba://examples/datasets/… for examples. Reports ids that match no node.",
+    description: "Add datasets to the active file from TOML text or a dataset file: one or more [[dataset.<type>]] tables (types leaf_label, node, branch, colored_range, colored_strip, heatmap, bar, binary, MSA, timescale). Read the resource biloba://docs/dataset-format for the format and biloba://examples/datasets/… for examples. Reports ids that match no node.",
     inputSchema: object({ toml: { type: "string" }, path: { type: "string" } })
   },
   {

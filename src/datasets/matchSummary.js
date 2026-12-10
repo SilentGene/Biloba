@@ -16,6 +16,9 @@ export function summarizeDatasetMatches(dataset, tree) {
   }
   if (styleDatasetTypes.includes(dataset.type)) return datasetMatchSummary(dataset, tree);
 
+  // A timescale's rows name intervals of the time axis, not nodes.
+  if (dataset.type === "TIMESCALE") return { total: rows.length, matched: rows.length, unmatched: 0, unmatchedRows: [] };
+
   const leaves = collectLeaves(tree);
   const indexes = buildTreeIndexes(tree);
   if (dataset.type === "MSA") {

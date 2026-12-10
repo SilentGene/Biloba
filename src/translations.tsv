@@ -896,3 +896,12 @@ Line color	线条颜色	線條顏色	線の色	선 색상	Color de línea	Couleu
 Cap length	端线长度	端線長度	キャップの長さ	끝선 길이	Longitud del remate	Longueur des embouts	Endstrichlänge
 Thickness	粗细	粗細	太さ	두께	Grosor	Épaisseur	Dicke
 Opacity	不透明度	不透明度	不透明度	불투명도	Opacidad	Opacité	Deckkraft
+{key} "{value}" for {id} must be a whole number, 1 or more	{id} 的 {key} "{value}" 必须是大于或等于 1 的整数	{id} 的 {key} "{value}" 必須是大於或等於 1 的整數	{id} の {key} "{value}" は 1 以上の整数にしてください	{id}의 {key} "{value}"은(는) 1 이상의 정수여야 합니다	{key} "{value}" de {id} debe ser un número entero, 1 o más	{key} « {value} » pour {id} doit être un nombre entier, 1 ou plus	{key} "{value}" für {id} muss eine ganze Zahl ab 1 sein
+Beside the axis, below the tree	坐标轴旁，树的下方	座標軸旁，樹的下方	軸の横、系統樹の下	축 옆, 트리 아래	Junto al eje, debajo del árbol	Près de l’axe, sous l’arbre	An der Achse, unter dem Baum
+Beside the axis, above the tree	坐标轴旁，树的上方	座標軸旁，樹的上方	軸の横、系統樹の上	축 옆, 트리 위	Junto al eje, encima del árbol	Près de l’axe, au-dessus de l’arbre	An der Achse, über dem Baum
+Behind the tree	树的背后	樹的背後	系統樹の背後	트리 뒤	Detrás del árbol	Derrière l’arbre	Hinter dem Baum
+Bands are drawn with the time axis: turn it on in the Time Tree section.	色带随时间轴一起绘制：请在“时间树”分区中打开时间轴。	色帶隨時間軸一起繪製：請在「時間樹」分區中開啟時間軸。	帯は時間軸と一緒に描かれます。「時間系統樹」セクションで軸をオンにしてください。	띠는 시간 축과 함께 그려집니다. 시간 계통수 섹션에서 축을 켜세요.	Las bandas se dibujan con el eje temporal: actívelo en la sección Árbol temporal.	Les bandes sont dessinées avec l’axe du temps : activez-le dans la section Arbre daté.	Bänder werden mit der Zeitachse gezeichnet: Schalten Sie sie im Abschnitt Zeitbaum ein.
+Bands	色带	色帶	帯	띠	Bandas	Bandes	Bänder
+Row height	行高	行高	行の高さ	행 높이	Altura de fila	Hauteur de ligne	Zeilenhöhe
+Row gap	行间距	行間距	行の間隔	행 간격	Espacio entre filas	Espacement des lignes	Zeilenabstand
+Black or white text, whichever reads better	自动选择黑色或白色文字，以便看清	自動選擇黑色或白色文字，以便看清	読みやすい方の黒または白の文字	더 잘 보이는 검정 또는 흰색 글자	Texto negro o blanco, el que se lea mejor	Texte noir ou blanc, le plus lisible	Schwarzer oder weißer Text, je nachdem, was besser lesbar ist

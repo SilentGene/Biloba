@@ -114,6 +114,23 @@ const drawings = {
       </>
     );
   },
+  // Bands under the tree, the axis below them.
+  timescale: () => {
+    const bands = [[14, 40, "#FD9A52", "Pg"], [40, 84, "#FFE619", "N"], [84, 96, "#F9F97F", "Q"]];
+    return (
+      <>
+        {[24, 52, 80].map((x) => <path key={x} d={`M${x} 10 V106`} stroke="#d9d9d9" strokeWidth="0.8" />)}
+        <BaseTree />
+        {bands.map(([x1, x2, color, label]) => (
+          <g key={label}>
+            <rect x={x1} y="104" width={x2 - x1} height="9" fill={color} stroke="#ffffff" strokeWidth="0.5" />
+            <text x={(x1 + x2) / 2} y="111" fontSize="7" textAnchor="middle" fill="#000">{label}</text>
+          </g>
+        ))}
+        <path d="M14 116 H96" stroke="#000" strokeWidth="0.8" />
+      </>
+    );
+  },
   binary: () => {
     const values = [[1, 0, -1], [0, 1, 1], [1, 1, 0], [-1, 0, 1], [1, 0, 1]];
     const colors = ["#f8766d", "#00bfc4", "#7cae00"];

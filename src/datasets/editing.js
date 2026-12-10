@@ -92,6 +92,9 @@ export function datasetEditableText(dataset, rowsOverride) {
   } else if (["HEATMAP", "BAR", "BINARY"].includes(dataset.type)) {
     headers = ["id", ...(dataset.columns || [])];
     values = rows.map((row) => [row.id, ...(dataset.columns || []).map((column) => row.values?.[column])]);
+  } else if (dataset.type === "TIMESCALE") {
+    headers = ["id", "start", "end", "color", "short_label", "level"];
+    values = rows.map((row) => [row.id, row.start, row.end, row.color, row.shortLabel, row.level]);
   } else if (dataset.type === "COLORED_STRIP") {
     headers = ["id", "strip_label", "color", "strip_style", "start_position", "margin_left", "show_labels", "label_font_size", "label_color", "label_color_auto", "label_position", "label_rotation", "label_shift", "strip_width", "box_border_width", "box_border_color", "line_width"];
     values = rows.map((row) => {

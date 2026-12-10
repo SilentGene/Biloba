@@ -15,6 +15,8 @@ export const trackDatasetTypes = ["HEATMAP", "COLORED_STRIP", "BAR", "BINARY", "
 /** Whether a dataset can be drawn in a layout: tracks not in unrooted, alignments only in rectangular. */
 export function datasetShownInLayout(dataset, layout) {
   if (dataset?.type === "MSA") return layout === "rectangular";
+  // Timescales go with the time axis, which the unrooted layout does not have.
+  if (dataset?.type === "TIMESCALE") return layout !== "unrooted";
   return !(layout === "unrooted" && trackDatasetTypes.includes(dataset?.type));
 }
 

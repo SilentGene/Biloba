@@ -25,6 +25,7 @@ import { addHeatmapSections } from "./datasetSections/heatmap.jsx";
 import { addBarSections } from "./datasetSections/bar.jsx";
 import { addBinarySections } from "./datasetSections/binary.jsx";
 import { addMsaSections } from "./datasetSections/msa.jsx";
+import { addTimescaleSections } from "./datasetSections/timescale.jsx";
 import { useLanguage } from "../../i18n.jsx";
 export function DatasetEditorListPanel({
   datasets = [],
@@ -148,6 +149,8 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
   addBinarySections({ commonName, config, dataset, labelControls, marginControl, sections, t, update });
 
   addMsaSections({ commonName, config, dataset, marginControl, sections, t, update });
+
+  addTimescaleSections({ commonName, config, dataset, sections, t, update });
 
   const showsOverrideWarning = ["NODE", "BRANCH", "COLORED_RANGE", "COLORED_STRIP"].includes(dataset.type);
 

@@ -88,6 +88,18 @@ GCA_001234\t1\t0\t-1
 GCA_005678\t0\t1\t1
 """
 `,
+  timescale: `[[dataset.timescale]]
+name = "Cenozoic periods"
+band_height = 16
+sep = "\\t"
+data = """
+id\tstart\tend\tcolor\tshort_label\tlevel
+Cenozoic\t66\t0\t#F2F91D\tCz\t1
+Paleogene\t66\t23.04\t#FD9A52\tPg\t2
+Neogene\t23.04\t2.58\t#FFE619\tN\t2
+Quaternary\t2.58\t0\t#F9F97F\tQ\t2
+"""
+`,
   MSA: `[[dataset.MSA]]
 name = "McrA alignment"
 color_scheme = "clustal"

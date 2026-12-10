@@ -27,6 +27,12 @@ export const binaryTomlRoot = "binary";
 
 export const msaTomlRoot = "MSA";
 
+export const timescaleTomlRoot = "timescale";
+
+// Where a timescale's bands go: rows beside the time axis (below or above a rectangular tree, along
+// the axis in a circular one) or behind the tree.
+export const timescalePositions = new Set(["below", "above", "behind"]);
+
 export function datasetTypeColor(type, index = 0) {
   if (type === "LEAF_LABEL") return "#336633";
   if (type === "NODE") return "#8a3ffc";
@@ -36,6 +42,7 @@ export function datasetTypeColor(type, index = 0) {
   if (type === "BAR") return "#1f77b4";
   if (type === "BINARY") return "#f8766d";
   if (type === "MSA") return "#7a5195";
+  if (type === "TIMESCALE") return "#c08a2d";
   return ["#d79a27", "#3b8bbf", "#b3528b", "#6d6bb8"][index % 4];
 }
 
@@ -139,6 +146,17 @@ export function describeDataset(content) {
       config: parsed.config
     };
   }
+  if (isTimescaleDataset(content)) {
+    const parsed = parseTimescaleDataset(content);
+    return {
+      type: "TIMESCALE",
+      name: parsed.config.general.name,
+      items: parsed.rows.length,
+      color: parsed.rows.find((row) => row.color)?.color || datasetTypeColor("TIMESCALE"),
+      rows: parsed.rows,
+      config: parsed.config
+    };
+  }
   const lines = datasetLines(content);
   const first = lines.find((line) => line.trim() && !line.startsWith("#")) || "DATASET_UNKNOWN";
   const type = first.includes("DATASET_") || first.includes("TREE_COLORS") ? first.trim().split(/\s+/)[0] : "DATASET_TEXT";
@@ -184,6 +202,10 @@ export const datasetConfigSections = {
     label: labelKey,
     strip: listed("strip_width", "box_width", "box_border_width", "box_border_color", "line_width"),
     title: (key) => key.startsWith("name_") || key === "show_name"
+  },
+  timescale: {
+    band: listed("position", "band_height", "opacity", "border_width", "border_color", "level_gap"),
+    label: labelKey
   },
   MSA: {
     highlight: listed("highlight", "references", "highlight_disagreements", "colored_dots", "mark_references", "reference_fill", "reference_border_color", "reference_border_width"),
@@ -255,6 +277,10 @@ export function isBinaryDataset(content) {
 
 export function isMsaDataset(content) {
   return datasetRootOf(content) === msaTomlRoot;
+}
+
+export function isTimescaleDataset(content) {
+  return datasetRootOf(content) === timescaleTomlRoot;
 }
 
 export function parseRangeScope(value) {
@@ -627,6 +653,50 @@ export function parseMsaDataset(content) {
   return { rows, config };
 }
 
+// A geological (or any) timescale: named intervals of the time axis, drawn as colored bands. start
+// and end are in the axis's units as shown (for example Ma); level 1 is the row farthest from the
+// tree, higher levels lie closer to it.
+export function parseTimescaleDataset(content) {
+  const config = parseDatasetConfig(content, timescaleTomlRoot);
+  const band = config.band || {};
+  if (band.position !== undefined && !timescalePositions.has(String(band.position).toLowerCase())) {
+    throw new Error(t("{key} \"{value}\" must be one of {choices}", { key: "position", value: band.position, choices: [...timescalePositions].join(", ") }));
+  }
+  const rows = [];
+  for (const record of parseDatasetTable(content, timescaleTomlRoot)) {
+    const { row, lineNumber, sourceLine } = record;
+    const id = row.id;
+    if (!id) throw rowError(timescaleTomlRoot, record, t("the id column is empty"));
+    const number = (key) => {
+      const value = Number(row[key]);
+      if (!hasDatasetValue(row, key) || !Number.isFinite(value)) {
+        throw rowError(timescaleTomlRoot, record, t("{key} \"{value}\" for {id} must be a number", { key, value: row[key] ?? "", id }));
+      }
+      return value;
+    };
+    const start = number("start");
+    const end = number("end");
+    let level = 1;
+    if (hasDatasetValue(row, "level")) {
+      level = Number(row.level);
+      if (!Number.isInteger(level) || level < 1) {
+        throw rowError(timescaleTomlRoot, record, t("{key} \"{value}\" for {id} must be a whole number, 1 or more", { key: "level", value: row.level, id }));
+      }
+    }
+    rows.push({
+      id,
+      start,
+      end,
+      color: hasDatasetValue(row, "color") ? row.color : undefined,
+      shortLabel: hasDatasetValue(row, "short_label") ? String(row.short_label) : "",
+      level,
+      lineNumber,
+      sourceLine
+    });
+  }
+  return { rows, config };
+}
+
 export const datasetRootByType = {
   LEAF_LABEL: leafLabelTomlRoot,
   NODE: nodeTomlRoot,
@@ -636,5 +706,6 @@ export const datasetRootByType = {
   COLORED_STRIP: coloredStripTomlRoot,
   BAR: barTomlRoot,
   BINARY: binaryTomlRoot,
-  MSA: msaTomlRoot
+  MSA: msaTomlRoot,
+  TIMESCALE: timescaleTomlRoot
 };

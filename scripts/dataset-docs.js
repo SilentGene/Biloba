@@ -29,6 +29,7 @@ export function datasetDocs() {
     leaf_label: "dataset-leaf-label", node: "dataset-node", branch: "dataset-branch",
     colored_range: "dataset-colored-range", colored_strip: "dataset-colored-strip",
     heatmap: "dataset-heatmap", bar: "dataset-bar", binary: "dataset-binary", MSA: "dataset-msa",
+    timescale: "dataset-timescale",
   };
 
   function table(head, zhHead, rows, zhRows, isName = () => true) {
@@ -120,6 +121,10 @@ export function datasetDocs() {
       "The branch dialog on the canvas, and the triangle colors of the collapsed-clade dialog, write into a `branch` dataset named `Manual branch styles`. A row with only the `triangle_*` columns styles no branch.",
       "画布上的分支对话框，以及折叠 clade 对话框里的三角形颜色，都写进名为 `Manual branch styles` 的 `branch` 数据集。只有 `triangle_*` 列的行不改变分支样式。",
     ]],
+    timescale: [[
+      "Start and end are compared with the time axis as it is shown, so the same dataset fits a tree whose ages are scaled to Ma in the Time Tree section; rows outside the axis are not drawn. The bands are drawn with the time axis, so turn the axis on to see them.",
+      "start 和 end 按时间轴上显示的数值比较，所以同一个数据集适用于在“时间树”分区中换算成 Ma 的树；超出时间轴范围的行不绘制。色带随时间轴一起绘制，需要打开时间轴才能看到。",
+    ]],
     MSA: [[
       "`data` holds aligned sequences in FASTA form instead of a table, so there is no `sep`. A line starting with `>` names a sequence (a tip name); the lines up to the next `>` are its residues, spaces dropped. `-`, `.` and `~` are gaps. Lines starting with `#` are ignored. All sequences must be equally long, and a name may appear once.",
       "`data` 里是 FASTA 格式的比对序列而不是表格，所以没有 `sep`。以 `>` 开头的行给出序列名（末端名称），到下一个 `>` 之前的行是它的残基，空格会被去掉。`-`、`.` 和 `~` 表示空位。以 `#` 开头的行会被忽略。所有序列必须等长，每个名称只能出现一次。",
@@ -142,7 +147,7 @@ export function datasetDocs() {
       out.push(table(en.settingHead, zh.settingHead, e.settings, z.settings), "");
     }
     h(4, en.dataHeading, zh.dataHeading);
-    if (type !== "MSA") p(en.columnsNote, zh.columnsNote);
+    if (type !== "MSA") p(e.columnsNote || en.columnsNote, z.columnsNote || zh.columnsNote);
     out.push(table(en.columnHead, zh.columnHead, e.columns, z.columns, (i) => isColumnName(type, i)), "");
     out.push(`#### ${tr(en.exampleHeading, zh.exampleHeading)} \`${type}.toml\``, "");
     tr(`${en.exampleHeading} \`${type}.toml\``, `${zh.exampleHeading} \`${type}.toml\``);

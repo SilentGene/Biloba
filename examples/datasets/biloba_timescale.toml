@@ -1,0 +1,25 @@
+[[dataset.timescale]]
+name = "Cenozoic timescale (example)"
+# below or above: rows beside the time axis; behind: the highest level behind the whole tree
+position = "below"
+# Height of one row and the space between rows, in pixels
+band_height = 16
+level_gap = 0
+opacity = 1
+border_width = 0.5
+border_color = "#ffffff"
+show_labels = true
+label_font_size = 9
+# auto: black or white, whichever reads better on the band
+label_color = "auto"
+sep = "\t"
+# start and end are in the units of the time axis as shown (here Ma; scale the tree's ages in
+# the Time Tree section). Level 1 is the row farthest from the tree.
+# Boundaries and colors after the ICS International Chronostratigraphic Chart (CC BY 4.0).
+data = """
+id	start	end	color	short_label	level
+Cenozoic	66	0	#F2F91D	Cz	1
+Paleogene	66	23.04	#FD9A52	Pg	2
+Neogene	23.04	2.58	#FFE619	N	2
+Quaternary	2.58	0	#F9F97F	Q	2
+"""

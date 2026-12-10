@@ -94,6 +94,7 @@ export function axisTicks(low, high, { interval = null, minorCount = 0, target =
  * @property {number} toDistance Where it ends (the farthest tip).
  * @property {AxisTick[]} ticks
  * @property {string} title Text written beside the axis (its title, else the time unit).
+ * @property {(value: number) => number} distanceOf Distance from the root of a value on the axis.
  */
 
 /**
@@ -122,7 +123,52 @@ export function timeAxisScale({ height, timeMode, scale = null, extraAge = 0, se
     ...minor.map((value) => ({ value, distance: toDistance(value), major: false, label: "" }))
   ];
   const title = String(settings.timeAxisTitle || "").trim() || (timeMode ? String(settings.timeUnit || "").trim() : "");
-  return { timeMode, fromDistance, toDistance: height, ticks, title };
+  return { timeMode, fromDistance, toDistance: height, ticks, title, distanceOf: toDistance };
+}
+
+/**
+ * @typedef {object} TimescaleBand
+ * @property {number[][]} points The band's outline on the canvas.
+ * @property {string} color
+ * @property {string} label The interval's name.
+ * @property {string} shortLabel Shown instead when the name does not fit.
+ * @property {number[]} labelPoint Centre of the label (its baseline is placed by the drawing).
+ * @property {number} rotation Of the label, in degrees.
+ * @property {number} length Room for the label along it, in pixels.
+ * @property {number} thickness Room for the label across it, in pixels.
+ * @property {boolean} behind Drawn behind the tree.
+ * @property {import("../datasets/timescale.js").TimescaleSettings} settings
+ */
+
+// A timescale's rows as distances from the root, cut to the axis; rows outside it are left out.
+function clippedTimescaleRows(axis, block) {
+  return block.rows.map((row) => {
+    let from = axis.distanceOf(row.start);
+    let to = axis.distanceOf(row.end);
+    if (from > to) [from, to] = [to, from];
+    from = Math.max(from, axis.fromDistance);
+    to = Math.min(to, axis.toDistance);
+    return to > from ? { ...row, from, to } : null;
+  }).filter(Boolean);
+}
+
+// Each level's row, counted from the tree: the highest level is nearest it, level 1 farthest.
+function levelSlots(rows) {
+  const levels = [...new Set(rows.map((row) => row.level))].sort((a, b) => b - a);
+  return new Map(levels.map((level, index) => [level, index]));
+}
+
+// Behind the tree only the finest division is drawn: the highest level, the row nearest the tree
+// when the rows are stacked.
+const finestLevelRows = (rows) => {
+  const finest = rows.reduce((most, row) => Math.max(most, row.level), -Infinity);
+  return rows.filter((row) => row.level === finest);
+};
+
+// Rotation in degrees of text written along a direction, turned so it is never upside down.
+function uprightRotation(dx, dy) {
+  const degrees = (Math.atan2(dy, dx) * 180) / Math.PI;
+  return dx < -1e-9 ? degrees + 180 : degrees;
 }
 
 /**
@@ -139,6 +185,7 @@ export function timeAxisScale({ height, timeMode, scale = null, extraAge = 0, se
  * @property {number | null} titleY Baseline of the title, or null without one.
  * @property {string} title
  * @property {{ left: number, top: number, right: number, bottom: number }} box Everything the axis covers.
+ * @property {TimescaleBand[]} bands Timescale bands.
  */
 
 /**
@@ -151,14 +198,67 @@ export function timeAxisScale({ height, timeMode, scale = null, extraAge = 0, se
  * @param {number} options.bottomY y of the last tip.
  * @param {number} options.leafGap
  * @param {Record<string, any>} options.settings timeAxisPosition, timeAxisFontSize.
+ * @param {import("../datasets/timescale.js").TimescaleBlock[]} [options.timescales] Rows of bands
+ *   below or above the tips (stacked outwards in order, the axis beyond them), or behind the tree.
  * @returns {RectangularAxisGeometry}
  */
-export function rectangularAxisGeometry({ axis, xForDistance, topY, bottomY, leafGap, settings }) {
+export function rectangularAxisGeometry({ axis, xForDistance, topY, bottomY, leafGap, settings, timescales = [] }) {
   const above = settings.timeAxisPosition === "above";
   const direction = above ? -1 : 1;
   const fontSize = Math.max(1, Number(settings.timeAxisFontSize) || 10);
   const margin = Math.max(leafGap / 2, 8) + 8;
-  const axisY = above ? topY - margin : bottomY + margin;
+
+  /** @type {TimescaleBand[]} */
+  const bands = [];
+  const treeTop = topY - leafGap / 2;
+  const treeBottom = bottomY + leafGap / 2;
+  let nextBelow = treeBottom + 4;
+  let nextAbove = treeTop - 4;
+  let usedBelow = false;
+  let usedAbove = false;
+  const addBand = (row, y1, y2, block, behind) => {
+    const x1 = Math.min(xForDistance(row.from), xForDistance(row.to));
+    const x2 = Math.max(xForDistance(row.from), xForDistance(row.to));
+    bands.push({
+      points: [[x1, y1], [x2, y1], [x2, y2], [x1, y2]],
+      color: row.color,
+      label: row.id,
+      shortLabel: row.shortLabel,
+      labelPoint: behind ? [(x1 + x2) / 2, y1 + block.settings.fontSize + 2] : [(x1 + x2) / 2, (y1 + y2) / 2],
+      rotation: 0,
+      length: x2 - x1,
+      thickness: behind ? block.settings.fontSize * 2 : y2 - y1,
+      behind,
+      settings: block.settings
+    });
+  };
+  timescales.forEach((block) => {
+    const rows = clippedTimescaleRows(axis, block);
+    if (!rows.length) return;
+    const { position, bandHeight, levelGap } = block.settings;
+    if (position === "behind") {
+      finestLevelRows(rows).forEach((row) => addBand(row, treeTop, treeBottom, block, true));
+      return;
+    }
+    const slots = levelSlots(rows);
+    const blockHeight = slots.size * bandHeight + (slots.size - 1) * levelGap;
+    rows.forEach((row) => {
+      const offset = slots.get(row.level) * (bandHeight + levelGap);
+      if (position === "above") addBand(row, nextAbove - offset - bandHeight, nextAbove - offset, block, false);
+      else addBand(row, nextBelow + offset, nextBelow + offset + bandHeight, block, false);
+    });
+    if (position === "above") {
+      nextAbove -= blockHeight + 4;
+      usedAbove = true;
+    } else {
+      nextBelow += blockHeight + 4;
+      usedBelow = true;
+    }
+  });
+
+  const axisY = above
+    ? (usedAbove ? Math.min(topY - margin, nextAbove) : topY - margin)
+    : (usedBelow ? Math.max(bottomY + margin, nextBelow) : bottomY + margin);
   const tickLength = 6;
   const labelY = above ? axisY - tickLength - 4 : axisY + tickLength + 3 + fontSize * 0.8;
   const titleY = axis.title ? (above ? labelY - fontSize * 1.5 : labelY + fontSize * 1.5) : null;
@@ -168,8 +268,10 @@ export function rectangularAxisGeometry({ axis, xForDistance, topY, bottomY, lea
   const xs = [startX, endX, ...ticks.map((tick) => tick.x)];
   const halfLabel = fontSize * 3;
   const farY = titleY ?? labelY;
+  const bandYs = bands.flatMap((band) => band.points.map((point) => point[1]));
   return {
     kind: "rectangular",
+    bands,
     axisY,
     startX,
     endX,
@@ -183,8 +285,8 @@ export function rectangularAxisGeometry({ axis, xForDistance, topY, bottomY, lea
     box: {
       left: Math.min(...xs) - halfLabel,
       right: Math.max(...xs) + halfLabel,
-      top: Math.min(axisY, above ? farY - fontSize : axisY) - 2,
-      bottom: Math.max(axisY, above ? axisY : farY + fontSize * 0.4) + 2
+      top: Math.min(axisY, above ? farY - fontSize : axisY, ...bandYs) - 2,
+      bottom: Math.max(axisY, above ? axisY : farY + fontSize * 0.4, ...bandYs) + 2
     }
   };
 }
@@ -201,6 +303,7 @@ export function rectangularAxisGeometry({ axis, xForDistance, topY, bottomY, lea
  * @property {number[] | null} titlePoint
  * @property {string} title
  * @property {{ left: number, top: number, right: number, bottom: number }} box What the axis line, ticks and labels cover.
+ * @property {TimescaleBand[]} bands Timescale bands: strips beside the axis, or rings behind the tree.
  */
 
 /**
@@ -217,9 +320,11 @@ export function rectangularAxisGeometry({ axis, xForDistance, topY, bottomY, lea
  * @param {number} options.direction 1 when tips go clockwise, -1 otherwise.
  * @param {boolean} options.fullCircle The tips fill the whole circle.
  * @param {Record<string, any>} options.settings timeAxisFontSize.
+ * @param {import("../datasets/timescale.js").TimescaleBlock[]} [options.timescales] Rows of bands
+ *   beside the axis (both "below" and "above"), stacked outwards in order, or rings behind the tree.
  * @returns {CircularAxisGeometry}
  */
-export function circularAxisGeometry({ axis, radiusForDistance, pointAt, firstAngle, lastAngle, leafGap, direction, fullCircle, settings }) {
+export function circularAxisGeometry({ axis, radiusForDistance, pointAt, firstAngle, lastAngle, leafGap, direction, fullCircle, settings, timescales = [] }) {
   const fontSize = Math.max(1, Number(settings.timeAxisFontSize) || 10);
   const half = leafGap / 2;
   let startAngle = firstAngle - direction * half;
@@ -237,10 +342,78 @@ export function circularAxisGeometry({ axis, radiusForDistance, pointAt, firstAn
   // Labels sit beside the tick, centred on it vertically (upright text, baseline a little lower).
   const baselineShift = Math.abs(tangent[0]) < 0.3 ? (tangent[1] > 0 ? fontSize * 0.9 : -2) : fontSize * 0.35;
   const tickLength = 6;
+
+  /** @type {TimescaleBand[]} */
+  const bands = [];
+  let stripOffset = 4;
+  const rayPoint = (distance, offset) => offsetPoint(pointAt(radius(distance), axisAngle), offset);
+  timescales.forEach((block) => {
+    const rows = clippedTimescaleRows(axis, block);
+    if (!rows.length) return;
+    const { position, bandHeight, levelGap } = block.settings;
+    if (position === "behind") {
+      // Rings across the tips' arc, their names along the first tip's edge.
+      const edgeAngle = direction > 0 ? startAngle : endAngle;
+      const steps = Math.max(8, Math.ceil((endAngle - startAngle) / (Math.PI / 90)));
+      const arc = (r, reverse) => {
+        const points = Array.from({ length: steps + 1 }, (_, index) => pointAt(r, startAngle + ((endAngle - startAngle) * index) / steps));
+        return reverse ? points.reverse() : points;
+      };
+      finestLevelRows(rows).forEach((row) => {
+        const inner = radius(row.from);
+        const outer = radius(row.to);
+        const from = pointAt(inner, edgeAngle);
+        const to = pointAt(outer, edgeAngle);
+        const across = [Math.cos(edgeAngle + Math.PI / 2) * direction, Math.sin(edgeAngle + Math.PI / 2) * direction];
+        const middle = pointAt((inner + outer) / 2, edgeAngle);
+        const shift = block.settings.fontSize;
+        bands.push({
+          points: [...arc(outer, false), ...arc(inner, true)],
+          color: row.color,
+          label: row.id,
+          shortLabel: row.shortLabel,
+          labelPoint: [middle[0] + across[0] * shift, middle[1] + across[1] * shift],
+          rotation: uprightRotation(to[0] - from[0], to[1] - from[1]),
+          length: Math.hypot(to[0] - from[0], to[1] - from[1]),
+          thickness: block.settings.fontSize * 2,
+          behind: true,
+          settings: block.settings
+        });
+      });
+      return;
+    }
+    const slots = levelSlots(rows);
+    const blockHeight = slots.size * bandHeight + (slots.size - 1) * levelGap;
+    rows.forEach((row) => {
+      // Level 1 farthest from the axis line, like the rows of a rectangular tree.
+      const inner = stripOffset + (slots.size - 1 - slots.get(row.level)) * (bandHeight + levelGap);
+      const outer = inner + bandHeight;
+      const from = rayPoint(row.from, inner);
+      const to = rayPoint(row.to, inner);
+      const middleFrom = rayPoint(row.from, (inner + outer) / 2);
+      const middleTo = rayPoint(row.to, (inner + outer) / 2);
+      bands.push({
+        points: [from, to, rayPoint(row.to, outer), rayPoint(row.from, outer)],
+        color: row.color,
+        label: row.id,
+        shortLabel: row.shortLabel,
+        labelPoint: [(middleFrom[0] + middleTo[0]) / 2, (middleFrom[1] + middleTo[1]) / 2],
+        rotation: uprightRotation(to[0] - from[0], to[1] - from[1]),
+        length: Math.hypot(to[0] - from[0], to[1] - from[1]),
+        thickness: bandHeight,
+        behind: false,
+        settings: block.settings
+      });
+    });
+    stripOffset += blockHeight + 4;
+  });
+  // Tick labels go past the strips.
+  const labelOffset = (stripOffset > 4 ? stripOffset : 0) + tickLength + 4;
+
   const ticks = axis.ticks.map((tick) => {
     const point = pointAt(radius(tick.distance), axisAngle);
     const tickEnd = offsetPoint(point, tick.major ? tickLength : tickLength / 2);
-    const labelAt = offsetPoint(point, tickLength + 4);
+    const labelAt = offsetPoint(point, labelOffset);
     return { point, tickEnd, labelPoint: [labelAt[0], labelAt[1] + baselineShift], justification, label: tick.label, major: tick.major };
   });
   const rings = axis.ticks.map((tick) => ({ radius: radius(tick.distance), major: tick.major }));
@@ -265,8 +438,13 @@ export function circularAxisGeometry({ axis, radiusForDistance, pointAt, firstAn
     if (tick.label) addText(tick.labelPoint, tick.label, tick.justification);
   });
   if (titlePoint) addText(titlePoint, axis.title, "center");
+  bands.filter((band) => !band.behind).forEach((band) => band.points.forEach(([x, y]) => {
+    xs.push(x);
+    ys.push(y);
+  }));
   return {
     kind: "circular",
+    bands,
     startAngle,
     endAngle,
     rings,

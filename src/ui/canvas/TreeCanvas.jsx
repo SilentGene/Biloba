@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { DropOverlay } from "../DropOverlay.jsx";
 import { LegendSelectionFrame } from "./overlays/LegendSelectionFrame.jsx";
 import { ScaleBarMenu } from "./overlays/ScaleBarMenu.jsx";
@@ -26,11 +26,13 @@ import { useTimeAxis } from "./hooks/useTimeAxis.js";
 import { useNodeBars } from "./hooks/useNodeBars.js";
 import { useLanguage } from "../../i18n.jsx";
 
+const noDatasets = [];
+
 export function TreeCanvas({
   cladeAnnotations = [],
   refEl,
   tree,
-  datasets,
+  datasets: shownDatasets = noDatasets,
   settings,
   coloredRanges = [],
   branchStyles = [],
@@ -60,6 +62,11 @@ export function TreeCanvas({
   onDatasetSelect
 }) {
   const { t } = useLanguage();
+  // Timescales are drawn with the time axis; every other shown dataset is a track or style.
+  const { datasets, timescales } = useMemo(() => ({
+    datasets: shownDatasets.filter((dataset) => dataset.type !== "TIMESCALE"),
+    timescales: shownDatasets.filter((dataset) => dataset.type === "TIMESCALE")
+  }), [shownDatasets]);
   const {
     activeNodeSubmenu, canvasRef, canvasWrapRef, dragDepthRef, focusedLegend, focusedLegendMetrics,
     focusedTipIdRef, hoveredLeafId, hoveredLegendId, hoveredNodeId, hoveredScaleBar,
@@ -113,7 +120,7 @@ export function TreeCanvas({
   const timeAxis = useTimeAxis({
     currentRadialLeafAngularGap, extraAge, isRectangular, isUnrooted, leafGap, leaves, maxDistance,
     positions, radialInner, radialOuter, radialPointAtRadius, rectLeft, rectPoint, rectTop, rectWidth,
-    settings, timeTree
+    settings, timeTree, timescales
   });
 
   const {

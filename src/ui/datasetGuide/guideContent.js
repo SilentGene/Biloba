@@ -150,6 +150,17 @@ const enSettings = {
     ["show_conservation", "true draws a graph of that share per column. Default true."],
     ["conservation_colors", "true colors the graph: green above 95 %, orange above 30 %, red below. Default false."],
   ],
+  timescale: [
+    ["position", "below or above: rows beside the time axis, under or over a rectangular tree (the axis moves past them) and along the axis in the opening of a circular one. behind: the intervals of the highest level (the finest division, such as periods) as columns behind the whole tree (rings in the circular layout). Default below."],
+    ["band_height", "Height of one row, in pixels. Default 14."],
+    ["level_gap", "Space between rows, in pixels. Default 0."],
+    ["opacity", "Opacity of the bands, 0 to 1. Default 1."],
+    ["border_width", "Outline width of the rows, in pixels; 0 draws none. Default 0.5."],
+    ["border_color", "Outline color. Default #ffffff."],
+    ["show_labels", "true writes each interval's name in its band, or its short_label when the name does not fit, or nothing when neither fits. Default true."],
+    ["label_font_size", "Text size. Default 9."],
+    ["label_color", "Text color, or auto: black or white, whichever reads better on the band. Default auto."],
+  ],
 };
 
 const zhCNAttach = ["attach_to_labels", "设为 true 时，轨道紧跟在每个末端标签后面，而不是排在最长标签之后的对齐列（仅直角布局；不显示列名和背景）。默认 false。"];
@@ -294,6 +305,17 @@ const zhCNSettings = {
     ["ignore_gaps", "true 时只统计该列没有空位的序列。默认 false。"],
     ["show_conservation", "true 时画出每列这一比例的柱状图。默认 true。"],
     ["conservation_colors", "true 时给柱状图上色：高于 95 % 绿色，高于 30 % 橙色，其余红色。默认 false。"],
+  ],
+  timescale: [
+    ["position", "below 或 above：在时间轴旁画成几行，矩形布局中位于树的下方或上方（时间轴会移到它们外侧），环形布局中沿圆形开口处的时间轴排列。behind：把最高层级（最细的划分，例如纪）的区间画成整棵树背后的竖条（环形布局中为圆环）。默认 below。"],
+    ["band_height", "每一行的高度（像素）。默认 14。"],
+    ["level_gap", "行与行之间的间距（像素）。默认 0。"],
+    ["opacity", "色带的不透明度，0 到 1。默认 1。"],
+    ["border_width", "每行色块的边框宽度（像素）；0 表示不画。默认 0.5。"],
+    ["border_color", "边框颜色。默认 #ffffff。"],
+    ["show_labels", "true 时在色块中写出区间名称；放不下时写 short_label；都放不下则不写。默认 true。"],
+    ["label_font_size", "文字大小。默认 9。"],
+    ["label_color", "文字颜色，或 auto：根据色块颜色自动选用黑色或白色。默认 auto。"],
   ],
 };
 
@@ -440,6 +462,17 @@ const zhTWSettings = {
     ["show_conservation", "true 時畫出每欄這一比例的長條圖。預設 true。"],
     ["conservation_colors", "true 時為長條圖上色：高於 95 % 綠色，高於 30 % 橙色，其餘紅色。預設 false。"],
   ],
+  timescale: [
+    ["position", "below 或 above：在時間軸旁畫成幾列，矩形版面中位於樹的下方或上方（時間軸會移到它們外側），環形版面中沿圓形開口處的時間軸排列。behind：把最高層級（最細的劃分，例如紀）的區間畫成整棵樹背後的直條（環形版面中為圓環）。預設 below。"],
+    ["band_height", "每一列的高度（像素）。預設 14。"],
+    ["level_gap", "列與列之間的間距（像素）。預設 0。"],
+    ["opacity", "色帶的不透明度，0 到 1。預設 1。"],
+    ["border_width", "每列色塊的框線寬度（像素）；0 表示不畫。預設 0.5。"],
+    ["border_color", "框線顏色。預設 #ffffff。"],
+    ["show_labels", "true 時在色塊中寫出區間名稱；放不下時寫 short_label；都放不下則不寫。預設 true。"],
+    ["label_font_size", "文字大小。預設 9。"],
+    ["label_color", "文字顏色，或 auto：依色塊顏色自動選用黑色或白色。預設 auto。"],
+  ],
 };
 
 const en = {
@@ -480,7 +513,7 @@ const en = {
     paragraphs: ["The id column says which tips or nodes a row is about. What it may contain depends on the dataset type:"],
     head: ["id", "Means", "Used by"],
     rows: [
-      ["GCA_001234", "The tip with this name (upper/lower case does not matter for heatmap, bar and binary).", "All types"],
+      ["GCA_001234", "The tip with this name (upper/lower case does not matter for heatmap, bar and binary).", "All types but timescale"],
       ["TipA|TipB", "The clade whose closest common ancestor joins the two tips. Leaf label and colored strip use all tips in it; node, branch and colored range use the ancestor node.", "Leaf label, node, branch, colored range, colored strip"],
       ["CONTAINS==GCA", "Every tip whose name contains GCA.", "Leaf label, node, branch, colored range, colored strip"],
       ["NOT_CONTAINS==GCA", "Every tip whose name does not contain GCA.", "Leaf label, node, branch, colored range, colored strip"],
@@ -490,7 +523,7 @@ const en = {
       ["CONTAINS_I==ref", "_I before == ignores upper/lower case (works with every pattern above). Patterns compare with the names in the tree file, not with changed labels.", "Leaf label, node, branch, colored range, colored strip"],
       ["n-150", "Biloba's own number for a node (leaf label and colored strip use the tips below it). Only fits the exact same tree text; prefer TipA|TipB.", "Leaf label, node, branch, colored range, colored strip"],
     ],
-    note: "Heatmap, bar, binary and sequence alignment rows must name a single tip exactly.",
+    note: "Heatmap, bar, binary and sequence alignment rows must name a single tip exactly. Timescale rows name intervals of the time axis, not tips.",
   },
   types: {
     leaf_label: {
@@ -598,6 +631,20 @@ const en = {
       ],
       settings: enSettings.MSA,
     },
+    timescale: {
+      name: "Timescale",
+      summary: "Named intervals of the time axis, such as geological periods, drawn as colored bands beside the axis or behind the tree. Drawn only while the time axis is shown (Time Tree section), and not in the unrooted layout.",
+      columnsNote: "The id, start and end columns are required; the others are optional.",
+      columns: [
+        ["id", "Name of the interval, such as Cretaceous. Rows name intervals, not tips."],
+        ["start", "Where the interval begins, in the units of the time axis as shown (for example Ma after the Time Tree section's scale)."],
+        ["end", "Where it ends. Either of start and end may be the older one."],
+        ["color", "Band color. Default #d9d9d9."],
+        ["short_label", "Shorter name, written when the id does not fit, such as K."],
+        ["level", "Row, a whole number: 1 is the row farthest from the tree, higher levels lie closer to it (for example 1 for eras, 2 for periods). Default 1."],
+      ],
+      settings: enSettings.timescale,
+    },
   },
   exampleHeading: "Example file",
   dataHeading: "Data format",
@@ -643,7 +690,7 @@ const zhCN = {
     paragraphs: ["id 列说明这一行对应哪些末端或节点。能写什么取决于数据集类型："],
     head: ["id", "含义", "适用于"],
     rows: [
-      ["GCA_001234", "名称为此的末端（热图、柱状图、二值数据集不区分大小写）。", "所有类型"],
+      ["GCA_001234", "名称为此的末端（热图、柱状图、二值数据集不区分大小写）。", "除时间标尺外的所有类型"],
       ["TipA|TipB", "这两个末端的最近共同祖先所代表的 clade。末端标签和色带作用于其中所有末端；节点符号、分支样式和色块作用于这个祖先节点。", "末端标签、节点符号、分支样式、色块、色带"],
       ["CONTAINS==GCA", "名称包含 GCA 的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
       ["NOT_CONTAINS==GCA", "名称不包含 GCA 的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
@@ -653,7 +700,7 @@ const zhCN = {
       ["CONTAINS_I==ref", "在 == 前加 _I 表示不区分大小写（以上每种写法都可用）。匹配的是树文件里的原始名称，不是改过的标签。", "末端标签、节点符号、分支样式、色块、色带"],
       ["n-150", "Biloba 内部的节点编号（末端标签和色带作用于其下的末端）。只适用于完全相同的树文本；尽量用 TipA|TipB。", "末端标签、节点符号、分支样式、色块、色带"],
     ],
-    note: "热图、柱状图、二值和序列比对数据集的每一行必须准确写出一个末端名称。",
+    note: "热图、柱状图、二值和序列比对数据集的每一行必须准确写出一个末端名称。时间标尺的每一行表示时间轴上的一个区间，不对应末端。",
   },
   types: {
     leaf_label: {
@@ -761,6 +808,20 @@ const zhCN = {
       ],
       settings: zhCNSettings.MSA,
     },
+    timescale: {
+      name: "时间标尺",
+      summary: "时间轴上带名称的区间，例如地质年代的纪，画成时间轴旁或树背后的彩色色带。只在显示时间轴时绘制（“时间树”分区），无根布局中不画。",
+      columnsNote: "id、start 和 end 列必须填写，其他列可以省略。",
+      columns: [
+        ["id", "区间名称，例如 Cretaceous。每一行表示一个区间，不对应末端。"],
+        ["start", "区间的起点，单位与时间轴上显示的相同（例如经“时间树”分区换算后的 Ma）。"],
+        ["end", "区间的终点。start 和 end 谁更古老都可以。"],
+        ["color", "色带颜色。默认 #d9d9d9。"],
+        ["short_label", "较短的名称，名称放不下时使用，例如 K。"],
+        ["level", "所在的行，整数：1 是离树最远的一行，层级越高越靠近树（例如代为 1，纪为 2）。默认 1。"],
+      ],
+      settings: zhCNSettings.timescale,
+    },
   },
   exampleHeading: "示例文件",
   dataHeading: "数据格式",
@@ -808,7 +869,7 @@ const zhTW = {
     paragraphs: ["id 欄說明這一列對應哪些末端或節點。能寫什麼取決於資料集類型："],
     head: ["id", "含義", "適用於"],
     rows: [
-      ["GCA_001234", "名稱為此的末端（熱圖、長條圖、二值資料集不分大小寫）。", "所有類型"],
+      ["GCA_001234", "名稱為此的末端（熱圖、長條圖、二值資料集不分大小寫）。", "除時間標尺外的所有類型"],
       ["TipA|TipB", "這兩個末端的最近共同祖先所代表的 clade。末端標籤和色帶作用於其中所有末端；節點符號、分支樣式和色塊作用於這個祖先節點。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
       ["CONTAINS==GCA", "名稱包含 GCA 的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
       ["NOT_CONTAINS==GCA", "名稱不包含 GCA 的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
@@ -818,7 +879,7 @@ const zhTW = {
       ["CONTAINS_I==ref", "在 == 前加 _I 表示不分大小寫（以上每種寫法都可用）。比對的是樹檔案裡的原始名稱，不是改過的標籤。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
       ["n-150", "Biloba 內部的節點編號（末端標籤和色帶作用於其下的末端）。只適用於完全相同的樹文字；盡量用 TipA|TipB。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
     ],
-    note: "熱圖、長條圖、二值和序列比對資料集的每一列必須準確寫出一個末端名稱。",
+    note: "熱圖、長條圖、二值和序列比對資料集的每一列必須準確寫出一個末端名稱。時間標尺的每一列表示時間軸上的一個區間，不對應末端。",
   },
   types: {
     leaf_label: { ...zhCN.types.leaf_label, settings: zhTWSettings.leaf_label, name: "末端標籤", summary: "改變末端標籤的樣子：顏色、背景、大小、粗體/斜體，或替換文字。", columns: [["font_size", "標籤大小，大於 0 的數字。"], ["font_style", "Normal、Bold、Italic 或 Bold-Italic。"], ["font_color", "文字顏色，例如 #d62728。"], ["background_color", "標籤背景色。"], ["new_label", "用來取代末端名稱顯示的文字。"]] },
@@ -841,6 +902,21 @@ const zhTW = {
       name: "序列比對",
       summary: "在末端旁畫多序列比對，殘基依配色方案著色，下方有一致序列和保守性長條圖，上方有位置標尺（僅矩形版面）。",
       columns: [[">name", "開始一條序列；name 是末端名稱（不分大小寫；帶空格的名稱也可用第一個詞對應）。"], ["殘基行", "比對後的序列，可分多行寫；空格會被去掉，- 和 . 表示空位。所有序列必須等長。"]],
+    },
+    timescale: {
+      ...zhCN.types.timescale,
+      settings: zhTWSettings.timescale,
+      name: "時間標尺",
+      summary: "時間軸上帶名稱的區間，例如地質年代的紀，畫成時間軸旁或樹背後的彩色色帶。只在顯示時間軸時繪製（「時間樹」分區），無根版面中不畫。",
+      columnsNote: "id、start 和 end 欄必須填寫，其他欄位可以省略。",
+      columns: [
+        ["id", "區間名稱，例如 Cretaceous。每一列表示一個區間，不對應末端。"],
+        ["start", "區間的起點，單位與時間軸上顯示的相同（例如經「時間樹」分區換算後的 Ma）。"],
+        ["end", "區間的終點。start 和 end 誰較古老都可以。"],
+        ["color", "色帶顏色。預設 #d9d9d9。"],
+        ["short_label", "較短的名稱，名稱放不下時使用，例如 K。"],
+        ["level", "所在的列，整數：1 是離樹最遠的一列，層級越高越靠近樹（例如代為 1，紀為 2）。預設 1。"],
+      ],
     },
   },
   exampleHeading: "範例檔案",
@@ -866,7 +942,7 @@ const withSep = (guide, language) => ({
 
 const guides = { en: withSep(en, "en"), "zh-CN": withSep(zhCN, "zh-CN"), "zh-TW": withSep(zhTW, "zh-TW") };
 
-export const guideTypeOrder = ["leaf_label", "node", "branch", "colored_range", "colored_strip", "heatmap", "bar", "binary", "MSA"];
+export const guideTypeOrder = ["leaf_label", "node", "branch", "colored_range", "colored_strip", "heatmap", "bar", "binary", "MSA", "timescale"];
 
 // First cells of the data format tables that describe rows or columns instead of naming them. They are
 // found by their English text: every language lists the same entries in the same order.

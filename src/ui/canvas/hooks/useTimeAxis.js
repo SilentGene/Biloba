@@ -1,5 +1,8 @@
 import { useMemo } from "react";
 import { circularAxisGeometry, rectangularAxisGeometry, timeAxisScale, timeAxisShown } from "../../../model/timeAxis.js";
+import { timescaleBlocks } from "../../../datasets/timescale.js";
+
+const noTimescales = [];
 
 // The time axis and grid of the shown tree (model/timeAxis.js), or null when they are not drawn.
 // Used both to draw them and to fit them in the window and in exports.
@@ -7,7 +10,7 @@ import { circularAxisGeometry, rectangularAxisGeometry, timeAxisScale, timeAxisS
 export function useTimeAxis({
   currentRadialLeafAngularGap, isRectangular, isUnrooted, leafGap, leaves, maxDistance, positions,
   radialInner, radialOuter, radialPointAtRadius, rectLeft, rectPoint, rectTop, rectWidth, settings, timeTree,
-  extraAge = 0
+  extraAge = 0, timescales = noTimescales
 }) {
   const timeMode = Boolean(timeTree?.active);
   const scale = timeMode ? timeTree.scale : null;
@@ -30,6 +33,7 @@ export function useTimeAxis({
   return useMemo(() => {
     if (!axis) return null;
     const axisSettings = { timeAxisFontSize, timeAxisPosition };
+    const blocks = timescaleBlocks(timescales);
     if (isRectangular) {
       // The rows of the first and last tip (a running min/max: trees can have 100,000 tips).
       let firstRow = Infinity;
@@ -48,7 +52,8 @@ export function useTimeAxis({
         topY: Math.min(rowY(firstRow), rowY(lastRow)),
         bottomY: Math.max(rowY(firstRow), rowY(lastRow)),
         leafGap: leafGap * (settings.layoutScaleY || 1),
-        settings: axisSettings
+        settings: axisSettings,
+        timescales: blocks
       });
     }
     const shownLeaves = leaves.filter((leaf) => !leaf.collapsed && Number.isFinite(positions.get(leaf.id)?.angle));
@@ -65,8 +70,9 @@ export function useTimeAxis({
       leafGap: currentRadialLeafAngularGap(),
       direction: radialClockwise ? 1 : -1,
       fullCircle: Number(settings.radialArc) >= 360,
-      settings: axisSettings
+      settings: axisSettings,
+      timescales: blocks
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the point mapping functions change with the values listed
-  }, [axis, isRectangular, layout, leafGap, leaves, maxDistance, positions, radialClockwise, radialInner, radialOuter, rectLeft, rectTop, rectWidth, settings.layoutScaleX, settings.layoutScaleY, settings.invertTree, settings.radialArc, settings.radialRotation, timeAxisFontSize, timeAxisPosition]);
+  }, [axis, isRectangular, layout, leafGap, leaves, maxDistance, positions, radialClockwise, radialInner, radialOuter, rectLeft, rectTop, rectWidth, settings.layoutScaleX, settings.layoutScaleY, settings.invertTree, settings.radialArc, settings.radialRotation, timeAxisFontSize, timeAxisPosition, timescales]);
 }

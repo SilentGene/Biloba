@@ -94,7 +94,7 @@ function TypePage({ guide, type }) {
       <TwoColumnTable head={guide.settingHead} rows={text.settings} />
       <h4>{guide.dataHeading}</h4>
       {/* MSA data is aligned FASTA, not a table with an id column. */}
-      {type !== "MSA" && <p>{guide.columnsNote}</p>}
+      {type !== "MSA" && <p>{text.columnsNote || guide.columnsNote}</p>}
       <TwoColumnTable head={guide.columnHead} rows={text.columns} isName={(index) => isColumnName(type, index)} />
       <ExampleBlock guide={guide} type={type} />
     </article>

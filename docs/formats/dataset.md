@@ -27,6 +27,7 @@ The same explanations are in the app under Preferences → Dataset guide.
 | ![Bar chart](../_static/datasets/bar.svg) | [Bar chart](#dataset-bar) | Bars beside the tips, one bar (or bar segment) per column, for values such as genome size or quality. |
 | ![Binary (presence/absence)](../_static/datasets/binary.svg) | [Binary (presence/absence)](#dataset-binary) | One symbol per trait beside each tip: filled when present, outlined when absent, left out when unknown. Good for genes or traits. |
 | ![Sequence alignment](../_static/datasets/MSA.svg) | [Sequence alignment](#dataset-msa) | A multiple sequence alignment beside the tips, residues colored by scheme, with a consensus row, a conservation graph and a position ruler (rectangular layout only). |
+| ![Timescale](../_static/datasets/timescale.svg) | [Timescale](#dataset-timescale) | Named intervals of the time axis, such as geological periods, drawn as colored bands beside the axis or behind the tree. Drawn only while the time axis is shown (Time Tree section), and not in the unrooted layout. |
 
 ## File format
 
@@ -67,7 +68,7 @@ The id column says which tips or nodes a row is about. What it may contain depen
 
 | id | Means | Used by |
 |---|---|---|
-| `GCA_001234` | The tip with this name (upper/lower case does not matter for heatmap, bar and binary). | All types |
+| `GCA_001234` | The tip with this name (upper/lower case does not matter for heatmap, bar and binary). | All types but timescale |
 | `TipA\|TipB` | The clade whose closest common ancestor joins the two tips. Leaf label and colored strip use all tips in it; node, branch and colored range use the ancestor node. | Leaf label, node, branch, colored range, colored strip |
 | `CONTAINS==GCA` | Every tip whose name contains GCA. | Leaf label, node, branch, colored range, colored strip |
 | `NOT_CONTAINS==GCA` | Every tip whose name does not contain GCA. | Leaf label, node, branch, colored range, colored strip |
@@ -77,7 +78,7 @@ The id column says which tips or nodes a row is about. What it may contain depen
 | `CONTAINS_I==ref` | _I before == ignores upper/lower case (works with every pattern above). Patterns compare with the names in the tree file, not with changed labels. | Leaf label, node, branch, colored range, colored strip |
 | `n-150` | Biloba's own number for a node (leaf label and colored strip use the tips below it). Only fits the exact same tree text; prefer TipA\|TipB. | Leaf label, node, branch, colored range, colored strip |
 
-Heatmap, bar, binary and sequence alignment rows must name a single tip exactly.
+Heatmap, bar, binary and sequence alignment rows must name a single tip exactly. Timescale rows name intervals of the time axis, not tips.
 
 Patterns (`CONTAINS==` to `REGEX==`) compare with the tip names in the tree file, not with labels changed by `new_label`. An empty pattern text or an invalid regular expression matches nothing. Leaf labels and strips use every tip in a clade; node symbols, branch styles and ranges use the clade's node.
 
@@ -580,6 +581,60 @@ data = """
 MADKLFINALKKKFEESPEEKY
 >GCA_005678
 MADKLFLNALKKKFAEDP-EKY
+"""
+```
+
+(dataset-timescale)=
+
+### Timescale `[[dataset.timescale]]`
+
+Named intervals of the time axis, such as geological periods, drawn as colored bands beside the axis or behind the tree. Drawn only while the time axis is shown (Time Tree section), and not in the unrooted layout.
+
+![Timescale](../_static/datasets/timescale.svg)
+
+Start and end are compared with the time axis as it is shown, so the same dataset fits a tree whose ages are scaled to Ma in the Time Tree section; rows outside the axis are not drawn. The bands are drawn with the time axis, so turn the axis on to see them.
+
+#### Settings
+
+| Setting | Meaning |
+|---|---|
+| `position` | below or above: rows beside the time axis, under or over a rectangular tree (the axis moves past them) and along the axis in the opening of a circular one. behind: the intervals of the highest level (the finest division, such as periods) as columns behind the whole tree (rings in the circular layout). Default below. |
+| `band_height` | Height of one row, in pixels. Default 14. |
+| `level_gap` | Space between rows, in pixels. Default 0. |
+| `opacity` | Opacity of the bands, 0 to 1. Default 1. |
+| `border_width` | Outline width of the rows, in pixels; 0 draws none. Default 0.5. |
+| `border_color` | Outline color. Default #ffffff. |
+| `show_labels` | true writes each interval's name in its band, or its short_label when the name does not fit, or nothing when neither fits. Default true. |
+| `label_font_size` | Text size. Default 9. |
+| `label_color` | Text color, or auto: black or white, whichever reads better on the band. Default auto. |
+| `sep` | Column separator: '\s' (any spaces and tabs), "\t", "," or ";". Default '\s'. |
+
+#### Data format
+
+The id, start and end columns are required; the others are optional.
+
+| Column | Meaning |
+|---|---|
+| `id` | Name of the interval, such as Cretaceous. Rows name intervals, not tips. |
+| `start` | Where the interval begins, in the units of the time axis as shown (for example Ma after the Time Tree section's scale). |
+| `end` | Where it ends. Either of start and end may be the older one. |
+| `color` | Band color. Default #d9d9d9. |
+| `short_label` | Shorter name, written when the id does not fit, such as K. |
+| `level` | Row, a whole number: 1 is the row farthest from the tree, higher levels lie closer to it (for example 1 for eras, 2 for periods). Default 1. |
+
+#### Example file `timescale.toml`
+
+```toml
+[[dataset.timescale]]
+name = "Cenozoic periods"
+band_height = 16
+sep = "\t"
+data = """
+id	start	end	color	short_label	level
+Cenozoic	66	0	#F2F91D	Cz	1
+Paleogene	66	23.04	#FD9A52	Pg	2
+Neogene	23.04	2.58	#FFE619	N	2
+Quaternary	2.58	0	#F9F97F	Q	2
 """
 ```
 

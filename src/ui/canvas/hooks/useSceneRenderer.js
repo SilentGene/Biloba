@@ -232,7 +232,7 @@ export function useSceneRenderer({
 
     const { drawNodeBars } = createNodeBarDrawing({ addContent, scope, settings });
 
-    const { drawTimeAxis, drawTimeGrid } = createTimeAxisDrawing({
+    const { drawTimeAxis, drawTimeGrid, drawTimescaleBands } = createTimeAxisDrawing({
       addContent, drawLine, drawText, pointAt: radialPointAtRadius, scope, settings
     });
 
@@ -242,7 +242,8 @@ export function useSceneRenderer({
 
     legendGroup.applyMatrix = false;
 
-    // The time grid goes behind everything.
+    // The time grid and timescales placed behind the tree go behind everything.
+    drawTimescaleBands(timeAxis, true);
     drawTimeGrid(timeAxis);
 
     // Ranges go behind the dataset tracks, so a range never hides a heatmap or strip.
@@ -270,6 +271,7 @@ export function useSceneRenderer({
 
     recorder.anchor("leafLabelsEnd");
 
+    drawTimescaleBands(timeAxis, false);
     drawTimeAxis(timeAxis);
 
     drawLegends();

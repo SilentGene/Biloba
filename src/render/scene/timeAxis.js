@@ -1,4 +1,5 @@
 import { rememberLineBounds } from "./itemBounds.js";
+import { readableTextColor } from "../../datasets/tracks.js";
 
 // Draws the time axis and its grid (geometry from model/timeAxis.js): the grid behind everything
 // else, the axis over the tree like the tip labels.
@@ -97,5 +98,42 @@ export function createTimeAxisDrawing({ addContent, drawLine, drawText, pointAt,
     if (geometry.title && geometry.titlePoint) drawText(geometry.title, geometry.titlePoint, { ...textOptions, justification: "center" });
   }
 
-  return { drawTimeAxis, drawTimeGrid };
+  // Timescale bands (model/timeAxis.js TimescaleBand): the interval's name when it fits, else its
+  // short label, else no text. Bands behind the tree are kept light so the tree stays readable.
+  function drawTimescaleBands(geometry, behind) {
+    (geometry?.bands || []).forEach((band) => {
+      if (band.behind !== behind) return;
+      const { settings: bandSettings } = band;
+      const fill = new scope.Color(band.color);
+      fill.alpha = bandSettings.opacity;
+      const style = { fillColor: fill };
+      if (bandSettings.borderWidth > 0 && !behind) {
+        style.strokeColor = bandSettings.borderColor;
+        style.strokeWidth = bandSettings.borderWidth;
+      }
+      addPath(band.points, true, style);
+      if (!bandSettings.showLabels) return;
+      const fontSize = bandSettings.fontSize;
+      if (fontSize > band.thickness + 1) return;
+      const fits = (text) => text && String(text).length * fontSize * 0.6 <= band.length - 4;
+      const text = fits(band.label) ? band.label : fits(band.shortLabel) ? band.shortLabel : "";
+      if (!text) return;
+      const color = bandSettings.labelColor === "auto" ? readableTextColor(band.color) : bandSettings.labelColor;
+      const [x, y] = band.labelPoint;
+      // The baseline a little below the centre line, turned with the text.
+      const radians = (band.rotation * Math.PI) / 180;
+      const down = fontSize * 0.35;
+      const point = [x - Math.sin(radians) * down, y + Math.cos(radians) * down];
+      drawText(String(text), point, {
+        fillColor: color,
+        fontSize,
+        fontFamily: settings.labelFont,
+        justification: "center",
+        rotation: band.rotation,
+        rotationCenter: new scope.Point(point)
+      });
+    });
+  }
+
+  return { drawTimeAxis, drawTimeGrid, drawTimescaleBands };
 }
