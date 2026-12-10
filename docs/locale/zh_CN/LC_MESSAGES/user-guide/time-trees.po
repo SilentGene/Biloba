@@ -1,0 +1,276 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 15:07+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../user-guide/time-trees.md:1
+msgid "Time trees"
+msgstr "时间树"
+
+#: ../../user-guide/time-trees.md:3
+msgid ""
+"A time tree (a dated, or chronogram, tree) has branch lengths in units of "
+"time, such as the trees written by BEAST, MCMCTree, MrBayes, LSD2 or "
+"`chronos`. Biloba recognises them, shows the age of each node, and draws a "
+"time axis, node bars with the age uncertainty and a geological time scale. "
+"All of it is set in the **Time Tree** section of the right-hand panel (the "
+"clock icon)."
+msgstr ""
+"时间树（定年树，又称时间校准树）的枝长以时间为单位，例如 BEAST、MCMCTree、MrBayes、LSD2 或 `chronos` "
+"输出的树。Biloba 能识别这类树，显示每个节点的年龄，并绘制时间轴、表示年龄不确定性的节点误差条和地质年代表。这些都在右侧面板的 **时间树** "
+"部分（时钟图标）中设置。"
+
+#: ../../user-guide/time-trees.md:8
+msgid "Recognising a time tree"
+msgstr "识别时间树"
+
+#: ../../user-guide/time-trees.md:10
+msgid "When a tree is opened, Biloba checks two things:"
+msgstr "打开一棵树时，Biloba 会检查两点："
+
+#: ../../user-guide/time-trees.md:12
+msgid ""
+"whether all tips are equally far from the root (an ultrametric tree), and"
+msgstr "是否所有末端到根的距离都相等（超度量树）；"
+
+#: ../../user-guide/time-trees.md:13
+msgid ""
+"whether its nodes carry age intervals, such as BEAST's `height_95%_HPD` or "
+"MCMCTree's `95%` annotations."
+msgstr "节点上是否带有年龄区间，例如 BEAST 的 `height_95%_HPD` 或 MCMCTree 的 `95%` 注释。"
+
+#: ../../user-guide/time-trees.md:16
+msgid ""
+"Either is enough. The note at the top of the Time Tree section says which "
+"one it found, or why the tree is not recognised. **Branch lengths are time**"
+" overrides the check: *Yes* for a dated tree whose tips were sampled at "
+"different times, *No* for a tree that only happens to be ultrametric. Time "
+"trees count as rooted."
+msgstr ""
+"满足其一即可。时间树部分顶部的说明会告诉你识别依据是哪一条，或者为什么没有识别为时间树。**枝长为时间** 可以覆盖自动判断：末端采样时间不同的定年树选"
+" *是*，只是碰巧超度量的树选 *否*。时间树一律视为有根树。"
+
+#: ../../user-guide/time-trees.md:21
+msgid ""
+"Opening a tree file whose nodes have age intervals turns the time axis and "
+"the node bars on."
+msgstr "打开节点带有年龄区间的树文件时，会自动显示时间轴和节点误差条。"
+
+#: ../../user-guide/time-trees.md:23
+msgid ""
+"Bayesian support is read too: BEAST's `posterior` and MrBayes's `prob` are "
+"shown as the support values of the nodes (Branch Label section) when a node "
+"has no other support value."
+msgstr ""
+"同时也会读取贝叶斯支持度：节点没有其他支持度时，BEAST 的 `posterior` 和 MrBayes 的 `prob` "
+"会作为节点的支持度显示（分支标签部分）。"
+
+#: ../../user-guide/time-trees.md:26
+msgid "Ages"
+msgstr "年龄"
+
+#: ../../user-guide/time-trees.md:28
+msgid ""
+"The age of a node is how long before the youngest tip it lies: the youngest "
+"tip is 0 and ages grow towards the root."
+msgstr "节点的年龄是它比最年轻的末端早多久：最年轻的末端为 0，越靠近根年龄越大。"
+
+#: ../../user-guide/time-trees.md:31
+msgid "Setting"
+msgstr "设置"
+
+#: ../../user-guide/time-trees.md:31
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../user-guide/time-trees.md:31
+msgid "Scale"
+msgstr "换算"
+
+#: ../../user-guide/time-trees.md:31
+msgid ""
+"*Factor* multiplies the ages, for example by 100 when MCMCTree's time unit "
+"is 100 million years. *Root age* scales them so the root has the age you "
+"give."
+msgstr "*系数* 把年龄乘以一个数，例如 MCMCTree 的时间单位是一亿年时乘以 100。*根年龄* 按比例换算，使根的年龄等于你给定的值。"
+
+#: ../../user-guide/time-trees.md:33
+msgid "Count as"
+msgstr "表示为"
+
+#: ../../user-guide/time-trees.md:33
+msgid ""
+"*Ages before present* count back from the youngest tip; *Dates* count "
+"forward, for trees of samples taken over time (the youngest tip is then a "
+"date such as 2020.5)."
+msgstr "*距今年龄* 从最年轻的末端往前数；*日期* 往后数，用于不同时间采集的样本构成的树（此时最年轻的末端是一个日期，例如 2020.5）。"
+
+#: ../../user-guide/time-trees.md:34
+msgid "Age of youngest tip / Date of youngest tip"
+msgstr "最年轻末端的年龄 / 最年轻末端的日期"
+
+#: ../../user-guide/time-trees.md:34
+msgid ""
+"Where the counting starts, for example 0, or the age of the youngest fossil."
+msgstr "计数的起点，例如 0，或最年轻化石的年龄。"
+
+#: ../../user-guide/time-trees.md:34
+msgid "Unit"
+msgstr "单位"
+
+#: ../../user-guide/time-trees.md:34
+msgid "Written on the axis, for example Ma."
+msgstr "写在坐标轴上，例如 Ma。"
+
+#: ../../user-guide/time-trees.md:38
+msgid ""
+"The ages are shown wherever a node is described: in the tooltip of a node, "
+"and as branch labels (Branch Label section → *Node age* or *Age interval*, "
+"with the decimal places you choose)."
+msgstr "凡是描述节点的地方都会显示年龄：节点的悬停提示中，以及分支标签（分支标签部分 → *节点年龄* 或 *年龄区间*，小数位数可以自选）。"
+
+#: ../../user-guide/time-trees.md:41
+msgid "Node bars"
+msgstr "节点误差条"
+
+#: ../../user-guide/time-trees.md:43
+#, python-format
+msgid ""
+"Node bars show the age interval of each node, for example its 95% highest "
+"posterior density, along the time axis. They are drawn in the rectangular "
+"and circular layouts."
+msgstr "节点误差条沿时间轴显示每个节点的年龄区间，例如 95% 最高后验密度区间。在矩形和环形布局中绘制。"
+
+#: ../../user-guide/time-trees.md:46
+msgid ""
+"**Interval**: which annotation to use, when the tree has several. *Auto* "
+"picks the most likely one (`height_95%_HPD` before other ranges)."
+msgstr "**区间**：树上有多种注释时选用哪一种。*自动* 会挑最合适的一种（`height_95%_HPD` 优先于其他区间）。"
+
+#: ../../user-guide/time-trees.md:48
+msgid ""
+"**At tips too**: also for tips that have an interval (tips sampled at "
+"different times)."
+msgstr "**末端也显示**：带有区间的末端也画出误差条（末端采样时间不同时）。"
+
+#: ../../user-guide/time-trees.md:49
+msgid ""
+"**Style**: a semi-transparent *Bar*, or an *Error bar* with caps; with its "
+"fill, border and thickness."
+msgstr "**样式**：半透明的 *条形*，或带端帽的 *误差线*；可以设置填充、边框和粗细。"
+
+#: ../../user-guide/time-trees.md:52
+msgid ""
+"If many intervals do not contain their node's age, the section warns that "
+"the branch lengths may be in other units than the intervals."
+msgstr "如果许多区间不包含其节点的年龄，该部分会提示枝长和区间的单位可能不一致。"
+
+#: ../../user-guide/time-trees.md:55
+msgid "Time axis and grid"
+msgstr "时间轴和网格"
+
+#: ../../user-guide/time-trees.md:57
+msgid ""
+"The axis runs along the branch length direction, below or above the tree in "
+"the rectangular layout and along a radius in the circular one. Its tick "
+"interval, unlabelled ticks between them, decimal places, text, color, line "
+"width and title can all be set. For trees that are not time trees the same "
+"axis shows the distance from the root (*Show distance axis*). The scale bar "
+"is hidden while the axis is shown."
+msgstr ""
+"时间轴沿枝长方向延伸：矩形布局中在树的下方或上方，环形布局中沿一条半径。刻度间隔、两个刻度之间的次刻度数、小数位数、文字、颜色、线宽和标题都可以设置。对不是时间树的树，同一条轴显示到根的距离（*显示距离轴*）。显示时间轴时会隐藏比例尺。"
+
+#: ../../user-guide/time-trees.md:63
+msgid ""
+"The grid draws lines across the tree at the axis's ticks (circles in the "
+"circular layout). Its **Style** is *Solid*, *Dashed*, or *Bands*, which also"
+" shades every other interval between labelled ticks; the color and width of "
+"the lines can be set, and the lines can be drawn at the unlabelled ticks "
+"too."
+msgstr ""
+"网格在坐标轴的刻度处画出贯穿整棵树的线（环形布局中为同心圆）。**样式** 可选 *实线*、*虚线* 或 "
+"*色带*（色带会在带标签的刻度之间每隔一个区间加底色）；线的颜色和宽度可以设置，也可以在次刻度处画线。"
+
+#: ../../user-guide/time-trees.md:68
+msgid "Geological time scale"
+msgstr "地质年代表"
+
+#: ../../user-guide/time-trees.md:70
+msgid ""
+"A time scale shows named intervals of time, such as geological periods, as "
+"colored bands beside the axis or behind the tree. It is an ordinary dataset "
+"of type `timescale`, so it is saved with the project and can be edited like "
+"any other dataset; see [Timescale](../formats/dataset.md#dataset-timescale) "
+"for its columns and settings."
+msgstr ""
+"年代表把有名称的时间区间（例如地质年代中的纪）画成彩色色带，放在坐标轴旁或树的背后。它是一个类型为 `timescale` "
+"的普通数据集，因此会随项目保存，也可以像其他数据集一样编辑；其列和设置见 "
+"[Timescale](../formats/dataset.md#dataset-timescale)。"
+
+#: ../../user-guide/time-trees.md:75
+msgid ""
+"The quickest way to add one is from the Time Tree section, under "
+"**Geological time scale**: choose the ranks (eon, era, period, epoch, age) "
+"and click **Add as dataset**. Biloba writes a timescale dataset with the "
+"intervals of the International Chronostratigraphic Chart (ICS) that fall "
+"within the tree's ages, in the chart's official colors, and turns the time "
+"axis on. The ages of the chart are in millions of years, so this needs the "
+"unit Ma and ages before present."
+msgstr ""
+"添加年代表最快的方法是在时间树部分的 **地质年代表** 下：选择层级（宙、代、纪、世、期），然后点击 **添加为数据集**。Biloba "
+"会根据国际年代地层表（ICS）生成一个 timescale "
+"数据集，包含落在树的年龄范围内的区间，使用年代表的官方配色，并打开时间轴。年代表的年龄以百万年计，所以需要单位为 Ma，并且按距今年龄计数。"
+
+#: ../../user-guide/time-trees.md:81
+msgid "In the dataset's own settings (Datasets section):"
+msgstr "数据集自身的设置（数据集部分）："
+
+#: ../../user-guide/time-trees.md:83
+msgid ""
+"**Position**: *Below* or *Above* (rows beside the axis), or *Behind* (the "
+"finest rank as bands behind the whole tree)."
+msgstr "**位置**：*下方* 或 *上方*（坐标轴旁的色带行），或 *背后*（最细一级层级画成铺满整棵树背后的色带）。"
+
+#: ../../user-guide/time-trees.md:85
+msgid "**Row height**, **row gap**, **opacity** and **border** of the bands."
+msgstr "色带的 **行高**、**行间距**、**不透明度** 和 **边框**。"
+
+#: ../../user-guide/time-trees.md:86
+msgid ""
+"**Labels**: shown when they fit, with their size and color; *Auto label "
+"color* picks black or white, whichever reads better on each band."
+msgstr "**标签**：放得下时显示，可设置大小和颜色；*自动文字颜色* 会在每条色带上选用更易读的黑色或白色。"
+
+#: ../../user-guide/time-trees.md:88
+msgid ""
+"**Grid**: the same grid settings as in the Time Tree section, for "
+"convenience."
+msgstr "**网格**：与时间树部分相同的网格设置，方便就近调整。"
+
+#: ../../user-guide/time-trees.md:90
+msgid ""
+"Clicking a band beside the axis opens the dataset's settings in the panel."
+msgstr "点击坐标轴旁的色带，面板会打开该数据集的设置。"
+
+#: ../../user-guide/time-trees.md:92
+msgid ""
+"The bands are drawn only while the time axis is shown, and not in the "
+"unrooted layout. Their ages and colors come from the ICS chart "
+"(International Commission on Stratigraphy, CC BY 4.0)."
+msgstr "色带只在显示时间轴时绘制，无根布局中不绘制。年龄和颜色来自 ICS 年代表（国际地层委员会，CC BY 4.0）。"

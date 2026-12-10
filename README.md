@@ -58,6 +58,7 @@ Installers for Windows, macOS and Linux are on the [Releases page](https://githu
 - **Layouts**: rectangular, circular and unrooted.
 - **Tree editing**: collapse, rotate, prune (Treemmer) and reroot (by hand, or midpoint, MinVAR or MAD), with full undo.
 - **Node styling**: label, symbol and branch styles for single nodes or whole clades, clade names, and style rules by tip name pattern.
+- **Time trees**: dated trees from BEAST, MCMCTree and others are recognised; node ages and age intervals as labels, node bars for the uncertainty, a time axis with grid, and the geological time scale (ICS) in one click (see [Time trees](https://silentgene.github.io/Biloba/docs/user-guide/time-trees.html)).
 - **Datasets**: many types, from label styles to heatmaps and sequence alignments (see [Supported datasets](#-supported-datasets)). They follow the tree through rerooting and pruning.
 - **Legends and scale bar**: written by hand or inferred from a dataset, placed anywhere on the canvas.
 - **Large trees**: trees with tens of thousands of tips; rerooting and pruning run in the background with progress and cancel.
@@ -153,6 +154,15 @@ A dataset adds information to the tree. Click a type for its columns and setting
       <sub>An alignment beside the tips, colored by residue, with consensus and conservation.</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-timescale"><img src="docs/_static/datasets/timescale.svg" alt="Timescale dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-timescale"><b>Timescales</b></a> <code>timescale</code><br>
+      <sub>Named intervals of time, such as geological periods, as colored bands along the time axis of a time tree.</sub>
+    </td>
+    <td></td>
+    <td></td>
+  </tr>
 </table>
 
 Dataset files are plain TOML. Each dataset is one `[[dataset.<type>]]` table with its name, its settings, the column separator and the data table; one file may hold several:
@@ -192,6 +202,7 @@ The tools, the ways to name nodes and the security rules are described in [Conne
 
 **[Read the documentation](https://silentgene.github.io/Biloba/docs/)**. It covers:
 
+- [Time trees](https://silentgene.github.io/Biloba/docs/user-guide/time-trees.html): node ages, node bars, the time axis and the geological time scale.
 - [Dataset files](https://silentgene.github.io/Biloba/docs/formats/dataset.html): every dataset type, column and setting.
 - [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html): what a project keeps and how it is written.
 - [Connecting AI assistants (MCP)](https://silentgene.github.io/Biloba/docs/development/mcp.html): the live connection, the standalone server and all tools.

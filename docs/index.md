@@ -9,6 +9,7 @@ computer, never on a server; they leave it only when you save them to your GitHu
 :caption: User guide
 
 user-guide/installation
+user-guide/time-trees
 ```
 
 ```{toctree}
