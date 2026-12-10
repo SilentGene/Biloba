@@ -10,6 +10,7 @@ import { DatasetSourceDialog } from "./dialogs/DatasetSourceDialog.jsx";
 import { AboutDialog } from "./dialogs/AboutDialog.jsx";
 import { DatasetGuideDialog } from "./dialogs/DatasetGuideDialog.jsx";
 import { PruneDialog } from "./dialogs/PruneDialog.jsx";
+import { AutoCollapseDialog } from "./dialogs/AutoCollapseDialog.jsx";
 import { TreeTaskDialog } from "./dialogs/TreeTaskDialog.jsx";
 import { GitHubDialog } from "./dialogs/GitHubDialog.jsx";
 import { McpDialog } from "./dialogs/McpDialog.jsx";
@@ -39,6 +40,7 @@ import { useGitHubStorage } from "./hooks/useGitHubStorage.js";
 import { useExport } from "./hooks/useExport.js";
 import { useCloseConfirmation } from "./hooks/useCloseConfirmation.js";
 import { useTreeEditing } from "./hooks/useTreeEditing.jsx";
+import { useAutoCollapse } from "./hooks/useAutoCollapse.js";
 import { useStyleDialog, useStyleDialogLiveItems } from "./hooks/useStyleDialog.js";
 import { useStyleDrafts } from "./hooks/useStyleDrafts.js";
 import { useNodeMenu } from "./hooks/useNodeMenu.js";
@@ -145,6 +147,10 @@ export function App() {
     activeTree, collapsedNodes, datasets, newick, rotatedNodes,
     setOpenMenu, setStatus, showCanvasWarning, t, treeSource, treeStats, updateEditor
   });
+  const {
+    applyAutoCollapse, collapseDialog, collapseDraft, collapsePreview, collapseTips, collapseTopological,
+    selectCollapseAction, setCollapseDialog, setCollapseDraft
+  } = useAutoCollapse({ collapsedNodeIds, setCollapsedNodeIds, setOpenMenu, setStatus, tree });
   const { liveColoredRanges, liveVisualDatasets } = useStyleDialogLiveItems({
     datasets, effectiveColoredRanges, settings, styleDialog, visualDatasets
   });
@@ -188,7 +194,9 @@ export function App() {
 
   // Everything the layout and dialog components read from the app.
   const appContext = {
-    aboutOpen, activeFile, activeHistory, activeTree, activeTreeId, addInferredLegend,
+    aboutOpen, activeFile, activeHistory,
+    applyAutoCollapse, collapseDialog, collapseDraft, collapsedNodeIds, collapsePreview, collapseTips, collapseTopological,
+    selectCollapseAction, setCollapseDialog, setCollapseDraft, activeTree, activeTreeId, addInferredLegend,
     addManualLegend, alignLegends, appVersion, applyBranchDraft, applyColoredStripDraft,
     applyCladeTextDraft, applyDatasetEditor, applyLabelDraft, applyNodeDraft, applyRangeDraft, branchStats,
     branchStyles: effectiveBranchStyles,
@@ -241,6 +249,7 @@ export function App() {
       <AboutDialog />
       <DatasetGuideDialog />
       <PruneDialog />
+      <AutoCollapseDialog />
       <TreeTaskDialog />
       <GitHubDialog />
       <McpDialog />

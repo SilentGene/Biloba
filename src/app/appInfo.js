@@ -6,6 +6,12 @@ export const pruneModes = [
   { id: "percent", label: msg("By tree length"), hint: msg("Keep a percentage of the original total branch length") }
 ];
 
+export const collapseActions = [
+  { id: "distance", label: msg("By evolutionary distance…"), hint: msg("Collapse clades no deeper than a distance") },
+  { id: "count", label: msg("By tip count…"), hint: msg("Collapse clades until a number of tips is shown") },
+  { id: "expand-all", label: msg("Expand all"), hint: msg("Expand every collapsed clade") }
+];
+
 export const currentYear = new Date().getFullYear();
 
 export function currentPlatformName() {

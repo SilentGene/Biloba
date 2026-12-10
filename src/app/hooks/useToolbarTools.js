@@ -1,8 +1,8 @@
-import { GitFork, LayoutTemplate, Maximize2, Paintbrush, RotateCw, Scissors } from "lucide-react";
+import { FoldVertical, GitFork, LayoutTemplate, Maximize2, Paintbrush, RotateCw, Scissors } from "lucide-react";
 import { autoTipLabelSizeForLayout, isAutoTipLabelSize, layoutOptions } from "../../model/settings.js";
 import { coerceNumber } from "../../utils/numbers.js";
 import { rerootMethods } from "../../rerooting.js";
-import { pruneModes } from "../appInfo.js";
+import { collapseActions, pruneModes } from "../appInfo.js";
 import { useAppContext } from "../AppContext.js";
 import { translateOptions, useLanguage } from "../../i18n.jsx";
 
@@ -16,6 +16,7 @@ export function useToolbarTools() {
   const {
     hasActiveTree,
     openMenu,
+    selectCollapseAction,
     openPruneDialog,
     openStyleRules,
     rerootActiveTree,
@@ -87,6 +88,17 @@ export function useToolbarTools() {
       menu: "reroot",
       items: translateOptions(rerootMethods, t),
       onSelect: rerootActiveTree,
+      disabled
+    },
+    {
+      key: "collapse",
+      group: "tree",
+      icon: FoldVertical,
+      iconSrc: "./tool-icons/icon-collapse.svg",
+      label: t("Collapse"),
+      menu: "collapse",
+      items: translateOptions(collapseActions, t),
+      onSelect: selectCollapseAction,
       disabled
     },
     {
