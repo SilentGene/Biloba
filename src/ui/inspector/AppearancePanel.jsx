@@ -78,7 +78,8 @@ export function AppearancePanel({
       <nav className="inspector-rail" aria-label={t("Panel sections")}>
         {sections.map((section) => (
           <Fragment key={section.key}>
-            {section.key === "datasets" && <span className="inspector-rail-divider" aria-hidden="true" />}
+            {/* Dividers before the Time Tree section and before the datasets. */}
+            {(section.key === "time-tree" || section.key === "datasets") && <span className="inspector-rail-divider" aria-hidden="true" />}
             <Tooltip title={section.label} placement="left">
               <button
                 type="button"

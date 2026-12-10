@@ -3,13 +3,13 @@ import { readableTextColor } from "../../datasets/tracks.js";
 
 // Draws the time axis and its grid (geometry from model/timeAxis.js): the grid behind everything
 // else, the axis over the tree like the tip labels.
-export function createTimeAxisDrawing({ addContent, drawLine, drawText, pointAt, scope, settings }) {
+export function createTimeAxisDrawing({ addContent, drawLine, drawText, markDataset, pointAt, scope, settings }) {
   const gridOptions = (major) => ({
     strokeColor: settings.timeGridColor,
     strokeWidth: major ? settings.timeGridWidth : settings.timeGridWidth * 0.6,
     strokeCap: "butt",
     opacity: major ? 1 : 0.7,
-    ...(settings.timeGridDashed ? { dashArray: [4, 3] } : {})
+    ...(settings.timeGridStyle === "dashed" ? { dashArray: [4, 3] } : {})
   });
 
   function bandColor() {
@@ -42,7 +42,7 @@ export function createTimeAxisDrawing({ addContent, drawLine, drawText, pointAt,
   function drawTimeGrid(geometry) {
     if (!geometry || !settings.showTimeGrid) return;
     if (geometry.kind === "rectangular") {
-      if (settings.timeGridBands) {
+      if (settings.timeGridStyle === "bands") {
         majorPairs(geometry, (tick) => tick.x).forEach(([left, right]) => {
           addPath([[left, geometry.gridTop], [right, geometry.gridTop], [right, geometry.gridBottom], [left, geometry.gridBottom]], true, { fillColor: bandColor() });
         });
@@ -55,7 +55,7 @@ export function createTimeAxisDrawing({ addContent, drawLine, drawText, pointAt,
     }
     const { startAngle, endAngle } = geometry;
     const full = endAngle - startAngle >= Math.PI * 2 - 1e-6;
-    if (settings.timeGridBands) {
+    if (settings.timeGridStyle === "bands") {
       const radii = geometry.rings.filter((ring) => ring.major).map((ring) => ring.radius).sort((a, b) => a - b);
       for (let index = 0; index + 1 < radii.length; index += 2) {
         const outer = arcPoints(radii[index + 1], startAngle, endAngle);
@@ -103,35 +103,42 @@ export function createTimeAxisDrawing({ addContent, drawLine, drawText, pointAt,
   function drawTimescaleBands(geometry, behind) {
     (geometry?.bands || []).forEach((band) => {
       if (band.behind !== behind) return;
-      const { settings: bandSettings } = band;
-      const fill = new scope.Color(band.color);
-      fill.alpha = bandSettings.opacity;
-      const style = { fillColor: fill };
-      if (bandSettings.borderWidth > 0 && !behind) {
-        style.strokeColor = bandSettings.borderColor;
-        style.strokeWidth = bandSettings.borderWidth;
-      }
-      addPath(band.points, true, style);
-      if (!bandSettings.showLabels) return;
-      const fontSize = bandSettings.fontSize;
-      if (fontSize > band.thickness + 1) return;
-      const fits = (text) => text && String(text).length * fontSize * 0.6 <= band.length - 4;
-      const text = fits(band.label) ? band.label : fits(band.shortLabel) ? band.shortLabel : "";
-      if (!text) return;
-      const color = bandSettings.labelColor === "auto" ? readableTextColor(band.color) : bandSettings.labelColor;
-      const [x, y] = band.labelPoint;
-      // The baseline a little below the centre line, turned with the text.
-      const radians = (band.rotation * Math.PI) / 180;
-      const down = fontSize * 0.35;
-      const point = [x - Math.sin(radians) * down, y + Math.cos(radians) * down];
-      drawText(String(text), point, {
-        fillColor: color,
-        fontSize,
-        fontFamily: settings.labelFont,
-        justification: "center",
-        rotation: band.rotation,
-        rotationCenter: new scope.Point(point)
-      });
+      // Strips beside the axis are recorded as their dataset's, so a click on one opens the
+      // dataset's settings. Bands behind the tree are not: they fill the whole canvas.
+      if (markDataset && !behind) markDataset({ id: band.datasetId }, () => drawTimescaleBand(band, behind));
+      else drawTimescaleBand(band, behind);
+    });
+  }
+
+  function drawTimescaleBand(band, behind) {
+    const { settings: bandSettings } = band;
+    const fill = new scope.Color(band.color);
+    fill.alpha = bandSettings.opacity;
+    const style = { fillColor: fill };
+    if (bandSettings.borderWidth > 0 && !behind) {
+      style.strokeColor = bandSettings.borderColor;
+      style.strokeWidth = bandSettings.borderWidth;
+    }
+    addPath(band.points, true, style);
+    if (!bandSettings.showLabels) return;
+    const fontSize = bandSettings.fontSize;
+    if (fontSize > band.thickness + 1) return;
+    const fits = (text) => text && String(text).length * fontSize * 0.6 <= band.length - 4;
+    const text = fits(band.label) ? band.label : fits(band.shortLabel) ? band.shortLabel : "";
+    if (!text) return;
+    const color = bandSettings.labelColor === "auto" ? readableTextColor(band.color) : bandSettings.labelColor;
+    const [x, y] = band.labelPoint;
+    // The baseline a little below the centre line, turned with the text.
+    const radians = (band.rotation * Math.PI) / 180;
+    const down = fontSize * 0.35;
+    const point = [x - Math.sin(radians) * down, y + Math.cos(radians) * down];
+    drawText(String(text), point, {
+      fillColor: color,
+      fontSize,
+      fontFamily: settings.labelFont,
+      justification: "center",
+      rotation: band.rotation,
+      rotationCenter: new scope.Point(point)
     });
   }
 

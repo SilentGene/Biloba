@@ -4,15 +4,16 @@ import { DatasetNumberInput, DatasetSwatch } from "../datasetControls.jsx";
 import { parseDatasetBoolean } from "../../../datasets/config.js";
 import { timescaleDefaults } from "../../../datasets/timescale.js";
 import { msg, translateOptions } from "../../../i18n.jsx";
+import { TimeGridControls } from "../timeTreeSection.jsx";
 
 const positionOptions = [
-  { value: "below", label: msg("Beside the axis, below the tree") },
-  { value: "above", label: msg("Beside the axis, above the tree") },
-  { value: "behind", label: msg("Behind the tree") }
+  { value: "below", label: msg("Below") },
+  { value: "above", label: msg("Above") },
+  { value: "behind", label: msg("Behind") }
 ];
 
 // Settings sections for a timescale dataset (bands drawn with the time axis).
-export function addTimescaleSections({ commonName, config, dataset, sections, update, t }) {
+export function addTimescaleSections({ commonName, config, dataset, sections, update, t, viewSettings }) {
   if (dataset.type !== "TIMESCALE") return;
   const labelColor = String(config("label", "label_color", timescaleDefaults.label_color) || "auto");
   const autoColor = labelColor.toLowerCase() === "auto";
@@ -53,9 +54,19 @@ export function addTimescaleSections({ commonName, config, dataset, sections, up
             <DatasetNumberInput label={t("Font size")} value={config("label", "label_font_size", timescaleDefaults.label_font_size)} min={1} max={200} suffix="px" onChange={(value) => update("label", "label_font_size", value)} />
             {!autoColor && <DatasetSwatch label={t("Color")} value={labelColor} onChange={(value) => update("label", "label_color", value)} />}
           </CompactRow>
-          <Checkbox checked={autoColor} onChange={(event) => update("label", "label_color", event.target.checked ? "auto" : "#000000")}>{t("Black or white text, whichever reads better")}</Checkbox>
+          <Checkbox checked={autoColor} onChange={(event) => update("label", "label_color", event.target.checked ? "auto" : "#000000")}>{t("Auto label color")}</Checkbox>
         </div>
       )
     }
   );
+  // The axis's grid lines are view settings, shown here too since they go with the bands.
+  if (viewSettings) {
+    sections.push({
+      key: "grid", label: t("Grid"), children: (
+        <div className="appearance-form">
+          <TimeGridControls {...viewSettings} />
+        </div>
+      )
+    });
+  }
 }

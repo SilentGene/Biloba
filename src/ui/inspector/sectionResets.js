@@ -4,8 +4,8 @@ const timeTreeSettingKeys = [
   "branchLengthsAreTime", "timeScaleMode", "timeScaleFactor", "timeRootAge", "timeDirection",
   "timeOffset", "timeUnit", "showTimeAxis", "timeAxisPosition", "timeAxisInterval",
   "timeAxisMinorTicks", "timeAxisFontSize", "timeAxisColor", "timeAxisLineWidth", "timeAxisDecimals",
-  "timeAxisTitle", "showTimeGrid", "timeGridColor", "timeGridWidth", "timeGridDashed",
-  "timeGridMinor", "timeGridBands", "showNodeBars", "nodeBarSource", "nodeBarTips", "nodeBarStyle",
+  "timeAxisTitle", "showTimeGrid", "timeGridColor", "timeGridWidth", "timeGridStyle",
+  "timeGridMinor", "showNodeBars", "nodeBarSource", "nodeBarTips", "nodeBarStyle",
   "nodeBarColor", "nodeBarOpacity", "nodeBarThickness", "nodeBarBorderColor", "nodeBarBorderWidth"
 ];
 

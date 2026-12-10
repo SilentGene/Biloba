@@ -76,6 +76,7 @@ export function buildInspectorSections({
           datasetElementModeById={datasetElementModeById}
           onDatasetElementModeChange={onDatasetElementModeChange}
           onOpenManualEditor={onOpenManualDatasetEditor}
+          viewSettings={{ settings, update, updateColor }}
         />
       )
     },

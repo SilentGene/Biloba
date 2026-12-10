@@ -34,7 +34,8 @@ export function DatasetEditorListPanel({
   onConfigChange,
   datasetElementModeById,
   onDatasetElementModeChange,
-  onOpenManualEditor
+  onOpenManualEditor,
+  viewSettings
 }) {
   const { t } = useLanguage();
   const [openDatasetId, setOpenDatasetId] = useState(null);
@@ -90,6 +91,7 @@ export function DatasetEditorListPanel({
             onConfigChange={(section, patch) => onConfigChange(dataset.id, section, patch)}
             elementMode={datasetElementModeById[dataset.id] || "all"}
             onElementModeChange={(mode) => onDatasetElementModeChange(dataset.id, mode)}
+            viewSettings={viewSettings}
           />
         )
       }))}
@@ -97,7 +99,7 @@ export function DatasetEditorListPanel({
   );
 }
 
-export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onElementModeChange }) {
+export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onElementModeChange, viewSettings }) {
   const { t } = useLanguage();
   const config = (section, key, fallback) => datasetConfigValue(dataset, section, key, fallback);
 
@@ -150,7 +152,7 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
 
   addMsaSections({ commonName, config, dataset, marginControl, sections, t, update });
 
-  addTimescaleSections({ commonName, config, dataset, sections, t, update });
+  addTimescaleSections({ commonName, config, dataset, sections, t, update, viewSettings });
 
   const showsOverrideWarning = ["NODE", "BRANCH", "COLORED_RANGE", "COLORED_STRIP"].includes(dataset.type);
 

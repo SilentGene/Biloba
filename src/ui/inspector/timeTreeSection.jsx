@@ -24,8 +24,14 @@ const timeDirectionOptions = [
 ];
 
 const axisPositionOptions = [
-  { value: "below", label: msg("Below the tree") },
-  { value: "above", label: msg("Above the tree") }
+  { value: "below", label: msg("Below") },
+  { value: "above", label: msg("Above") }
+];
+
+const gridStyleOptions = [
+  { value: "bands", label: msg("Bands") },
+  { value: "solid", label: msg("Solid") },
+  { value: "dashed", label: msg("Dashed") }
 ];
 
 const nodeBarStyleOptions = [
@@ -269,18 +275,28 @@ export function TimeTreeControls({ settings, timeTree, update, updateColor, onAd
       </AppearanceControlRow>
 
       <Subheading>{t("Grid")}</Subheading>
+      <TimeGridControls settings={settings} update={update} updateColor={updateColor} />
+    </Form>
+  );
+}
+
+// The grid of the time axis: in the Time Tree section and again in a timescale dataset's settings,
+// both editing the same view settings.
+export function TimeGridControls({ settings, update, updateColor }) {
+  const { t } = useLanguage();
+  return (
+    <>
       <Checkbox checked={settings.showTimeGrid} onChange={(event) => update({ showTimeGrid: event.target.checked })}>
         {t("Show grid with the axis")}
       </Checkbox>
+      <AppearanceControlRow label={t("Style")}>
+        <Select disabled={!settings.showTimeGrid} value={settings.timeGridStyle} options={translateOptions(gridStyleOptions, t)} onChange={(timeGridStyle) => update({ timeGridStyle })} />
+      </AppearanceControlRow>
       <CompactRow label={t("Line")} disabled={!settings.showTimeGrid}>
         <SwatchPicker label={t("Grid color")} value={settings.timeGridColor} disabled={!settings.showTimeGrid} onChange={updateColor("timeGridColor")} />
         <PxInput value={settings.timeGridWidth} min={0.1} step={0.1} onChange={(timeGridWidth) => update({ timeGridWidth })} />
       </CompactRow>
-      <CheckboxRow>
-        <Checkbox disabled={!settings.showTimeGrid} checked={settings.timeGridDashed} onChange={(event) => update({ timeGridDashed: event.target.checked })}>{t("Dashed")}</Checkbox>
-        <Checkbox disabled={!settings.showTimeGrid} checked={settings.timeGridMinor} onChange={(event) => update({ timeGridMinor: event.target.checked })}>{t("At minor ticks")}</Checkbox>
-      </CheckboxRow>
-      <Checkbox disabled={!settings.showTimeGrid} checked={settings.timeGridBands} onChange={(event) => update({ timeGridBands: event.target.checked })}>{t("Alternating bands")}</Checkbox>
-    </Form>
+      <Checkbox disabled={!settings.showTimeGrid} checked={settings.timeGridMinor} onChange={(event) => update({ timeGridMinor: event.target.checked })}>{t("At minor ticks")}</Checkbox>
+    </>
   );
 }

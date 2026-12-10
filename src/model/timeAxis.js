@@ -137,6 +137,7 @@ export function timeAxisScale({ height, timeMode, scale = null, extraAge = 0, se
  * @property {number} length Room for the label along it, in pixels.
  * @property {number} thickness Room for the label across it, in pixels.
  * @property {boolean} behind Drawn behind the tree.
+ * @property {string} datasetId The timescale dataset it belongs to.
  * @property {import("../datasets/timescale.js").TimescaleSettings} settings
  */
 
@@ -229,7 +230,8 @@ export function rectangularAxisGeometry({ axis, xForDistance, topY, bottomY, lea
       length: x2 - x1,
       thickness: behind ? block.settings.fontSize * 2 : y2 - y1,
       behind,
-      settings: block.settings
+      settings: block.settings,
+      datasetId: block.id
     });
   };
   timescales.forEach((block) => {
@@ -377,7 +379,8 @@ export function circularAxisGeometry({ axis, radiusForDistance, pointAt, firstAn
           length: Math.hypot(to[0] - from[0], to[1] - from[1]),
           thickness: block.settings.fontSize * 2,
           behind: true,
-          settings: block.settings
+          settings: block.settings,
+      datasetId: block.id
         });
       });
       return;
@@ -402,7 +405,8 @@ export function circularAxisGeometry({ axis, radiusForDistance, pointAt, firstAn
         length: Math.hypot(to[0] - from[0], to[1] - from[1]),
         thickness: bandHeight,
         behind: false,
-        settings: block.settings
+        settings: block.settings,
+      datasetId: block.id
       });
     });
     stripOffset += blockHeight + 4;

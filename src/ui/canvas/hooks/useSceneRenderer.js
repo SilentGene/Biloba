@@ -233,7 +233,7 @@ export function useSceneRenderer({
     const { drawNodeBars } = createNodeBarDrawing({ addContent, scope, settings });
 
     const { drawTimeAxis, drawTimeGrid, drawTimescaleBands } = createTimeAxisDrawing({
-      addContent, drawLine, drawText, pointAt: radialPointAtRadius, scope, settings
+      addContent, drawLine, drawText, markDataset: datasetHits.mark, pointAt: radialPointAtRadius, scope, settings
     });
 
     const legendGroup = new scope.Group();

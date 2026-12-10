@@ -57,17 +57,6 @@ export function useToolbarTools() {
   return [
     { key: "fit", group: "tree", icon: Maximize2, label: t("Fit"), onClick: () => svgRef.current?.fit(), disabled },
     {
-      key: "topology",
-      group: "tree",
-      icon: LayoutTemplate,
-      label: t("Topology"),
-      menu: "layout",
-      items: translateOptions(layoutOptions, t),
-      selectedId: settings.layout,
-      onSelect: selectLayout,
-      disabled
-    },
-    {
       key: "rotate",
       group: "tree",
       icon: RotateCw,
@@ -76,6 +65,17 @@ export function useToolbarTools() {
         setSettings((value) => ({ ...value, boardRotation: (coerceNumber(value.boardRotation, 0) + 90) % 360 }));
         setStatus(t("Rotated canvas 90° right"));
       },
+      disabled
+    },
+    {
+      key: "topology",
+      group: "tree",
+      icon: LayoutTemplate,
+      label: t("Topology"),
+      menu: "layout",
+      items: translateOptions(layoutOptions, t),
+      selectedId: settings.layout,
+      onSelect: selectLayout,
       disabled
     },
     {

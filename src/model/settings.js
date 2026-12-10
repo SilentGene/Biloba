@@ -197,9 +197,9 @@ export const defaultSettings = {
   showTimeGrid: true,
   timeGridColor: "#d9d9d9",
   timeGridWidth: 0.8,
-  timeGridDashed: false,
+  // "solid", "dashed" or "bands" (every other interval between labelled ticks shaded, with solid lines).
+  timeGridStyle: "solid",
   timeGridMinor: false,
-  timeGridBands: false,
   // Node bars of time trees: the age interval attribute ("" = the tree's default, see
   // model/timeTree.js), tips too or not, bar or error bar, and their look.
   showNodeBars: false,
