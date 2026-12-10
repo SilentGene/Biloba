@@ -1,4 +1,5 @@
 import { labelTextFromStyle } from "../../../model/styles.js";
+import { formatTimeValue, nodeInterval } from "../../../model/timeTree.js";
 import { useCanvasContext } from "../CanvasContext.js";
 import { useLanguage } from "../../../i18n.jsx";
 
@@ -8,6 +9,7 @@ export function NodeTooltip() {
   const {
     labelStyleForNode,
     positions,
+    timeTree,
     tooltip,
     tooltipCladeName,
     tooltipIsTip,
@@ -22,6 +24,11 @@ export function NodeTooltip() {
     ? labelTextFromStyle(labelStyleForNode(tooltipMeta.node.id, "tip"), originalTipLabel)
     : "";
   const tipLabelChanged = tooltipIsTip && shownTipLabel !== originalTipLabel;
+  // A time tree's node age, and its age interval, in the units shown on the time axis.
+  const age = timeTree?.active ? timeTree.info.ages.get(tooltipMeta.node.id) : undefined;
+  const interval = age === undefined ? null : nodeInterval(tooltipMeta.node, timeTree.intervalKey);
+  const shownInterval = interval?.map((value) => timeTree.scale.value(value)).sort((a, b) => a - b);
+  const unit = timeTree?.active && timeTree.unit ? ` ${timeTree.unit}` : "";
   return (
     <div
       ref={tooltipRef}
@@ -40,6 +47,8 @@ export function NodeTooltip() {
       <span>{t("Leaves: {count}", { count: tooltipMeta.leafCount })}</span>
       <span>{t("Branch length: {value}", { value: tooltipMeta.node.length.toFixed(6) })}</span>
       <span>{t("Distance: {value}", { value: (positions.get(tooltipMeta.node.id)?.distance || 0).toFixed(6) })}</span>
+      {age !== undefined && <span>{t("Node age: {value}", { value: `${formatTimeValue(timeTree.scale.value(age), null)}${unit}` })}</span>}
+      {shownInterval && <span>{t("Age interval: {value}", { value: `${formatTimeValue(shownInterval[0], null)} – ${formatTimeValue(shownInterval[1], null)}${unit}` })}</span>}
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function buildInspectorSections({
   onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
   onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
   onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-  resetTipLabels, scrollRequest, selectedLegendId, settings, t, tipCount, update, updateColor
+  resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor
 }) {
   const sectionIcons = {
     layout: "./tool-icons/icon-layout.svg",
@@ -45,7 +45,7 @@ export function buildInspectorSections({
       onReset: resetBranchLabels,
       checked: settings.showBootstrap,
       onToggle: (showBootstrap) => update({ showBootstrap }),
-      content: <NodeLabelControls settings={settings} update={update} updateColor={updateColor} nodeLabelRange={nodeLabelRange} nodeLabelRanges={nodeLabelRanges} />
+      content: <NodeLabelControls settings={settings} update={update} updateColor={updateColor} nodeLabelRange={nodeLabelRange} nodeLabelRanges={nodeLabelRanges} timeTree={timeTree} />
     },
     {
       key: "node-symbol",

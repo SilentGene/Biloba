@@ -7,6 +7,7 @@ import {
   emptyTreeStats
 } from "../../model/tree.js";
 import { defaultSettings } from "../../model/settings.js";
+import { intervalMismatch, isTimeTree, resolvedIntervalKey, timeScale, timeTreeInfo } from "../../model/timeTree.js";
 import { cachedNewickTree, newickSummary } from "../../io/newick.js";
 import { datasetShownInLayout } from "../../datasets/tracks.js";
 import { liveRuleEffects, manualStyleDatasetIds, orderStylesWithRules } from "../../datasets/labelRules.js";
@@ -54,17 +55,47 @@ export function useTreeData({
     return { maxDepth, meanBranch };
   }, [treeStats]);
 
+  // Whether the tree is shown as a time tree, its node ages and how they are shown (model/timeTree.js).
+  // Ages come from the whole tree, so collapsing a clade does not change them.
+  const timeInfo = useMemo(() => timeTreeInfo(tree), [tree]);
+  const {
+    branchLengthsAreTime, nodeBarSource, nodeLabelDecimals, timeDirection, timeOffset, timeRootAge,
+    timeScaleFactor, timeScaleMode, timeUnit
+  } = settings;
+  const timeTree = useMemo(() => {
+    const active = isTimeTree(timeInfo, branchLengthsAreTime);
+    const scale = timeScale(timeInfo, { timeScaleMode, timeScaleFactor, timeRootAge, timeDirection, timeOffset });
+    const intervalKey = resolvedIntervalKey(timeInfo, nodeBarSource);
+    return {
+      info: timeInfo,
+      active,
+      scale,
+      intervalKey,
+      unit: timeUnit || "",
+      mismatch: intervalMismatch(tree, intervalKey),
+      // What branch labels need for node ages and decimals (model/tree.js NodeValueContext).
+      nodeValueContext: {
+        ages: active ? timeInfo.ages : null,
+        scale: active ? scale : null,
+        intervalKey: active ? intervalKey : null,
+        decimals: nodeLabelDecimals ?? null
+      }
+    };
+  }, [branchLengthsAreTime, nodeBarSource, nodeLabelDecimals, timeDirection, timeInfo, timeOffset, timeRootAge, timeScaleFactor, timeScaleMode, timeUnit, tree]);
+  const { nodeValueContext } = timeTree;
+
   const nodeLabelRange = useMemo(
-    () => displayTree ? collectNodeLabelRange(displayTree, settings.nodeLabelSource) : emptyNodeLabelRange,
-    [displayTree, settings.nodeLabelSource]
+    () => displayTree ? collectNodeLabelRange(displayTree, settings.nodeLabelSource, nodeValueContext) : emptyNodeLabelRange,
+    [displayTree, nodeValueContext, settings.nodeLabelSource]
   );
 
   const nodeLabelRanges = useMemo(() => ({
     bootstrap: displayTree ? collectNodeLabelRange(displayTree, "bootstrap") : emptyNodeLabelRange,
     "sh-alrt": displayTree ? collectNodeLabelRange(displayTree, "sh-alrt") : emptyNodeLabelRange,
     "branch-length": displayTree ? collectNodeLabelRange(displayTree, "branch-length") : emptyNodeLabelRange,
-    "node-id": displayTree ? collectNodeLabelRange(displayTree, "node-id") : emptyNodeLabelRange
-  }), [displayTree]);
+    "node-id": displayTree ? collectNodeLabelRange(displayTree, "node-id") : emptyNodeLabelRange,
+    "node-age": displayTree ? collectNodeLabelRange(displayTree, "node-age", nodeValueContext) : emptyNodeLabelRange
+  }), [displayTree, nodeValueContext]);
 
   const selected = datasets.find((dataset) => dataset.id === selectedDataset) || null;
 
@@ -125,7 +156,7 @@ export function useTreeData({
 
   return {
     branchStats, displayTree, effectiveBranchStyles, effectiveCladeAnnotations, effectiveColoredRanges,
-    effectiveLabelStyles, effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges, selected, tree, treeError, treeStats,
+    effectiveLabelStyles, effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges, selected, timeTree, tree, treeError, treeStats,
     treeSummaryById, visualDatasets
   };
 }

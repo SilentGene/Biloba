@@ -1,10 +1,11 @@
 import { useMemo } from "react";
 import { labelTextFromStyle, mergeDefinedStyleEntries } from "../../../model/styles.js";
-import { nodeLabelNumericValue, supportLabelText } from "../../../model/tree.js";
+import { nodeLabelValue as nodeLabelValueFor } from "../../../model/tree.js";
 import { buildStyleIndex, stylesForNodes } from "../styleIndex.js";
 
 // Which branch, label and node styles apply to each node.
-export function useStyleLookup({ branchStyles, labelStyles, leaves, nodeMeta, nodeStyles, outer, radialLayoutScale, settings }) {
+// nodeValueContext: node ages and decimals for branch labels (model/tree.js NodeValueContext).
+export function useStyleLookup({ branchStyles, labelStyles, leaves, nodeMeta, nodeStyles, nodeValueContext, outer, radialLayoutScale, settings }) {
   const branchIndex = useMemo(() => buildStyleIndex(branchStyles, nodeMeta), [branchStyles, nodeMeta]);
   const tipLabelIndex = useMemo(
     () => buildStyleIndex(labelStyles, nodeMeta, (style) => (style.kind || "tip") === "tip"),
@@ -50,13 +51,7 @@ export function useStyleLookup({ branchStyles, labelStyles, leaves, nodeMeta, no
 
   function nodeLabelValue(meta) {
     if (!meta) return null;
-    if (settings.nodeLabelSource === "node-id") return { text: meta.node.id, numeric: null };
-    if (settings.nodeLabelSource === "branch-length") return { text: meta.node.length.toFixed(4), numeric: meta.node.length };
-    if (settings.nodeLabelSource === "original") return { text: meta.node.name || "", numeric: null };
-    return {
-      text: supportLabelText(meta.node, settings.nodeLabelSource),
-      numeric: nodeLabelNumericValue(meta.node, settings.nodeLabelSource)
-    };
+    return nodeLabelValueFor(meta.node, settings.nodeLabelSource, nodeValueContext || { decimals: settings.nodeLabelDecimals });
   }
 
   function shouldDrawNodeLabel(meta) {

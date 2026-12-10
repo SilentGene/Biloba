@@ -9,7 +9,10 @@ export const labelSourceOptions = [
   { value: "sh-alrt", label: msg("SH-aLRT") },
   { value: "original", label: msg("Original label") },
   { value: "node-id", label: msg("Node ID") },
-  { value: "branch-length", label: msg("Branch length") }
+  { value: "branch-length", label: msg("Branch length") },
+  // Only for time trees (model/timeTree.js).
+  { value: "node-age", label: msg("Node age") },
+  { value: "age-interval", label: msg("Age interval") }
 ];
 
 export const nodeLabelStyleOptions = [
@@ -147,6 +150,8 @@ export const defaultSettings = {
   nodeLabelPosition: 50,
   // Moves branch labels across their branch, in px; positive is up (towards the top of the text).
   nodeLabelOffset: 0,
+  // Decimal places of numeric branch labels; null: branch lengths with 4, node ages with up to 4 significant digits, support values as written.
+  nodeLabelDecimals: null,
   symbolShape: "circle",
   symbolFillColor: "#A1A1A1",
   symbolBorderColor: "#000000",

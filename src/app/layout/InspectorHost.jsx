@@ -7,7 +7,7 @@ export function InspectorHost() {
     addInferredLegend, addManualLegend, alignLegends, datasetElementModeById, datasets, deleteLegend,
     legends, nodeLabelRange, nodeLabelRanges, openDatasetEditor, panelScrollRequest, selected,
     selectedLegendId, setDatasetElementModeById, setSelectedDataset, setSelectedLegendId,
-    setSettings, settings, treeStats, updateDatasetConfig, updateLegend
+    setSettings, settings, timeTree, treeStats, updateDatasetConfig, updateLegend
   } = useAppContext();
   return (
     <AppearancePanel
@@ -16,6 +16,7 @@ export function InspectorHost() {
       tipCount={treeStats.leaves}
       nodeLabelRange={nodeLabelRange}
       nodeLabelRanges={nodeLabelRanges}
+      timeTree={timeTree}
       dataset={selected}
       datasets={datasets}
       scrollRequest={panelScrollRequest}

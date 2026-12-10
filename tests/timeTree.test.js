@@ -154,3 +154,22 @@ test("time values are rounded to the chosen decimals, or to 4 significant digits
   assert.equal(formatTimeValue(-0.00001, null), "-0.00001");
   assert.equal(formatTimeValue(Number.NaN, 2), "");
 });
+
+test("branch labels: node ages and intervals for time trees, decimals for numbers", async () => {
+  const { nodeLabelValue, collectNodeLabelRange } = await import("../src/model/tree.js");
+  const tree = parseNewick("((A:0.2,B:0.2)90[&95%={0.15,0.26}]:0.3,C:0.5)[&95%={0.45,0.6}];");
+  const info = timeTreeInfo(tree);
+  const ab = nodeByTips(tree, ["A", "B"]);
+  const context = { ages: info.ages, scale: timeScale(info, { timeScaleFactor: 100 }), intervalKey: "95%", decimals: null };
+  assert.deepEqual(nodeLabelValue(ab, "node-age", context), { text: "20", numeric: 20 });
+  assert.deepEqual(nodeLabelValue(ab, "age-interval", context), { text: "[15, 26]", numeric: null });
+  assert.deepEqual(nodeLabelValue(ab, "node-age", { ...context, decimals: 2 }), { text: "20.00", numeric: 20 });
+  assert.deepEqual(collectNodeLabelRange(tree, "node-age", context).values, [20, 50]);
+  // Not a time tree: no ages to show.
+  assert.deepEqual(nodeLabelValue(ab, "node-age", { decimals: null }), { text: "", numeric: null });
+  // Decimals for other numbers; null keeps today's forms.
+  assert.equal(nodeLabelValue(ab, "branch-length", { decimals: null }).text, "0.3000");
+  assert.equal(nodeLabelValue(ab, "branch-length", { decimals: 1 }).text, "0.3");
+  assert.equal(nodeLabelValue(ab, "bootstrap", { decimals: null }).text, "90");
+  assert.equal(nodeLabelValue(ab, "bootstrap", { decimals: 1 }).text, "90.0");
+});

@@ -840,3 +840,8 @@ More	更多	更多	その他	더 보기	Más	Plus	Mehr
 Show dataset name	显示数据集名称	顯示資料集名稱	データセット名を表示	데이터셋 이름 표시	Mostrar el nombre del conjunto de datos	Afficher le nom du jeu de données	Datensatznamen anzeigen
 gradient	渐变	漸層	グラデーション	그라데이션	degradado	dégradé	Verlauf
 Gradient fill	渐变填充	漸層填色	グラデーション塗り	그라데이션 채우기	Relleno degradado	Remplissage en dégradé	Verlaufsfüllung
+Node age	节点年龄	節點年齡	ノードの年代	노드 연대	Edad del nodo	Âge du nœud	Knotenalter
+Age interval	年龄区间	年齡區間	年代の区間	연대 구간	Intervalo de edad	Intervalle d’âge	Altersintervall
+Decimal places	小数位数	小數位數	小数点以下の桁数	소수 자릿수	Decimales	Décimales	Nachkommastellen
+Node age: {value}	节点年龄：{value}	節點年齡：{value}	ノードの年代：{value}	노드 연대: {value}	Edad del nodo: {value}	Âge du nœud : {value}	Knotenalter: {value}
+Age interval: {value}	年龄区间：{value}	年齡區間：{value}	年代の区間：{value}	연대 구간: {value}	Intervalo de edad: {value}	Intervalle d’âge : {value}	Altersintervall: {value}

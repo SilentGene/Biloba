@@ -157,7 +157,8 @@ The settings of the right-hand panel and where the tree was shown. Only settings
 | `show_scale`, `scale_bar_value` | The scale bar, and its length in branch length units (default: chosen automatically). Default true. |
 | `show_notes` | true draws the project's notes in the canvas's bottom-left corner (and in exports). Default false. |
 | `show_bootstrap` | Draw branch labels at all. Default true. |
-| `node_label_source` | Which node value branch labels show: bootstrap, sh-alrt, original, node-id or branch-length. Default bootstrap. |
+| `node_label_source` | Which node value branch labels show: bootstrap (a support value, or a BEAST `posterior` / MrBayes `prob` when the node has none), sh-alrt, original, node-id, branch-length, or for time trees node-age and age-interval. Default bootstrap. |
+| `node_label_decimals` | Decimal places of numeric branch labels. Default: branch lengths with 4, node ages with up to 4 significant digits, support values as written. |
 | `node_label_style` | text, symbol or different-symbols (symbols chosen by value, see [`[view.branch_label]`](#project-branch-label)). Default text. |
 | `node_label_min`, `node_label_max` | Only values in this range are shown. Default 0, 100. |
 | `node_label_color`, `node_label_size`, `node_label_position`, `node_label_offset` | Branch label text: color, size, position along the branch in percent, and shift across it in pixels. Default #000000, 10, 50, 0. |

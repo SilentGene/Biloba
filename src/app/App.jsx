@@ -79,7 +79,7 @@ export function App() {
   const {
     branchStats, displayTree, effectiveBranchStyles, effectiveCladeAnnotations, effectiveColoredRanges,
     effectiveLabelStyles, effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges,
-    selected, tree, treeError, treeStats, treeSummaryById, visualDatasets
+    selected, timeTree, tree, treeError, treeStats, treeSummaryById, visualDatasets
   } = useTreeData({
     activeTree, cladeAnnotations: previewCladeAnnotations || cladeAnnotations, collapsedNodeIds, datasets, newick,
     rotatedNodeIds, selectedDataset, settings, styleDatasets: previewDatasets, styleRulesDraft, treeTabs
@@ -211,7 +211,7 @@ export function App() {
     setDatasetElementModeById, setDraggedDatasetId, setNotes, setOpenMenu, setPruneDialog,
     setPruneDraft, setReplaceCursorId, setReplaceDraft, setSelectedDataset, setSelectedLegendId,
     setSelectedTipSearchId, setSettings, setStatus, setStyleDialog,
-    setUnmatchedRowsDialog, settings, showCanvasError, status, styleDialog, svgRef, t,
+    setUnmatchedRowsDialog, settings, showCanvasError, status, styleDialog, svgRef, t, timeTree,
     tipSearchHighlightStore, tipSearchOptions, tipSearchStore, toggleDatasetVisibility, toggleReplacePopover, toolbarRef, treeError,
     treeStats, treeSummaryById, treeTask, undoEditor, unmatchedRowsDialog,
     updateDatasetConfig, updateEditor, updateLegend,

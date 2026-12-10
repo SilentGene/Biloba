@@ -32,6 +32,7 @@ export function TreeCanvasHost() {
     settings,
     showCanvasError,
     svgRef,
+    timeTree,
     updateLegend
   } = useAppContext();
   // Leaves matching the leaf search; a change re-renders only the canvas (see useTipSearch).
@@ -54,6 +55,7 @@ export function TreeCanvasHost() {
       showAllTipLabels={settings.sampleTipLabels === false}
       zoom={1}
       isRooted={activeTree.rooted === true}
+      timeTree={timeTree}
       viewKey={activeTree.id}
       onViewportChange={canvasScaleStore.set}
       onViewportMove={canvasViewportStore.set}

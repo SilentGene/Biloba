@@ -193,7 +193,10 @@ export function BranchControls({ settings, update, updateColor }) {
   );
 }
 
-export function NodeLabelControls({ settings, update, updateColor, nodeLabelRange, nodeLabelRanges }) {
+// Sources whose labels are numbers, so a number of decimal places can be chosen.
+const decimalLabelSources = new Set(["bootstrap", "sh-alrt", "branch-length", "node-age", "age-interval"]);
+
+export function NodeLabelControls({ settings, update, updateColor, nodeLabelRange, nodeLabelRanges, timeTree }) {
   const { t } = useLanguage();
   const symbolRules = settings.symbolRules?.length ? settings.symbolRules : defaultSettings.symbolRules;
   const symbolPresets = symbolPresetsForRange(nodeLabelRange);
@@ -218,7 +221,13 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
   const showDisplayRange = nodeLabelSourceHasRange(settings.nodeLabelSource) && settings.nodeLabelStyle !== "different-symbols";
   // SH-aLRT is offered only for trees with IQ-TREE style "SH-aLRT/UFBoot" labels.
   const hasShAlrt = Boolean(nodeLabelRanges?.["sh-alrt"]?.values?.length);
-  const sourceOptions = labelSourceOptions.filter((option) => option.value !== "sh-alrt" || hasShAlrt || settings.nodeLabelSource === "sh-alrt");
+  // Node ages only for time trees; age intervals only when the tree has them.
+  const offered = {
+    "sh-alrt": hasShAlrt,
+    "node-age": Boolean(timeTree?.active),
+    "age-interval": Boolean(timeTree?.active && timeTree.intervalKey)
+  };
+  const sourceOptions = labelSourceOptions.filter((option) => offered[option.value] !== false || settings.nodeLabelSource === option.value);
   const updateNodeLabelSource = (nodeLabelSource) => {
     const range = nodeLabelRanges?.[nodeLabelSource] || { min: defaultSettings.nodeLabelMin, max: defaultSettings.nodeLabelMax };
     update({
@@ -295,6 +304,20 @@ export function NodeLabelControls({ settings, update, updateColor, nodeLabelRang
             <InputNumber aria-label={t("Size")} min={1} step={1} changeOnWheel value={settings.nodeLabelSize} onChange={(nodeLabelSize) => update({ nodeLabelSize: coerceNumber(nodeLabelSize, settings.nodeLabelSize) })} />
           </Tooltip>
         </CompactRow>
+      )}
+      {settings.nodeLabelStyle === "text" && decimalLabelSources.has(settings.nodeLabelSource) && (
+        <AppearanceControlRow label={t("Decimal places")}>
+          <InputNumber
+            min={0}
+            max={12}
+            step={1}
+            precision={0}
+            changeOnWheel
+            placeholder={t("Auto")}
+            value={settings.nodeLabelDecimals ?? null}
+            onChange={(value) => update({ nodeLabelDecimals: Number.isInteger(value) ? value : null })}
+          />
+        </AppearanceControlRow>
       )}
       {settings.nodeLabelStyle === "symbol" && (
         <SymbolRuleControls rule={settings} update={update} mode="single" />

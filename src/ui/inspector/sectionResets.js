@@ -52,6 +52,7 @@ export function createSectionResets({ nodeLabelRange, nodeLabelRanges, update })
       nodeLabelSize: defaultSettings.nodeLabelSize,
       nodeLabelPosition: defaultSettings.nodeLabelPosition,
       nodeLabelOffset: defaultSettings.nodeLabelOffset,
+      nodeLabelDecimals: defaultSettings.nodeLabelDecimals,
       symbolShape: defaultSettings.symbolShape,
       symbolFillColor: defaultSettings.symbolFillColor,
       symbolBorderColor: defaultSettings.symbolBorderColor,

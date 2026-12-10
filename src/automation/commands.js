@@ -1055,7 +1055,7 @@ const settingChoices = {
   timeDirection: ["age", "date"]
 };
 
-const nullableSettings = new Set(["treeX", "treeY", "treeZoom", "scaleBarValue", "timeRootAge"]);
+const nullableSettings = new Set(["treeX", "treeY", "treeZoom", "scaleBarValue", "timeRootAge", "nodeLabelDecimals"]);
 
 /** The view settings a client can set: key, type, default and allowed values. */
 export function viewSettingsSchema() {

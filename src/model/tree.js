@@ -1,4 +1,5 @@
 import { mergeDefinedStyleEntries } from "./styles.js";
+import { formatTimeValue, nodeInterval } from "./timeTree.js";
 
 export const emptyTreeStats = { rows: [], leaves: 0 };
 
@@ -182,8 +183,26 @@ export function supportLabelText(node, source) {
   return pair ? pair.bootstrap : value;
 }
 
-export function nodeLabelNumericValue(node, source) {
+/**
+ * @typedef {object} NodeValueContext What branch labels need besides the node itself.
+ * @property {Map<string, number> | null} [ages] Node ages (model/timeTree.js) when the tree is shown as a time tree.
+ * @property {import("./timeTree.js").TimeScale | null} [scale] How ages are shown.
+ * @property {string | null} [intervalKey] The node age interval attribute.
+ * @property {number | null} [decimals] Decimal places for numbers; null keeps the automatic form.
+ */
+
+/**
+ * @param {any} node
+ * @param {string} source
+ * @param {NodeValueContext} [context]
+ */
+export function nodeLabelNumericValue(node, source, context) {
   if (source === "branch-length") return Number.isFinite(node.length) ? node.length : null;
+  if (source === "node-age") {
+    const age = context?.ages?.get(node.id);
+    return age === undefined || !context?.scale ? null : context.scale.value(age);
+  }
+  if (source === "age-interval") return null;
   if (source === "sh-alrt" && !parseSupportPair(node.support ?? node.name)) return null;
   if (source === "bootstrap" || source === "sh-alrt") {
     const numeric = Number(supportLabelText(node, source));
@@ -192,16 +211,51 @@ export function nodeLabelNumericValue(node, source) {
   return null;
 }
 
-/** @param {string} source */
-export function nodeLabelSourceHasRange(source) {
-  return source !== "node-id" && source !== "original";
+/**
+ * The text and number a branch label shows for a node.
+ * @param {any} node
+ * @param {string} source bootstrap, sh-alrt, original, node-id, branch-length, node-age or age-interval.
+ * @param {NodeValueContext} [context]
+ * @returns {{ text: string, numeric: number | null }}
+ */
+export function nodeLabelValue(node, source, context = {}) {
+  const decimals = Number.isInteger(context.decimals) && context.decimals >= 0 ? Math.min(context.decimals, 12) : null;
+  if (source === "node-id") return { text: node.id, numeric: null };
+  if (source === "original") return { text: node.name || "", numeric: null };
+  if (source === "branch-length") {
+    const length = Number.isFinite(node.length) ? node.length : 0;
+    return { text: length.toFixed(decimals ?? 4), numeric: length };
+  }
+  if (source === "node-age") {
+    const numeric = nodeLabelNumericValue(node, source, context);
+    return numeric === null ? { text: "", numeric: null } : { text: formatTimeValue(numeric, decimals), numeric };
+  }
+  if (source === "age-interval") {
+    const interval = context.scale ? nodeInterval(node, context.intervalKey) : null;
+    if (!interval) return { text: "", numeric: null };
+    const [low, high] = interval.map((age) => context.scale.value(age)).sort((a, b) => a - b);
+    return { text: `[${formatTimeValue(low, decimals)}, ${formatTimeValue(high, decimals)}]`, numeric: null };
+  }
+  const text = supportLabelText(node, source);
+  const numeric = nodeLabelNumericValue(node, source, context);
+  return { text: decimals !== null && numeric !== null ? numeric.toFixed(decimals) : text, numeric };
 }
 
-export function collectNodeLabelRange(root, source) {
+/** @param {string} source */
+export function nodeLabelSourceHasRange(source) {
+  return source !== "node-id" && source !== "original" && source !== "age-interval";
+}
+
+/**
+ * @param {any} root
+ * @param {string} source
+ * @param {NodeValueContext} [context]
+ */
+export function collectNodeLabelRange(root, source, context) {
   const values = [];
   function walk(node) {
     if (node.children.length) {
-      const numeric = nodeLabelNumericValue(node, source);
+      const numeric = nodeLabelNumericValue(node, source, context);
       if (numeric !== null) values.push(numeric);
     }
     node.children.forEach(walk);

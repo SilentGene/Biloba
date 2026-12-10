@@ -78,6 +78,7 @@ export const projectViewSettingFields = [
   ["node_label_size", "nodeLabelSize"],
   ["node_label_position", "nodeLabelPosition"],
   ["node_label_offset", "nodeLabelOffset"],
+  ["node_label_decimals", "nodeLabelDecimals"],
   ["symbol_shape", "symbolShape"],
   ["symbol_fill_color", "symbolFillColor"],
   ["symbol_border_color", "symbolBorderColor"],

@@ -41,6 +41,8 @@ export function TreeCanvas({
   showAllTipLabels = false,
   zoom,
   isRooted = false,
+  // The tree's node ages and how they are shown (useTreeData's timeTree), or null.
+  timeTree = null,
   viewKey,
   onViewportChange,
   onViewportMove,
@@ -104,7 +106,7 @@ export function TreeCanvas({
   const {
     branchStyleForLink, datasetTrackBaseRadius, explicitNodeStyleForNode, labelRadius,
     labelStyleForNode, nodeLabelValue, shouldDrawNodeLabel
-  } = useStyleLookup({ branchStyles, labelStyles, leaves, nodeMeta, nodeStyles, outer, radialLayoutScale, settings });
+  } = useStyleLookup({ branchStyles, labelStyles, leaves, nodeMeta, nodeStyles, nodeValueContext: timeTree?.nodeValueContext, outer, radialLayoutScale, settings });
 
   const { branchLabelAnchor, branchLabelTextPlacement, incomingBranchOneThirdPoint, nodeSymbolStyle } = useBranchLabelPlacement({ cx, cy, explicitNodeStyleForNode, incomingLinkByChildId, nodes, settings });
 
@@ -218,6 +220,7 @@ export function TreeCanvas({
     setFocusedLegendId,
     setHoveredLegendId,
     setScaleMenu,
+    timeTree,
     tooltip,
     tooltipCladeName,
     tooltipIsTip,

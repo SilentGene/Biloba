@@ -16,6 +16,7 @@ export function AppearancePanel({
   tipCount,
   nodeLabelRange,
   nodeLabelRanges,
+  timeTree,
   dataset,
   datasets,
   scrollRequest,
@@ -45,7 +46,7 @@ export function AppearancePanel({
     onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
     onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
     onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-    resetTipLabels, scrollRequest, selectedLegendId, settings, t, tipCount, update, updateColor
+    resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor
   });
 
   const navigation = useSectionNavigation(sectionKeys, { storageKey: "biloba.inspectorScrollTop" });
