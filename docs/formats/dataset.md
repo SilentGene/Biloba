@@ -249,6 +249,7 @@ Shade the area behind a clade and optionally write its name, to show groups such
 | `show_border` | false draws no outline. Default true. |
 | `border_color` | Outline color. Default: the range's color. |
 | `rounded_corner` | true rounds the corners. Default true. |
+| `gradient` | true fades the fill from 10% of fill_opacity on the root side to all of it on the tip side. Default false. |
 | `show_label` | true writes the range's name (range_label, else the id). Default true. |
 | `label_font_size` | Size of the name. Default 10. |
 | `rotate_label` | true writes the name along the outer edge of the range instead of across it. Default false. |
@@ -266,7 +267,7 @@ All columns are optional except id.
 | `fill_opacity / border_opacity` | 0 to 1. |
 | `border_width` | Outline width. |
 | `show_border / border_color` | Whether to draw the outline, and its color (default: the range's color). |
-| `rounded_corner` | TRUE or FALSE. |
+| `rounded_corner / gradient` | TRUE or FALSE. |
 | `show_label / label_font_size / rotate_label` | Whether and how the name is written. |
 | *empty cell* | Uses the setting of the same name above (or its default). |
 

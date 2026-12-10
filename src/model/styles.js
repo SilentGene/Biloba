@@ -19,6 +19,7 @@ export function normalizeColoredRanges(items = []) {
       showBorder: item.showBorder !== false,
       borderColor: item.borderColor || undefined,
       roundedCorner: item.roundedCorner !== false,
+      gradient: item.gradient === true,
       showLabel: item.showLabel !== false,
       edgeAlignedLabel: item.edgeAlignedLabel === true,
       labelFontSize: clampNumber(item.labelFontSize, 1, 200, defaultColoredRangeLabelFontSize),

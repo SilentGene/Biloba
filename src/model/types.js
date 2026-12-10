@@ -104,6 +104,7 @@
  * @property {boolean} showBorder
  * @property {string} [borderColor] Outline color; the range's own color when missing.
  * @property {boolean} roundedCorner
+ * @property {boolean} [gradient] Fill fades from 10% of fill_opacity on the root side to all of it on the tip side.
  * @property {boolean} showLabel
  * @property {boolean} edgeAlignedLabel
  * @property {number} labelFontSize

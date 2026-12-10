@@ -87,7 +87,7 @@ export function TreeCanvas({
   });
 
   const { incomingLinkByChildId, links, nodes } = useTreeLinks({
-    isRectangular, isSlanted, isUnrooted, nodePoint, positions, radialArcPointsAlong,
+    isRectangular, isSlanted, isUnrooted, leafGap, nodePoint, positions, radialArcPointsAlong,
     radialPointAtRadius, radialRadiusForPos, rectPoint, settings, tree, unrootedPoint
   });
 

@@ -191,7 +191,7 @@ export function mergeSettings(settings = {}) {
     ...settings,
     symbolRules: (settings.symbolRules || defaultSettings.symbolRules).map((rule) => ({ ...rule })),
     rectangularStyle: defaultSettings.rectangularStyle,
-    rectangularLayoutStyle: settings.rectangularLayoutStyle === "slanted" ? "slanted" : "normal",
+    rectangularLayoutStyle: ["slanted", "rounded"].includes(settings.rectangularLayoutStyle) ? settings.rectangularLayoutStyle : "normal",
     unrootedStyle: defaultSettings.unrootedStyle,
     collapsedStyle: settings.collapsedStyle === "isosceles" ? "isosceles" : defaultSettings.collapsedStyle
   };

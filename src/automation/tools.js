@@ -198,6 +198,7 @@ export const automationTools = [
       show_border: { type: "boolean" },
       border_color: color,
       rounded_corner: { type: "boolean" },
+      gradient: { type: "boolean", description: "Fade the fill from 10% of fill_opacity on the root side to fill_opacity on the tip side." },
       show_label: { type: "boolean" },
       rotate_label: { type: "boolean" },
       label_font_size: { type: "number" }

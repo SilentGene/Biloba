@@ -680,6 +680,7 @@ function addColoredRange(present, args) {
     showBorder: args.show_border,
     borderColor: color(args.border_color, "border_color"),
     roundedCorner: args.rounded_corner,
+    gradient: args.gradient,
     showLabel: args.show_label,
     edgeAlignedLabel: args.rotate_label,
     labelFontSize: number(args.label_font_size, "label_font_size", { min: 1, max: 200 }),

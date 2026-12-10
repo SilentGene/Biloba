@@ -28,6 +28,7 @@ export const coloredRangeElementSettings = {
     scope: ["rangeScope", msg("scope")],
     color: ["color", msg("color")],
     rounded_corner: ["roundedCorner", msg("rounded corners")],
+    gradient: ["gradient", msg("gradient")],
     fill_opacity: ["fillOpacity", msg("fill opacity")],
     border_opacity: ["borderOpacity", msg("border opacity")],
     border_width: ["borderWidth", msg("border width")],

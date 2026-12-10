@@ -1,5 +1,6 @@
 import paper from "paper/dist/paper-core.js";
 import { arrayMax, arrayMin, clampNumber } from "../../utils/numbers.js";
+import { fadedRangeFill } from "./coloredRanges.js";
 import { defaultColoredRangeBorderOpacity, defaultColoredRangeBorderWidth, defaultColoredRangeFillOpacity, defaultColoredRangeLabelFontSize } from "../../datasets/config.js";
 
 // The shaded area behind the hovered clade's labels. Drawn by the hover pass, below the ranges.
@@ -117,7 +118,8 @@ export function drawColoredRanges({
           fillColor,
           strokeColor,
           strokeWidth: borderWidth,
-          rounded: range.roundedCorner !== false
+          rounded: range.roundedCorner !== false,
+          gradient: range.gradient === true
         });
         if (range.showLabel !== false) {
           const labelFontSize = clampNumber(range.labelFontSize, 1, 200, defaultColoredRangeLabelFontSize);
@@ -130,11 +132,16 @@ export function drawColoredRanges({
       let rangeRight = rangeScope === "clade" && branchStart ? Math.max(right + pad, branchStart[0]) : right + pad;
       if (settings.invertTree) rangeLeft = Math.min(rangeLeft, alignedLabelLeft);
       else rangeRight = Math.max(branchStart ? branchStart[0] : -Infinity, alignedLabelRight);
+      // Gradient: faint on the root side (left, or right when the tree is inverted).
+      const middleY = (top + bottom) / 2;
+      const rectangleFill = range.gradient
+        ? fadedRangeFill(scope, fillColor, [settings.invertTree ? rangeRight : rangeLeft, middleY], [settings.invertTree ? rangeLeft : rangeRight, middleY])
+        : fillColor;
       addContent(new scope.Path.Rectangle({
         from: [rangeLeft, top - 2],
         to: [rangeRight, bottom + 2],
         radius: range.roundedCorner === false ? 0 : 4,
-        fillColor,
+        fillColor: rectangleFill,
         strokeColor: borderWidth > 0 ? strokeColor : null,
         strokeWidth: borderWidth
       }));

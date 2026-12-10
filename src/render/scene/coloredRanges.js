@@ -1,11 +1,30 @@
 import { clampNumber } from "../../utils/numbers.js";
 import { defaultColoredRangeLabelFontSize } from "../../datasets/config.js";
 
+// Share of the fill opacity a gradient range starts with on the root side.
+export const coloredRangeGradientStart = 0.1;
+
+/**
+ * A fill that fades from coloredRangeGradientStart of the color's alpha at `origin` (the root side) to
+ * all of it at `destination`. radial: a ring gradient around `origin` that starts at `startOffset`
+ * (0-1) of the way to `destination`.
+ */
+export function fadedRangeFill(scope, fillColor, origin, destination, { radial = false, startOffset = 0 } = {}) {
+  const end = fillColor.clone();
+  const start = fillColor.clone();
+  start.alpha = fillColor.alpha * coloredRangeGradientStart;
+  return new scope.Color({
+    gradient: { stops: [[start, clampNumber(startOffset, 0, 1, 0)], [end, 1]], radial },
+    origin: new scope.Point(origin),
+    destination: new scope.Point(destination)
+  });
+}
+
 // Colored range backgrounds and their labels in every layout.
 export function createColoredRangeDrawing({ addContent, createText, cx, cy, drawText, isRectangular, links, radialTrackPoint, scope }) {
   // A ring sector. rounded: its four corners are quarter ellipses in (angle, radius) space, so they
   // follow the arcs.
-  function drawRadialRangeSector({ startAngle, endAngle, innerRadius, outerRadius, fillColor, strokeColor, strokeWidth, rounded = false }) {
+  function drawRadialRangeSector({ startAngle, endAngle, innerRadius, outerRadius, fillColor, strokeColor, strokeWidth, rounded = false, gradient = false }) {
     const path = new scope.Path();
     const span = Math.max(0.0001, endAngle - startAngle);
     const thickness = outerRadius - innerRadius;
@@ -42,7 +61,12 @@ export function createColoredRangeDrawing({ addContent, createText, cx, cy, draw
     arc(endAngle - innerAngle, startAngle + innerAngle, innerRadius);
     corner(startAngle + innerAngle, innerRadius + innerCorner, innerAngle, innerCorner, (_, s) => -s, (c) => -c);
     path.closed = true;
-    path.fillColor = fillColor;
+    path.fillColor = gradient && outerRadius > 0
+      ? fadedRangeFill(scope, fillColor, radialTrackPoint(0, 0), radialTrackPoint(0, outerRadius), {
+        radial: true,
+        startOffset: innerRadius / outerRadius
+      })
+      : fillColor;
     path.strokeColor = strokeWidth > 0 ? strokeColor : null;
     path.strokeWidth = strokeWidth;
     return addContent(path);
@@ -95,7 +119,11 @@ export function createColoredRangeDrawing({ addContent, createText, cx, cy, draw
     const path = new scope.Path();
     hull.forEach((point) => path.add(new scope.Point(point)));
     path.closed = true;
-    path.fillColor = fillColor;
+    // Gradient: from the clade's root towards the hull point farthest from it.
+    const farthest = hull.reduce((best, point) => (
+      Math.hypot(point[0] - center[0], point[1] - center[1]) > Math.hypot(best[0] - center[0], best[1] - center[1]) ? point : best
+    ), hull[0]);
+    path.fillColor = range.gradient ? fadedRangeFill(scope, fillColor, center, farthest) : fillColor;
     path.strokeColor = strokeWidth > 0 ? strokeColor : null;
     path.strokeWidth = strokeWidth;
     if (range.roundedCorner !== false) path.smooth({ type: "geometric", factor: 0.18 });

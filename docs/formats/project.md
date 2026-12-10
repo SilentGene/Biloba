@@ -143,7 +143,7 @@ The settings of the right-hand panel and where the tree was shown. Only settings
 | `layout` | rectangular, radial (circular) or unrooted. Default rectangular. |
 | `layout_scale_x`, `layout_scale_y` | Scaling factor, horizontal and vertical (the circular and unrooted layouts use one factor for both). Default 1. |
 | `radial_rotation`, `radial_arc`, `radial_clockwise` | Circular layout: rotation and arc in degrees, and the direction. Default 40, 350, true. |
-| `rectangular_rotation`, `rectangular_layout_style`, `invert_tree` | Rectangular layout: rotation in degrees, normal or slanted, and whether the tree is drawn upside down. Default 0, normal, false. |
+| `rectangular_rotation`, `rectangular_layout_style`, `invert_tree` | Rectangular layout: rotation in degrees, normal, slanted or rounded (rounded corners), and whether the tree is drawn upside down. Default 0, normal, false. |
 | `unrooted_rotation` | Unrooted layout: rotation in degrees. Default 0. |
 | `board_rotation` | Rotation of the whole drawing in steps of 90 degrees. Default 0. |
 | `collapsed_style` | How a collapsed clade's triangle is drawn: normal or isosceles. Default normal. |

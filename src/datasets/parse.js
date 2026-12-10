@@ -163,7 +163,7 @@ export const datasetConfigSections = {
     branch: listed("color", "line_style", "width", "scope")
   },
   colored_range: {
-    range: listed("fill_opacity", "border_opacity", "border_width", "show_border", "border_color", "color", "rounded_corner", "scope"),
+    range: listed("fill_opacity", "border_opacity", "border_width", "show_border", "border_color", "color", "rounded_corner", "gradient", "scope"),
     label: (key) => labelKey(key) || key === "rotate_label"
   },
   heatmap: {
@@ -474,6 +474,7 @@ export function parseColoredRangeDataset(content) {
       id: targetId,
       label: hasDatasetValue(row, "range_label") ? row.range_label : targetId,
       roundedCorner: hasDatasetValue(row, "rounded_corner") ? parseDatasetBoolean(row.rounded_corner, true) : undefined,
+      gradient: hasDatasetValue(row, "gradient") ? parseDatasetBoolean(row.gradient, false) : undefined,
       rangeScope: hasDatasetValue(row, "scope") ? parseRangeScope(row.scope) : undefined,
       color: hasDatasetValue(row, "color") ? row.color : undefined,
       fillOpacity: Number.isFinite(fillOpacity) ? fillOpacity : undefined,

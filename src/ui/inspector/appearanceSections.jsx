@@ -88,7 +88,8 @@ export function LayoutControls({ settings, update }) {
                   value={settings.rectangularLayoutStyle}
                   options={[
                     { value: "normal", label: t("Normal") },
-                    { value: "slanted", label: t("Slanted") }
+                    { value: "slanted", label: t("Slanted") },
+                    { value: "rounded", label: t("Rounded") }
                   ]}
                   onChange={(rectangularLayoutStyle) => update({ rectangularLayoutStyle })}
                 />

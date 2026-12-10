@@ -364,9 +364,10 @@ msgstr "`rectangular_rotation`, `rectangular_layout_style`, `invert_tree`"
 
 #: ../../formats/project.md:146
 msgid ""
-"Rectangular layout: rotation in degrees, normal or slanted, and whether "
-"the tree is drawn upside down. Default 0, normal, false."
-msgstr "矩形布局：旋转角度（度）、normal 或 slanted（斜线），以及是否上下翻转。默认 0、normal、false。"
+"Rectangular layout: rotation in degrees, normal, slanted or rounded "
+"(rounded corners), and whether the tree is drawn upside down. Default 0, "
+"normal, false."
+msgstr "矩形布局：旋转角度（度）、normal、slanted（斜线）或 rounded（圆角），以及是否上下翻转。默认 0、normal、false。"
 
 #: ../../formats/project.md:146
 msgid "`unrooted_rotation`"

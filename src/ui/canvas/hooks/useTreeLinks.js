@@ -1,15 +1,16 @@
 import { useMemo } from "react";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
+import { pointTowards, roundedCornerMaxRadius, roundedCornerRadius } from "../../../layout/roundedBranches.js";
 
 // The branch segments and node points to draw, and each node's incoming branch
 // (incomingLinkByChildId: the first link drawn to that node).
 export function useTreeLinks({
-  isRectangular, isSlanted, isUnrooted, nodePoint, positions, radialArcPointsAlong,
+  isRectangular, isSlanted, isUnrooted, leafGap, nodePoint, positions, radialArcPointsAlong,
   radialPointAtRadius, radialRadiusForPos, rectPoint, settings, tree, unrootedPoint
 }) {
   return useMemo(() => {
     const built = buildTreeLinks({
-      isRectangular, isSlanted, isUnrooted, nodePoint, positions, radialArcPointsAlong,
+      isRectangular, isSlanted, isUnrooted, leafGap, nodePoint, positions, radialArcPointsAlong,
       radialPointAtRadius, radialRadiusForPos, rectPoint, settings, tree, unrootedPoint
     });
     const incomingLinkByChildId = new Map();
@@ -18,16 +19,18 @@ export function useTreeLinks({
     });
     return { ...built, incomingLinkByChildId };
   }, [
-    isRectangular, isSlanted, isUnrooted, nodePoint, positions, radialArcPointsAlong,
+    isRectangular, isSlanted, isUnrooted, leafGap, nodePoint, positions, radialArcPointsAlong,
     radialPointAtRadius, radialRadiusForPos, rectPoint, settings, tree, unrootedPoint
   ]);
 }
 
 function buildTreeLinks({
-  isRectangular, isSlanted, isUnrooted, nodePoint, positions, radialArcPointsAlong,
+  isRectangular, isSlanted, isUnrooted, leafGap, nodePoint, positions, radialArcPointsAlong,
   radialPointAtRadius, radialRadiusForPos, rectPoint, settings, tree, unrootedPoint
 }) {
   const links = [];
+  const isRounded = isRectangular && settings.rectangularLayoutStyle === "rounded";
+  const cornerMaxRadius = roundedCornerMaxRadius(leafGap * (settings.layoutScaleY || 1));
 
   const nodes = [];
 
@@ -94,6 +97,29 @@ function buildTreeLinks({
       });
       const minY = arrayMin(childPoints.map((point) => point.childY));
       const maxY = arrayMax(childPoints.map((point) => point.childY));
+      if (isRounded) {
+        // The child branches keep their corner as (x1, y1); `curveStart` is where the curve
+        // leaves the parent's line, and the line stops at its outermost children's curves.
+        let splitStart = [nx, minY];
+        let splitEnd = [nx, maxY];
+        const branchLinks = childPoints.map(({ child, childX, childY }) => {
+          const link = { id: `${node.id}-${child.id}`, kind: "line", childId: child.id, x1: nx, y1: childY, x2: childX, y2: childY };
+          const radius = roundedCornerRadius([nx, ny], [nx, childY], [childX, childY], cornerMaxRadius);
+          if (radius) {
+            const curveStart = pointTowards([nx, childY], [nx, ny], radius);
+            link.corner = { radius, curveStart };
+            if (childY === minY) splitStart = curveStart;
+            if (childY === maxY) splitEnd = curveStart;
+          }
+          return link;
+        });
+        links.push({ id: `${node.id}-split`, kind: "line", nodeId: node.id, x1: splitStart[0], y1: splitStart[1], x2: splitEnd[0], y2: splitEnd[1] });
+        branchLinks.forEach((link, index) => {
+          links.push(link);
+          walk(childPoints[index].child);
+        });
+        return;
+      }
       if (!isSlanted) links.push({ id: `${node.id}-split`, kind: "line", nodeId: node.id, x1: nx, y1: minY, x2: nx, y2: maxY });
       childPoints.forEach(({ child, childX, childY }) => {
         links.push({ id: `${node.id}-${child.id}`, kind: "line", childId: child.id, x1: nx, y1: isSlanted ? ny : childY, x2: childX, y2: childY });

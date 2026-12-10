@@ -35,11 +35,13 @@ export function coloredRangeFromDraft(node, draft = {}, id = crypto.randomUUID()
   const showBorder = draft.showBorder !== false;
   const borderColor = draft.borderColor ? colorToHex(draft.borderColor, color) : undefined;
   const roundedCorner = draft.roundedCorner !== false;
+  // Left empty unless switched on, so the dataset's gradient setting applies.
+  const gradient = draft.gradient === true || undefined;
   const showLabel = draft.showLabel !== false;
   const edgeAlignedLabel = draft.edgeAlignedLabel === true;
   const labelFontSize = clampNumber(draft.labelFontSize, 1, 200, defaultColoredRangeLabelFontSize);
   const rangeScope = ["label", "clade", "full"].includes(draft.rangeScope) ? draft.rangeScope : "clade";
-  return { id, label, color, fillOpacity, borderOpacity, borderWidth, showBorder, borderColor, roundedCorner, showLabel, edgeAlignedLabel, labelFontSize, rangeScope, nodeIds: [node.id] };
+  return { id, label, color, fillOpacity, borderOpacity, borderWidth, showBorder, borderColor, roundedCorner, gradient, showLabel, edgeAlignedLabel, labelFontSize, rangeScope, nodeIds: [node.id] };
 }
 
 // targetId: the dataset id naming the range's node (cladeRowTargetId), else its node id.
@@ -55,6 +57,7 @@ export function coloredRangeDatasetRow(range, targetId = range?.nodeIds?.[0]) {
     showBorder: range.showBorder,
     borderColor: range.borderColor,
     roundedCorner: range.roundedCorner,
+    gradient: range.gradient,
     showLabel: range.showLabel,
     edgeAlignedLabel: range.edgeAlignedLabel,
     labelFontSize: range.labelFontSize,

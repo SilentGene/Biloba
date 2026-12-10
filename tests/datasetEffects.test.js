@@ -166,3 +166,22 @@ test("adding a node to a colored range adds a row after the range's row", () => 
   const shown = datasetEffects({ datasets: [next], tree: first, settings }).coloredRanges;
   assert.deepEqual(shown.map((item) => item.label), ["AB", "AB", "D"]);
 });
+
+test("a colored range's gradient comes from its row, else from the dataset's gradient setting", () => {
+  const text = [
+    "[[dataset.colored_range]]",
+    'name = "Ranges"',
+    "gradient = true",
+    'sep = "\t"',
+    'data = """',
+    "id\trange_label\tgradient",
+    "A|B\tAB\t",
+    "C|D\tCD\tFALSE",
+    '"""'
+  ].join("\n");
+  const dataset = { id: "g", enabled: true, ...describeDataset(text) };
+  const shown = datasetEffects({ datasets: [dataset], tree: first, settings });
+  assert.deepEqual(shown.coloredRanges.map((item) => item.gradient), [true, false]);
+  const plain = datasetEffects({ datasets: [range], tree: first, settings });
+  assert.equal(plain.coloredRanges[0].gradient, false, "off by default");
+});

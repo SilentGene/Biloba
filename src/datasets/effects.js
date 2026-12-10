@@ -44,6 +44,7 @@ export function coloredRangeFromRow(row, nodeIds, datasetId, config = {}) {
     showBorder: row.showBorder ?? parseDatasetBoolean(rangeDefaults.show_border, true),
     borderColor: (row.borderColor ?? rangeDefaults.border_color) ? colorToHex(row.borderColor ?? rangeDefaults.border_color, "#d79a27") : undefined,
     roundedCorner: row.roundedCorner ?? parseDatasetBoolean(rangeDefaults.rounded_corner, true),
+    gradient: row.gradient ?? parseDatasetBoolean(rangeDefaults.gradient, false),
     showLabel: row.showLabel ?? parseDatasetBoolean(labelDefaults.show_label, true),
     edgeAlignedLabel: row.edgeAlignedLabel ?? parseDatasetBoolean(labelDefaults.rotate_label, false),
     labelFontSize: clampNumber(row.labelFontSize ?? labelDefaults.label_font_size, 1, 200, defaultColoredRangeLabelFontSize),

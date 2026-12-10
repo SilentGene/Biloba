@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 23:29+1000\n"
+"POT-Creation-Date: 2026-12-10 00:30+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -170,11 +170,11 @@ msgid ""
 "groups such as orders or families."
 msgstr "给 clade 的区域加底色，并可写上名称，用来标出目、科等分组。"
 
-#: ../../formats/dataset.md:24 ../../formats/dataset.md:292
+#: ../../formats/dataset.md:24 ../../formats/dataset.md:293
 msgid "![Colored strip](../_static/datasets/colored_strip.svg)"
 msgstr "![Colored strip](../_static/datasets/colored_strip.svg)"
 
-#: ../../formats/dataset.md:25 ../../formats/dataset.md:292
+#: ../../formats/dataset.md:25 ../../formats/dataset.md:293
 msgid "Colored strip"
 msgstr "色带"
 
@@ -182,17 +182,17 @@ msgstr "色带"
 msgid "[Colored strip](#dataset-colored-strip)"
 msgstr "[色带](#dataset-colored-strip)"
 
-#: ../../formats/dataset.md:25 ../../formats/dataset.md:290
+#: ../../formats/dataset.md:25 ../../formats/dataset.md:291
 msgid ""
 "A strip, line or bracket beside the tip labels marking groups of tips "
 "(habitat, taxonomy, cluster), with optional text."
 msgstr "在末端标签旁边画色带、线条或括号，标出一组末端（生境、分类、聚类），可附文字。"
 
-#: ../../formats/dataset.md:25 ../../formats/dataset.md:352
+#: ../../formats/dataset.md:25 ../../formats/dataset.md:353
 msgid "![Heatmap](../_static/datasets/heatmap.svg)"
 msgstr "![Heatmap](../_static/datasets/heatmap.svg)"
 
-#: ../../formats/dataset.md:26 ../../formats/dataset.md:352
+#: ../../formats/dataset.md:26 ../../formats/dataset.md:353
 msgid "Heatmap"
 msgstr "热图"
 
@@ -200,17 +200,17 @@ msgstr "热图"
 msgid "[Heatmap](#dataset-heatmap)"
 msgstr "[热图](#dataset-heatmap)"
 
-#: ../../formats/dataset.md:26 ../../formats/dataset.md:350
+#: ../../formats/dataset.md:26 ../../formats/dataset.md:351
 msgid ""
 "A grid of colored cells beside the tips, one column per sample or "
 "variable, colored by value."
 msgstr "在末端旁边画一排彩色格子，每列是一个样本或变量，颜色表示数值大小。"
 
-#: ../../formats/dataset.md:26 ../../formats/dataset.md:418
+#: ../../formats/dataset.md:26 ../../formats/dataset.md:419
 msgid "![Bar chart](../_static/datasets/bar.svg)"
 msgstr "![Bar chart](../_static/datasets/bar.svg)"
 
-#: ../../formats/dataset.md:27 ../../formats/dataset.md:418
+#: ../../formats/dataset.md:27 ../../formats/dataset.md:419
 msgid "Bar chart"
 msgstr "柱状图"
 
@@ -218,17 +218,17 @@ msgstr "柱状图"
 msgid "[Bar chart](#dataset-bar)"
 msgstr "[柱状图](#dataset-bar)"
 
-#: ../../formats/dataset.md:27 ../../formats/dataset.md:416
+#: ../../formats/dataset.md:27 ../../formats/dataset.md:417
 msgid ""
 "Bars beside the tips, one bar (or bar segment) per column, for values "
 "such as genome size or quality."
 msgstr "在末端旁边画柱子，每列一组柱（或柱的一段），用于基因组大小、质量等数值。"
 
-#: ../../formats/dataset.md:27 ../../formats/dataset.md:480
+#: ../../formats/dataset.md:27 ../../formats/dataset.md:481
 msgid "![Binary (presence/absence)](../_static/datasets/binary.svg)"
 msgstr "![Binary (presence/absence)](../_static/datasets/binary.svg)"
 
-#: ../../formats/dataset.md:28 ../../formats/dataset.md:480
+#: ../../formats/dataset.md:28 ../../formats/dataset.md:481
 msgid "Binary (presence/absence)"
 msgstr "二值（有/无）"
 
@@ -236,17 +236,17 @@ msgstr "二值（有/无）"
 msgid "[Binary (presence/absence)](#dataset-binary)"
 msgstr "[二值（有/无）](#dataset-binary)"
 
-#: ../../formats/dataset.md:28 ../../formats/dataset.md:478
+#: ../../formats/dataset.md:28 ../../formats/dataset.md:479
 msgid ""
 "One symbol per trait beside each tip: filled when present, outlined when "
 "absent, left out when unknown. Good for genes or traits."
 msgstr "每个末端旁边每个性状画一个符号：有为实心，无为空心，未知则不画。适合基因或性状的有无。"
 
-#: ../../formats/dataset.md:28 ../../formats/dataset.md:530
+#: ../../formats/dataset.md:28 ../../formats/dataset.md:531
 msgid "![Sequence alignment](../_static/datasets/MSA.svg)"
 msgstr "![Sequence alignment](../_static/datasets/MSA.svg)"
 
-#: ../../formats/dataset.md:29 ../../formats/dataset.md:530
+#: ../../formats/dataset.md:29 ../../formats/dataset.md:531
 msgid "Sequence alignment"
 msgstr "序列比对"
 
@@ -254,7 +254,7 @@ msgstr "序列比对"
 msgid "[Sequence alignment](#dataset-msa)"
 msgstr "[序列比对](#dataset-msa)"
 
-#: ../../formats/dataset.md:29 ../../formats/dataset.md:528
+#: ../../formats/dataset.md:29 ../../formats/dataset.md:529
 msgid ""
 "A multiple sequence alignment beside the tips, residues colored by "
 "scheme, with a consensus row, a conservation graph and a position ruler "
@@ -285,12 +285,12 @@ msgstr "键"
 #: ../../formats/dataset.md:104 ../../formats/dataset.md:138
 #: ../../formats/dataset.md:152 ../../formats/dataset.md:190
 #: ../../formats/dataset.md:202 ../../formats/dataset.md:242
-#: ../../formats/dataset.md:261 ../../formats/dataset.md:296
-#: ../../formats/dataset.md:323 ../../formats/dataset.md:356
-#: ../../formats/dataset.md:389 ../../formats/dataset.md:422
-#: ../../formats/dataset.md:454 ../../formats/dataset.md:484
-#: ../../formats/dataset.md:504 ../../formats/dataset.md:538
-#: ../../formats/dataset.md:565
+#: ../../formats/dataset.md:262 ../../formats/dataset.md:297
+#: ../../formats/dataset.md:324 ../../formats/dataset.md:357
+#: ../../formats/dataset.md:390 ../../formats/dataset.md:423
+#: ../../formats/dataset.md:455 ../../formats/dataset.md:485
+#: ../../formats/dataset.md:505 ../../formats/dataset.md:539
+#: ../../formats/dataset.md:566
 msgid "Meaning"
 msgstr "含义"
 
@@ -315,9 +315,9 @@ msgstr "可选，都以 `key = value` 的形式直接写在表里。没写的设
 
 #: ../../formats/dataset.md:54 ../../formats/dataset.md:96
 #: ../../formats/dataset.md:145 ../../formats/dataset.md:195
-#: ../../formats/dataset.md:254 ../../formats/dataset.md:316
-#: ../../formats/dataset.md:382 ../../formats/dataset.md:447
-#: ../../formats/dataset.md:497
+#: ../../formats/dataset.md:255 ../../formats/dataset.md:317
+#: ../../formats/dataset.md:383 ../../formats/dataset.md:448
+#: ../../formats/dataset.md:498
 msgid "`sep`"
 msgstr "`sep`"
 
@@ -519,49 +519,49 @@ msgstr "末端标签 `[[dataset.leaf_label]]`"
 
 #: ../../formats/dataset.md:94 ../../formats/dataset.md:136
 #: ../../formats/dataset.md:188 ../../formats/dataset.md:240
-#: ../../formats/dataset.md:294 ../../formats/dataset.md:354
-#: ../../formats/dataset.md:420 ../../formats/dataset.md:482
-#: ../../formats/dataset.md:536
+#: ../../formats/dataset.md:295 ../../formats/dataset.md:355
+#: ../../formats/dataset.md:421 ../../formats/dataset.md:483
+#: ../../formats/dataset.md:537
 msgid "Settings"
 msgstr "设置"
 
 #: ../../formats/dataset.md:96 ../../formats/dataset.md:138
 #: ../../formats/dataset.md:190 ../../formats/dataset.md:242
-#: ../../formats/dataset.md:296 ../../formats/dataset.md:356
-#: ../../formats/dataset.md:422 ../../formats/dataset.md:484
-#: ../../formats/dataset.md:538
+#: ../../formats/dataset.md:297 ../../formats/dataset.md:357
+#: ../../formats/dataset.md:423 ../../formats/dataset.md:485
+#: ../../formats/dataset.md:539
 msgid "Setting"
 msgstr "设置项"
 
 #: ../../formats/dataset.md:98 ../../formats/dataset.md:146
-#: ../../formats/dataset.md:196 ../../formats/dataset.md:255
-#: ../../formats/dataset.md:317 ../../formats/dataset.md:383
-#: ../../formats/dataset.md:448 ../../formats/dataset.md:498
+#: ../../formats/dataset.md:196 ../../formats/dataset.md:256
+#: ../../formats/dataset.md:318 ../../formats/dataset.md:384
+#: ../../formats/dataset.md:449 ../../formats/dataset.md:499
 msgid ""
 "Column separator: '\\s' (any spaces and tabs), \"\\t\", \",\" or \";\". "
 "Default '\\s'."
 msgstr "列分隔符：'\\s'（任意空格和制表符）、\"\\t\"、\",\" 或 \";\"。默认 '\\s'。"
 
 #: ../../formats/dataset.md:100 ../../formats/dataset.md:148
-#: ../../formats/dataset.md:198 ../../formats/dataset.md:257
-#: ../../formats/dataset.md:319 ../../formats/dataset.md:385
-#: ../../formats/dataset.md:450 ../../formats/dataset.md:500
-#: ../../formats/dataset.md:563
+#: ../../formats/dataset.md:198 ../../formats/dataset.md:258
+#: ../../formats/dataset.md:320 ../../formats/dataset.md:386
+#: ../../formats/dataset.md:451 ../../formats/dataset.md:501
+#: ../../formats/dataset.md:564
 msgid "Data format"
 msgstr "数据格式"
 
 #: ../../formats/dataset.md:102 ../../formats/dataset.md:150
-#: ../../formats/dataset.md:200 ../../formats/dataset.md:259
-#: ../../formats/dataset.md:321 ../../formats/dataset.md:387
-#: ../../formats/dataset.md:452 ../../formats/dataset.md:502
+#: ../../formats/dataset.md:200 ../../formats/dataset.md:260
+#: ../../formats/dataset.md:322 ../../formats/dataset.md:388
+#: ../../formats/dataset.md:453 ../../formats/dataset.md:503
 msgid "All columns are optional except id."
 msgstr "除 id 外，所有列都可以省略。"
 
 #: ../../formats/dataset.md:104 ../../formats/dataset.md:152
-#: ../../formats/dataset.md:202 ../../formats/dataset.md:261
-#: ../../formats/dataset.md:323 ../../formats/dataset.md:389
-#: ../../formats/dataset.md:454 ../../formats/dataset.md:504
-#: ../../formats/dataset.md:565
+#: ../../formats/dataset.md:202 ../../formats/dataset.md:262
+#: ../../formats/dataset.md:324 ../../formats/dataset.md:390
+#: ../../formats/dataset.md:455 ../../formats/dataset.md:505
+#: ../../formats/dataset.md:566
 msgid "Column"
 msgstr "列"
 
@@ -589,8 +589,8 @@ msgstr "`font_color`"
 msgid "Text color, e.g. #d62728."
 msgstr "文字颜色，例如 #d62728。"
 
-#: ../../formats/dataset.md:108 ../../formats/dataset.md:359
-#: ../../formats/dataset.md:425
+#: ../../formats/dataset.md:108 ../../formats/dataset.md:360
+#: ../../formats/dataset.md:426
 msgid "`background_color`"
 msgstr "`background_color`"
 
@@ -635,7 +635,7 @@ msgid ""
 msgstr "符号大小，大于 0 的数字。所有没有写这一列的行都用它。"
 
 #: ../../formats/dataset.md:140 ../../formats/dataset.md:154
-#: ../../formats/dataset.md:365 ../../formats/dataset.md:487
+#: ../../formats/dataset.md:366 ../../formats/dataset.md:488
 msgid "`shape`"
 msgstr "`shape`"
 
@@ -654,8 +654,8 @@ msgid "Fill color. Used by every row that leaves its own empty."
 msgstr "填充色。所有没有写这一列的行都用它。"
 
 #: ../../formats/dataset.md:142 ../../formats/dataset.md:156
-#: ../../formats/dataset.md:249 ../../formats/dataset.md:374
-#: ../../formats/dataset.md:429
+#: ../../formats/dataset.md:249 ../../formats/dataset.md:375
+#: ../../formats/dataset.md:430
 msgid "`border_color`"
 msgstr "`border_color`"
 
@@ -664,9 +664,9 @@ msgid "Border color. Used by every row that leaves its own empty."
 msgstr "边框颜色。所有没有写这一列的行都用它。"
 
 #: ../../formats/dataset.md:143 ../../formats/dataset.md:157
-#: ../../formats/dataset.md:247 ../../formats/dataset.md:266
-#: ../../formats/dataset.md:373 ../../formats/dataset.md:428
-#: ../../formats/dataset.md:490
+#: ../../formats/dataset.md:247 ../../formats/dataset.md:267
+#: ../../formats/dataset.md:374 ../../formats/dataset.md:429
+#: ../../formats/dataset.md:491
 msgid "`border_width`"
 msgstr "`border_width`"
 
@@ -676,7 +676,7 @@ msgstr "边框宽度，0 或以上。所有没有写这一列的行都用它。"
 
 #: ../../formats/dataset.md:144 ../../formats/dataset.md:158
 #: ../../formats/dataset.md:194 ../../formats/dataset.md:206
-#: ../../formats/dataset.md:242 ../../formats/dataset.md:263
+#: ../../formats/dataset.md:242 ../../formats/dataset.md:264
 msgid "`scope`"
 msgstr "`scope`"
 
@@ -710,9 +710,9 @@ msgstr "边框宽度，0 或以上。"
 msgid "node (only this node) or clade (this node and every node below it)."
 msgstr "node（只有这个节点）或 clade（这个节点及其下所有节点）。"
 
-#: ../../formats/dataset.md:159 ../../formats/dataset.md:252
-#: ../../formats/dataset.md:305 ../../formats/dataset.md:443
-#: ../../formats/dataset.md:493
+#: ../../formats/dataset.md:159 ../../formats/dataset.md:253
+#: ../../formats/dataset.md:306 ../../formats/dataset.md:444
+#: ../../formats/dataset.md:494
 msgid "`label_font_size`"
 msgstr "`label_font_size`"
 
@@ -722,8 +722,8 @@ msgid ""
 " beside its triangle when the clade is collapsed."
 msgstr "节点名称的大小。内部节点的名称就是它的 clade 名，clade 折叠时显示在三角形旁。"
 
-#: ../../formats/dataset.md:160 ../../formats/dataset.md:306
-#: ../../formats/dataset.md:444 ../../formats/dataset.md:494
+#: ../../formats/dataset.md:160 ../../formats/dataset.md:307
+#: ../../formats/dataset.md:445 ../../formats/dataset.md:495
 msgid "`label_color`"
 msgstr "`label_color`"
 
@@ -762,8 +762,8 @@ msgstr ""
 "数据集。只有 `triangle_*` 列的行不改变分支样式。"
 
 #: ../../formats/dataset.md:190 ../../formats/dataset.md:202
-#: ../../formats/dataset.md:244 ../../formats/dataset.md:264
-#: ../../formats/dataset.md:325
+#: ../../formats/dataset.md:244 ../../formats/dataset.md:265
+#: ../../formats/dataset.md:326
 msgid "`color`"
 msgstr "`color`"
 
@@ -915,7 +915,7 @@ msgstr "false 时不画边框。默认 true。"
 msgid "Outline color. Default: the range's color."
 msgstr "边框颜色。默认与色块颜色相同。"
 
-#: ../../formats/dataset.md:250 ../../formats/dataset.md:268
+#: ../../formats/dataset.md:250
 msgid "`rounded_corner`"
 msgstr "`rounded_corner`"
 
@@ -924,243 +924,258 @@ msgid "true rounds the corners. Default true."
 msgstr "true 时使用圆角。默认 true。"
 
 #: ../../formats/dataset.md:251
+msgid "`gradient`"
+msgstr "`gradient`"
+
+#: ../../formats/dataset.md:252
+#, python-format
+msgid ""
+"true fades the fill from 10% of fill_opacity on the root side to all of "
+"it on the tip side. Default false."
+msgstr "true 时填充色渐变：靠根一侧为 fill_opacity 的 10%，向末端逐渐增加到 fill_opacity。默认 false。"
+
+#: ../../formats/dataset.md:252
 msgid "`show_label`"
 msgstr "`show_label`"
 
-#: ../../formats/dataset.md:252
+#: ../../formats/dataset.md:253
 msgid "true writes the range's name (range_label, else the id). Default true."
 msgstr "true 时写出色块名称（range_label，没有则用 id）。默认 true。"
 
-#: ../../formats/dataset.md:253 ../../formats/dataset.md:313
+#: ../../formats/dataset.md:254 ../../formats/dataset.md:314
 msgid "Size of the name. Default 10."
 msgstr "名称的字号。默认 10。"
 
-#: ../../formats/dataset.md:253
+#: ../../formats/dataset.md:254
 msgid "`rotate_label`"
 msgstr "`rotate_label`"
 
-#: ../../formats/dataset.md:254
+#: ../../formats/dataset.md:255
 msgid ""
 "true writes the name along the outer edge of the range instead of across "
 "it. Default false."
 msgstr "true 时名称沿色块外缘书写，而不是横穿色块。默认 false。"
 
-#: ../../formats/dataset.md:261
+#: ../../formats/dataset.md:262
 msgid "`range_label`"
 msgstr "`range_label`"
 
-#: ../../formats/dataset.md:263
+#: ../../formats/dataset.md:264
 msgid "Name written on the range (defaults to the id)."
 msgstr "写在色块上的名称（默认用 id）。"
 
-#: ../../formats/dataset.md:264
+#: ../../formats/dataset.md:265
 msgid ""
 "Label (behind the tip labels), Clade (the clade's branches and labels) or"
 " Full (out to the edge of the tracks)."
 msgstr "Label（只在末端标签后面）、Clade（覆盖 clade 的分支和标签）或 Full（一直延伸到轨道外缘）。"
 
-#: ../../formats/dataset.md:265
+#: ../../formats/dataset.md:266
 msgid "Range color."
 msgstr "色块颜色。"
 
-#: ../../formats/dataset.md:265
+#: ../../formats/dataset.md:266
 msgid "`fill_opacity / border_opacity`"
 msgstr "`fill_opacity / border_opacity`"
 
-#: ../../formats/dataset.md:266
+#: ../../formats/dataset.md:267
 msgid "0 to 1."
 msgstr "0 到 1。"
 
-#: ../../formats/dataset.md:267
+#: ../../formats/dataset.md:268
 msgid "Outline width."
 msgstr "边框宽度。"
 
-#: ../../formats/dataset.md:267
+#: ../../formats/dataset.md:268
 msgid "`show_border / border_color`"
 msgstr "`show_border / border_color`"
 
-#: ../../formats/dataset.md:268
+#: ../../formats/dataset.md:269
 msgid "Whether to draw the outline, and its color (default: the range's color)."
 msgstr "是否画边框，以及边框颜色（默认与色块颜色相同）。"
 
 #: ../../formats/dataset.md:269
+msgid "`rounded_corner / gradient`"
+msgstr "`rounded_corner / gradient`"
+
+#: ../../formats/dataset.md:270
 msgid "TRUE or FALSE."
 msgstr "TRUE 或 FALSE。"
 
-#: ../../formats/dataset.md:269
+#: ../../formats/dataset.md:270
 msgid "`show_label / label_font_size / rotate_label`"
 msgstr "`show_label / label_font_size / rotate_label`"
 
-#: ../../formats/dataset.md:270
+#: ../../formats/dataset.md:271
 msgid "Whether and how the name is written."
 msgstr "是否显示名称以及名称的样式。"
 
-#: ../../formats/dataset.md:270
+#: ../../formats/dataset.md:271
 msgid "*empty cell*"
 msgstr "*空单元格*"
 
-#: ../../formats/dataset.md:271
+#: ../../formats/dataset.md:272
 msgid "Uses the setting of the same name above (or its default)."
 msgstr "使用上面同名设置的值（没写则用默认值）。"
 
-#: ../../formats/dataset.md:273
+#: ../../formats/dataset.md:274
 msgid "Example file `colored_range.toml`"
 msgstr "示例文件 `colored_range.toml`"
 
-#: ../../formats/dataset.md:288
+#: ../../formats/dataset.md:289
 msgid "Colored strip `[[dataset.colored_strip]]`"
 msgstr "色带 `[[dataset.colored_strip]]`"
 
-#: ../../formats/dataset.md:296
+#: ../../formats/dataset.md:297
 msgid "`strip_style`"
 msgstr "`strip_style`"
 
-#: ../../formats/dataset.md:298
+#: ../../formats/dataset.md:299
 msgid ""
 "Shape: box, line, square bracket, extended square bracket or curly "
 "bracket. Default box."
 msgstr "形状：box、line、square bracket、extended square bracket 或 curly bracket。默认 box。"
 
-#: ../../formats/dataset.md:298 ../../formats/dataset.md:542
+#: ../../formats/dataset.md:299 ../../formats/dataset.md:543
 msgid "`start_position`"
 msgstr "`start_position`"
 
-#: ../../formats/dataset.md:299
+#: ../../formats/dataset.md:300
 msgid ""
 "outside: a strip covers the whole rows of its first and last tips; "
 "middle: it runs from the center of the first tip to the center of the "
 "last. Default outside."
 msgstr "outside：色带覆盖首尾末端所在的整行；middle：色带从第一个末端的中心画到最后一个末端的中心。默认 outside。"
 
-#: ../../formats/dataset.md:299 ../../formats/dataset.md:356
-#: ../../formats/dataset.md:424 ../../formats/dataset.md:484
-#: ../../formats/dataset.md:538
+#: ../../formats/dataset.md:300 ../../formats/dataset.md:357
+#: ../../formats/dataset.md:425 ../../formats/dataset.md:485
+#: ../../formats/dataset.md:539
 msgid "`margin_left`"
 msgstr "`margin_left`"
 
-#: ../../formats/dataset.md:300 ../../formats/dataset.md:358
-#: ../../formats/dataset.md:425 ../../formats/dataset.md:486
-#: ../../formats/dataset.md:540
+#: ../../formats/dataset.md:301 ../../formats/dataset.md:359
+#: ../../formats/dataset.md:426 ../../formats/dataset.md:487
+#: ../../formats/dataset.md:541
 msgid ""
 "Empty space before the track, in multiples of the gap between tracks (for"
 " example 0.5). Default 0."
 msgstr "轨道前面留出的空白，以轨道间距为单位（例如 0.5）。默认 0。"
 
-#: ../../formats/dataset.md:300
+#: ../../formats/dataset.md:301
 msgid "`strip_width`"
 msgstr "`strip_width`"
 
-#: ../../formats/dataset.md:301
+#: ../../formats/dataset.md:302
 msgid "Width of the strip in pixels. Default 15."
 msgstr "色带宽度（像素）。默认 15。"
 
-#: ../../formats/dataset.md:301
+#: ../../formats/dataset.md:302
 msgid "`box_border_width`"
 msgstr "`box_border_width`"
 
-#: ../../formats/dataset.md:302
+#: ../../formats/dataset.md:303
 msgid "Outline width of the box style, in pixels. Default 1."
 msgstr "box 样式的边框宽度（像素）。默认 1。"
 
-#: ../../formats/dataset.md:302
+#: ../../formats/dataset.md:303
 msgid "`box_border_color`"
 msgstr "`box_border_color`"
 
-#: ../../formats/dataset.md:303
+#: ../../formats/dataset.md:304
 msgid "Outline color of the box style. Default #000000."
 msgstr "box 样式的边框颜色。默认 #000000。"
 
-#: ../../formats/dataset.md:303
+#: ../../formats/dataset.md:304
 msgid "`line_width`"
 msgstr "`line_width`"
 
-#: ../../formats/dataset.md:304
+#: ../../formats/dataset.md:305
 msgid "Line width of the line and bracket styles, in pixels. Default 2."
 msgstr "line 和括号样式的线宽（像素）。默认 2。"
 
-#: ../../formats/dataset.md:304 ../../formats/dataset.md:442
-#: ../../formats/dataset.md:492
+#: ../../formats/dataset.md:305 ../../formats/dataset.md:443
+#: ../../formats/dataset.md:493
 msgid "`show_labels`"
 msgstr "`show_labels`"
 
-#: ../../formats/dataset.md:305
+#: ../../formats/dataset.md:306
 msgid "true writes each row's strip_label. Default true."
 msgstr "true 时写出每行的 strip_label。默认 true。"
 
-#: ../../formats/dataset.md:306 ../../formats/dataset.md:444
-#: ../../formats/dataset.md:494
+#: ../../formats/dataset.md:307 ../../formats/dataset.md:445
+#: ../../formats/dataset.md:495
 msgid "Text size. Default 10."
 msgstr "文字大小。默认 10。"
 
-#: ../../formats/dataset.md:307 ../../formats/dataset.md:445
-#: ../../formats/dataset.md:495
+#: ../../formats/dataset.md:308 ../../formats/dataset.md:446
+#: ../../formats/dataset.md:496
 msgid "Text color. Default #000000."
 msgstr "文字颜色。默认 #000000。"
 
-#: ../../formats/dataset.md:307
+#: ../../formats/dataset.md:308
 msgid "`label_color_auto`"
 msgstr "`label_color_auto`"
 
-#: ../../formats/dataset.md:308
+#: ../../formats/dataset.md:309
 msgid ""
 "true picks black or white text so it stands out on the strip color "
 "(inside labels only). Default false."
 msgstr "true 时根据色带颜色自动选用黑色或白色文字（仅 inside 标签）。默认 false。"
 
-#: ../../formats/dataset.md:308
+#: ../../formats/dataset.md:309
 msgid "`label_position`"
 msgstr "`label_position`"
 
-#: ../../formats/dataset.md:309
+#: ../../formats/dataset.md:310
 msgid "inside (on the strip) or outside (beyond it). Default inside."
 msgstr "inside（写在色带上）或 outside（写在色带外侧）。默认 inside。"
 
-#: ../../formats/dataset.md:309 ../../formats/dataset.md:445
-#: ../../formats/dataset.md:495
+#: ../../formats/dataset.md:310 ../../formats/dataset.md:446
+#: ../../formats/dataset.md:496
 msgid "`label_rotation`"
 msgstr "`label_rotation`"
 
-#: ../../formats/dataset.md:310
+#: ../../formats/dataset.md:311
 msgid "Rotation in degrees. Default 90."
 msgstr "旋转角度（度）。默认 90。"
 
-#: ../../formats/dataset.md:310 ../../formats/dataset.md:446
-#: ../../formats/dataset.md:496
+#: ../../formats/dataset.md:311 ../../formats/dataset.md:447
+#: ../../formats/dataset.md:497
 msgid "`label_shift`"
 msgstr "`label_shift`"
 
-#: ../../formats/dataset.md:311
+#: ../../formats/dataset.md:312
 msgid "Moves the text outward, in pixels. Default 0."
 msgstr "文字向外移动的距离（像素）。默认 0。"
 
-#: ../../formats/dataset.md:311
+#: ../../formats/dataset.md:312
 msgid "`show_name`"
 msgstr "`show_name`"
 
-#: ../../formats/dataset.md:312
+#: ../../formats/dataset.md:313
 msgid ""
 "true writes the dataset's name before the first tip, like a bar chart's "
 "name. Default false."
 msgstr "true 时在第一个末端之前写出数据集名称，与柱状图的名称相同。默认 false。"
 
-#: ../../formats/dataset.md:312
+#: ../../formats/dataset.md:313
 msgid "`name_font_size`"
 msgstr "`name_font_size`"
 
-#: ../../formats/dataset.md:313
+#: ../../formats/dataset.md:314
 msgid "`name_color`"
 msgstr "`name_color`"
 
-#: ../../formats/dataset.md:314
+#: ../../formats/dataset.md:315
 msgid "Color of the name. Default #000000."
 msgstr "名称的颜色。默认 #000000。"
 
-#: ../../formats/dataset.md:314
+#: ../../formats/dataset.md:315
 msgid "`name_rotation`"
 msgstr "`name_rotation`"
 
-#: ../../formats/dataset.md:315 ../../formats/dataset.md:380
-#: ../../formats/dataset.md:446 ../../formats/dataset.md:496
+#: ../../formats/dataset.md:316 ../../formats/dataset.md:381
+#: ../../formats/dataset.md:447 ../../formats/dataset.md:497
 msgid ""
 "Degrees the text is turned clockwise, as iTOL's LABEL_ROTATION: at 0 it "
 "stands upright along the column reading upwards (rectangular layout) or "
@@ -1169,262 +1184,262 @@ msgstr ""
 "文字顺时针旋转的角度，与 iTOL 的 LABEL_ROTATION 相同：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90"
 " 时横放。默认 0。"
 
-#: ../../formats/dataset.md:315
+#: ../../formats/dataset.md:316
 msgid "`name_shift`"
 msgstr "`name_shift`"
 
-#: ../../formats/dataset.md:316
+#: ../../formats/dataset.md:317
 msgid "Moves the name away from the track, in pixels. Default 0."
 msgstr "让名称远离轨道的距离（像素）。默认 0。"
 
-#: ../../formats/dataset.md:323
+#: ../../formats/dataset.md:324
 msgid "`strip_label`"
 msgstr "`strip_label`"
 
-#: ../../formats/dataset.md:325
+#: ../../formats/dataset.md:326
 msgid "Text written by the strip."
 msgstr "写在色带旁的文字。"
 
-#: ../../formats/dataset.md:326
+#: ../../formats/dataset.md:327
 msgid "Strip color."
 msgstr "色带颜色。"
 
-#: ../../formats/dataset.md:326
+#: ../../formats/dataset.md:327
 msgid "`strip_style, strip_width, …`"
 msgstr "`strip_style, strip_width, …`"
 
-#: ../../formats/dataset.md:327
+#: ../../formats/dataset.md:328
 msgid "Any setting above can also be given per row as a column."
 msgstr "上面的设置项也可以作为列，逐行单独指定。"
 
-#: ../../formats/dataset.md:329
+#: ../../formats/dataset.md:330
 msgid "Example file `colored_strip.toml`"
 msgstr "示例文件 `colored_strip.toml`"
 
-#: ../../formats/dataset.md:348
+#: ../../formats/dataset.md:349
 msgid "Heatmap `[[dataset.heatmap]]`"
 msgstr "热图 `[[dataset.heatmap]]`"
 
-#: ../../formats/dataset.md:358 ../../formats/dataset.md:486
+#: ../../formats/dataset.md:359 ../../formats/dataset.md:487
 msgid "`attach_to_labels`"
 msgstr "`attach_to_labels`"
 
-#: ../../formats/dataset.md:359 ../../formats/dataset.md:487
+#: ../../formats/dataset.md:360 ../../formats/dataset.md:488
 msgid ""
 "true draws the track right behind each tip label instead of in the "
 "aligned column after the longest label (rectangular layout only; no "
 "column names or background). Default false."
 msgstr "设为 true 时，轨道紧跟在每个末端标签后面，而不是排在最长标签之后的对齐列（仅直角布局；不显示列名和背景）。默认 false。"
 
-#: ../../formats/dataset.md:360
+#: ../../formats/dataset.md:361
 msgid "Color drawn behind the whole heatmap. Default: none."
 msgstr "整个热图背后的底色。默认：无。"
 
-#: ../../formats/dataset.md:360 ../../formats/dataset.md:434
+#: ../../formats/dataset.md:361 ../../formats/dataset.md:435
 msgid "`show_values`"
 msgstr "`show_values`"
 
-#: ../../formats/dataset.md:361
+#: ../../formats/dataset.md:362
 msgid "true writes each value in its cell. Default false."
 msgstr "true 时在格子里写出数值。默认 false。"
 
-#: ../../formats/dataset.md:361 ../../formats/dataset.md:441
+#: ../../formats/dataset.md:362 ../../formats/dataset.md:442
 msgid "`round_values`"
 msgstr "`round_values`"
 
-#: ../../formats/dataset.md:362 ../../formats/dataset.md:442
+#: ../../formats/dataset.md:363 ../../formats/dataset.md:443
 msgid "Number of decimals shown. Default: not rounded."
 msgstr "显示的小数位数。默认：不取整。"
 
-#: ../../formats/dataset.md:362
+#: ../../formats/dataset.md:363
 msgid "`values_sci_notation`"
 msgstr "`values_sci_notation`"
 
-#: ../../formats/dataset.md:363
+#: ../../formats/dataset.md:364
 msgid "true writes values in scientific notation (1.2e+3). Default false."
 msgstr "true 时用科学计数法显示数值（1.2e+3）。默认 false。"
 
-#: ../../formats/dataset.md:363
+#: ../../formats/dataset.md:364
 msgid "`value_auto_color`"
 msgstr "`value_auto_color`"
 
-#: ../../formats/dataset.md:364
+#: ../../formats/dataset.md:365
 msgid ""
 "true picks black or white value text so it stands out on the cell; false "
 "uses the tip label color. Default true."
 msgstr "true 时根据格子颜色自动选用黑色或白色数值文字；false 时使用末端标签的颜色。默认 true。"
 
-#: ../../formats/dataset.md:364
+#: ../../formats/dataset.md:365
 msgid "`binary_threshold`"
 msgstr "`binary_threshold`"
 
-#: ../../formats/dataset.md:365
+#: ../../formats/dataset.md:366
 msgid ""
 "When set, a value above it counts as 1 and any other as 0, so cells only "
 "show which values pass it. Default: not set."
 msgstr "设置后，大于该值的算作 1，其余算作 0，格子只显示哪些值超过了阈值。默认：不设置。"
 
-#: ../../formats/dataset.md:366
+#: ../../formats/dataset.md:367
 msgid ""
 "Cell shape: rectangle, rectangle_rounded, square, circle or triangle. "
 "Default rectangle."
 msgstr "格子形状：rectangle、rectangle_rounded、square、circle 或 triangle。默认 rectangle。"
 
-#: ../../formats/dataset.md:366 ../../formats/dataset.md:427
+#: ../../formats/dataset.md:367 ../../formats/dataset.md:428
 msgid "`width_factor`"
 msgstr "`width_factor`"
 
-#: ../../formats/dataset.md:367
+#: ../../formats/dataset.md:368
 msgid "Width of rectangle cells relative to their height. Default 1."
 msgstr "矩形格子的宽度相对于高度的倍数。默认 1。"
 
-#: ../../formats/dataset.md:367
+#: ../../formats/dataset.md:368
 msgid "`col_spacing`"
 msgstr "`col_spacing`"
 
-#: ../../formats/dataset.md:368
+#: ../../formats/dataset.md:369
 msgid "Gap between columns, in pixels. Default 0."
 msgstr "列之间的间隙（像素）。默认 0。"
 
-#: ../../formats/dataset.md:368
+#: ../../formats/dataset.md:369
 msgid "`row_spacing`"
 msgstr "`row_spacing`"
 
-#: ../../formats/dataset.md:369
+#: ../../formats/dataset.md:370
 msgid "Gap between rows, in pixels. Default 0."
 msgstr "行之间的间隙（像素）。默认 0。"
 
-#: ../../formats/dataset.md:369
+#: ../../formats/dataset.md:370
 msgid "`color_min`"
 msgstr "`color_min`"
 
-#: ../../formats/dataset.md:370
+#: ../../formats/dataset.md:371
 msgid "Color of the lowest value of each column. Default #DAEAD2."
 msgstr "每列最小值的颜色。默认 #DAEAD2。"
 
-#: ../../formats/dataset.md:370
+#: ../../formats/dataset.md:371
 msgid "`color_mid`"
 msgstr "`color_mid`"
 
-#: ../../formats/dataset.md:371
+#: ../../formats/dataset.md:372
 msgid ""
 "Color halfway between the lowest and highest value; left out, the colors "
 "go straight from color_min to color_max. Default: not set."
 msgstr "最小值和最大值正中间的颜色；不写时颜色直接从 color_min 过渡到 color_max。默认：不设置。"
 
-#: ../../formats/dataset.md:371
+#: ../../formats/dataset.md:372
 msgid "`color_max`"
 msgstr "`color_max`"
 
-#: ../../formats/dataset.md:372
+#: ../../formats/dataset.md:373
 msgid "Color of the highest value of each column. Default #C10077."
 msgstr "每列最大值的颜色。默认 #C10077。"
 
-#: ../../formats/dataset.md:372
+#: ../../formats/dataset.md:373
 msgid "`color_nan`"
 msgstr "`color_nan`"
 
-#: ../../formats/dataset.md:373
+#: ../../formats/dataset.md:374
 msgid "Color of missing values (empty cells, NA). Default #000000."
 msgstr "缺失值（空白、NA）的颜色。默认 #000000。"
 
-#: ../../formats/dataset.md:374
+#: ../../formats/dataset.md:375
 msgid "Cell outline width in pixels; 0 draws none. Default 0."
 msgstr "格子边框宽度（像素）；0 表示不画边框。默认 0。"
 
-#: ../../formats/dataset.md:375
+#: ../../formats/dataset.md:376
 msgid "Cell outline color. Default #000000."
 msgstr "格子边框颜色。默认 #000000。"
 
-#: ../../formats/dataset.md:375
+#: ../../formats/dataset.md:376
 msgid "`show_colname`"
 msgstr "`show_colname`"
 
-#: ../../formats/dataset.md:376
+#: ../../formats/dataset.md:377
 msgid "true writes the column names. Default true."
 msgstr "true 时写出列名。默认 true。"
 
-#: ../../formats/dataset.md:376
+#: ../../formats/dataset.md:377
 msgid "`colname_size`"
 msgstr "`colname_size`"
 
-#: ../../formats/dataset.md:377
+#: ../../formats/dataset.md:378
 msgid "Size of the column names. Default 10."
 msgstr "列名字号。默认 10。"
 
-#: ../../formats/dataset.md:377
+#: ../../formats/dataset.md:378
 msgid "`colname_color`"
 msgstr "`colname_color`"
 
-#: ../../formats/dataset.md:378
+#: ../../formats/dataset.md:379
 msgid "Color of the column names. Default #000000."
 msgstr "列名颜色。默认 #000000。"
 
-#: ../../formats/dataset.md:378
+#: ../../formats/dataset.md:379
 msgid "`colname_position`"
 msgstr "`colname_position`"
 
-#: ../../formats/dataset.md:379
+#: ../../formats/dataset.md:380
 msgid "top (above the first tip) or bottom (below the last tip). Default top."
 msgstr "top（第一个末端上方）或 bottom（最后一个末端下方）。默认 top。"
 
-#: ../../formats/dataset.md:379
+#: ../../formats/dataset.md:380
 msgid "`colname_rotation`"
 msgstr "`colname_rotation`"
 
-#: ../../formats/dataset.md:380
+#: ../../formats/dataset.md:381
 msgid "`colname_distance`"
 msgstr "`colname_distance`"
 
-#: ../../formats/dataset.md:381
+#: ../../formats/dataset.md:382
 msgid "Space between the names and the heatmap, in pixels. Default 8."
 msgstr "列名与热图之间的距离（像素）。默认 8。"
 
-#: ../../formats/dataset.md:381
+#: ../../formats/dataset.md:382
 msgid "`colname_shift`"
 msgstr "`colname_shift`"
 
-#: ../../formats/dataset.md:382
+#: ../../formats/dataset.md:383
 msgid ""
 "Moves the names along the heatmap edge, in pixels: sideways in the "
 "rectangular layout, outward along the radius in the circular layout. "
 "Default 0."
 msgstr "列名沿热图边缘移动的距离（像素）：矩形布局中为横向，环形布局中为沿半径向外。默认 0。"
 
-#: ../../formats/dataset.md:389 ../../formats/dataset.md:454
-#: ../../formats/dataset.md:504
+#: ../../formats/dataset.md:390 ../../formats/dataset.md:455
+#: ../../formats/dataset.md:505
 msgid "`id`"
 msgstr "`id`"
 
-#: ../../formats/dataset.md:391 ../../formats/dataset.md:456
-#: ../../formats/dataset.md:506
+#: ../../formats/dataset.md:392 ../../formats/dataset.md:457
+#: ../../formats/dataset.md:507
 msgid "Tip name."
 msgstr "末端名称。"
 
-#: ../../formats/dataset.md:391 ../../formats/dataset.md:456
-#: ../../formats/dataset.md:506
+#: ../../formats/dataset.md:392 ../../formats/dataset.md:457
+#: ../../formats/dataset.md:507
 msgid "*any other column*"
 msgstr "*其他任意列*"
 
-#: ../../formats/dataset.md:392
+#: ../../formats/dataset.md:393
 msgid ""
 "One heatmap column; cells are numbers. Anything that is not a number "
 "(empty, NA) is drawn as missing."
 msgstr "热图的一列；单元格是数字。不是数字的内容（空白、NA）画成缺失值。"
 
-#: ../../formats/dataset.md:394
+#: ../../formats/dataset.md:395
 msgid "Example file `heatmap.toml`"
 msgstr "示例文件 `heatmap.toml`"
 
-#: ../../formats/dataset.md:414
+#: ../../formats/dataset.md:415
 msgid "Bar chart `[[dataset.bar]]`"
 msgstr "柱状图 `[[dataset.bar]]`"
 
-#: ../../formats/dataset.md:422
+#: ../../formats/dataset.md:423
 msgid "`bar_style`"
 msgstr "`bar_style`"
 
-#: ../../formats/dataset.md:424
+#: ../../formats/dataset.md:425
 msgid ""
 "How the columns are combined: stacked (one bar of segments), grouped "
 "(thinner bars side by side), percent-stacked (segments as shares of the "
@@ -1434,46 +1449,46 @@ msgstr ""
 "多列如何组合：stacked（一根柱分成几段）、grouped（几根较细的柱并排）、percent-stacked（每段表示占该行总和的比例）或 "
 "faceted（每列一个柱状图，并排放置）。默认 stacked。"
 
-#: ../../formats/dataset.md:426
+#: ../../formats/dataset.md:427
 msgid "Color drawn behind the chart. Default: none."
 msgstr "柱状图背后的底色。默认：无。"
 
-#: ../../formats/dataset.md:426
+#: ../../formats/dataset.md:427
 msgid "`height_factor`"
 msgstr "`height_factor`"
 
-#: ../../formats/dataset.md:427
+#: ../../formats/dataset.md:428
 msgid ""
 "Height of the longest bar (its length along the value axis, the size of "
 "one chart) as a multiple of the automatic height, which follows the gap "
 "between tracks. Default 1."
 msgstr "最长柱子的高度（沿数值方向的长度，即一个柱状图的大小），是自动高度的倍数；自动高度随轨道间距而定。默认 1。"
 
-#: ../../formats/dataset.md:428
+#: ../../formats/dataset.md:429
 msgid "Bar width (its thickness) relative to the tip spacing. Default 1."
 msgstr "柱子宽度（粗细）相对于末端间距的倍数。默认 1。"
 
-#: ../../formats/dataset.md:429
+#: ../../formats/dataset.md:430
 msgid "Bar outline width in pixels; 0 draws none. Default 0."
 msgstr "柱子边框宽度（像素）；0 表示不画边框。默认 0。"
 
-#: ../../formats/dataset.md:430
+#: ../../formats/dataset.md:431
 msgid "Bar outline color, also used for the baseline. Default #000000."
 msgstr "柱子边框颜色，基线也用这个颜色。默认 #000000。"
 
-#: ../../formats/dataset.md:430
+#: ../../formats/dataset.md:431
 msgid "`show_baseline`"
 msgstr "`show_baseline`"
 
-#: ../../formats/dataset.md:431
+#: ../../formats/dataset.md:432
 msgid "true draws a light line along the base of the bars. Default true."
 msgstr "true 时沿柱子底部画一条浅色基线。默认 true。"
 
-#: ../../formats/dataset.md:431
+#: ../../formats/dataset.md:432
 msgid "`show_y_axis`"
 msgstr "`show_y_axis`"
 
-#: ../../formats/dataset.md:432
+#: ../../formats/dataset.md:433
 msgid ""
 "true draws the value axis in black below the last tip (in the circular "
 "layout, along the radius after the last tip), with short ticks at round "
@@ -1484,62 +1499,62 @@ msgstr ""
 "true 时在最后一个末端下方（环形布局中在最后一个末端之后，沿半径方向）画出黑色的数值轴，在整齐的数值处画短刻度并标出数值（percent-"
 "stacked 时为百分比；faceted 时每个图各有一条轴）。数字大小同 label_font_size。默认 false。"
 
-#: ../../formats/dataset.md:432
+#: ../../formats/dataset.md:433
 msgid "`show_grid`"
 msgstr "`show_grid`"
 
-#: ../../formats/dataset.md:433
+#: ../../formats/dataset.md:434
 msgid ""
 "true draws gray grid lines across the chart at the axis ticks: straight "
 "lines in the rectangular layout, arcs (rings when the tips go all around)"
 " in the circular layout. Default false."
 msgstr "true 时在坐标轴刻度处画出横跨整个图的灰色网格线：矩形布局中是直线，环形布局中是圆弧（末端排满一圈时为整圆）。默认 false。"
 
-#: ../../formats/dataset.md:433 ../../formats/dataset.md:491
+#: ../../formats/dataset.md:434 ../../formats/dataset.md:492
 msgid "`color_palette`"
 msgstr "`color_palette`"
 
-#: ../../formats/dataset.md:434
+#: ../../formats/dataset.md:435
 msgid ""
 "Colors of the columns, in order, as a list: [\"#1f77b4\", \"#ff7f0e\"]. "
 "Default: blue, orange, green, red."
 msgstr "各列依次使用的颜色列表：[\"#1f77b4\", \"#ff7f0e\"]。默认：蓝、橙、绿、红。"
 
-#: ../../formats/dataset.md:435
+#: ../../formats/dataset.md:436
 msgid "true writes each value on its bar. Default false."
 msgstr "true 时在柱子上写出数值。默认 false。"
 
-#: ../../formats/dataset.md:435
+#: ../../formats/dataset.md:436
 msgid "`value_font_size`"
 msgstr "`value_font_size`"
 
-#: ../../formats/dataset.md:436
+#: ../../formats/dataset.md:437
 msgid "Size of the values. Default 10."
 msgstr "数值字号。默认 10。"
 
-#: ../../formats/dataset.md:436
+#: ../../formats/dataset.md:437
 msgid "`value_color`"
 msgstr "`value_color`"
 
-#: ../../formats/dataset.md:437
+#: ../../formats/dataset.md:438
 msgid ""
 "Color of the values (when value_color_auto is off, or the value is "
 "outside the bar). Default #000000."
 msgstr "数值颜色（关闭 value_color_auto 或数值在柱外时使用）。默认 #000000。"
 
-#: ../../formats/dataset.md:437
+#: ../../formats/dataset.md:438
 msgid "`value_color_auto`"
 msgstr "`value_color_auto`"
 
-#: ../../formats/dataset.md:438
+#: ../../formats/dataset.md:439
 msgid "true picks black or white text so it stands out on the bar. Default true."
 msgstr "true 时根据柱子颜色自动选用黑色或白色文字。默认 true。"
 
-#: ../../formats/dataset.md:438
+#: ../../formats/dataset.md:439
 msgid "`value_position`"
 msgstr "`value_position`"
 
-#: ../../formats/dataset.md:439
+#: ../../formats/dataset.md:440
 msgid ""
 "inside-top, inside-center, inside-bottom, outside-top or outside-bottom "
 "(top is the end of the bar, bottom its base). Default inside-center."
@@ -1547,45 +1562,45 @@ msgstr ""
 "inside-top、inside-center、inside-bottom、outside-top 或 outside-bottom（top "
 "指柱子末端，bottom 指柱子底部）。默认 inside-center。"
 
-#: ../../formats/dataset.md:439
+#: ../../formats/dataset.md:440
 msgid "`value_rotation`"
 msgstr "`value_rotation`"
 
-#: ../../formats/dataset.md:440
+#: ../../formats/dataset.md:441
 msgid "Rotation of the values in degrees. Default 0."
 msgstr "数值的旋转角度（度）。默认 0。"
 
-#: ../../formats/dataset.md:440
+#: ../../formats/dataset.md:441
 msgid "`value_shift`"
 msgstr "`value_shift`"
 
-#: ../../formats/dataset.md:441
+#: ../../formats/dataset.md:442
 msgid "Moves the values along the bar, in pixels. Default 0."
 msgstr "数值沿柱子移动的距离（像素）。默认 0。"
 
-#: ../../formats/dataset.md:443
+#: ../../formats/dataset.md:444
 msgid ""
 "true writes the chart's title (the dataset name, or each column name when"
 " faceted) above the track. Default true."
 msgstr "true 时在轨道上方写出图的标题（数据集名称；faceted 时为每列的列名）。默认 true。"
 
-#: ../../formats/dataset.md:447 ../../formats/dataset.md:497
+#: ../../formats/dataset.md:448 ../../formats/dataset.md:498
 msgid "Moves the text away from the track, in pixels. Default 0."
 msgstr "让文字远离轨道的距离（像素）。默认 0。"
 
-#: ../../formats/dataset.md:457
+#: ../../formats/dataset.md:458
 msgid "One bar series; cells are numbers."
 msgstr "一组柱；单元格是数字。"
 
-#: ../../formats/dataset.md:459
+#: ../../formats/dataset.md:460
 msgid "Example file `bar.toml`"
 msgstr "示例文件 `bar.toml`"
 
-#: ../../formats/dataset.md:476
+#: ../../formats/dataset.md:477
 msgid "Binary (presence/absence) `[[dataset.binary]]`"
 msgstr "二值（有/无） `[[dataset.binary]]`"
 
-#: ../../formats/dataset.md:488
+#: ../../formats/dataset.md:489
 msgid ""
 "Symbol of each column, as a list used in turn: [\"circle\", \"star\"]. "
 "square, circle, star, triangle-up, triangle-down, triangle-left, "
@@ -1597,49 +1612,49 @@ msgstr ""
 "、triangle-down、triangle-left、triangle-right、checkmark、cross、arrow-up"
 "、arrow-down、arrow-left、arrow-right。圆形布局中符号随所在末端转动，right 即朝外。默认 square。"
 
-#: ../../formats/dataset.md:488 ../../formats/dataset.md:544
+#: ../../formats/dataset.md:489 ../../formats/dataset.md:545
 msgid "`size_factor`"
 msgstr "`size_factor`"
 
-#: ../../formats/dataset.md:489
+#: ../../formats/dataset.md:490
 msgid "Symbol size relative to the tip spacing. Default 1."
 msgstr "符号大小相对于末端间距的倍数。默认 1。"
 
-#: ../../formats/dataset.md:489
+#: ../../formats/dataset.md:490
 msgid "`spacing_factor`"
 msgstr "`spacing_factor`"
 
-#: ../../formats/dataset.md:490
+#: ../../formats/dataset.md:491
 msgid "Gap between symbols, relative to the symbol size. Default 0.2."
 msgstr "符号之间的间隙，相对于符号大小。默认 0.2。"
 
-#: ../../formats/dataset.md:491
+#: ../../formats/dataset.md:492
 msgid "Symbol outline width in pixels. Default 1."
 msgstr "符号边框宽度（像素）。默认 1。"
 
-#: ../../formats/dataset.md:492
+#: ../../formats/dataset.md:493
 msgid ""
 "Colors of the columns, in order, as a list. Default: #f8766d, #d89000, "
 "#39b600, #00bfc4."
 msgstr "各列依次使用的颜色列表。默认：#f8766d、#d89000、#39b600、#00bfc4。"
 
-#: ../../formats/dataset.md:493
+#: ../../formats/dataset.md:494
 msgid "true writes the column names above the track. Default true."
 msgstr "true 时在轨道上方写出列名。默认 true。"
 
-#: ../../formats/dataset.md:507
+#: ../../formats/dataset.md:508
 msgid "One trait: 1 = filled symbol, 0 = outline, -1 = no symbol."
 msgstr "一个性状：1 = 实心符号，0 = 空心，-1 = 不画。"
 
-#: ../../formats/dataset.md:509
+#: ../../formats/dataset.md:510
 msgid "Example file `binary.toml`"
 msgstr "示例文件 `binary.toml`"
 
-#: ../../formats/dataset.md:526
+#: ../../formats/dataset.md:527
 msgid "Sequence alignment `[[dataset.MSA]]`"
 msgstr "序列比对 `[[dataset.MSA]]`"
 
-#: ../../formats/dataset.md:532
+#: ../../formats/dataset.md:533
 msgid ""
 "`data` holds aligned sequences in FASTA form instead of a table, so there"
 " is no `sep`. A line starting with `>` names a sequence (a tip name); the"
@@ -1650,18 +1665,18 @@ msgstr ""
 "`data` 里是 FASTA 格式的比对序列而不是表格，所以没有 `sep`。以 `>` 开头的行给出序列名（末端名称），到下一个 `>` "
 "之前的行是它的残基，空格会被去掉。`-`、`.` 和 `~` 表示空位。以 `#` 开头的行会被忽略。所有序列必须等长，每个名称只能出现一次。"
 
-#: ../../formats/dataset.md:534
+#: ../../formats/dataset.md:535
 msgid ""
 "Drawn only in the rectangular layout. The consensus and conservation "
 "count every sequence of the dataset, whether a tip matches it or not; a "
 "project keeps them all."
 msgstr "只在矩形布局中绘制。一致序列和保守性统计数据集里的所有序列，不论是否匹配到末端；项目会把它们全部保存。"
 
-#: ../../formats/dataset.md:540
+#: ../../formats/dataset.md:541
 msgid "`color_scheme`"
 msgstr "`color_scheme`"
 
-#: ../../formats/dataset.md:541
+#: ../../formats/dataset.md:542
 msgid ""
 "Residue colors: auto (nucleotide for DNA/RNA, else clustal), none, "
 "clustal, zappo, taylor, hydrophobicity, helix, strand, turn, buried, "
@@ -1671,11 +1686,11 @@ msgstr ""
 "clustal）、none、clustal、zappo、taylor、hydrophobicity、helix、strand、turn、buried、nucleotide"
 " 或 custom。默认 auto。"
 
-#: ../../formats/dataset.md:541
+#: ../../formats/dataset.md:542
 msgid "`custom_colors`"
 msgstr "`custom_colors`"
 
-#: ../../formats/dataset.md:542
+#: ../../formats/dataset.md:543
 #, python-brace-format
 msgid ""
 "Colors for color_scheme = \"custom\", as an inline table: { A = "
@@ -1684,198 +1699,198 @@ msgstr ""
 "color_scheme = \"custom\" 时使用的颜色，写成内联表：{ A = \"#d2d0c9\", G = \"#746f69\""
 " }。"
 
-#: ../../formats/dataset.md:543
+#: ../../formats/dataset.md:544
 msgid "First position shown, counting from 1. Default 1."
 msgstr "显示的第一个位置，从 1 开始计数。默认 1。"
 
-#: ../../formats/dataset.md:543
+#: ../../formats/dataset.md:544
 msgid "`end_position`"
 msgstr "`end_position`"
 
-#: ../../formats/dataset.md:544
+#: ../../formats/dataset.md:545
 msgid "Last position shown. Default: at most 1000 positions."
 msgstr "显示的最后一个位置。默认：最多显示 1000 个位置。"
 
-#: ../../formats/dataset.md:545
+#: ../../formats/dataset.md:546
 msgid ""
 "Letter size relative to the tip spacing (0.1 to 4); also sets the column "
 "width. Default 1."
 msgstr "字母大小相对于末端间距的倍数（0.1 到 4），同时决定列宽。默认 1。"
 
-#: ../../formats/dataset.md:545
+#: ../../formats/dataset.md:546
 msgid "`show_residues`"
 msgstr "`show_residues`"
 
-#: ../../formats/dataset.md:546
+#: ../../formats/dataset.md:547
 msgid "true writes the residue letters. Default true."
 msgstr "true 时写出残基字母。默认 true。"
 
-#: ../../formats/dataset.md:546
+#: ../../formats/dataset.md:547
 msgid "`show_ruler`"
 msgstr "`show_ruler`"
 
-#: ../../formats/dataset.md:547
+#: ../../formats/dataset.md:548
 msgid "true draws a position ruler above the tips. Default true."
 msgstr "true 时在末端上方画位置标尺。默认 true。"
 
-#: ../../formats/dataset.md:547
+#: ../../formats/dataset.md:548
 msgid "`inverse_gaps`"
 msgstr "`inverse_gaps`"
 
-#: ../../formats/dataset.md:548
+#: ../../formats/dataset.md:549
 msgid "true draws gaps as dark cells. Default false."
 msgstr "true 时把空位画成深色格子。默认 false。"
 
-#: ../../formats/dataset.md:548
+#: ../../formats/dataset.md:549
 msgid "`highlight`"
 msgstr "`highlight`"
 
-#: ../../formats/dataset.md:549
+#: ../../formats/dataset.md:550
 msgid ""
 "none, consensus or reference: residues that differ from the consensus, or"
 " from the closest reference sequence above them, are shown as dots. "
 "Default none."
 msgstr "none、consensus 或 reference：与一致序列（或上方最近的参考序列）不同的残基显示为点。默认 none。"
 
-#: ../../formats/dataset.md:549
+#: ../../formats/dataset.md:550
 msgid "`references`"
 msgstr "`references`"
 
-#: ../../formats/dataset.md:550
+#: ../../formats/dataset.md:551
 msgid "Names of the reference sequences, as a list: [\"GCA_001234\"]."
 msgstr "参考序列名称列表：[\"GCA_001234\"]。"
 
-#: ../../formats/dataset.md:550
+#: ../../formats/dataset.md:551
 msgid "`highlight_disagreements`"
 msgstr "`highlight_disagreements`"
 
-#: ../../formats/dataset.md:551
+#: ../../formats/dataset.md:552
 msgid "true dots the residues that agree instead. Default false."
 msgstr "true 时反过来，把相同的残基显示为点。默认 false。"
 
-#: ../../formats/dataset.md:551
+#: ../../formats/dataset.md:552
 msgid "`colored_dots`"
 msgstr "`colored_dots`"
 
-#: ../../formats/dataset.md:552
+#: ../../formats/dataset.md:553
 msgid "true keeps the residue color behind dots. Default true."
 msgstr "true 时点的背后保留残基颜色。默认 true。"
 
-#: ../../formats/dataset.md:552
+#: ../../formats/dataset.md:553
 msgid "`mark_references`"
 msgstr "`mark_references`"
 
-#: ../../formats/dataset.md:553
+#: ../../formats/dataset.md:554
 msgid "true draws a box around reference rows. Default false."
 msgstr "true 时给参考序列所在的行加框。默认 false。"
 
-#: ../../formats/dataset.md:553
+#: ../../formats/dataset.md:554
 msgid "`reference_fill`"
 msgstr "`reference_fill`"
 
-#: ../../formats/dataset.md:554
+#: ../../formats/dataset.md:555
 msgid "Fill color of that box. Default #ff0000."
 msgstr "该框的填充色。默认 #ff0000。"
 
-#: ../../formats/dataset.md:554
+#: ../../formats/dataset.md:555
 msgid "`reference_border_color`"
 msgstr "`reference_border_color`"
 
-#: ../../formats/dataset.md:555
+#: ../../formats/dataset.md:556
 msgid "Outline color of that box. Default #ff0000."
 msgstr "该框的边框颜色。默认 #ff0000。"
 
-#: ../../formats/dataset.md:555
+#: ../../formats/dataset.md:556
 msgid "`reference_border_width`"
 msgstr "`reference_border_width`"
 
-#: ../../formats/dataset.md:556
+#: ../../formats/dataset.md:557
 msgid "Outline width of that box, in pixels. Default 1."
 msgstr "该框的边框宽度（像素）。默认 1。"
 
-#: ../../formats/dataset.md:556
+#: ../../formats/dataset.md:557
 msgid "`show_consensus`"
 msgstr "`show_consensus`"
 
-#: ../../formats/dataset.md:557
+#: ../../formats/dataset.md:558
 msgid "true draws a consensus row below the tips. Default true."
 msgstr "true 时在末端下方画一致序列行。默认 true。"
 
-#: ../../formats/dataset.md:557
+#: ../../formats/dataset.md:558
 msgid "`consensus_threshold`"
 msgstr "`consensus_threshold`"
 
-#: ../../formats/dataset.md:558
+#: ../../formats/dataset.md:559
 msgid ""
 "Percent of sequences that must share a column's most common residue for "
 "it to be the consensus (else -). Default 50."
 msgstr "某列最常见的残基至少要占多少百分比的序列，才算作一致序列（否则为 -）。默认 50。"
 
-#: ../../formats/dataset.md:558
+#: ../../formats/dataset.md:559
 msgid "`ignore_gaps`"
 msgstr "`ignore_gaps`"
 
-#: ../../formats/dataset.md:559
+#: ../../formats/dataset.md:560
 msgid "true counts only sequences without a gap in that column. Default false."
 msgstr "true 时只统计该列没有空位的序列。默认 false。"
 
-#: ../../formats/dataset.md:559
+#: ../../formats/dataset.md:560
 msgid "`show_conservation`"
 msgstr "`show_conservation`"
 
-#: ../../formats/dataset.md:560
+#: ../../formats/dataset.md:561
 msgid "true draws a graph of that share per column. Default true."
 msgstr "true 时画出每列这一比例的柱状图。默认 true。"
 
-#: ../../formats/dataset.md:560
+#: ../../formats/dataset.md:561
 msgid "`conservation_colors`"
 msgstr "`conservation_colors`"
 
-#: ../../formats/dataset.md:561
+#: ../../formats/dataset.md:562
 msgid ""
 "true colors the graph: green above 95 %, orange above 30 %, red below. "
 "Default false."
 msgstr "true 时给柱状图上色：高于 95 % 绿色，高于 30 % 橙色，其余红色。默认 false。"
 
-#: ../../formats/dataset.md:565
+#: ../../formats/dataset.md:566
 msgid "`>name`"
 msgstr "`>name`"
 
-#: ../../formats/dataset.md:567
+#: ../../formats/dataset.md:568
 msgid ""
 "Starts a sequence; the name is a tip name (upper/lower case does not "
 "matter, and a name with spaces also matches by its first word)."
 msgstr "开始一条序列；name 是末端名称（不区分大小写；带空格的名称也可用第一个词匹配）。"
 
-#: ../../formats/dataset.md:567
+#: ../../formats/dataset.md:568
 msgid "*residue lines*"
 msgstr "*残基行*"
 
-#: ../../formats/dataset.md:568
+#: ../../formats/dataset.md:569
 msgid ""
 "The aligned sequence, on as many lines as needed; spaces are dropped, - "
 "and . are gaps. All sequences must be equally long."
 msgstr "比对后的序列，可分多行写；空格会被去掉，- 和 . 表示空位。所有序列必须等长。"
 
-#: ../../formats/dataset.md:570
+#: ../../formats/dataset.md:571
 msgid "Example file `MSA.toml`"
 msgstr "示例文件 `MSA.toml`"
 
-#: ../../formats/dataset.md:585
+#: ../../formats/dataset.md:586
 msgid "Errors"
 msgstr "错误"
 
-#: ../../formats/dataset.md:587
+#: ../../formats/dataset.md:588
 msgid "When a dataset cannot be read, Biloba says where:"
 msgstr "数据集无法读取时，Biloba 会指出位置："
 
-#: ../../formats/dataset.md:589
+#: ../../formats/dataset.md:590
 msgid ""
 "`Line 2, column 8: ...`: the file is not valid TOML at that spot (often a"
 " text value without quotes)."
 msgstr "`Line 2, column 8: ...`：文件在该处不是合法的 TOML（常见原因是文字值没有加引号）。"
 
-#: ../../formats/dataset.md:590
+#: ../../formats/dataset.md:591
 msgid ""
 "`Line 9: node_size \"big\" for B must be a number above 0`: a cell of the"
 " table has a value the column does not accept. The line number counts "
@@ -1884,7 +1899,7 @@ msgstr ""
 "`Line 9: node_size \"big\" for B must be a number above "
 "0`：表格中某个单元格的值不被该列接受。行号从文件开头算起。"
 
-#: ../../formats/dataset.md:591
+#: ../../formats/dataset.md:592
 msgid ""
 "`[[dataset.node]] name must be text in quotes`, `[[dataset.node]] sep "
 "must be text`: a setting has the wrong kind of value."

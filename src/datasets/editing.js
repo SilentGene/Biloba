@@ -87,8 +87,8 @@ export function datasetEditableText(dataset, rowsOverride) {
       values = values.map((cells, index) => [...cells, ...triangleKeys.map((key) => rows[index][key])]);
     }
   } else if (dataset.type === "COLORED_RANGE") {
-    headers = ["id", "range_label", "rounded_corner", "scope", "color", "fill_opacity", "border_opacity", "border_width", "show_border", "border_color", "show_label", "label_font_size", "rotate_label"];
-    values = rows.map((row) => [row.id, row.label, row.roundedCorner, row.rangeScope, row.color, row.fillOpacity, row.borderOpacity, row.borderWidth, row.showBorder, row.borderColor, row.showLabel, row.labelFontSize, row.edgeAlignedLabel]);
+    headers = ["id", "range_label", "rounded_corner", "gradient", "scope", "color", "fill_opacity", "border_opacity", "border_width", "show_border", "border_color", "show_label", "label_font_size", "rotate_label"];
+    values = rows.map((row) => [row.id, row.label, row.roundedCorner, row.gradient, row.rangeScope, row.color, row.fillOpacity, row.borderOpacity, row.borderWidth, row.showBorder, row.borderColor, row.showLabel, row.labelFontSize, row.edgeAlignedLabel]);
   } else if (["HEATMAP", "BAR", "BINARY"].includes(dataset.type)) {
     headers = ["id", ...(dataset.columns || [])];
     values = rows.map((row) => [row.id, ...(dataset.columns || []).map((column) => row.values?.[column])]);

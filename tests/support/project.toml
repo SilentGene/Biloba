@@ -63,9 +63,9 @@ Beta	3	4
 name = "Manual colored ranges"
 sep = "\t"
 data = """
-id	range_label	rounded_corner	scope	color	fill_opacity	border_opacity	border_width	show_border	border_color	show_label	label_font_size	rotate_label
-Alpha|Beta	Range one			#00aa00								
-Gamma	Range one			#00aa00								
+id	range_label	rounded_corner	gradient	scope	color	fill_opacity	border_opacity	border_width	show_border	border_color	show_label	label_font_size	rotate_label
+Alpha|Beta	Range one				#00aa00								
+Gamma	Range one				#00aa00								
 """
 
 [[dataset.branch]]

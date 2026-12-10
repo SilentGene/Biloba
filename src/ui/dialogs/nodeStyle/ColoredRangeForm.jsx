@@ -48,9 +48,14 @@ export function ColoredRangeForm() {
             className="range-scope-tags"
           />
         </Form.Item>
-        <Checkbox checked={rangeRoundedCorner} onChange={(event) => onDraftChange({ roundedCorner: event.target.checked })}>
-          {t("Rounded Corner")}
-        </Checkbox>
+        <div className="range-scope-checks">
+          <Checkbox checked={rangeRoundedCorner} onChange={(event) => onDraftChange({ roundedCorner: event.target.checked })}>
+            {t("Rounded Corner")}
+          </Checkbox>
+          <Checkbox checked={draft.gradient === true} onChange={(event) => onDraftChange({ gradient: event.target.checked })}>
+            {t("Gradient fill")}
+          </Checkbox>
+        </div>
       </div>
       <div className="range-style-main">
         <div className="range-style-controls">
