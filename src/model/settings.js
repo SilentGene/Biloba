@@ -183,6 +183,23 @@ export const defaultSettings = {
   timeDirection: "age",
   timeOffset: 0,
   timeUnit: "",
+  // The time axis (model/timeAxis.js; a distance ruler for trees that are not time trees) and the
+  // grid drawn from its ticks across the tree. Interval and decimals null: chosen automatically.
+  showTimeAxis: false,
+  timeAxisPosition: "below",
+  timeAxisInterval: null,
+  timeAxisMinorTicks: 0,
+  timeAxisFontSize: 10,
+  timeAxisColor: "#000000",
+  timeAxisLineWidth: 1,
+  timeAxisDecimals: null,
+  timeAxisTitle: "",
+  showTimeGrid: true,
+  timeGridColor: "#d9d9d9",
+  timeGridWidth: 0.8,
+  timeGridDashed: false,
+  timeGridMinor: false,
+  timeGridBands: false,
   background: "#ffffff"
 };
 
@@ -252,7 +269,8 @@ export function mergeSettings(settings = {}) {
     collapsedStyle: settings.collapsedStyle === "isosceles" ? "isosceles" : defaultSettings.collapsedStyle,
     branchLengthsAreTime: oneOf(settings.branchLengthsAreTime, ["auto", "yes", "no"]),
     timeScaleMode: oneOf(settings.timeScaleMode, ["factor", "root-age"]),
-    timeDirection: oneOf(settings.timeDirection, ["age", "date"])
+    timeDirection: oneOf(settings.timeDirection, ["age", "date"]),
+    timeAxisPosition: oneOf(settings.timeAxisPosition, ["below", "above"])
   };
 }
 

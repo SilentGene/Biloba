@@ -2,6 +2,7 @@ import { Modal } from "antd";
 import { countNewickLeaves, duplicateTipNames } from "../../io/newick.js";
 import { createDefaultSettings, defaultSettings, tipLabelSamplingInfo } from "../../model/settings.js";
 import { groupTreeFiles, selectedTreeForFile } from "../../treeFiles.js";
+import { openedTreeSettings } from "../../state/openedTreeSettings.js";
 
 // Adding and closing tree tabs, and the warning for very large trees.
 export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, treeTabs, updateEditor }) {
@@ -14,7 +15,7 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
       ...present,
       treeTabs: [...present.treeTabs, ...nextTabs],
       activeTreeId: activeId,
-      settings: createDefaultSettings(),
+      settings: openedTreeSettings(nextTabs),
       datasets: [],
       selectedDataset: null,
       collapsedNodes: [],

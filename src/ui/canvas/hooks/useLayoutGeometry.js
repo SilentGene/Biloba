@@ -4,6 +4,7 @@ import { assignRectangular } from "../../../slantedLayout.js";
 import { datasetTrackPixelSpan, datasetTrackSlotCount } from "../../../datasets/tracks.js";
 import { expandCollapsedGeometryTree } from "../../../model/tree.js";
 import { arrayMax } from "../../../utils/numbers.js";
+import { timeAxisShown } from "../../../model/timeAxis.js";
 
 // Node positions and sizes for the current layout, before any drawing.
 export function useLayoutGeometry({ datasets, legends, settings, showAllTipLabels, tree, viewHeight, viewWidth, zoom }) {
@@ -17,7 +18,8 @@ export function useLayoutGeometry({ datasets, legends, settings, showAllTipLabel
 
   const isSlanted = settings.layout === "rectangular" && settings.rectangularLayoutStyle === "slanted";
 
-  const showScale = settings.showScale && !isSlanted;
+  // The time axis replaces the scale bar while it is shown.
+  const showScale = settings.showScale && !isSlanted && !timeAxisShown(settings);
 
   const rectangular = useMemo(() => assignRectangular(tree, isSlanted), [tree, isSlanted]);
 
@@ -55,6 +57,8 @@ export function useLayoutGeometry({ datasets, legends, settings, showAllTipLabel
     settings.showLabels,
     showAllTipLabels,
     settings.showScale,
+    settings.showTimeAxis,
+    settings.timeAxisPosition,
     settings.layoutScaleX,
     settings.layoutScaleY,
     settings.boardRotation,

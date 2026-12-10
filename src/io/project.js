@@ -103,6 +103,21 @@ export const projectViewSettingFields = [
   ["time_direction", "timeDirection"],
   ["time_offset", "timeOffset"],
   ["time_unit", "timeUnit"],
+  ["show_time_axis", "showTimeAxis"],
+  ["time_axis_position", "timeAxisPosition"],
+  ["time_axis_interval", "timeAxisInterval"],
+  ["time_axis_minor_ticks", "timeAxisMinorTicks"],
+  ["time_axis_font_size", "timeAxisFontSize"],
+  ["time_axis_color", "timeAxisColor"],
+  ["time_axis_line_width", "timeAxisLineWidth"],
+  ["time_axis_decimals", "timeAxisDecimals"],
+  ["time_axis_title", "timeAxisTitle"],
+  ["show_time_grid", "showTimeGrid"],
+  ["time_grid_color", "timeGridColor"],
+  ["time_grid_width", "timeGridWidth"],
+  ["time_grid_dashed", "timeGridDashed"],
+  ["time_grid_minor", "timeGridMinor"],
+  ["time_grid_bands", "timeGridBands"],
   ["background", "background"]
 ];
 

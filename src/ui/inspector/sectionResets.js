@@ -1,5 +1,13 @@
 import { defaultSettings, symbolRulesForRange } from "../../model/settings.js";
 
+const timeTreeSettingKeys = [
+  "branchLengthsAreTime", "timeScaleMode", "timeScaleFactor", "timeRootAge", "timeDirection",
+  "timeOffset", "timeUnit", "showTimeAxis", "timeAxisPosition", "timeAxisInterval",
+  "timeAxisMinorTicks", "timeAxisFontSize", "timeAxisColor", "timeAxisLineWidth", "timeAxisDecimals",
+  "timeAxisTitle", "showTimeGrid", "timeGridColor", "timeGridWidth", "timeGridDashed",
+  "timeGridMinor", "timeGridBands"
+];
+
 // What each appearance section's reset button puts back to its default.
 export function createSectionResets({ nodeLabelRange, nodeLabelRanges, update }) {
   const resetLayout = () => update({
@@ -77,5 +85,8 @@ export function createSectionResets({ nodeLabelRange, nodeLabelRanges, update })
     internalSymbolSize: defaultSettings.internalSymbolSize
   });
 
-  return { resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols, resetTipLabels };
+  // Everything of the Time Tree section, the axis and grid included.
+  const resetTimeTree = () => update(Object.fromEntries(timeTreeSettingKeys.map((key) => [key, defaultSettings[key]])));
+
+  return { resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols, resetTimeTree, resetTipLabels };
 }

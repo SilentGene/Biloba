@@ -7,6 +7,7 @@ import {
   TipLabelControls
 } from "./appearanceSections.jsx";
 import { DatasetEditorListPanel } from "./DatasetEditorPanel.jsx";
+import { TimeTreeControls } from "./timeTreeSection.jsx";
 import { LegendIcon } from "./LegendIcon.jsx";
 import { LegendPanel } from "./LegendPanel.jsx";
 
@@ -16,14 +17,15 @@ export function buildInspectorSections({
   onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
   onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
   onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-  resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor
+  resetTimeTree, resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor
 }) {
   const sectionIcons = {
     layout: "./tool-icons/icon-layout.svg",
     tips: "./tool-icons/icon-title-leaf_text.svg",
     branch: "./tool-icons/icon-title-branch.svg",
     "node-labels": "./tool-icons/icon-title-branch_label.svg",
-    "node-symbol": "./tool-icons/icon-title-node_symbol.svg"
+    "node-symbol": "./tool-icons/icon-title-node_symbol.svg",
+    "time-tree": "./tool-icons/icon-title-time_tree.svg"
   };
 
   const sections = [
@@ -53,6 +55,13 @@ export function buildInspectorSections({
       iconSrc: sectionIcons["node-symbol"],
       onReset: resetNodeSymbols,
       content: <NodeSymbolControls settings={settings} update={update} />
+    },
+    {
+      key: "time-tree",
+      label: t("Time Tree"),
+      iconSrc: sectionIcons["time-tree"],
+      onReset: resetTimeTree,
+      content: <TimeTreeControls settings={settings} timeTree={timeTree} update={update} updateColor={updateColor} />
     },
     {
       key: "datasets",

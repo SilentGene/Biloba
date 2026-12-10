@@ -3692,6 +3692,27 @@ textarea {
   gap: 8px;
 }
 
+/* Time Tree section: group headings and one-line explanations. */
+.inspector-subheading {
+  margin: 6px 0 0;
+  color: #6b7568;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.inspector-note {
+  margin: 0;
+  color: #6b766f;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.inspector-note.is-warning {
+  color: #ad6800;
+}
+
 .sample-labels-count {
   color: #6b766f;
   font-size: 11px;

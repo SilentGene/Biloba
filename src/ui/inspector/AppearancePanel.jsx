@@ -8,7 +8,7 @@ import { createSectionResets } from "./sectionResets.js";
 import { buildInspectorSections } from "./inspectorSections.jsx";
 import { useLanguage } from "../../i18n.jsx";
 
-const sectionKeys = ["layout", "tips", "branch", "node-labels", "node-symbol", "datasets", "legend"];
+const sectionKeys = ["layout", "tips", "branch", "node-labels", "node-symbol", "time-tree", "datasets", "legend"];
 
 export function AppearancePanel({
   settings,
@@ -37,7 +37,7 @@ export function AppearancePanel({
   const { t } = useLanguage();
   const update = (patch) => setSettings((value) => ({ ...value, ...patch }));
 
-  const { resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols, resetTipLabels } = createSectionResets({ nodeLabelRange, nodeLabelRanges, update });
+  const { resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols, resetTimeTree, resetTipLabels } = createSectionResets({ nodeLabelRange, nodeLabelRanges, update });
 
   const updateColor = (key) => (value) => update({ [key]: colorToHex(value, settings[key]) });
 
@@ -46,7 +46,7 @@ export function AppearancePanel({
     onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
     onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
     onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-    resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor
+    resetTimeTree, resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor
   });
 
   const navigation = useSectionNavigation(sectionKeys, { storageKey: "biloba.inspectorScrollTop" });

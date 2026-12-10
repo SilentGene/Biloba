@@ -154,7 +154,7 @@ The settings of the right-hand panel and where the tree was shown. Only settings
 | `branch_color`, `branch_width` | Branch line color and width. Default #000000, 1. |
 | `leaf_sorting` | sorted, reverse-sorted or not-sorted. Default sorted. |
 | `ring_gap` | Gap between dataset tracks, in pixels. Default 13. |
-| `show_scale`, `scale_bar_value` | The scale bar, and its length in branch length units (default: chosen automatically). Default true. |
+| `show_scale`, `scale_bar_value` | The scale bar, and its length in branch length units (default: chosen automatically). It is hidden while the time axis is shown. Default true. |
 | `show_notes` | true draws the project's notes in the canvas's bottom-left corner (and in exports). Default false. |
 | `show_bootstrap` | Draw branch labels at all. Default true. |
 | `node_label_source` | Which node value branch labels show: bootstrap (a support value, or a BEAST `posterior` / MrBayes `prob` when the node has none), sh-alrt, original, node-id, branch-length, or for time trees node-age and age-interval. Default bootstrap. |
@@ -165,9 +165,13 @@ The settings of the right-hand panel and where the tree was shown. Only settings
 | `symbol_shape`, `symbol_fill_color`, `symbol_border_color`, `symbol_border_width`, `symbol_size` | The symbol of the symbol style: circle, triangle, star or rectangle, and its colors and sizes. Default circle, #A1A1A1, #000000, 1, 4. |
 | `show_leaf_symbol`, `leaf_symbol_shape`, `leaf_symbol_fill_color`, `leaf_symbol_border_color`, `leaf_symbol_border_width`, `leaf_symbol_size` | A symbol at every tip. Default true, circle, #000000, #000000, 0, 2. |
 | `show_internal_symbol`, `internal_symbol_shape`, `internal_symbol_fill_color`, `internal_symbol_border_color`, `internal_symbol_border_width`, `internal_symbol_size` | A symbol at every internal node. Default false, circle, #000000, #000000, 0, 2. |
-| `branch_lengths_are_time` | Whether branch lengths are time: auto (when the tree has node age intervals such as BEAST's `height_95%_HPD` or MCMCTree's `95%`, or all tips are equally far from the root), yes or no. Node ages and the time axis are offered only for time trees. Default auto. |
+| `branch_lengths_are_time` | Whether branch lengths are time: auto (when the tree has node age intervals such as BEAST's `height_95%_HPD` or MCMCTree's `95%`, or all tips are equally far from the root), yes or no. Node ages, and ages on the axis, are offered only for time trees; for other trees the axis measures distance from the root. Default auto. |
 | `time_scale_mode`, `time_scale_factor`, `time_root_age` | How node ages are shown: factor multiplies them by `time_scale_factor` (for example 100 when MCMCTree's time unit is 100 million years); root-age scales them so the root's age, counted from the youngest tip, is `time_root_age`. Default factor, 1, none. |
 | `time_direction`, `time_offset`, `time_unit` | age counts back from the youngest tip, which is `time_offset`; date counts forward, the youngest tip being `time_offset` (a year such as 2020.5). `time_unit` is the unit written on the axis, such as Ma. Default age, 0, empty. |
+| `show_time_axis`, `time_axis_position` | The axis along the branch length direction: node ages for time trees, distance from the root for other trees. Not drawn in the unrooted and slanted layouts or without branch lengths. In the rectangular layout it is below or above the tree; in the circular layout it runs along a radius in the circle's opening. Opening a tree file whose nodes have age intervals turns it on. Default false, below. |
+| `time_axis_interval`, `time_axis_minor_ticks`, `time_axis_decimals` | Distance between labelled ticks (default: chosen automatically), the number of unlabelled ticks between two of them, and the decimal places of their labels (default: up to 4 significant digits). Default none, 0, none. |
+| `time_axis_font_size`, `time_axis_color`, `time_axis_line_width`, `time_axis_title` | The axis's text size, color, line width and title (default: the time unit for time trees). Default 10, #000000, 1, empty. |
+| `show_time_grid`, `time_grid_color`, `time_grid_width`, `time_grid_dashed`, `time_grid_minor`, `time_grid_bands` | Lines across the tree at the axis's ticks (circles in the circular layout), drawn with the axis: color, width, dashed or not, also at the unlabelled ticks or not, and every other interval between labelled ticks shaded. Default true, #d9d9d9, 0.8, false, false, false. |
 | `background` | Canvas background color. Default #ffffff. |
 
 (project-branch-label)=

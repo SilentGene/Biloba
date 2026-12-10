@@ -8,7 +8,7 @@ export function useContentBounds({
   cladeAnnotations, collapsedMarkerPoints, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
   datasets, isRectangular, isUnrooted, leafGap, leafLabelTargets, links, nodeMeta, nodeSymbolStyle, nodes,
   radialLayoutScale, rectDatasetStartX, rectHeight, rectLeft, rectTop, rectangularAncestorBranch,
-  rotateBoardPoint, settings, viewHeight, viewWidth
+  rotateBoardPoint, settings, timeAxis = null, viewHeight, viewWidth
 }) {
   function heatmapColnameBoundsPadding(position) {
     return datasets.reduce((max, dataset) => {
@@ -168,6 +168,8 @@ export function useContentBounds({
         addPoint(target.guideTo[0], target.guideTo[1]);
       });
     }
+    // The time axis with its labels (model/timeAxis.js).
+    if (timeAxis) addBox(timeAxis.box.left, timeAxis.box.top, timeAxis.box.right, timeAxis.box.bottom);
     if (minX === Infinity) return { minX: 0, minY: 0, width: viewWidth, height: viewHeight };
     return { minX, minY, maxX, maxY, width: Math.max(maxX - minX, 1), height: Math.max(maxY - minY, 1) };
   }

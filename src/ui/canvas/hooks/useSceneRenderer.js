@@ -27,6 +27,7 @@ import { createHoverLayer, createSceneRecorder } from "../../../render/scene/hov
 import { drawScaleBar } from "../../../render/scene/scaleBar.js";
 import { drawNotes } from "../../../render/scene/notes.js";
 import { createScenePainter } from "../../../render/scene/painter.js";
+import { createTimeAxisDrawing } from "../../../render/scene/timeAxis.js";
 
 const noHover = { highlightedIds: null, highlightedLeafIds: new Set(), hoveredNodeId: null, hoveredTriangleMeta: null };
 const noSearch = new Set();
@@ -46,8 +47,8 @@ export function useSceneRenderer({
   links, maxDistance, nodeLabelValue, nodeMeta, nodeStyles, nodeSymbolStyle, nodes, notes = "", onNodeMenuAction,
   outer, positions, radialDirection, radialInner, radialLayoutScale, radialOuter, rectAlignedLabelX,
   rectDatasetStartX, rectHeight, rectLabelX, rectLeft, rectPoint, rectTop, rectWidth,
-  rectangularAncestorBranch, refEl, scaleBarLength, scaleBarValue, scaleMenu, searchLeafIds = noSearch,
-  selectedTipId, selectedTipIds, setViewport, settings, shouldDrawNodeLabel, showScale, transformAroundCenter, tree,
+  radialPointAtRadius, rectangularAncestorBranch, refEl, scaleBarLength, scaleBarValue, scaleMenu, searchLeafIds = noSearch,
+  selectedTipId, selectedTipIds, setViewport, settings, shouldDrawNodeLabel, showScale, timeAxis = null, transformAroundCenter, tree,
   unrootedScale, viewHeight, viewSizeMeasured = true, viewWidth, viewport, visibleLabelEvery, zoom, zoomViewport
 }) {
   const sceneRef = useRef(null);
@@ -228,11 +229,18 @@ export function useSceneRenderer({
 
     viewportGroup.addChild(contentGroup);
 
+    const { drawTimeAxis, drawTimeGrid } = createTimeAxisDrawing({
+      addContent, drawLine, drawText, pointAt: radialPointAtRadius, scope, settings
+    });
+
     const legendGroup = new scope.Group();
 
     const { drawLegends } = createLegendDrawing({ createLine, createText, legendGroup, legends, scope });
 
     legendGroup.applyMatrix = false;
+
+    // The time grid goes behind everything.
+    drawTimeGrid(timeAxis);
 
     // Ranges go behind the dataset tracks, so a range never hides a heatmap or strip.
     recorder.anchor("ranges");
@@ -255,6 +263,8 @@ export function useSceneRenderer({
     });
 
     recorder.anchor("leafLabelsEnd");
+
+    drawTimeAxis(timeAxis);
 
     drawLegends();
 
@@ -456,7 +466,7 @@ export function useSceneRenderer({
       painter.dispose();
       scope.remove();
     };
-  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, viewSizeMeasured, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft]);
+  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, viewSizeMeasured, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft, timeAxis]);
 
   useEffect(() => {
     sceneRef.current?.viewChanged(latestRef.current);

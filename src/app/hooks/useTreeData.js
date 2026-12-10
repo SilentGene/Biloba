@@ -7,7 +7,7 @@ import {
   emptyTreeStats
 } from "../../model/tree.js";
 import { defaultSettings } from "../../model/settings.js";
-import { intervalMismatch, isTimeTree, resolvedIntervalKey, timeScale, timeTreeInfo } from "../../model/timeTree.js";
+import { intervalMismatch, intervalsMismatched, isTimeTree, resolvedIntervalKey, timeScale, timeTreeInfo } from "../../model/timeTree.js";
 import { cachedNewickTree, newickSummary } from "../../io/newick.js";
 import { datasetShownInLayout } from "../../datasets/tracks.js";
 import { liveRuleEffects, manualStyleDatasetIds, orderStylesWithRules } from "../../datasets/labelRules.js";
@@ -72,7 +72,8 @@ export function useTreeData({
       scale,
       intervalKey,
       unit: timeUnit || "",
-      mismatch: intervalMismatch(tree, intervalKey),
+      // Most intervals do not hold their node's age: branch lengths and intervals differ in units.
+      mismatch: intervalsMismatched(intervalMismatch(tree, intervalKey)),
       // What branch labels need for node ages and decimals (model/tree.js NodeValueContext).
       nodeValueContext: {
         ages: active ? timeInfo.ages : null,

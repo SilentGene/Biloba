@@ -845,3 +845,41 @@ Age interval	年龄区间	年齡區間	年代の区間	연대 구간	Intervalo d
 Decimal places	小数位数	小數位數	小数点以下の桁数	소수 자릿수	Decimales	Décimales	Nachkommastellen
 Node age: {value}	节点年龄：{value}	節點年齡：{value}	ノードの年代：{value}	노드 연대: {value}	Edad del nodo: {value}	Âge du nœud : {value}	Knotenalter: {value}
 Age interval: {value}	年龄区间：{value}	年齡區間：{value}	年代の区間：{value}	연대 구간: {value}	Intervalo de edad: {value}	Intervalle d’âge : {value}	Altersintervall: {value}
+Time Tree	时间树	時間樹	時間系統樹	시간 계통수	Árbol temporal	Arbre daté	Zeitbaum
+Yes	是	是	はい	예	Sí	Oui	Ja
+No	否	否	いいえ	아니요	No	Non	Nein
+Factor	系数	係數	係数	계수	Factor	Facteur	Faktor
+Root age	根年龄	根年齡	根の年代	뿌리 연대	Edad de la raíz	Âge de la racine	Wurzelalter
+Ages before present	距今年龄	距今年齡	現在からの年代	현재 기준 연대	Edades antes del presente	Âges avant le présent	Alter vor heute
+Dates	日期	日期	年代（暦年）	연도	Fechas	Dates	Jahreszahlen
+Below the tree	树的下方	樹的下方	系統樹の下	트리 아래	Debajo del árbol	Sous l’arbre	Unter dem Baum
+Above the tree	树的上方	樹的上方	系統樹の上	트리 위	Encima del árbol	Au-dessus de l’arbre	Über dem Baum
+The axis is not drawn in the unrooted layout.	无根布局中不绘制坐标轴。	無根佈局中不繪製座標軸。	無根レイアウトでは軸は描かれません。	무근 레이아웃에서는 축을 그리지 않습니다.	El eje no se dibuja en el diseño sin raíz.	L’axe n’est pas dessiné dans la disposition non racinée.	In der ungewurzelten Darstellung wird die Achse nicht gezeichnet.
+The axis is not drawn in the slanted layout.	斜线布局中不绘制坐标轴。	斜線佈局中不繪製座標軸。	斜めレイアウトでは軸は描かれません。	사선 레이아웃에서는 축을 그리지 않습니다.	El eje no se dibuja en el diseño inclinado.	L’axe n’est pas dessiné dans la disposition oblique.	In der schrägen Darstellung wird die Achse nicht gezeichnet.
+The axis needs branch lengths: turn on Use branch lengths in Layout.	坐标轴需要枝长：请在“布局”中勾选“使用枝长”。	座標軸需要枝長：請在「佈局」中勾選「使用枝長」。	軸には枝長が必要です。「レイアウト」で「枝長を使用」をオンにしてください。	축에는 가지 길이가 필요합니다. 레이아웃에서 가지 길이 사용을 켜세요.	El eje necesita longitudes de rama: active Usar longitudes de rama en Diseño.	L’axe a besoin des longueurs de branche : activez Utiliser les longueurs de branche dans Disposition.	Die Achse braucht Astlängen: Aktivieren Sie „Astlängen verwenden“ unter Layout.
+This tree has no branch lengths.	这棵树没有枝长。	這棵樹沒有枝長。	この系統樹には枝長がありません。	이 트리에는 가지 길이가 없습니다.	Este árbol no tiene longitudes de rama.	Cet arbre n’a pas de longueurs de branche.	Dieser Baum hat keine Astlängen.
+Recognised as a time tree: its nodes have age intervals ({key}).	已识别为时间树：节点带有年龄区间（{key}）。	已識別為時間樹：節點帶有年齡區間（{key}）。	時間系統樹と認識しました：ノードに年代の区間（{key}）があります。	시간 계통수로 인식됨: 노드에 연대 구간({key})이 있습니다.	Reconocido como árbol temporal: sus nodos tienen intervalos de edad ({key}).	Reconnu comme arbre daté : ses nœuds ont des intervalles d’âge ({key}).	Als Zeitbaum erkannt: Die Knoten haben Altersintervalle ({key}).
+Recognised as a time tree: all tips are equally far from the root.	已识别为时间树：所有末端到根的距离相同。	已識別為時間樹：所有末端到根的距離相同。	時間系統樹と認識しました：すべての末端が根から等距離です。	시간 계통수로 인식됨: 모든 말단이 뿌리에서 같은 거리에 있습니다.	Reconocido como árbol temporal: todas las puntas están a la misma distancia de la raíz.	Reconnu comme arbre daté : toutes les feuilles sont à la même distance de la racine.	Als Zeitbaum erkannt: Alle Blätter sind gleich weit von der Wurzel entfernt.
+Not recognised as a time tree: the tips are at different distances from the root.	未识别为时间树：末端到根的距离不同。	未識別為時間樹：末端到根的距離不同。	時間系統樹とは認識されません：末端から根までの距離が異なります。	시간 계통수로 인식되지 않음: 말단마다 뿌리까지의 거리가 다릅니다.	No reconocido como árbol temporal: las puntas están a distintas distancias de la raíz.	Non reconnu comme arbre daté : les feuilles sont à des distances différentes de la racine.	Nicht als Zeitbaum erkannt: Die Blätter sind unterschiedlich weit von der Wurzel entfernt.
+Branch lengths are time	枝长为时间	枝長為時間	枝長は時間	가지 길이가 시간임	Longitudes de rama en tiempo	Longueurs de branche en temps	Astlängen sind Zeit
+Ages	年龄	年齡	年代	연대	Edades	Âges	Alter
+Scale	换算	換算	換算	환산	Escala	Échelle	Skalierung
+Count as	表示为	表示為	表示方法	표시 방식	Contar como	Compter en	Zählen als
+Date of youngest tip	最年轻末端的日期	最年輕末端的日期	最も新しい末端の年	가장 젊은 말단의 연도	Fecha de la punta más reciente	Date de la feuille la plus récente	Datum des jüngsten Blatts
+Age of youngest tip	最年轻末端的年龄	最年輕末端的年齡	最も新しい末端の年代	가장 젊은 말단의 연대	Edad de la punta más reciente	Âge de la feuille la plus récente	Alter des jüngsten Blatts
+Unit	单位	單位	単位	단위	Unidad	Unité	Einheit
+e.g. Ma	如 Ma	如 Ma	例：Ma	예: Ma	p. ej., Ma	p. ex. Ma	z. B. Ma
+Root: {value}	根：{value}	根：{value}	根：{value}	뿌리: {value}	Raíz: {value}	Racine : {value}	Wurzel: {value}
+Many age intervals do not contain their node's age: the branch lengths may not be in the same units as the intervals.	许多年龄区间不包含其节点的年龄：枝长与区间可能不是同一单位。	許多年齡區間不包含其節點的年齡：枝長與區間可能不是同一單位。	多くの年代区間がそのノードの年代を含みません。枝長と区間の単位が異なる可能性があります。	많은 연대 구간이 해당 노드의 연대를 포함하지 않습니다. 가지 길이와 구간의 단위가 다를 수 있습니다.	Muchos intervalos de edad no contienen la edad de su nodo: puede que las longitudes de rama no estén en las mismas unidades que los intervalos.	Beaucoup d’intervalles d’âge ne contiennent pas l’âge de leur nœud : les longueurs de branche ne sont peut-être pas dans la même unité que les intervalles.	Viele Altersintervalle enthalten das Alter ihres Knotens nicht: Astlängen und Intervalle haben vielleicht verschiedene Einheiten.
+Ages and node bars are shown only when branch lengths are time; until then the axis measures distance from the root.	仅当枝长为时间时才显示年龄和节点误差条；否则坐标轴表示到根的距离。	僅當枝長為時間時才顯示年齡和節點誤差條；否則座標軸表示到根的距離。	年代とノードバーは枝長が時間のときだけ表示されます。それ以外では軸は根からの距離を示します。	연대와 노드 막대는 가지 길이가 시간일 때만 표시됩니다. 그렇지 않으면 축은 뿌리로부터의 거리를 나타냅니다.	Las edades y las barras de nodo solo se muestran cuando las longitudes de rama son tiempo; si no, el eje mide la distancia a la raíz.	Les âges et les barres de nœud ne s’affichent que si les longueurs de branche sont du temps ; sinon l’axe mesure la distance à la racine.	Alter und Knotenbalken erscheinen nur, wenn Astlängen Zeit sind; sonst misst die Achse den Abstand zur Wurzel.
+Axis	坐标轴	座標軸	軸	축	Eje	Axe	Achse
+Show time axis	显示时间轴	顯示時間軸	時間軸を表示	시간 축 표시	Mostrar eje temporal	Afficher l’axe du temps	Zeitachse anzeigen
+Show distance axis	显示距离轴	顯示距離軸	距離軸を表示	거리 축 표시	Mostrar eje de distancia	Afficher l’axe des distances	Abstandsachse anzeigen
+Tick interval	刻度间隔	刻度間隔	目盛り間隔	눈금 간격	Intervalo de marcas	Intervalle des graduations	Teilstrichabstand
+Minor ticks	次刻度	次刻度	補助目盛り	보조 눈금	Marcas menores	Graduations secondaires	Zwischenstriche
+Axis color	坐标轴颜色	座標軸顏色	軸の色	축 색상	Color del eje	Couleur de l’axe	Achsenfarbe
+Grid	网格	網格	グリッド	격자	Cuadrícula	Grille	Raster
+Show grid with the axis	随坐标轴显示网格	隨座標軸顯示網格	軸と一緒にグリッドを表示	축과 함께 격자 표시	Mostrar cuadrícula con el eje	Afficher la grille avec l’axe	Raster mit der Achse anzeigen
+Grid color	网格颜色	網格顏色	グリッドの色	격자 색상	Color de la cuadrícula	Couleur de la grille	Rasterfarbe
+At minor ticks	次刻度处也画线	次刻度處也畫線	補助目盛りにも線	보조 눈금에도 선	En marcas menores	Aux graduations secondaires	An Zwischenstrichen
+Alternating bands	交替色带	交替色帶	交互の帯	교대 띠	Bandas alternas	Bandes alternées	Abwechselnde Bänder

@@ -22,6 +22,7 @@ import { useHitTesting } from "./hooks/useHitTesting.js";
 import { usePointerInteraction } from "./hooks/usePointerInteraction.js";
 import { useCanvasMenus } from "./hooks/useCanvasMenus.js";
 import { useSceneRenderer } from "./hooks/useSceneRenderer.js";
+import { useTimeAxis } from "./hooks/useTimeAxis.js";
 import { useLanguage } from "../../i18n.jsx";
 
 export function TreeCanvas({
@@ -88,6 +89,11 @@ export function TreeCanvas({
     rectWidth, settings, tree, unrootedScale
   });
 
+  const timeAxis = useTimeAxis({
+    currentRadialLeafAngularGap, isRectangular, isUnrooted, leafGap, leaves, maxDistance, positions,
+    radialInner, radialOuter, radialPointAtRadius, rectPoint, rectTop, settings, timeTree
+  });
+
   const { incomingLinkByChildId, links, nodes } = useTreeLinks({
     isRectangular, isSlanted, isUnrooted, leafGap, nodePoint, positions, radialArcPointsAlong,
     radialPointAtRadius, radialRadiusForPos, rectPoint, settings, tree, unrootedPoint
@@ -138,7 +144,7 @@ export function TreeCanvas({
     cladeAnnotations, collapsedMarkerPoints, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
     datasets, isRectangular, isUnrooted, leafGap, leafLabelTargets, links, nodeMeta, nodeSymbolStyle, nodes,
     radialLayoutScale, rectDatasetStartX, rectHeight, rectLeft, rectTop, rectangularAncestorBranch,
-    rotateBoardPoint, settings, viewHeight, viewWidth
+    rotateBoardPoint, settings, timeAxis, viewHeight, viewWidth
   });
 
   const { canvasPoint, fitViewport, getExportBounds, screenToWorld, shownViewport, zoomViewport } = useViewportFitting({
@@ -193,7 +199,7 @@ export function TreeCanvas({
     radialLayoutScale, radialOuter, rectAlignedLabelX, rectDatasetStartX, rectHeight, rectLabelX,
     rectLeft, rectPoint, rectTop, rectWidth, rectangularAncestorBranch, refEl, scaleBarLength,
     scaleBarValue, scaleMenu, searchLeafIds, selectedTipId, selectedTipIds, setViewport, settings,
-    shouldDrawNodeLabel, showScale, transformAroundCenter, tree, unrootedScale, viewHeight,
+    radialPointAtRadius, shouldDrawNodeLabel, showScale, timeAxis, transformAroundCenter, tree, unrootedScale, viewHeight,
     // Where the view is going when a fit is pending, so the new scene is painted there at once.
     viewSizeMeasured, viewWidth, viewport: shownViewport, visibleLabelEvery, zoom, zoomViewport
   });

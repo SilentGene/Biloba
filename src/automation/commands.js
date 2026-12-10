@@ -39,13 +39,14 @@ import { projectToNexus, projectToToml, readProjectNexus, readProjectToml } from
 import { treeWithSaveableEdits, writeMultiTreeNexus, writeNewickWithRooting } from "../io/treeWriters.js";
 import { createManualLegend, inferLegendFromDataset, legendShapeOptions, nextLegendPosition, normalizeLegend, normalizeLegends } from "../model/legends.js";
 import { buildReplacePattern, matchingReplaceTargets, replaceLabelText } from "../model/labelReplace.js";
-import { createDefaultSettings, defaultSettings, fontOptions, labelSourceOptions, layoutOptions, mergeSettings, nodeLabelStyleOptions, symbolShapeOptions } from "../model/settings.js";
+import { defaultSettings, fontOptions, labelSourceOptions, layoutOptions, mergeSettings, nodeLabelStyleOptions, symbolShapeOptions } from "../model/settings.js";
 import { collectLeaves, collectTipSearchOptions, countLeaves } from "../model/tree.js";
 import { pruneNewickWithTreemmer } from "../pruning.js";
 import { rerootMethods, rerootNewickByMethod } from "../rerooting.js";
 import { nodeIdsFromRefs, refsWithIdChanges } from "../state/nodeSets.js";
 import { editorTabsFromProject, projectFromEditor } from "../state/projectEditor.js";
 import { styleDraftUpdate } from "../state/styleDraftUpdates.js";
+import { openedTreeSettings } from "../state/openedTreeSettings.js";
 import { planTreeRebuild } from "../state/treeRebuild.js";
 import { colorToHex } from "../utils/color.js";
 import {
@@ -344,7 +345,7 @@ function addTreeTabsUpdate(tabs, result) {
     ...current,
     treeTabs: [...current.treeTabs, ...nextTabs],
     activeTreeId: nextTabs.at(-1)?.id || null,
-    settings: createDefaultSettings(),
+    settings: openedTreeSettings(nextTabs),
     datasets: [],
     selectedDataset: null,
     collapsedNodes: [],
@@ -1052,10 +1053,11 @@ const settingChoices = {
   leafSorting: ["sorted", "reverse-sorted", "not-sorted"],
   branchLengthsAreTime: ["auto", "yes", "no"],
   timeScaleMode: ["factor", "root-age"],
-  timeDirection: ["age", "date"]
+  timeDirection: ["age", "date"],
+  timeAxisPosition: ["below", "above"]
 };
 
-const nullableSettings = new Set(["treeX", "treeY", "treeZoom", "scaleBarValue", "timeRootAge", "nodeLabelDecimals"]);
+const nullableSettings = new Set(["treeX", "treeY", "treeZoom", "scaleBarValue", "timeRootAge", "nodeLabelDecimals", "timeAxisInterval", "timeAxisDecimals"]);
 
 /** The view settings a client can set: key, type, default and allowed values. */
 export function viewSettingsSchema() {
