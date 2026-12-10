@@ -883,3 +883,16 @@ Show grid with the axis	随坐标轴显示网格	隨座標軸顯示網格	軸と
 Grid color	网格颜色	網格顏色	グリッドの色	격자 색상	Color de la cuadrícula	Couleur de la grille	Rasterfarbe
 At minor ticks	次刻度处也画线	次刻度處也畫線	補助目盛りにも線	보조 눈금에도 선	En marcas menores	Aux graduations secondaires	An Zwischenstrichen
 Alternating bands	交替色带	交替色帶	交互の帯	교대 띠	Bandas alternas	Bandes alternées	Abwechselnde Bänder
+Bar	条形	條形	バー	막대	Barra	Barre	Balken
+Error bar	误差线	誤差線	エラーバー	오차 막대	Barra de error	Barre d’erreur	Fehlerbalken
+Node bars	节点误差条	節點誤差條	ノードバー	노드 막대	Barras de nodo	Barres de nœud	Knotenbalken
+This tree has no node age intervals.	这棵树没有节点年龄区间。	這棵樹沒有節點年齡區間。	この系統樹にはノードの年代区間がありません。	이 트리에는 노드 연대 구간이 없습니다.	Este árbol no tiene intervalos de edad de los nodos.	Cet arbre n’a pas d’intervalles d’âge des nœuds.	Dieser Baum hat keine Altersintervalle an den Knoten.
+Auto ({key})	自动（{key}）	自動（{key}）	自動（{key}）	자동({key})	Auto ({key})	Auto ({key})	Automatisch ({key})
+Show node bars	显示节点误差条	顯示節點誤差條	ノードバーを表示	노드 막대 표시	Mostrar barras de nodo	Afficher les barres de nœud	Knotenbalken anzeigen
+At tips too	末端也显示	末端也顯示	末端にも表示	말단에도 표시	También en las puntas	Aussi aux feuilles	Auch an Blättern
+Node bars are drawn only in the rectangular and circular layouts, with branch lengths.	节点误差条只在使用枝长的矩形和环形布局中绘制。	節點誤差條只在使用枝長的矩形和環形佈局中繪製。	ノードバーは枝長を使う矩形・円形レイアウトでのみ描かれます。	노드 막대는 가지 길이를 쓰는 직사각형·원형 레이아웃에서만 그려집니다.	Las barras de nodo solo se dibujan en los diseños rectangular y circular, con longitudes de rama.	Les barres de nœud ne sont dessinées que dans les dispositions rectangulaire et circulaire, avec les longueurs de branche.	Knotenbalken werden nur in der rechteckigen und kreisförmigen Darstellung mit Astlängen gezeichnet.
+Interval	区间	區間	区間	구간	Intervalo	Intervalle	Intervall
+Line color	线条颜色	線條顏色	線の色	선 색상	Color de línea	Couleur de ligne	Linienfarbe
+Cap length	端线长度	端線長度	キャップの長さ	끝선 길이	Longitud del remate	Longueur des embouts	Endstrichlänge
+Thickness	粗细	粗細	太さ	두께	Grosor	Épaisseur	Dicke
+Opacity	不透明度	不透明度	不透明度	불투명도	Opacidad	Opacité	Deckkraft

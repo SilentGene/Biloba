@@ -5,7 +5,8 @@ const timeTreeSettingKeys = [
   "timeOffset", "timeUnit", "showTimeAxis", "timeAxisPosition", "timeAxisInterval",
   "timeAxisMinorTicks", "timeAxisFontSize", "timeAxisColor", "timeAxisLineWidth", "timeAxisDecimals",
   "timeAxisTitle", "showTimeGrid", "timeGridColor", "timeGridWidth", "timeGridDashed",
-  "timeGridMinor", "timeGridBands"
+  "timeGridMinor", "timeGridBands", "showNodeBars", "nodeBarSource", "nodeBarTips", "nodeBarStyle",
+  "nodeBarColor", "nodeBarOpacity", "nodeBarThickness", "nodeBarBorderColor", "nodeBarBorderWidth"
 ];
 
 // What each appearance section's reset button puts back to its default.

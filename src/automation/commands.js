@@ -1054,7 +1054,8 @@ const settingChoices = {
   branchLengthsAreTime: ["auto", "yes", "no"],
   timeScaleMode: ["factor", "root-age"],
   timeDirection: ["age", "date"],
-  timeAxisPosition: ["below", "above"]
+  timeAxisPosition: ["below", "above"],
+  nodeBarStyle: ["bar", "error-bar"]
 };
 
 const nullableSettings = new Set(["treeX", "treeY", "treeZoom", "scaleBarValue", "timeRootAge", "nodeLabelDecimals", "timeAxisInterval", "timeAxisDecimals"]);

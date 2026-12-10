@@ -25,6 +25,11 @@ const axisPositionOptions = [
   { value: "above", label: msg("Above the tree") }
 ];
 
+const nodeBarStyleOptions = [
+  { value: "bar", label: msg("Bar") },
+  { value: "error-bar", label: msg("Error bar") }
+];
+
 const axisProblemText = {
   unrooted: msg("The axis is not drawn in the unrooted layout."),
   slanted: msg("The axis is not drawn in the slanted layout."),
@@ -60,6 +65,57 @@ function AutoNumber({ value, onChange, min, max, step = 1, precision }) {
       placeholder={t("Auto")}
       onChange={(next) => onChange(next === null || next === undefined || next === "" ? null : next)}
     />
+  );
+}
+
+// Node bars: each node's age interval drawn across the node.
+function NodeBarControls({ settings, timeTree, update, updateColor }) {
+  const { t } = useLanguage();
+  const sources = (timeTree.info?.intervalSources || []).filter((source) => source.age);
+  const problem = timeAxisProblem(settings);
+  const disabled = !settings.showNodeBars;
+  const errorBar = settings.nodeBarStyle === "error-bar";
+  if (!sources.length) {
+    return (
+      <>
+        <Subheading>{t("Node bars")}</Subheading>
+        <Note>{t("This tree has no node age intervals.")}</Note>
+      </>
+    );
+  }
+  const sourceOptions = [
+    { value: "", label: t("Auto ({key})", { key: timeTree.info.ageIntervalKey || sources[0].key }) },
+    ...sources.map((source) => ({ value: source.key, label: source.key }))
+  ];
+  return (
+    <>
+      <Subheading>{t("Node bars")}</Subheading>
+      <CheckboxRow>
+        <Checkbox checked={settings.showNodeBars} onChange={(event) => update({ showNodeBars: event.target.checked })}>{t("Show node bars")}</Checkbox>
+        <Checkbox disabled={disabled} checked={settings.nodeBarTips} onChange={(event) => update({ nodeBarTips: event.target.checked })}>{t("At tips too")}</Checkbox>
+      </CheckboxRow>
+      {settings.showNodeBars && problem && <Note warning>{t("Node bars are drawn only in the rectangular and circular layouts, with branch lengths.")}</Note>}
+      <AppearanceControlRow label={t("Interval")}>
+        <Select disabled={disabled} value={sources.some((source) => source.key === settings.nodeBarSource) ? settings.nodeBarSource : ""} options={sourceOptions} onChange={(nodeBarSource) => update({ nodeBarSource })} />
+      </AppearanceControlRow>
+      <AppearanceControlRow label={t("Style")}>
+        <Select disabled={disabled} value={settings.nodeBarStyle} options={translateOptions(nodeBarStyleOptions, t)} onChange={(nodeBarStyle) => update({ nodeBarStyle })} />
+      </AppearanceControlRow>
+      {!errorBar && (
+        <CompactRow label={t("Fill")} disabled={disabled}>
+          <SwatchPicker label={t("Fill color")} value={settings.nodeBarColor} disabled={disabled} onChange={updateColor("nodeBarColor")} />
+          <InputNumber disabled={disabled} value={settings.nodeBarOpacity} min={0} max={1} step={0.05} onChange={(nodeBarOpacity) => update({ nodeBarOpacity: nodeBarOpacity ?? 1 })} />
+        </CompactRow>
+      )}
+      <CompactRow label={errorBar ? t("Line") : t("Border")} disabled={disabled}>
+        <SwatchPicker label={errorBar ? t("Line color") : t("Border color")} value={settings.nodeBarBorderColor} disabled={disabled} outline={!errorBar} onChange={updateColor("nodeBarBorderColor")} />
+        <PxInput value={settings.nodeBarBorderWidth} min={0} step={0.5} onChange={(nodeBarBorderWidth) => update({ nodeBarBorderWidth })} />
+      </CompactRow>
+      <FieldPair items={[
+        { label: errorBar ? t("Cap length") : t("Thickness"), children: <PxInput value={settings.nodeBarThickness} min={0} step={1} onChange={(nodeBarThickness) => update({ nodeBarThickness })} /> },
+        ...(errorBar ? [{ label: t("Opacity"), children: <InputNumber disabled={disabled} value={settings.nodeBarOpacity} min={0} max={1} step={0.05} onChange={(nodeBarOpacity) => update({ nodeBarOpacity: nodeBarOpacity ?? 1 })} /> }] : [])
+      ]} />
+    </>
   );
 }
 
@@ -116,6 +172,7 @@ export function TimeTreeControls({ settings, timeTree, update, updateColor }) {
           {timeTree.mismatch && (
             <Note warning>{t("Many age intervals do not contain their node's age: the branch lengths may not be in the same units as the intervals.")}</Note>
           )}
+          <NodeBarControls settings={settings} timeTree={timeTree} update={update} updateColor={updateColor} />
         </>
       ) : (
         <Note>{t("Ages and node bars are shown only when branch lengths are time; until then the axis measures distance from the root.")}</Note>

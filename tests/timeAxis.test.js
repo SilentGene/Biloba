@@ -95,3 +95,19 @@ test("opening a tree with age intervals shows the time axis", () => {
   assert.equal(openedTreeSettings([{ newick: "((A:1,B:1)[&95%={0.8,1.2}]:1,C:2)[&95%={1.5,2.5}];" }]).showTimeAxis, true);
   assert.equal(openedTreeSettings([{ newick: "((A:1,B:1):1,C:2);" }]).showTimeAxis, false);
 });
+
+test("node bars run across each node from the older to the younger end of its interval", async () => {
+  const { nodeAgeIntervals, nodeBarSpans } = await import("../src/model/timeTree.js");
+  const tree = cachedNewickTree("((A:1,B:1)[&95%={0.8,1.4}]:1,C:2)[&95%={1.5,2.5}];");
+  const info = timeTreeInfo(tree);
+  const intervals = nodeAgeIntervals(tree, "95%");
+  assert.equal(intervals.size, 2);
+  const inner = tree.children.find((child) => child.children.length);
+  // Root at distance 0 (age 2), the inner node at distance 1 (age 1).
+  const distances = new Map([[tree.id, 0], [inner.id, 1]]);
+  const spans = nodeBarSpans([{ id: tree.id }, { id: inner.id }, { id: "n-x", isLeaf: true }], {
+    intervals, ages: info.ages, distanceOf: (id) => distances.get(id)
+  });
+  assert.deepEqual(spans.map((span) => [span.from, span.to].map((value) => Number(value.toFixed(6)))), [[-0.5, 0.5], [0.6, 1.2]]);
+  assert.equal(openedTreeSettings([{ newick: "((A:1,B:1)[&95%={0.8,1.2}]:1,C:2)[&95%={1.5,2.5}];" }]).showNodeBars, true);
+});

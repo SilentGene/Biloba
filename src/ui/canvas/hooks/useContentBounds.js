@@ -8,7 +8,7 @@ export function useContentBounds({
   cladeAnnotations, collapsedMarkerPoints, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
   datasets, isRectangular, isUnrooted, leafGap, leafLabelTargets, links, nodeMeta, nodeSymbolStyle, nodes,
   radialLayoutScale, rectDatasetStartX, rectHeight, rectLeft, rectTop, rectangularAncestorBranch,
-  rotateBoardPoint, settings, timeAxis = null, viewHeight, viewWidth
+  nodeBars = null, rotateBoardPoint, settings, timeAxis = null, viewHeight, viewWidth
 }) {
   function heatmapColnameBoundsPadding(position) {
     return datasets.reduce((max, dataset) => {
@@ -170,6 +170,14 @@ export function useContentBounds({
     }
     // The time axis with its labels (model/timeAxis.js).
     if (timeAxis) addBox(timeAxis.box.left, timeAxis.box.top, timeAxis.box.right, timeAxis.box.bottom);
+    // Node bars can reach past the root.
+    if (nodeBars) {
+      const half = (Number(settings.nodeBarThickness) || 0) / 2 + (Number(settings.nodeBarBorderWidth) || 0);
+      nodeBars.forEach(({ from, to }) => {
+        addBox(from[0] - half, from[1] - half, from[0] + half, from[1] + half);
+        addBox(to[0] - half, to[1] - half, to[0] + half, to[1] + half);
+      });
+    }
     if (minX === Infinity) return { minX: 0, minY: 0, width: viewWidth, height: viewHeight };
     return { minX, minY, maxX, maxY, width: Math.max(maxX - minX, 1), height: Math.max(maxY - minY, 1) };
   }

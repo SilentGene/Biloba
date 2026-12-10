@@ -3,7 +3,8 @@ import { createDefaultSettings } from "../model/settings.js";
 import { timeTreeInfo } from "../model/timeTree.js";
 
 // View settings of a tree file just opened (not a project, which brings its own): the defaults,
-// with the time axis shown when one of its trees has node age intervals (MCMCTree, BEAST).
+// with the time axis and node bars shown when one of its trees has node age intervals (MCMCTree,
+// BEAST).
 /** @param {{ newick: string }[]} tabs */
 export function openedTreeSettings(tabs) {
   const settings = createDefaultSettings();
@@ -14,5 +15,5 @@ export function openedTreeSettings(tabs) {
       return false;
     }
   });
-  return dated ? { ...settings, showTimeAxis: true } : settings;
+  return dated ? { ...settings, showTimeAxis: true, showNodeBars: true } : settings;
 }

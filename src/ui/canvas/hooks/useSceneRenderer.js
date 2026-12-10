@@ -27,6 +27,7 @@ import { createHoverLayer, createSceneRecorder } from "../../../render/scene/hov
 import { drawScaleBar } from "../../../render/scene/scaleBar.js";
 import { drawNotes } from "../../../render/scene/notes.js";
 import { createScenePainter } from "../../../render/scene/painter.js";
+import { createNodeBarDrawing } from "../../../render/scene/nodeBars.js";
 import { createTimeAxisDrawing } from "../../../render/scene/timeAxis.js";
 
 const noHover = { highlightedIds: null, highlightedLeafIds: new Set(), hoveredNodeId: null, hoveredTriangleMeta: null };
@@ -44,7 +45,7 @@ export function useSceneRenderer({
   getExportBounds, highlightedIds, highlightedLeafIds, hoveredNodeId, hoveredScaleBar,
   hoveredTriangleMeta, incomingBranchOneThirdPoint, isRectangular, isRooted, isUnrooted, labelRadius,
   labelStyleForNode, labelStyles, leafGap, leafLabelGeometry, leafLabelTargets, leaves, legends,
-  links, maxDistance, nodeLabelValue, nodeMeta, nodeStyles, nodeSymbolStyle, nodes, notes = "", onNodeMenuAction,
+  links, maxDistance, nodeBars = null, nodeLabelValue, nodeMeta, nodeStyles, nodeSymbolStyle, nodes, notes = "", onNodeMenuAction,
   outer, positions, radialDirection, radialInner, radialLayoutScale, radialOuter, rectAlignedLabelX,
   rectDatasetStartX, rectHeight, rectLabelX, rectLeft, rectPoint, rectTop, rectWidth,
   radialPointAtRadius, rectangularAncestorBranch, refEl, scaleBarLength, scaleBarValue, scaleMenu, searchLeafIds = noSearch,
@@ -229,6 +230,8 @@ export function useSceneRenderer({
 
     viewportGroup.addChild(contentGroup);
 
+    const { drawNodeBars } = createNodeBarDrawing({ addContent, scope, settings });
+
     const { drawTimeAxis, drawTimeGrid } = createTimeAxisDrawing({
       addContent, drawLine, drawText, pointAt: radialPointAtRadius, scope, settings
     });
@@ -253,6 +256,9 @@ export function useSceneRenderer({
     });
 
     drawDatasetTracks();
+
+    // Under the branches, so a branch stays visible through its node's bar.
+    drawNodeBars(nodeBars);
 
     drawBranchesAndNodes(recorder);
 
@@ -466,7 +472,7 @@ export function useSceneRenderer({
       painter.dispose();
       scope.remove();
     };
-  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, viewSizeMeasured, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft, timeAxis]);
+  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, viewSizeMeasured, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft, timeAxis, nodeBars]);
 
   useEffect(() => {
     sceneRef.current?.viewChanged(latestRef.current);

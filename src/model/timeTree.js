@@ -274,3 +274,59 @@ export function formatTimeValue(value, decimals) {
   const rounded = Number(value.toPrecision(4));
   return String(Object.is(rounded, -0) ? 0 : rounded);
 }
+
+/** @type {WeakMap<object, Map<string, Map<string, number[]>>>} */
+const intervalCache = new WeakMap();
+
+/**
+ * Every node's interval for an attribute (node id → [low, high]), cached per tree and key.
+ * @param {import("./types.js").TreeNode | null | undefined} tree
+ * @param {string | null | undefined} key
+ * @returns {Map<string, number[]>}
+ */
+export function nodeAgeIntervals(tree, key) {
+  if (!tree || !key) return new Map();
+  let byKey = intervalCache.get(tree);
+  if (!byKey) {
+    byKey = new Map();
+    intervalCache.set(tree, byKey);
+  }
+  const cached = byKey.get(key);
+  if (cached) return cached;
+  /** @type {Map<string, number[]>} */
+  const intervals = new Map();
+  const pending = [tree];
+  while (pending.length) {
+    const node = pending.pop();
+    const interval = nodeInterval(node, key);
+    if (interval) intervals.set(node.id, interval);
+    (node.children || []).forEach((child) => pending.push(child));
+  }
+  byKey.set(key, intervals);
+  return intervals;
+}
+
+/**
+ * Where node bars go, as distances from the root along each node's own branch line: from the
+ * older end of the interval (`from`) to the younger (`to`). Placed relative to the node itself, so
+ * a bar is always centred on its node's age even where the drawing rounds branch lengths.
+ * @param {{ id: string, isLeaf?: boolean }[]} nodes The shown nodes.
+ * @param {object} options
+ * @param {Map<string, number[]>} options.intervals Age intervals by node id, in branch length units.
+ * @param {Map<string, number>} options.ages Node ages by id.
+ * @param {(id: string) => number | undefined} options.distanceOf A shown node's distance from the root.
+ * @param {boolean} [options.includeTips]
+ * @returns {{ id: string, from: number, to: number }[]}
+ */
+export function nodeBarSpans(nodes, { intervals, ages, distanceOf, includeTips = false }) {
+  const spans = [];
+  nodes.forEach((node) => {
+    if (node.isLeaf && !includeTips) return;
+    const interval = intervals.get(node.id);
+    const age = ages.get(node.id);
+    const distance = distanceOf(node.id);
+    if (!interval || !Number.isFinite(age) || !Number.isFinite(distance)) return;
+    spans.push({ id: node.id, from: distance + (age - interval[1]), to: distance + (age - interval[0]) });
+  });
+  return spans;
+}

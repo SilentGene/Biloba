@@ -6,7 +6,7 @@ import { circularAxisGeometry, rectangularAxisGeometry, timeAxisScale, timeAxisS
 // extraAge: how far node bars reach past the root, in branch length units.
 export function useTimeAxis({
   currentRadialLeafAngularGap, isRectangular, isUnrooted, leafGap, leaves, maxDistance, positions,
-  radialInner, radialOuter, radialPointAtRadius, rectPoint, rectTop, settings, timeTree,
+  radialInner, radialOuter, radialPointAtRadius, rectLeft, rectPoint, rectTop, rectWidth, settings, timeTree,
   extraAge = 0
 }) {
   const timeMode = Boolean(timeTree?.active);
@@ -68,5 +68,5 @@ export function useTimeAxis({
       settings: axisSettings
     });
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the point mapping functions change with the values listed
-  }, [axis, isRectangular, layout, leafGap, leaves, maxDistance, positions, radialClockwise, radialInner, radialOuter, rectTop, settings.layoutScaleX, settings.layoutScaleY, settings.invertTree, settings.radialArc, settings.radialRotation, timeAxisFontSize, timeAxisPosition]);
+  }, [axis, isRectangular, layout, leafGap, leaves, maxDistance, positions, radialClockwise, radialInner, radialOuter, rectLeft, rectTop, rectWidth, settings.layoutScaleX, settings.layoutScaleY, settings.invertTree, settings.radialArc, settings.radialRotation, timeAxisFontSize, timeAxisPosition]);
 }

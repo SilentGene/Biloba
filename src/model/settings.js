@@ -200,6 +200,17 @@ export const defaultSettings = {
   timeGridDashed: false,
   timeGridMinor: false,
   timeGridBands: false,
+  // Node bars of time trees: the age interval attribute ("" = the tree's default, see
+  // model/timeTree.js), tips too or not, bar or error bar, and their look.
+  showNodeBars: false,
+  nodeBarSource: "",
+  nodeBarTips: false,
+  nodeBarStyle: "bar",
+  nodeBarColor: "#336633",
+  nodeBarOpacity: 0.35,
+  nodeBarThickness: 8,
+  nodeBarBorderColor: "#336633",
+  nodeBarBorderWidth: 0,
   background: "#ffffff"
 };
 
@@ -270,7 +281,8 @@ export function mergeSettings(settings = {}) {
     branchLengthsAreTime: oneOf(settings.branchLengthsAreTime, ["auto", "yes", "no"]),
     timeScaleMode: oneOf(settings.timeScaleMode, ["factor", "root-age"]),
     timeDirection: oneOf(settings.timeDirection, ["age", "date"]),
-    timeAxisPosition: oneOf(settings.timeAxisPosition, ["below", "above"])
+    timeAxisPosition: oneOf(settings.timeAxisPosition, ["below", "above"]),
+    nodeBarStyle: oneOf(settings.nodeBarStyle, ["bar", "error-bar"])
   };
 }
 

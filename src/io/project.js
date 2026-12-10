@@ -118,6 +118,15 @@ export const projectViewSettingFields = [
   ["time_grid_dashed", "timeGridDashed"],
   ["time_grid_minor", "timeGridMinor"],
   ["time_grid_bands", "timeGridBands"],
+  ["show_node_bars", "showNodeBars"],
+  ["node_bar_source", "nodeBarSource"],
+  ["node_bar_tips", "nodeBarTips"],
+  ["node_bar_style", "nodeBarStyle"],
+  ["node_bar_color", "nodeBarColor"],
+  ["node_bar_opacity", "nodeBarOpacity"],
+  ["node_bar_thickness", "nodeBarThickness"],
+  ["node_bar_border_color", "nodeBarBorderColor"],
+  ["node_bar_border_width", "nodeBarBorderWidth"],
   ["background", "background"]
 ];
 
