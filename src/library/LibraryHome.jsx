@@ -323,7 +323,7 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
                         t("Tree name"),
                         t("Created"),
                         t("Modified"),
-                        t("Branches"),
+                        language === "en" ? t("Nodes").toUpperCase() : t("Nodes"),
                         t("Datasets"),
                         t("Actions"),
                       ].map((h) => (
@@ -348,7 +348,7 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
                         </td>
                         <td>{date(f.info?.created)}</td>
                         <td>{date(f.info?.modified)}</td>
-                        <td>{tree.branches ?? "—"}</td>
+                        <td>{tree.nodes?.toLocaleString(language) ?? "—"}</td>
                         <td>
                           {f.info?.count ?? "—"}
                           <small>{f.info?.types?.join(" · ")}</small>

@@ -103,15 +103,18 @@ export function FileTools() {
   } = useAppContext();
   return (
     <div className="toolbar-group file-tools">
-      {library.enabled && <ToolButton icon={FolderOpen} label={t("Tree library")} onClick={library.showHome}/>}
-      <DropdownTool
-        icon={FolderOpen}
-        label={t("Open")}
-        open={openMenu === "open"}
-        onToggle={() => setOpenMenu((value) => (value === "open" ? null : "open"))}
-        items={translateOptions(gitHubAvailable && !library.enabled ? [...importFormats, gitHubOpenItem] : importFormats, t)}
-        onSelect={openFilesAs}
-      />
+      {library.enabled ? (
+        <ToolButton icon={FolderOpen} label={t("Tree library")} onClick={library.showHome} />
+      ) : (
+        <DropdownTool
+          icon={FolderOpen}
+          label={t("Open")}
+          open={openMenu === "open"}
+          onToggle={() => setOpenMenu((value) => (value === "open" ? null : "open"))}
+          items={translateOptions(gitHubAvailable ? [...importFormats, gitHubOpenItem] : importFormats, t)}
+          onSelect={openFilesAs}
+        />
+      )}
       <DropdownTool
         icon={History}
         label={t("Recent")}

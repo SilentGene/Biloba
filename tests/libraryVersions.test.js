@@ -120,3 +120,17 @@ test("only a matching single-tree entry can send its file to Trash", () => {
   assert.throws(() => planTreeDeletion({ info }, 0, { trees: [{ name: "Other" }] }, []));
   assert.throws(() => planTreeDeletion({ info }, 0, { trees: [...project.trees, ...project.trees] }, []));
 });
+
+test("the library counts root, internal nodes and tips for each tree", () => {
+  const project = readProjectToml("[trees]\nA = '(a,(b,c));'\nB = '(a,b,c,d,e);'\n");
+  const info = projectInfo(project);
+  assert.deepEqual(info.trees.map((tree) => tree.nodes), [5, 6]);
+  const saved = libraryInfo(archiveText(project, info));
+  assert.deepEqual(saved.trees.map((tree) => tree.nodes), [5, 6]);
+  assert.deepEqual(saved.trees.map((tree) => tree.branches), [4, 5]);
+});
+
+test("legacy library headers count the root without rewriting the BBA or adding it twice", () => {
+  const info = libraryInfo("biloba_library = { version = 1, types = [], trees = [{ branches = 0 }, { branches = 6 }, { nodes = 7, branches = 6 }, {}] }\n");
+  assert.deepEqual(info.trees.map((tree) => tree.nodes), [1, 7, 7, undefined]);
+});

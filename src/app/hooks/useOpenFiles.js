@@ -20,7 +20,7 @@ function sameSiteOpenUrl() {
 }
 
 // Opening files from dialogs, recent files, drag and drop, and the `?open=` link.
-export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError }) {
+export function useOpenFiles({ importPayloads, openLibrary, openGitHubDialog, setOpenMenu, setStatus, showCanvasError }) {
 
   useEffect(() => {
     const url = sameSiteOpenUrl();
@@ -44,6 +44,10 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
   }, []);
 
   async function openFiles() {
+    if (openLibrary) {
+      setOpenMenu(null);
+      return openLibrary();
+    }
     if (!window.biloba) return;
     try {
       const files = await window.biloba.openFiles();
@@ -55,6 +59,7 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
 
   async function openFilesAs(format) {
     setOpenMenu(null);
+    if (openLibrary && format === "project") return openLibrary();
     if (format === "github") {
       openGitHubDialog("open");
       return;

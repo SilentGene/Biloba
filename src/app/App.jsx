@@ -134,7 +134,10 @@ export function App() {
   const {
     gitHubAvailable, gitHubDialog, openFromGitHub, openGitHubDialog, saveToGitHub, setGitHubDialog
   } = useGitHubStorage({ importPayloads, saveProjectToGitHub, setOpenMenu, setStatus });
-  const { onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openRecentFile, readDroppedFiles } = useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError });
+  const { onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openRecentFile, readDroppedFiles } = useOpenFiles({
+    importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError,
+    openLibrary: library.enabled ? library.showHome : null
+  });
   const { saveAs:legacyAs, saveCurrentFile:legacyCurrent } = useSaveFile({
     activeTree, cladeAnnotations, currentFileTrees, dispatchEditor, editorState, effectiveLabelStyles, newick,
     rememberRecentFile, rotatedNodeIds, saveNexusProject, saveProject, setOpenMenu, setStatus,

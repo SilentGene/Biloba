@@ -14,6 +14,11 @@ export function libraryInfo(text) {
   const info = parse(first).biloba_library;
   if (info.version !== 1 || !Array.isArray(info.trees) || !Array.isArray(info.types))
     throw Error(t("Invalid BBA project"));
+  // Old library headers only stored the number of edges. Include the root as well.
+  for (const tree of info.trees) {
+    if (tree.nodes == null && Number.isSafeInteger(tree.branches) && tree.branches >= 0)
+      tree.nodes = tree.branches + 1;
+  }
   return info;
 }
 export function stem(name) {
@@ -33,7 +38,7 @@ export function projectInfo(project, previous, date = new Date().toISOString()) 
   const trees = project.trees.map((tree, i) => {
     const { nodes } = newickSummary(tree.newick);
     if (!nodes) throw Error(t("Invalid BBA project") + " · " + tree.name);
-    return { name: tree.name, description: previous?.trees?.[i]?.description || "", branches: nodes - 1 };
+    return { name: tree.name, description: previous?.trees?.[i]?.description || "", nodes, branches: nodes - 1 };
   });
   return {
     version: 1,
