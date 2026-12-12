@@ -21,6 +21,30 @@ export function libraryInfo(text) {
   }
   return info;
 }
+// Older headers contain only edge or node counts. Neither determines the number
+// of tips in a multifurcating tree. Read the current project once per revision.
+export async function catalogInfo(entry, read) {
+  let info = libraryInfo(entry.header);
+  if (info?.trees.every((tree) => Number.isSafeInteger(tree.leaves) && tree.leaves > 0)) return info;
+  const doc = await read(entry.rel);
+  if (doc.revision !== entry.revision) throw Error(t("Refresh and reopen the project"));
+  info ??= libraryInfo(doc.content);
+  const project = readProjectToml(doc.content);
+  if (!info) {
+    const when = new Date(entry.created || entry.modified || Date.now()).toISOString();
+    const generated = projectInfo(project, null, when);
+    generated.modified = new Date(entry.modified || Date.now()).toISOString();
+    return generated;
+  }
+  const counts = new Map(project.trees.map((tree) => [tree.name, newickSummary(tree.newick).leaves]));
+  return {
+    ...info,
+    trees: info.trees.map((tree, i) => ({
+      ...tree,
+      leaves: counts.get(tree.name) ?? newickSummary(project.trees[i]?.newick).leaves,
+    })),
+  };
+}
 export function stem(name) {
   // eslint-disable-next-line no-control-regex
   const cleaned = name.replace(/[\\/:\u0000-\u001f]/g, "_").replace(/^\.+/, "").trim();
@@ -36,9 +60,9 @@ export function stem(name) {
 export function projectInfo(project, previous, date = new Date().toISOString()) {
   const datasets = project.datasets || [];
   const trees = project.trees.map((tree, i) => {
-    const { nodes } = newickSummary(tree.newick);
+    const { nodes, leaves } = newickSummary(tree.newick);
     if (!nodes) throw Error(t("Invalid BBA project") + " · " + tree.name);
-    return { name: tree.name, description: previous?.trees?.[i]?.description || "", nodes, branches: nodes - 1 };
+    return { name: tree.name, description: previous?.trees?.[i]?.description || "", leaves, nodes, branches: nodes - 1 };
   });
   return {
     version: 1,

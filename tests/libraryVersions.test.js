@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { gzipSync, gunzipSync } from "node:zlib";
-import { archiveText, archiveWithHistory, planTreeDeletion, libraryInfo, projectInfo } from "../src/library/project.js";
+import { archiveText, archiveWithHistory, catalogInfo, planTreeDeletion, libraryInfo, projectInfo } from "../src/library/project.js";
 import { unpackVersions, checkpoint, editVersion } from "../src/library/versions.js";
 import { projectToToml, readProjectToml } from "../src/io/projectFile.js";
 import { drawScaleBar } from "../src/render/scene/scaleBar.js";
@@ -133,4 +133,28 @@ test("the library counts root, internal nodes and tips for each tree", () => {
 test("legacy library headers count the root without rewriting the BBA or adding it twice", () => {
   const info = libraryInfo("biloba_library = { version = 1, types = [], trees = [{ branches = 0 }, { branches = 6 }, { nodes = 7, branches = 6 }, {}] }\n");
   assert.deepEqual(info.trees.map((tree) => tree.nodes), [1, 7, 7, undefined]);
+});
+
+test("the library reports tips, not total nodes, without opening current-format archives", async () => {
+  const project = readProjectToml("[trees]\nBinary = '(a,(b,c)95);'\nStar = '(a,b,c,d);'\n");
+  const header = archiveText(project, projectInfo(project)).split("\n")[0];
+  const info = await catalogInfo({ header }, () => assert.fail("unexpected full read"));
+  assert.deepEqual(info.trees.map(({ leaves, nodes }) => [leaves, nodes]), [[3, 5], [4, 5]]);
+});
+
+test("old BBA files count tips from each current tree while keeping metadata and ignoring history", async () => {
+  const project = readProjectToml("[trees]\nA = '(a,(b,c));'\nB = '(a,b,c,d);'\n");
+  const info = projectInfo(project);
+  info.trees.forEach((tree) => { delete tree.leaves; });
+  delete info.trees[0].nodes;
+  info.trees[1].description = "shared study";
+  const version = checkpoint("[trees]\nA = '(a,b);'\n", info, "old");
+  const content = archiveText(project, info, [version]);
+  const entry = { header: content.split("\n")[0], rel: "folder/old.bba", revision: "v1" };
+  const result = await catalogInfo(entry, async () => ({ content, revision: "v1" }));
+  assert.deepEqual(result.trees.map((tree) => tree.leaves), [3, 4]);
+  assert.equal(result.trees[1].description, "shared study");
+  assert.equal(result.versions[0].name, "old");
+  assert.equal(result.modified, info.modified);
+  await assert.rejects(catalogInfo(entry, async () => ({ content, revision: "v2" })));
 });

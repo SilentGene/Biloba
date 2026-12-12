@@ -1,7 +1,7 @@
 import { t } from "../i18nCore.js";
 import { useEffect, useRef, useState } from "react";
 import { projectFromEditor } from "../state/projectEditor.js";
-import { archiveText, archiveWithHistory, asProject, importKind, libraryInfo, planTreeDeletion, projectInfo, stem } from "./project.js";
+import { archiveText, archiveWithHistory, asProject, catalogInfo, importKind, libraryInfo, planTreeDeletion, projectInfo, stem } from "./project.js";
 import { unpackVersions, checkpoint, editVersion } from "./versions.js";
 import { projectToToml, readProjectToml } from "../io/projectFile.js";
 
@@ -46,13 +46,7 @@ export function useTreeLibrary({
         continue;
       }
       try {
-        let info = libraryInfo(e.header);
-        if (!info) {
-          const doc = await api.read(e.rel);
-          const when = new Date(e.created || e.modified || Date.now()).toISOString();
-          info = projectInfo(readProjectToml(doc.content), null, when);
-          info.modified = new Date(e.modified || Date.now()).toISOString();
-        }
+        const info = await catalogInfo(e, api.read);
         catalog.push({ ...e, info });
       } catch (problem) {
         catalog.push({ ...e, problem: String(problem) });
