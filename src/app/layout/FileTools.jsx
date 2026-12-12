@@ -4,6 +4,8 @@ import {
   FolderOpen,
   HardDriveDownload,
   History,
+  BookmarkPlus,
+  ListRestart,
   Save,
   SquareArrowRight
 } from "lucide-react";
@@ -12,7 +14,34 @@ import { exportFormats, gitHubOpenItem, gitHubSaveItem, importFormats, saveForma
 import { useAppContext } from "../AppContext.js";
 import { translateOptions, useLanguage } from "../../i18n.jsx";
 
-// Open, recent files, save, save as and export.
+function VersionMenu() {
+  const { t, language } = useLanguage();
+  const { library, hasActiveTree, openMenu, setOpenMenu } = useAppContext();
+  const open = openMenu === "versions";
+  const date = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "medium" });
+  const items = open ? library.versions.map(({ id, name, date: saved }, index) => {
+    const label = name || t("Version {version}", { version: index + 1 });
+    const hint = Number.isFinite(Date.parse(saved)) ? date.format(new Date(saved)) : "";
+    return { id, label, hint, title: [label, hint].join(" · ") };
+  }).reverse() : [];
+  return (
+    <DropdownTool
+      icon={ListRestart}
+      label={t("Versions")}
+      disabled={!hasActiveTree}
+      open={open}
+      onToggle={() => setOpenMenu(open ? null : "versions")}
+      items={items}
+      menuClassName="version-menu"
+      emptyText={t("Use “Save current version” to add a version here.")}
+      onSelect={(id) => {
+        setOpenMenu(null);
+        void library.openVersion(id);
+      }}
+    />
+  );
+}
+
 export function FileTools() {
   const [versionName,setVersionName]=useState(null);
   const [saving,setSaving]=useState(false);
@@ -54,7 +83,7 @@ export function FileTools() {
       />
       <ToolButton icon={Save} label={t("Save")} onClick={saveCurrentFile} disabled={!hasActiveTree} />
       {library.enabled && <>
-        <ToolButton icon={History} label={t("Save current version")} onClick={()=>setVersionName("")} disabled={!hasActiveTree}/>
+        <ToolButton icon={BookmarkPlus} label={t("Save current version")} onClick={()=>{setOpenMenu(null);setVersionName("");}} disabled={!hasActiveTree}/>
         <Modal open={versionName!==null} title={t("Save current version")} okText={t("Save")} cancelText={t("Cancel")}
           confirmLoading={saving} onCancel={()=>{if(!saving)setVersionName(null);}} onOk={async()=>{
             setSaving(true);
@@ -63,15 +92,15 @@ export function FileTools() {
           <Input autoFocus aria-label={t("Version name (optional)")} placeholder={t("Version name (optional)")} value={versionName||""} onChange={e=>setVersionName(e.target.value)} />
         </Modal>
       </>}
-      <DropdownTool
+      {library.enabled ? <VersionMenu /> : <DropdownTool
         icon={HardDriveDownload}
         label={t("Save As")}
         open={openMenu === "save-as"}
         onToggle={() => setOpenMenu((value) => (value === "save-as" ? null : "save-as"))}
-        items={translateOptions(gitHubAvailable && !library.enabled ? [...saveFormats, gitHubSaveItem] : library.enabled ? [{id:"bba",label:"BBA",hint:".bba"}] : saveFormats, t)}
+        items={translateOptions(gitHubAvailable ? [...saveFormats, gitHubSaveItem] : saveFormats, t)}
         onSelect={saveAs}
         disabled={!hasActiveTree}
-      />
+      />}
       <DropdownTool
         icon={SquareArrowRight}
         label={t("Export")}

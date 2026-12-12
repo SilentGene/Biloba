@@ -120,31 +120,32 @@ export function useTreeLibrary({
   }
   async function openEntry(entry, index = 0, versionId = null) {
     const { doc, meta, body, versions } = await readEntry(entry);
+    if (versionId && doc.revision !== entry.revision) throw Error(t("Refresh and reopen the project"));
+    const record = { info: meta, versions, rel: entry.rel, revision: doc.revision };
+    await loadVersion(record, index, body, versionId);
+  }
+  async function loadVersion(record, index, body, versionId) {
+    const { rel, versions, info } = record;
     const selected = versionId && versions.find((version) => version.id === versionId);
     if (versionId && !selected) throw Error(t("Version unavailable"));
-    if (selected && doc.revision !== entry.revision) throw Error(t("Refresh and reopen the project"));
-    const checkpoints = selected ? [...versions, checkpoint(body, meta, "")] : versions;
-    const path = full(entry.rel);
+    // Only add a recovery point if this state isn't already available in the list.
+    const backup = selected && !versions.some((version) => version.text === body);
+    const path = full(rel);
     await loadRaw(
       [
         {
-          name: entry.rel.split("/").pop(),
+          name: rel.split("/").pop(),
           path,
           ext: ".bba",
           content: selected ? selected.text : body,
           libraryTree: index,
+          libraryNames: selected ? info.trees.map((tree) => tree.name) : undefined,
           restoredVersion: Boolean(selected),
         },
       ],
       "project",
     );
-    records.current.set(path, {
-      info: selected ? selected.info : meta,
-      diskInfo: meta,
-      versions: checkpoints,
-      rel: entry.rel,
-      revision: doc.revision,
-    });
+    records.current.set(path, { ...record, versions: backup ? [...versions, checkpoint(body, info, "")] : versions });
     setHome(false);
     setError("");
   }
@@ -193,6 +194,17 @@ export function useTreeLibrary({
     if (view) project.settings = { ...project.settings, treeX: view.x, treeY: view.y, treeZoom: view.scale };
     return project;
   }
+  const activeRecord = records.current.get(activeTree?.filePath);
+  async function openVersion(versionId) {
+    if (!activeRecord || pending.current) return;
+    try {
+      if (activeTree.filePath !== full(activeRecord.rel)) throw Error(t("Save a copy before changing libraries"));
+      const current = snapshot();
+      await loadVersion(activeRecord, current.activeTree, projectToToml(current), versionId);
+    } catch (error) {
+      showCanvasError(String(error));
+    }
+  }
   async function doSave(copy, versionName) {
     if (!activeTree) return false;
     const old = records.current.get(activeTree.filePath),
@@ -209,7 +221,7 @@ export function useTreeLibrary({
     if (old && activeTree.filePath !== full(old.rel)) throw Error(t("Save a copy before changing libraries"));
     const renamed =
       old &&
-      (old.diskInfo || old.info).trees.findIndex(
+      old.info.trees.findIndex(
         (tree, i) => project.trees[i] && tree.name !== project.trees[i].name,
       );
     const renameTo = old && renamed >= 0 ? stem(project.trees[renamed].name) : null;
@@ -325,6 +337,8 @@ export function useTreeLibrary({
     choose,
     refresh,
     openEntry,
+    versions: activeRecord?.versions || [],
+    openVersion,
     importFiles,
     save,
     showHome,

@@ -23,7 +23,13 @@ export function useImportFiles({
       if (format === "toml" || format === "biloba-nexus") {
         const project = format === "toml" ? readProjectToml(file.content) : readProjectNexus(file.content);
         const managed=Number.isInteger(file.libraryTree);
-        if(managed)project.activeTree=file.libraryTree;
+        if (managed) {
+          project.activeTree = file.libraryTree;
+          // A library rename applies to the project across all its saved versions.
+          if (file.libraryNames?.length === project.trees.length) {
+            project.trees.forEach((tree, index) => { tree.name = file.libraryNames[index]; });
+          }
+        }
         const { activeTreeId, edits, tabs } = editorTabsFromProject(project, file, managed ? "bba" : format);
         replaceEditorState((present) => ({
           treeTabs: [...present.treeTabs.filter(tab=>!managed || tab.filePath!==file.path), ...tabs.map(tab=>file.restoredVersion ? {...tab,isDirty:true} : tab)],
