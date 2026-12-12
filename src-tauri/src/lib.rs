@@ -115,7 +115,7 @@ pub fn run() {
     })
     .invoke_handler(tauri::generate_handler![
       tree_library::library_root, tree_library::library_set_root, tree_library::library_list, tree_library::library_mkdir,
-      tree_library::library_move, tree_library::library_read, tree_library::library_write, tree_library::export_bba,
+      tree_library::library_trash, tree_library::library_move, tree_library::library_read, tree_library::library_write, tree_library::export_bba,
       read_file_payloads,
       write_text_file,
       write_binary_file,

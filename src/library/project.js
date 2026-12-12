@@ -89,3 +89,22 @@ export function asProject(file, format) {
   if (project.trees.length === 1) project.trees[0].name = file.name.replace(/\.[^.]+$/, "");
   return project;
 }
+
+// A row identifies a tree in the current project. Saved versions are whole-project snapshots.
+export function planTreeDeletion(entry, index, project, versions) {
+  const info = entry.info;
+  const target = info.trees[index];
+  if (!target || project.trees.length !== info.trees.length ||
+      project.trees.some((tree, i) => tree.name !== info.trees[i].name)) {
+    throw Error(t("Refresh and reopen the project"));
+  }
+  if (project.trees.length === 1) return { trash: true };
+  const keep = (_, i) => i !== index;
+  const trees = project.trees.filter(keep);
+  const active = project.activeTree;
+  const activeTree = active > index ? active - 1 : Math.min(active, trees.length - 1);
+  const next = { ...project, trees, activeTree };
+  const meta = projectInfo(next, { ...info, trees: info.trees.filter(keep) });
+  const body = projectToToml(next, { keepAllDatasetRows: true });
+  return { trash: false, content: archiveWithHistory(body, meta, versions) };
+}

@@ -32,6 +32,7 @@ export function desktopLibrary() {
     },
     list: (known) => invoke("library_list", { known }),
     mkdir: (parent, name) => invoke("library_mkdir", { parent, name }),
+    trash: (rel, expected) => invoke("library_trash", { rel, expected }),
     move: (rel, dir, expected) => invoke("library_move", { rel, dir, expected }),
     read: (rel) => invoke("library_read", { rel }),
     write: (args) => invoke("library_write", args),

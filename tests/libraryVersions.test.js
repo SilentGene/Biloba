@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { gzipSync, gunzipSync } from "node:zlib";
-import { archiveText, archiveWithHistory, libraryInfo, projectInfo } from "../src/library/project.js";
+import { archiveText, archiveWithHistory, planTreeDeletion, libraryInfo, projectInfo } from "../src/library/project.js";
 import { unpackVersions, checkpoint, editVersion } from "../src/library/versions.js";
 import { projectToToml, readProjectToml } from "../src/io/projectFile.js";
 import { drawScaleBar } from "../src/render/scene/scaleBar.js";
@@ -78,4 +78,45 @@ test("history edits reject missing and ambiguous IDs, blank names and unknown ac
   assert.throws(() => editVersion([v, v], v.id, { type: "delete" }));
   assert.throws(() => editVersion([v], v.id, { type: "rename", name: "   " }));
   assert.throws(() => editVersion([v], v.id, { type: "unknown" }));
+});
+
+test("removing a library tree keeps the other descriptions, shared data and project snapshots", () => {
+  const project = readProjectToml(`notes = "shared notes"
+[trees]
+First = '(A,B);'
+Second = '(C,D);'
+Third = '(E,F);'
+
+[[dataset.heatmap]]
+name = "Abundance"
+sep = ','
+data = """
+id,S1
+C,123
+E,456
+"""
+`);
+  const info = projectInfo(project);
+  info.trees.forEach((tree) => { tree.description = "About " + tree.name; });
+  const versions = [checkpoint(projectToToml(project), info, "Before")];
+  const result = planTreeDeletion({ info }, 1, project, versions);
+  assert.equal(result.trash, false);
+  const output = unpackVersions(result.content);
+  const kept = readProjectToml(output.body);
+  assert.deepEqual(kept.trees.map((tree) => tree.name), ["First", "Third"]);
+  assert.equal(kept.notes, "shared notes");
+  assert.match(output.body, /C\s*[,\t ]\s*123/);
+  assert.match(output.body, /E\s*[,\t ]\s*456/);
+  assert.deepEqual(output.versions, versions);
+  assert.deepEqual(libraryInfo(result.content).trees.map((tree) => tree.description), ["About First", "About Third"]);
+  assert.equal(project.trees.length, 3);
+});
+
+test("only a matching single-tree entry can send its file to Trash", () => {
+  const project = readProjectToml("[trees]\nExample = '(A,B);'\n");
+  const info = projectInfo(project);
+  assert.deepEqual(planTreeDeletion({ info }, 0, project, []), { trash: true });
+  assert.throws(() => planTreeDeletion({ info }, 1, project, []));
+  assert.throws(() => planTreeDeletion({ info }, 0, { trees: [{ name: "Other" }] }, []));
+  assert.throws(() => planTreeDeletion({ info }, 0, { trees: [...project.trees, ...project.trees] }, []));
 });

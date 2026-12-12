@@ -420,6 +420,26 @@ pub fn export_bba(path: String, content: String) -> Result<()> {
     Ok(())
 }
 
+// Never fall back to permanent removal if the OS cannot trash a synced file.
+#[tauri::command]
+pub fn library_trash(app: AppHandle, rel: String, expected: String) -> Result<()> {
+    let base = root(&app)?;
+    let _guard = lock(&base)?;
+    let file = managed(&base, &rel)?;
+    if rev(&file)? != expected {
+        return Err("Refresh and reopen the project".into());
+    }
+    #[cfg(target_os = "macos")]
+    {
+        use trash::macos::{DeleteMethod, TrashContextExtMacos};
+        let mut context = trash::TrashContext::new();
+        context.set_delete_method(DeleteMethod::NsFileManager);
+        context.delete(file).map_err(msg)
+    }
+    #[cfg(not(target_os = "macos"))]
+    trash::delete(file).map_err(msg)
+}
+
 #[tauri::command]
 pub fn library_move(app: AppHandle, rel: String, dir: String, expected: String) -> Result<Entry> {
     let base = root(&app)?;

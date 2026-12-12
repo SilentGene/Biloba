@@ -1,12 +1,14 @@
 import { t } from "../i18nCore.js";
 import { useEffect, useRef, useState } from "react";
 import { projectFromEditor } from "../state/projectEditor.js";
-import { archiveText, archiveWithHistory, asProject, importKind, libraryInfo, projectInfo, stem } from "./project.js";
+import { archiveText, archiveWithHistory, asProject, importKind, libraryInfo, planTreeDeletion, projectInfo, stem } from "./project.js";
 import { unpackVersions, checkpoint, editVersion } from "./versions.js";
 import { projectToToml, readProjectToml } from "../io/projectFile.js";
 
 export function useTreeLibrary({
   loadRaw,
+  closeTreeTab,
+  removeRecentFile,
   activeTree,
   currentFileTrees,
   editorState,
@@ -336,6 +338,27 @@ export function useTreeLibrary({
       );
     await refresh();
   }
+  async function deleteTree(entry, index) {
+    const path = full(entry.rel);
+    const tabs = presentRef.current.treeTabs.filter((tab) => tab.filePath === path);
+    if (tabs.some((tab) => tab.isDirty)) throw Error(t("Save changes to this project before deleting a tree."));
+    const { doc, project, versions } = await readEntry(entry);
+    if (doc.revision !== entry.revision) throw Error(t("Refresh and reopen the project"));
+    const plan = planTreeDeletion(entry, index, project, versions);
+    if (plan.trash) {
+      await api.trash(entry.rel, doc.revision);
+      removeRecentFile(path);
+    } else {
+      await api.write({
+        dir: "", stem: "", rel: entry.rel, expected: doc.revision, content: plan.content,
+      });
+    }
+    // Drop the cached file and its undo stack so a later save cannot resurrect the tree.
+    if (tabs.length) closeTreeTab(tabs[0].id);
+    records.current.delete(path);
+    catalogRef.current.delete(entry.rel);
+    await refresh();
+  }
   async function moveEntry(entry, target) {
     const moved = await api.move(entry.rel, target, entry.revision);
     const oldPath = full(entry.rel),
@@ -379,6 +402,7 @@ export function useTreeLibrary({
     save,
     showHome,
     editInfo,
+    deleteTree,
     moveEntry,
     exportEntry,
     createFolder: async (name) => {

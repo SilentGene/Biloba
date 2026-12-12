@@ -128,7 +128,7 @@ export function App() {
   const { saveNexusProject, saveProject:legacySave, saveProjectToGitHub, savingTreeIds, withTreeSaving } = useSaveProject({
     activeTree, canvasViewportStore, currentFileTrees, dispatchEditor, editorState, rememberRecentFile, setStatus
   });
-  const library=useTreeLibrary({loadRaw,activeTree,currentFileTrees,editorState,dispatchEditor,canvasViewportStore,setStatus,showCanvasError});
+  const library=useTreeLibrary({loadRaw,closeTreeTab,removeRecentFile,activeTree,currentFileTrees,editorState,dispatchEditor,canvasViewportStore,setStatus,showCanvasError});
   const importPayloads=library.enabled ? library.importFiles : loadRaw;
   const saveProject=library.enabled ? library.save : legacySave;
   const {

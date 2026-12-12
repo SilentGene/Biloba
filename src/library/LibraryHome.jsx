@@ -1,5 +1,6 @@
 import { useLanguage, languageOptions } from "../i18n.jsx";
 import { useState } from "react";
+import { Modal } from "antd";
 import {
   Folder,
   FolderOpen,
@@ -9,6 +10,7 @@ import {
   Download,
   FileInput,
   Pencil,
+  Trash2,
   ChevronsRight,
   RefreshCw,
 } from "lucide-react";
@@ -30,6 +32,7 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
     Number.isFinite(Date.parse(value))
       ? new Intl.DateTimeFormat(language, dateFormat).format(new Date(value))
       : "—";
+  const [deleting, setDeleting] = useState(null);
   const [versionId, setVersionId] = useState("");
   const [query, setQuery] = useState(""),
     [format, setFormat] = useState("auto"),
@@ -374,6 +377,15 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
                             >
                               <Download size={15} />
                             </button>
+                            <button
+                              className="lib-delete"
+                              aria-label={t("Delete tree") + " · " + tree.name}
+                              title={t("Delete tree")}
+                              disabled={l.busy || !f.info}
+                              onClick={() => setDeleting({ f, tree, index })}
+                            >
+                              <Trash2 size={15} />
+                            </button>
                           </div>
                         </td>
                       </tr>
@@ -389,6 +401,33 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
           </section>
         </div>
       )}
+      <Modal
+        destroyOnHidden
+        open={Boolean(deleting)}
+        title={t("Delete tree")}
+        okText={t("Delete tree")}
+        okButtonProps={{ danger: true }}
+        cancelText={t("Cancel")}
+        confirmLoading={l.busy}
+        onCancel={() => { if (!l.busy) setDeleting(null); }}
+        onOk={() => l.task(async () => {
+          const { f, index } = deleting;
+          setDeleting(null);
+          await l.deleteTree(f, index);
+          if (editing?.f.rel === f.rel) setEditing(null);
+        })}
+      >
+        {deleting && (
+          <div style={{ overflowWrap: "anywhere" }}>
+            <strong>{deleting.tree.name}</strong>
+            <div>{deleting.f.rel}</div>
+            <p>{deleting.f.info.trees.length === 1
+              ? t("The BBA file and all its saved versions will move to the system Trash.")
+              : t("Only this tree will be removed from the current project. Other trees and saved versions will be kept.")}</p>
+            <p>{t("If this folder is synced, the change will also apply to your other devices.")}</p>
+          </div>
+        )}
+      </Modal>
     </main>
   );
 }
