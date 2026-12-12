@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Modal, Input } from "antd";
 import {
   FolderOpen,
   HardDriveDownload,
@@ -12,6 +14,8 @@ import { translateOptions, useLanguage } from "../../i18n.jsx";
 
 // Open, recent files, save, save as and export.
 export function FileTools() {
+  const [versionName,setVersionName]=useState(null);
+  const [saving,setSaving]=useState(false);
   const { t } = useLanguage();
   const {
     library, exportAs,
@@ -28,7 +32,7 @@ export function FileTools() {
   } = useAppContext();
   return (
     <div className="toolbar-group file-tools">
-      {library.enabled && <ToolButton icon={FolderOpen} label="进化树库" onClick={library.showHome}/>}
+      {library.enabled && <ToolButton icon={FolderOpen} label={t("Tree library")} onClick={library.showHome}/>}
       <DropdownTool
         icon={FolderOpen}
         label={t("Open")}
@@ -49,6 +53,16 @@ export function FileTools() {
         menuClassName="recent-menu"
       />
       <ToolButton icon={Save} label={t("Save")} onClick={saveCurrentFile} disabled={!hasActiveTree} />
+      {library.enabled && <>
+        <ToolButton icon={History} label={t("Save current version")} onClick={()=>setVersionName("")} disabled={!hasActiveTree}/>
+        <Modal open={versionName!==null} title={t("Save current version")} okText={t("Save")} cancelText={t("Cancel")}
+          confirmLoading={saving} onCancel={()=>{if(!saving)setVersionName(null);}} onOk={async()=>{
+            setSaving(true);
+            try { if(await library.save(false, versionName.trim()))setVersionName(null); } finally {setSaving(false);}
+          }}>
+          <Input autoFocus aria-label={t("Version name (optional)")} placeholder={t("Version name (optional)")} value={versionName||""} onChange={e=>setVersionName(e.target.value)} />
+        </Modal>
+      </>}
       <DropdownTool
         icon={HardDriveDownload}
         label={t("Save As")}
@@ -63,7 +77,7 @@ export function FileTools() {
         label={t("Export")}
         open={openMenu === "export"}
         onToggle={() => setOpenMenu((value) => (value === "export" ? null : "export"))}
-        items={translateOptions(library.enabled ? [{id:"bba",label:"BBA",hint:"完整项目"},...exportFormats] : exportFormats, t)}
+        items={translateOptions(library.enabled ? [{id:"bba",label:"BBA",hint:"Biloba project"},...exportFormats] : exportFormats, t)}
         onSelect={id=>id==="bba"?saveAs(id):exportAs(id)}
         disabled={!hasActiveTree}
       />

@@ -82,7 +82,7 @@ export function DatasetList() {
       <div className="sidebar-section-title">
         <ChevronDown size={14} />
         <h2>{t("Datasets")}</h2>
-        <button type="button" aria-label="新建或导入 dataset" title="新建或导入 dataset" onClick={() => openSheet(context)}>
+        <button type="button" aria-label={t("New dataset")} title={t("New dataset")} onClick={() => openSheet(context)}>
           <Plus size={15} />
         </button>
       </div>

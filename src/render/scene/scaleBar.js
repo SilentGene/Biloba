@@ -1,6 +1,7 @@
 // The scale bar, drawn in screen space on top of everything. Returns the items it drew so they can
 // be replaced when the view changes.
-export function drawScaleBar({ branchWidth, createLine, createText, highlighted, length, scale, value }) {
+export function drawScaleBar({ branchWidth, createLine, createText, highlighted, length: worldLength, scale, value }) {
+  const length = worldLength * scale;
   const sx = 24;
   const sy = 32;
   const scaleBarTickHalfLength = 4;

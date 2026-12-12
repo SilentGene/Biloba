@@ -26,7 +26,7 @@ export function useImportFiles({
         if(managed)project.activeTree=file.libraryTree;
         const { activeTreeId, edits, tabs } = editorTabsFromProject(project, file, managed ? "bba" : format);
         replaceEditorState((present) => ({
-          treeTabs: [...present.treeTabs.filter(tab=>!managed || tab.filePath!==file.path), ...tabs],
+          treeTabs: [...present.treeTabs.filter(tab=>!managed || tab.filePath!==file.path), ...tabs.map(tab=>file.restoredVersion ? {...tab,isDirty:true} : tab)],
           activeTreeId,
           settings: mergeSettings(project.settings),
           datasets: project.datasets,

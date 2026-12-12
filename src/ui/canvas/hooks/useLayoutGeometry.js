@@ -59,8 +59,6 @@ export function useLayoutGeometry({ datasets, legends, settings, showAllTipLabel
     settings.showScale,
     settings.showTimeAxis,
     settings.timeAxisPosition,
-    settings.layoutScaleX,
-    settings.layoutScaleY,
     settings.boardRotation,
     settings.radialArc,
     settings.radialRotation,

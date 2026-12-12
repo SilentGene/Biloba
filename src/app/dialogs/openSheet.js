@@ -9,8 +9,16 @@ import { parseAlignedFasta } from "../../datasets/msa.js";
 
 export function openSheet(context, dataset) {
   openDatasetSheet(context, dataset, {
-    matches: summarizeDatasetMatches, replaceBody: withDatasetData, editable: datasetEditableText, apply: datasetWithEditedText, value: editableTomlValue,
-    roots: datasetRootByType, table: datasetTable, block: tomlTextBlock,
-    upgrade: upgradeLegacyTableHeader, split: splitDatasetRow, fasta: parseAlignedFasta
+    matches: summarizeDatasetMatches,
+    replaceBody: withDatasetData,
+    editable: datasetEditableText,
+    apply: datasetWithEditedText,
+    value: editableTomlValue,
+    roots: datasetRootByType,
+    table: datasetTable,
+    block: tomlTextBlock,
+    upgrade: upgradeLegacyTableHeader,
+    split: splitDatasetRow,
+    fasta: parseAlignedFasta,
   });
 }

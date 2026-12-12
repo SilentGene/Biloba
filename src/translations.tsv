@@ -934,3 +934,86 @@ Open a tree before collapsing	请先打开一棵树再折叠	請先開啟一棵�
 Collapsed {count} clades; {shown} tips and clades shown	已折叠 {count} 个分支；显示 {shown} 个末端与折叠分支	已摺疊 {count} 個分支；顯示 {shown} 個末端與摺疊分支	{count} 個のクレードを折りたたみました。{shown} 個の先端とクレードを表示	클레이드 {count}개를 접었습니다. 끝과 클레이드 {shown}개 표시	Se contrajeron {count} clados; se muestran {shown} puntas y clados	{count} clades repliés ; {shown} feuilles et clades affichés	{count} Klade zugeklappt; {shown} Blätter und Klade angezeigt
 No collapsed clades to expand	没有可展开的折叠分支	沒有可展開的摺疊分支	展開する折りたたみクレードがありません	펼칠 접힌 클레이드가 없습니다	No hay clados contraídos que expandir	Aucun clade replié à déplier	Keine zugeklappten Klade zum Aufklappen
 Expanded {count} collapsed clades	已展开 {count} 个折叠分支	已展開 {count} 個摺疊分支	{count} 個の折りたたみクレードを展開しました	접힌 클레이드 {count}개를 펼쳤습니다	Se expandieron {count} clados contraídos	{count} clades repliés dépliés	{count} zugeklappte Klade aufgeklappt
+Tree library	进化树库	樹庫	ツリーライブラリ	트리 라이브러리	Biblioteca de árboles	Bibliothèque d’arbres	Baumbibliothek
+Choose library location	选择存储位置	選擇儲存位置	保存場所を選択	저장 위치 선택	Elegir ubicación	Choisir un emplacement	Speicherort wählen
+Choose a folder for Biloba_library. You can use iCloud Drive or another synced folder.	选择 Biloba_library 的存储位置，可使用 iCloud 云盘或其他同步目录。	選擇 Biloba_library 的儲存位置，可使用 iCloud 雲碟或其他同步目錄。	Biloba_library の保存場所に iCloud Drive などの同期フォルダを指定できます。	Biloba_library 위치로 iCloud Drive 등 동기화 폴더를 선택할 수 있습니다.	Elige dónde guardar Biloba_library. Puedes usar iCloud Drive u otra carpeta sincronizada.	Choisissez où enregistrer Biloba_library, par exemple dans iCloud Drive ou un dossier synchronisé.	Wähle einen Ordner für Biloba_library, etwa in iCloud Drive oder einem anderen synchronisierten Verzeichnis.
+Folders	目录	目錄	フォルダ	폴더	Carpetas	Dossiers	Ordner
+All trees	全部进化树	全部演化樹	すべてのツリー	모든 트리	Todos los árboles	Tous les arbres	Alle Bäume
+Current library	当前树库	目前樹庫	現在のライブラリ	현재 라이브러리	Biblioteca actual	Bibliothèque actuelle	Aktuelle Bibliothek
+Change location	更换目录	更換目錄	場所を変更	위치 변경	Cambiar ubicación	Changer d’emplacement	Speicherort ändern
+Detect tree format	自动识别树格式	自動辨識樹格式	形式を自動判別	트리 형식 자동 감지	Detectar formato	Détecter le format	Baumformat erkennen
+Import trees	导入原始树	匯入原始樹	ツリーを読み込む	트리 가져오기	Importar árboles	Importer des arbres	Bäume importieren
+Import BBA project	导入 BBA 项目	匯入 BBA 專案	BBA プロジェクトを読み込む	BBA 프로젝트 가져오기	Importar proyecto BBA	Importer un projet BBA	BBA-Projekt importieren
+Search trees, descriptions or datasets	搜索树名、描述或数据集	搜尋樹名、描述或資料集	ツリー名、説明、データセットを検索	트리 이름, 설명 또는 데이터셋 검색	Buscar árboles, descripciones o datos	Rechercher des arbres, descriptions ou jeux de données	Bäume, Beschreibungen oder Datensätze suchen
+Tree name	树名	樹名	ツリー名	트리 이름	Nombre del árbol	Nom de l’arbre	Baumname
+Description	描述	描述	説明	설명	Descripción	Description	Beschreibung
+Library root	树库根目录	樹庫根目錄	ルートフォルダ	라이브러리 루트	Raíz de la biblioteca	Racine de la bibliothèque	Bibliothekswurzel
+Move project	移动项目	移動專案	プロジェクトを移動	프로젝트 이동	Mover proyecto	Déplacer le projet	Projekt verschieben
+Created	创建时间	建立時間	作成日時	만든 날짜	Creación	Création	Erstellt
+Modified	最后修改	最後修改	更新日時	수정 날짜	Modificación	Modification	Geändert
+Actions	操作	操作	操作	작업	Acciones	Actions	Aktionen
+Edit details	编辑详情	編輯詳細資料	詳細を編集	정보 편집	Editar detalles	Modifier les détails	Details bearbeiten
+Export BBA project	导出 BBA 项目	匯出 BBA 專案	BBA プロジェクトを書き出す	BBA 프로젝트 내보내기	Exportar proyecto BBA	Exporter le projet BBA	BBA-Projekt exportieren
+No matching trees	没有符合条件的进化树	沒有符合條件的樹	一致するツリーはありません	일치하는 트리 없음	No hay árboles coincidentes	Aucun arbre correspondant	Keine passenden Bäume
+Import a tree or BBA project to this folder.	可将原始树或 BBA 项目导入此目录。	可將原始樹或 BBA 專案匯入此目錄。	このフォルダにツリーまたは BBA を読み込めます。	이 폴더에 트리 또는 BBA 프로젝트를 가져오세요.	Importa un árbol o proyecto BBA a esta carpeta.	Importez un arbre ou un projet BBA dans ce dossier.	Einen Baum oder ein BBA-Projekt in diesen Ordner importieren.
+{count} trees	{count} 棵树	{count} 棵樹	{count} 本のツリー	트리 {count}개	{count} árboles	{count} arbres	{count} Bäume
+Save current version	保存当前版本	儲存目前版本	現在のバージョンを保存	현재 버전 저장	Guardar versión actual	Enregistrer la version actuelle	Aktuelle Version speichern
+Saved versions	已存版本	已存版本	保存済みバージョン	저장된 버전	Versiones guardadas	Versions enregistrées	Gespeicherte Versionen
+Version name (optional)	版本名称（可选）	版本名稱（選填）	バージョン名（任意）	버전 이름(선택)	Nombre de versión (opcional)	Nom de version (facultatif)	Versionsname (optional)
+Open this version	打开此版本	開啟此版本	このバージョンを開く	이 버전 열기	Abrir esta versión	Ouvrir cette version	Diese Version öffnen
+Version unavailable	此版本不可用	此版本無法使用	バージョンを利用できません	버전을 사용할 수 없습니다	Versión no disponible	Version indisponible	Version nicht verfügbar
+Refresh and reopen the project	项目已更改，请刷新并重新打开	專案已變更，請重新整理後開啟	更新してプロジェクトを開き直してください	새로 고친 후 프로젝트를 다시 여세요	Actualiza y vuelve a abrir el proyecto	Actualisez et rouvrez le projet	Projekt aktualisieren und erneut öffnen
+Invalid project name	项目名称无效	專案名稱無效	無効なプロジェクト名	잘못된 프로젝트 이름	Nombre de proyecto no válido	Nom de projet invalide	Ungültiger Projektname
+A project with this name already exists	已有同名项目	已有同名專案	同名のプロジェクトがあります	같은 이름의 프로젝트가 있습니다	Ya existe un proyecto con ese nombre	Un projet porte déjà ce nom	Ein Projekt mit diesem Namen existiert bereits
+Archive exceeds 512 MiB	项目解压后超过 512 MiB	專案解壓後超過 512 MiB	展開後のサイズが 512 MiB を超えます	압축 해제 크기가 512 MiB를 초과합니다	El archivo supera los 512 MiB	L’archive dépasse 512 Mio	Das Archiv überschreitet 512 MiB
+Open a tree first	请先打开一棵树	請先開啟一棵樹	先にツリーを開いてください	먼저 트리를 여세요	Abre primero un árbol	Ouvrez d’abord un arbre	Zuerst einen Baum öffnen
+Use a gzip-compressed .bba project	请选择 gzip 压缩的 .bba 项目	請選取 gzip 壓縮的 .bba 專案	gzip 圧縮の .bba を選んでください	gzip으로 압축된 .bba를 선택하세요	Usa un proyecto .bba comprimido con gzip	Choisissez un projet .bba compressé avec gzip	Ein gzip-komprimiertes .bba-Projekt wählen
+Invalid BBA project	BBA 项目无效	BBA 專案無效	無効な BBA プロジェクト	잘못된 BBA 프로젝트	Proyecto BBA no válido	Projet BBA invalide	Ungültiges BBA-Projekt
+Invalid folder	目录无效	目錄無效	無効なフォルダ	잘못된 폴더	Carpeta no válida	Dossier invalide	Ungültiger Ordner
+Choose another library location	请选择其他树库存储位置	請選擇其他樹庫儲存位置	別の保存場所を選んでください	다른 라이브러리 위치를 선택하세요	Elige otra ubicación para la biblioteca	Choisissez un autre emplacement	Anderen Speicherort wählen
+Use a different tree name	请使用不同的树名	請使用不同的樹名	別のツリー名を入力してください	다른 트리 이름을 사용하세요	Usa otro nombre para el árbol	Choisissez un autre nom d’arbre	Anderen Baumnamen verwenden
+Saved {name}	已保存 {name}	已儲存 {name}	{name} を保存しました	{name} 저장됨	Se guardó {name}	{name} enregistré	{name} gespeichert
+New dataset	新建数据集	新增資料集	新規データセット	새 데이터셋	Nuevo conjunto de datos	Nouveau jeu de données	Neuer Datensatz
+Dataset spreadsheet	数据集表格编辑器	資料集表格編輯器	データセット表エディター	데이터셋 표 편집기	Editor tabular de datos	Éditeur de données tabulaires	Datensatztabelle
+Row number	行号	列號	行番号	행 번호	Número de fila	Numéro de ligne	Zeilennummer
+Go to row	跳至行	跳至列	行に移動	행으로 이동	Ir a la fila	Aller à la ligne	Zur Zeile
+Go	前往	前往	移動	이동	Ir	Aller	Gehe zu
+Clear middle color	清除中值色	清除中間色	中間色を解除	중간색 지우기	Quitar color medio	Effacer la couleur médiane	Mittlere Farbe entfernen
+Data column	数据列	資料欄	データ列	데이터 열	Columna de datos	Colonne de données	Datenspalte
+Column color	列颜色	欄色彩	列の色	열 색상	Color de columna	Couleur de colonne	Spaltenfarbe
+Color by column	按列配色	依欄配色	列ごとに配色	열별 색상 지정	Colorear por columna	Colorer par colonne	Spalten einfärben
+Group by	分组列	分組欄	グループ列	그룹 기준	Agrupar por	Grouper par	Gruppieren nach
+Color column	颜色列	色彩欄	色の列	색상 열	Columna de color	Colonne de couleur	Farbspalte
+Fill missing colors	补全类别颜色	補齊類別色彩	未設定の色を補う	누락된 색상 채우기	Completar colores	Compléter les couleurs	Fehlende Farben ergänzen
+Reassign colors	重新配色	重新配色	色を再割当	색상 다시 지정	Reasignar colores	Réattribuer les couleurs	Farben neu zuweisen
+Link colors within group	同组颜色联动	同組色彩連動	グループ内の色を連動	그룹 내 색상 연결	Vincular colores del grupo	Lier les couleurs du groupe	Farben innerhalb der Gruppe koppeln
+{count} rows	{count} 行	{count} 列	{count} 行	{count}행	{count} filas	{count} lignes	{count} Zeilen
+Colored {count} rows	已为 {count} 行配色	已為 {count} 列配色	{count} 行に配色しました	{count}행 색상 적용	{count} filas coloreadas	{count} lignes colorées	{count} Zeilen eingefärbt
+Filled {count} rows	已向下填充 {count} 行	已向下填滿 {count} 列	{count} 行にコピーしました	{count}행 채움	{count} filas rellenadas	{count} lignes remplies	{count} Zeilen ausgefüllt
+Pasted {count} rows	已粘贴 {count} 行	已貼上 {count} 列	{count} 行を貼り付けました	{count}행 붙여넣음	{count} filas pegadas	{count} lignes collées	{count} Zeilen eingefügt
+Fill down	向下填充	向下填滿	下方向にコピー	아래로 채우기	Rellenar hacia abajo	Recopier vers le bas	Nach unten ausfüllen
+Enter a dataset name	请输入数据集名称	請輸入資料集名稱	データセット名を入力してください	데이터셋 이름을 입력하세요	Indica un nombre	Saisissez le nom du jeu de données	Datensatznamen eingeben
+Column names must be unique and nonempty	列名不能为空或重复	欄名必須非空且唯一	空欄や重複のない列名が必要です	열 이름은 비어 있거나 중복될 수 없습니다	Las columnas requieren nombres únicos	Les noms de colonnes doivent être uniques et non vides	Eindeutige, nicht leere Spaltennamen erforderlich
+A column named id is required	须保留 id 列	必須保留 id 欄	id 列が必要です	id 열이 필요합니다	Se requiere una columna id	La colonne id est obligatoire	Die Spalte id ist erforderlich
+Enter at least one row	请至少填写一行	請至少填寫一列	少なくとも一行入力してください	한 행 이상 입력하세요	Introduce al menos una fila	Saisissez au moins une ligne	Mindestens eine Zeile eingeben
+Missing id in row {row}	第 {row} 行缺少 id	第 {row} 列缺少 id	{row} 行目に id がありません	{row}행에 id가 없습니다	Falta el id en la fila {row}	Identifiant manquant à la ligne {row}	In Zeile {row} fehlt die id
+Check the column headers and order	请核对列名和列顺序	請核對欄名與欄位順序	列名と列順を確認してください	열 이름과 순서를 확인하세요	Comprueba los nombres y el orden de las columnas	Vérifiez les noms et l’ordre des colonnes	Spaltennamen und Reihenfolge prüfen
+Check the quotation marks in the pasted cells	请检查粘贴内容的引号	請檢查貼上內容的引號	貼り付けたセルの引用符を確認してください	붙여넣은 셀의 따옴표를 확인하세요	Comprueba las comillas en las celdas pegadas	Vérifiez les guillemets des cellules collées	Anführungszeichen der eingefügten Zellen prüfen
+Remove tabs and line breaks inside cells	请移除单元格内的制表符和换行	請移除儲存格內的定位字元與換行	セル内のタブと改行を取り除いてください	셀 안의 탭과 줄바꿈을 제거하세요	Elimina tabulaciones y saltos de línea de las celdas	Supprimez les tabulations et les sauts de ligne dans les cellules	Tabulatoren und Zeilenumbrüche aus Zellen entfernen
+Save to tree	保存到树	儲存至樹	ツリーに保存	트리에 저장	Guardar en el árbol	Enregistrer dans l’arbre	Im Baum speichern
+Paste cells with an optional header. Double-click the fill handle to copy a value down.	可粘贴带表头或不带表头的数据。双击单元格右下角填充柄，可将值复制到下方各行。	可貼上含或不含標頭的資料。按兩下儲存格右下角的填滿控點，可向下複製。	見出し付きでも貼り付けできます。セル右下のハンドルをダブルクリックすると下方向にコピーします。	머리글을 포함해 붙여넣을 수 있습니다. 셀 오른쪽 아래 핸들을 두 번 클릭하면 아래로 복사합니다.	Pega celdas con o sin encabezado. Haz doble clic en el controlador para copiar hacia abajo.	Collez les cellules avec ou sans en-tête. Double-cliquez sur la poignée pour recopier vers le bas.	Zellen mit oder ohne Kopfzeile einfügen. Ein Doppelklick auf das Ausfüllkästchen kopiert nach unten.
+Example	示例	範例	例	예시	Ejemplo	Exemple	Beispiel
+Open text editor	打开文本编辑器	開啟文字編輯器	テキストエディターを開く	텍스트 편집기 열기	Abrir editor de texto	Ouvrir l’éditeur de texte	Texteditor öffnen
+Default	默认	預設	既定	기본값	Predeterminado	Par défaut	Standard
+Heatmap	热图	熱圖	ヒートマップ	히트맵	Mapa de calor	Carte thermique	Heatmap
+Binary matrix	二元矩阵	二元矩陣	二値行列	이진 행렬	Matriz binaria	Matrice binaire	Binärmatrix
+Timescale	地质时间尺度	地質時間尺度	地質年代尺度	지질 시간 척도	Escala geológica	Échelle géologique	Geologische Zeitskala
+Low	低值	低值	低値	낮음	Bajo	Bas	Niedrig
+Middle	中值	中值	中間値	중간	Medio	Médian	Mittel
+High	高值	高值	高値	높음	Alto	Haut	Hoch
+Column {number}	第 {number} 列	第 {number} 欄	列 {number}	{number}열	Columna {number}	Colonne {number}	Spalte {number}
+Matched {matched}/{total}	匹配 {matched}/{total}	符合 {matched}/{total}	一致 {matched}/{total}	일치 {matched}/{total}	Coinciden {matched}/{total}	Correspondances {matched}/{total}	Treffer {matched}/{total}
+Edit	编辑	編輯	編集	편집	Editar	Modifier	Bearbeiten
+Use id and sequence as the alignment headers	序列比对的表头须为 id 和 sequence	序列比對的標頭須為 id 和 sequence	配列の見出しには id と sequence を使ってください	정렬 머리글에 id와 sequence를 사용하세요	Usa id y sequence como encabezados	Utilisez id et sequence comme en-têtes	id und sequence als Spaltennamen verwenden
+Save a copy before changing libraries	更换树库前请导出副本	更換樹庫前請匯出副本	保存先の変更前にコピーを保存してください	라이브러리를 바꾸기 전에 복사본을 저장하세요	Guarda una copia antes de cambiar de biblioteca	Enregistrez une copie avant de changer de bibliothèque	Vor dem Bibliothekswechsel eine Kopie speichern
+Use at most three folder levels when creating folders	新建目录最多三级	新增目錄最多三層	作成できるフォルダは3階層までです	폴더는 최대 3단계까지 만들 수 있습니다	Crea carpetas de hasta tres niveles	Créez au maximum trois niveaux de dossiers	Beim Erstellen höchstens drei Ordnerebenen verwenden
