@@ -14,7 +14,7 @@ import { translateOptions, useLanguage } from "../../i18n.jsx";
 export function FileTools() {
   const { t } = useLanguage();
   const {
-    exportAs,
+    library, exportAs,
     gitHubAvailable,
     hasActiveTree,
     openFilesAs,
@@ -28,12 +28,13 @@ export function FileTools() {
   } = useAppContext();
   return (
     <div className="toolbar-group file-tools">
+      {library.enabled && <ToolButton icon={FolderOpen} label="进化树库" onClick={library.showHome}/>}
       <DropdownTool
         icon={FolderOpen}
         label={t("Open")}
         open={openMenu === "open"}
         onToggle={() => setOpenMenu((value) => (value === "open" ? null : "open"))}
-        items={translateOptions(gitHubAvailable ? [...importFormats, gitHubOpenItem] : importFormats, t)}
+        items={translateOptions(gitHubAvailable && !library.enabled ? [...importFormats, gitHubOpenItem] : importFormats, t)}
         onSelect={openFilesAs}
       />
       <DropdownTool
@@ -53,7 +54,7 @@ export function FileTools() {
         label={t("Save As")}
         open={openMenu === "save-as"}
         onToggle={() => setOpenMenu((value) => (value === "save-as" ? null : "save-as"))}
-        items={translateOptions(gitHubAvailable ? [...saveFormats, gitHubSaveItem] : saveFormats, t)}
+        items={translateOptions(gitHubAvailable && !library.enabled ? [...saveFormats, gitHubSaveItem] : library.enabled ? [{id:"bba",label:"BBA",hint:".bba"}] : saveFormats, t)}
         onSelect={saveAs}
         disabled={!hasActiveTree}
       />
@@ -62,8 +63,8 @@ export function FileTools() {
         label={t("Export")}
         open={openMenu === "export"}
         onToggle={() => setOpenMenu((value) => (value === "export" ? null : "export"))}
-        items={translateOptions(exportFormats, t)}
-        onSelect={exportAs}
+        items={translateOptions(library.enabled ? [{id:"bba",label:"BBA",hint:"完整项目"},...exportFormats] : exportFormats, t)}
+        onSelect={id=>id==="bba"?saveAs(id):exportAs(id)}
         disabled={!hasActiveTree}
       />
     </div>

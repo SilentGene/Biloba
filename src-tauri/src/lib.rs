@@ -1,3 +1,4 @@
+mod tree_library;
 mod github;
 mod mcp;
 
@@ -69,7 +70,9 @@ fn open_project_page(page: String) -> Result<(), String> {
 }
 
 fn read_file_payload(path: String) -> Result<FilePayload, String> {
-  let content = fs::read_to_string(&path).map_err(|error| format!("Could not read {path}: {error}"))?;
+  let content = if Path::new(&path).extension().and_then(|v|v.to_str()).is_some_and(|v|v.eq_ignore_ascii_case("bba")) {
+    tree_library::decode(Path::new(&path))?
+  } else {fs::read_to_string(&path).map_err(|error| format!("Could not read {path}: {error}"))?};
   let file_path = Path::new(&path);
   Ok(FilePayload {
     name: file_path
@@ -111,6 +114,8 @@ pub fn run() {
       Ok(())
     })
     .invoke_handler(tauri::generate_handler![
+      tree_library::library_root, tree_library::library_set_root, tree_library::library_list, tree_library::library_mkdir,
+      tree_library::library_move, tree_library::library_read, tree_library::library_write, tree_library::export_bba,
       read_file_payloads,
       write_text_file,
       write_binary_file,

@@ -8,7 +8,7 @@ export const importFormats = [
   { id: "phyloxml", label: "phyloXML", extensions: ".xml, .phyloxml" },
   { id: "nexml", label: "NeXML", extensions: ".xml, .nexml" },
   { id: "phyjson", label: "phyJSON", extensions: ".json" },
-  { id: "project", label: "Biloba Project", extensions: ".toml" }
+  { id: "project", label: "Biloba Project", extensions: ".bba" }
 ];
 
 export const exportFormats = [

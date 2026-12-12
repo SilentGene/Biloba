@@ -22,9 +22,11 @@ export function useImportFiles({
       const format = inferImportFormat(file, selectedFormat);
       if (format === "toml" || format === "biloba-nexus") {
         const project = format === "toml" ? readProjectToml(file.content) : readProjectNexus(file.content);
-        const { activeTreeId, edits, tabs } = editorTabsFromProject(project, file, format);
+        const managed=Number.isInteger(file.libraryTree);
+        if(managed)project.activeTree=file.libraryTree;
+        const { activeTreeId, edits, tabs } = editorTabsFromProject(project, file, managed ? "bba" : format);
         replaceEditorState((present) => ({
-          treeTabs: [...present.treeTabs, ...tabs],
+          treeTabs: [...present.treeTabs.filter(tab=>!managed || tab.filePath!==file.path), ...tabs],
           activeTreeId,
           settings: mergeSettings(project.settings),
           datasets: project.datasets,
