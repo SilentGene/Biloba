@@ -57,9 +57,12 @@ function inline(value) {
   return JSON.stringify(value);
 }
 export function archiveText(project, info, versions = []) {
+  return archiveWithHistory(projectToToml(project), info, versions);
+}
+export function archiveWithHistory(body, info, versions) {
   const summary = versions.map(({ id, date, name }) => ({ id, date, name }));
   return (
-    prefix + inline({ ...info, versions: summary }) + "\n" + versionLines(versions) + projectToToml(project)
+    prefix + inline({ ...info, versions: summary }) + "\n" + versionLines(versions) + body
   );
 }
 export function importKind(file, hint) {

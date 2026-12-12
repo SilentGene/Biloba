@@ -1019,3 +1019,8 @@ Save a copy before changing libraries	更换树库前请导出副本	更換樹�
 Use at most three folder levels when creating folders	新建目录最多三级	新增目錄最多三層	作成できるフォルダは3階層までです	폴더는 최대 3단계까지 만들 수 있습니다	Crea carpetas de hasta tres niveles	Créez au maximum trois niveaux de dossiers	Beim Erstellen höchstens drei Ordnerebenen verwenden
 Versions	历史版本	歷史版本	バージョン履歴	버전 기록	Versiones	Versions	Versionen
 Use “Save current version” to add a version here.	点击“保存当前版本”后，版本会显示在这里。	按一下「儲存目前版本」後，版本會顯示在這裡。	「現在のバージョンを保存」を押すと、ここに表示されます。	‘현재 버전 저장’을 누르면 여기에 버전이 표시됩니다.	Usa «Guardar versión actual» para añadir una versión aquí.	Utilisez « Enregistrer la version actuelle » pour ajouter une version ici.	Mit „Aktuelle Version speichern“ fügst du hier eine Version hinzu.
+Rename version	重命名版本	重新命名版本	バージョン名を変更	버전 이름 변경	Renombrar versión	Renommer la version	Version umbenennen
+Delete version	删除版本	刪除版本	バージョンを削除	버전 삭제	Eliminar versión	Supprimer la version	Version löschen
+Version deleted	已删除版本	已刪除版本	バージョンを削除しました	버전을 삭제했습니다	Versión eliminada	Version supprimée	Version gelöscht
+Version renamed	已重命名版本	已重新命名版本	バージョン名を変更しました	버전 이름을 변경했습니다	Versión renombrada	Version renommée	Version umbenannt
+This permanently deletes only this version. The current project and other versions will be kept.	仅永久删除此版本。当前项目和其他版本都会保留。	僅永久刪除此版本。目前的專案和其他版本都會保留。	このバージョンのみを完全に削除します。現在のプロジェクトと他のバージョンは保持されます。	이 버전만 영구적으로 삭제합니다. 현재 프로젝트와 다른 버전은 유지됩니다.	Solo se eliminará definitivamente esta versión. Se conservarán el proyecto actual y las demás versiones.	Seule cette version sera supprimée définitivement. Le projet actuel et les autres versions seront conservés.	Nur diese Version wird endgültig gelöscht. Das aktuelle Projekt und die anderen Versionen bleiben erhalten.

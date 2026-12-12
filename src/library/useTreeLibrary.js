@@ -1,8 +1,8 @@
 import { t } from "../i18nCore.js";
 import { useEffect, useRef, useState } from "react";
 import { projectFromEditor } from "../state/projectEditor.js";
-import { archiveText, asProject, importKind, libraryInfo, projectInfo, stem } from "./project.js";
-import { unpackVersions, checkpoint } from "./versions.js";
+import { archiveText, archiveWithHistory, asProject, importKind, libraryInfo, projectInfo, stem } from "./project.js";
+import { unpackVersions, checkpoint, editVersion } from "./versions.js";
 import { projectToToml, readProjectToml } from "../io/projectFile.js";
 
 export function useTreeLibrary({
@@ -23,6 +23,8 @@ export function useTreeLibrary({
     [folders, setFolders] = useState([]),
     [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [historyBusy, setHistoryBusy] = useState(false);
+  const editingHistory = useRef(false);
   const running = useRef(false),
     records = useRef(new Map()),
     pending = useRef(null);
@@ -196,13 +198,44 @@ export function useTreeLibrary({
   }
   const activeRecord = records.current.get(activeTree?.filePath);
   async function openVersion(versionId) {
-    if (!activeRecord || pending.current) return;
+    if (!activeRecord || pending.current || editingHistory.current) return;
     try {
       if (activeTree.filePath !== full(activeRecord.rel)) throw Error(t("Save a copy before changing libraries"));
       const current = snapshot();
       await loadVersion(activeRecord, current.activeTree, projectToToml(current), versionId);
     } catch (error) {
       showCanvasError(String(error));
+    }
+  }
+  async function updateVersion(id, change) {
+    if (!activeRecord || pending.current || editingHistory.current) return false;
+    editingHistory.current = true;
+    setHistoryBusy(true);
+    try {
+      const { rel, revision } = activeRecord;
+      const path = full(rel);
+      if (activeTree.filePath !== path) throw Error(t("Save a copy before changing libraries"));
+      // Retain any recovery points created by switching versions in this session.
+      const versions = editVersion(activeRecord.versions, id, change);
+      const doc = await api.read(rel);
+      if (doc.revision !== revision || records.current.get(path) !== activeRecord)
+        throw Error(t("Refresh and reopen the project"));
+      // Only rewrite history. The saved project and the editor's unsaved state can differ.
+      const { body } = unpackVersions(doc.content);
+      const info = { ...activeRecord.info, modified: new Date().toISOString() };
+      const entry = await api.write({
+        dir: "", stem: "", rel, expected: revision,
+        content: archiveWithHistory(body, info, versions),
+      });
+      records.current.set(path, { info, versions, rel, revision: entry.revision });
+      setStatus(change.type === "delete" ? t("Version deleted") : t("Version renamed"));
+      return true;
+    } catch (error) {
+      showCanvasError(String(error));
+      return false;
+    } finally {
+      editingHistory.current = false;
+      setHistoryBusy(false);
     }
   }
   async function doSave(copy, versionName) {
@@ -247,6 +280,7 @@ export function useTreeLibrary({
     return true;
   }
   async function save(copy = false, versionName) {
+    if (editingHistory.current) return false;
     if (pending.current) {
       if (copy || versionName !== undefined) return false;
       return pending.current;
@@ -339,6 +373,8 @@ export function useTreeLibrary({
     openEntry,
     versions: activeRecord?.versions || [],
     openVersion,
+    updateVersion,
+    historyBusy,
     importFiles,
     save,
     showHome,

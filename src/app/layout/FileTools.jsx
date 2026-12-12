@@ -6,6 +6,8 @@ import {
   History,
   BookmarkPlus,
   ListRestart,
+  Pencil,
+  Trash2,
   Save,
   SquareArrowRight
 } from "lucide-react";
@@ -17,28 +19,68 @@ import { translateOptions, useLanguage } from "../../i18n.jsx";
 function VersionMenu() {
   const { t, language } = useLanguage();
   const { library, hasActiveTree, openMenu, setOpenMenu } = useAppContext();
+  const [action, setAction] = useState(null);
+  const [draft, setDraft] = useState("");
   const open = openMenu === "versions";
   const date = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "medium" });
   const items = open ? library.versions.map(({ id, name, date: saved }, index) => {
     const label = name || t("Version {version}", { version: index + 1 });
     const hint = Number.isFinite(Date.parse(saved)) ? date.format(new Date(saved)) : "";
-    return { id, label, hint, title: [label, hint].join(" · ") };
+    return { id, name, label, hint, title: [label, hint].join(" · ") };
   }).reverse() : [];
+  const deleting = action?.type === "delete";
+  const title = deleting ? t("Delete version") : t("Rename version");
+  function start(item, type) {
+    setOpenMenu(null);
+    setDraft(item.name || "");
+    setAction({ item, type });
+  }
+  async function confirm() {
+    if (!action || library.historyBusy || (!deleting && !draft.trim())) return;
+    const change = deleting ? { type: "delete" } : { type: "rename", name: draft };
+    if (await library.updateVersion(action.item.id, change)) setAction(null);
+  }
   return (
-    <DropdownTool
-      icon={ListRestart}
-      label={t("Versions")}
-      disabled={!hasActiveTree}
-      open={open}
-      onToggle={() => setOpenMenu(open ? null : "versions")}
-      items={items}
-      menuClassName="version-menu"
-      emptyText={t("Use “Save current version” to add a version here.")}
-      onSelect={(id) => {
-        setOpenMenu(null);
-        void library.openVersion(id);
-      }}
-    />
+    <>
+      <DropdownTool
+        icon={ListRestart}
+        label={t("Versions")}
+        disabled={!hasActiveTree}
+        open={open}
+        onToggle={() => setOpenMenu(open ? null : "versions")}
+        items={items}
+        menuClassName="version-menu"
+        emptyText={t("Use “Save current version” to add a version here.")}
+        onSelect={(id) => {
+          setOpenMenu(null);
+          void library.openVersion(id);
+        }}
+        renderActions={(item) => (
+          <>
+            <button type="button" className="version-action" title={t("Rename version")}
+              aria-label={t("Rename version") + " · " + item.label} onClick={() => start(item, "rename")}>
+              <Pencil size={15} />
+            </button>
+            <button type="button" className="version-action danger" title={t("Delete version")}
+              aria-label={t("Delete version") + " · " + item.label} onClick={() => start(item, "delete")}>
+              <Trash2 size={15} />
+            </button>
+          </>
+        )}
+      />
+      <Modal destroyOnHidden open={Boolean(action)} title={title} okText={deleting ? title : t("Save")}
+        okButtonProps={{ danger: deleting, disabled: !deleting && !draft.trim() }}
+        cancelText={t("Cancel")} confirmLoading={library.historyBusy}
+        onCancel={() => { if (!library.historyBusy) setAction(null); }} onOk={confirm}>
+        <p style={{ overflowWrap: "anywhere" }}>{action?.item.title}</p>
+        {deleting ? (
+          <p>{t("This permanently deletes only this version. The current project and other versions will be kept.")}</p>
+        ) : (
+          <Input autoFocus aria-label={title} value={draft} disabled={library.historyBusy}
+            onChange={(event) => setDraft(event.target.value)} onPressEnter={confirm} />
+        )}
+      </Modal>
+    </>
   );
 }
 
@@ -84,7 +126,7 @@ export function FileTools() {
       <ToolButton icon={Save} label={t("Save")} onClick={saveCurrentFile} disabled={!hasActiveTree} />
       {library.enabled && <>
         <ToolButton icon={BookmarkPlus} label={t("Save current version")} onClick={()=>{setOpenMenu(null);setVersionName("");}} disabled={!hasActiveTree}/>
-        <Modal open={versionName!==null} title={t("Save current version")} okText={t("Save")} cancelText={t("Cancel")}
+        <Modal destroyOnHidden open={versionName!==null} title={t("Save current version")} okText={t("Save")} cancelText={t("Cancel")}
           confirmLoading={saving} onCancel={()=>{if(!saving)setVersionName(null);}} onOk={async()=>{
             setSaving(true);
             try { if(await library.save(false, versionName.trim()))setVersionName(null); } finally {setSaving(false);}

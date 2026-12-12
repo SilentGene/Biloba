@@ -1084,6 +1084,34 @@ textarea {
   grid-auto-rows: max-content;
 }
 
+.version-menu .toolbar-menu-row {
+  grid-template-columns: minmax(0, 1fr) 32px 32px;
+}
+
+.version-action {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #526256;
+  cursor: pointer;
+}
+
+.version-action:hover,
+.version-action:focus-visible {
+  color: var(--brand-green);
+  background: #d6e8d6;
+}
+
+.version-action.danger:hover,
+.version-action.danger:focus-visible {
+  color: #ad2424;
+  background: #ffe8e8;
+}
+
 .toolbar-menu.recent-menu {
   width: max-content;
   min-width: min(320px, calc(100vw - 28px));

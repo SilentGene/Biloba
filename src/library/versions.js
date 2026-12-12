@@ -25,3 +25,13 @@ export function checkpoint(text, info, name) {
   const { versions: _summary, ...metadata } = info;
   return { id: crypto.randomUUID(), date: new Date().toISOString(), name, info: metadata, text };
 }
+
+export function editVersion(versions, id, change) {
+  const selected = versions.filter((version) => version.id === id);
+  if (selected.length !== 1) throw Error(t("Version unavailable"));
+  if (change.type === "delete") return versions.filter((version) => version.id !== id);
+  if (change.type !== "rename" || !change.name?.trim()) throw Error(t("Version unavailable"));
+  return versions.map((version) =>
+    version.id === id ? { ...version, name: change.name.trim() } : version,
+  );
+}
