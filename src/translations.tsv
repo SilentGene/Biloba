@@ -1030,3 +1030,7 @@ Only this tree will be removed from the current project. Other trees and saved v
 If this folder is synced, the change will also apply to your other devices.	如果此文件夹已开启同步，其他设备也会同步这次更改。	如果此資料夾已啟用同步，其他裝置也會同步此變更。	このフォルダを同期している場合、変更は他のデバイスにも反映されます。	이 폴더가 동기화되면 다른 기기에도 변경 사항이 적용됩니다.	Si esta carpeta está sincronizada, el cambio también se aplicará a tus otros dispositivos.	Si ce dossier est synchronisé, la modification sera également appliquée à vos autres appareils.	Wenn dieser Ordner synchronisiert wird, gilt die Änderung auch auf Ihren anderen Geräten.
 Save changes to this project before deleting a tree.	请先保存此项目的修改，再删除进化树。	請先儲存此專案的變更，再刪除演化樹。	系統樹を削除する前にプロジェクトの変更を保存してください。	계통수를 삭제하기 전에 프로젝트의 변경 사항을 저장하세요.	Guarda los cambios del proyecto antes de eliminar un árbol.	Enregistrez les modifications du projet avant de supprimer un arbre.	Speichern Sie die Änderungen am Projekt, bevor Sie einen Baum löschen.
 Tips	叶节点数	葉節點數	葉の数	말단 노드 수	Hojas	Feuilles	Blätter
+Compact view	窄窗模式	窄視窗模式	コンパクト表示	간결하게 보기	Vista compacta	Vue compacte	Kompaktansicht
+Full view	恢复宽窗	還原寬視窗	標準表示	전체 보기	Vista completa	Vue complète	Vollansicht
+Live preview	实时预览	即時預覽	ライブプレビュー	실시간 미리보기	Vista previa en vivo	Aperçu en direct	Live-Vorschau
+Preview paused	预览已暂停	預覽已暫停	プレビューを一時停止中	미리보기 일시 중지	Vista previa en pausa	Aperçu en pause	Vorschau pausiert

@@ -1,3 +1,4 @@
+import { sheetWindow } from "./sheetWindow.js";
 import { msg, t } from "../../i18nCore.js";
 // Biloba 0.6.2 local modification: spreadsheet editing for tree annotations.
 const types = {
@@ -171,7 +172,17 @@ export function openDatasetSheet(ctx, current, api) {
   const css = element("style");
   css.textContent = `
 .biloba-sheet{color:#27352c;background:#fff;border:1px solid #bac7bd;border-radius:12px;padding:0;width:min(940px,94vw);max-height:89vh;box-shadow:0 18px 70px #14201840;font:14px/1.45 -apple-system,system-ui,sans-serif}
-.biloba-sheet::backdrop{background:#1c292851}
+.biloba-sheet::backdrop{background:transparent}
+.biloba-sheet{position:fixed;box-sizing:border-box;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto}
+.biloba-sheet .sheet-titlebar{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;z-index:3;background:#f3f7f3;margin:-20px -20px 0;padding:12px 18px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-bottom:1px solid #dce4dc}
+.biloba-sheet .sheet-titlebar:active{cursor:grabbing}
+.biloba-sheet .sheet-titlebar h2::before{content:"⠿";color:#799380;margin-right:9px}
+.biloba-sheet .sheet-titlebar button{font-size:12px;flex-shrink:0}
+.biloba-sheet.sheet-compact{width:min(440px,42vw)}
+.biloba-sheet.sheet-compact .sheet-example{display:none}
+.biloba-sheet.sheet-compact .sheet-grid{max-height:36vh}
+.biloba-sheet .sheet-body{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.biloba-sheet .sheet-actions{position:sticky;bottom:0;background:white;margin:0 -20px -20px;padding:12px 20px;border-top:1px solid #e0e7df;z-index:2}
 .biloba-sheet .sheet-body{padding:20px;display:grid;gap:12px}
 .biloba-sheet h2,.biloba-sheet p{margin:0}.biloba-sheet h2{font-size:19px}
 .biloba-sheet button,.biloba-sheet select,.biloba-sheet input{font:inherit;color:inherit;background:white;border:1px solid #c4cec6;border-radius:5px;padding:4px 8px}
@@ -204,6 +215,7 @@ export function openDatasetSheet(ctx, current, api) {
 .biloba-sheet .sheet-tools input[type=number]{width:6em}
 
 `;
+  const titleBar = sheetWindow(dialog);
   const body = element("div", undefined, "sheet-body");
   const error = element("p");
   error.setAttribute("role", "alert");
@@ -214,7 +226,7 @@ export function openDatasetSheet(ctx, current, api) {
   dialog.showModal();
   const close = () => dialog.close();
   function choose() {
-    body.replaceChildren(element("h2", t("New dataset")));
+    body.replaceChildren(titleBar(t("New dataset"), false));
     const choices = element("div", undefined, "sheet-types");
     for (const [root, [label]] of Object.entries(types))
       choices.append(button(t(label) + " · " + root, () => edit(root)));
@@ -454,13 +466,13 @@ export function openDatasetSheet(ctx, current, api) {
         field(t("Link colors within group"), sync),
       );
     }
-    function applyColors(replace = false) {
+    function applyColors(replace = false, targetRows = rows) {
       const g = headers.indexOf(groupKey),
         c = headers.indexOf(paintKey);
       if (g < 0 || c < 0) return 0;
       const known = new Map(),
         used = new Set();
-      for (const row of rows) {
+      for (const row of targetRows) {
         const tag = row[g]?.trim(),
           color = row[c]?.trim();
         if (!replace && tag && color) {
@@ -470,7 +482,7 @@ export function openDatasetSheet(ctx, current, api) {
       }
       let index = 0,
         count = 0;
-      for (const row of rows) {
+      for (const row of targetRows) {
         const tag = row[g]?.trim();
         if (!tag || (!replace && row[c]?.trim())) continue;
         if (!known.has(tag)) {
@@ -486,8 +498,8 @@ export function openDatasetSheet(ctx, current, api) {
       }
       return count;
     }
-    function autoColors() {
-      if (root === "colored_strip" || root === "colored_range") return applyColors();
+    function autoColors(targetRows = rows) {
+      if (root === "colored_strip" || root === "colored_range") return applyColors(false, targetRows);
       return 0;
     }
     function fillDown(i, j) {
@@ -679,75 +691,124 @@ export function openDatasetSheet(ctx, current, api) {
       tally.textContent = t("{count} rows", { count: rows.length });
       jump.max = String(rows.length);
     }
+    function readDraft() {
+      const title = name.value.trim();
+      if (!title) throw Error(t("Enter a dataset name"));
+      const keys = headers.map((v) => v.trim());
+      if (keys.some((k) => !k) || new Set(keys.map((k) => k.toLowerCase())).size !== keys.length)
+        throw Error(t("Column names must be unique and nonempty"));
+      const id = keys.findIndex((k) => k.toLowerCase() === "id");
+      if (id < 0) throw Error(t("A column named id is required"));
+      // Auto-fill a copy so a preview never changes cells the user is still editing.
+      const sourceRows = (root === "colored_strip" || root === "colored_range")
+        ? rows.map((row) => row.slice()) : rows;
+      autoColors(sourceRows);
+      const data = sourceRows.filter((row) => row.some((cell) => cell?.trim()));
+      if (!data.length) throw Error(t("Enter at least one row"));
+      const missing = rows.findIndex((row) => row.some((cell) => cell?.trim()) && !row[id]?.trim());
+      if (missing >= 0) throw Error(t("Missing id in row {row}", { row: missing + 1 }));
+      if (data.some((row) => row.length > keys.length && row.slice(keys.length).some(Boolean)))
+        throw Error(t("Check the column headers and order"));
+      const lines =
+        root === "MSA"
+          ? data.map((row) => ">" + row[id] + "\n" + (row[1] || ""))
+          : [keys.join("\t"), ...data.map((row) => keys.map((_, j) => row[j] ?? "").join("\t"))];
+      const content = [...comments, ...lines].join("\n");
+      const settings = { ...metadata, name: title };
+      if ((root === "bar" || root === "binary") && !current) settings.color_palette = seriesColors();
+      if (root !== "MSA") settings.sep = "\t";
+      delete settings.data;
+      let source =
+        [
+          "[[dataset." + root + "]]",
+          ...Object.entries(settings).map(
+            ([key, val]) =>
+              (/^[a-zA-Z0-9_-]+$/.test(key) ? key : JSON.stringify(key)) + " = " + api.value(val),
+          ),
+          "data = " + api.block(content),
+        ].join("\n") + "\n";
+      if (original) {
+        // Keep comments and original formatting outside the data when editing ordinary TOML blocks.
+        try {
+          const marker = "sheet-" + crypto.randomUUID();
+          let preserved = api.replaceBody(original, marker);
+          for (const key of [
+            "name",
+            "sep",
+            styleOptions[root]?.[0],
+            "color_palette",
+            "color_min",
+            "color_mid",
+            "color_max",
+          ].filter(Boolean)) {
+            if (config[key] === settings[key]) continue;
+            const assignment = new RegExp("^([ \\t]*)" + key + "[ \\t]*=.*$", "m");
+            const value = settings[key];
+            const line = value === undefined ? "" : key + " = " + api.value(value);
+            if (assignment.test(preserved)) preserved = preserved.replace(assignment, () => line);
+            else if (line)
+              preserved = preserved.replace(/^(\s*\[\[dataset\.[^\n]+)$/m, (match) => match + "\n" + line);
+          }
+          const candidate = api.replaceBody(preserved, content);
+          const check = api.table(candidate, root);
+          if (
+            Object.keys({ ...metadata, ...settings, ...config }).every(
+              (k) => k === "data" || JSON.stringify(check[k]) === JSON.stringify(settings[k]),
+            )
+          )
+            source = candidate;
+        } catch {
+          /* Single-line data assignments use the parsed settings above. */
+        }
+      }
+      if (!ctx.tree) throw Error(t("Open a tree first"));
+      return { title, source };
+    }
+
+    const previewId = current?.id || crypto.randomUUID();
+    let timer;
+    function schedulePreview() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (!dialog.open || !preview.checked) return;
+        try {
+          const { source } = readDraft();
+          ctx.setDatasetPreview(api.preview(source, previewId));
+          previewStatus.textContent = "";
+        } catch {
+          // Incomplete numbers, colors or rows should not clear the last valid rendering.
+          previewStatus.textContent = t("Preview paused");
+        }
+      }, 180);
+    }
+    const preview = element("input");
+    preview.type = "checkbox";
+    preview.checked = true;
+    const previewStatus = element("span", undefined, "sheet-note");
+    previewStatus.setAttribute("role", "status");
+    preview.onchange = () => {
+      if (preview.checked) schedulePreview();
+      else {
+        window.clearTimeout(timer);
+        ctx.setDatasetPreview(null);
+        previewStatus.textContent = "";
+      }
+    };
+    for (const type of ["input", "change", "paste", "click", "dblclick"]) {
+      body.addEventListener(type, (event) => {
+        if (!preview.checked || event.target === preview || event.target === jump) return;
+        if (type === "click" && !event.target.closest("button")) return;
+        if (!event.target.closest(".sheet-titlebar, .sheet-actions")) schedulePreview();
+      });
+    }
+    dialog.addEventListener("close", () => {
+      window.clearTimeout(timer);
+      ctx.setDatasetPreview(null);
+    }, { once: true });
+
     async function save() {
       try {
-        const title = name.value.trim();
-        if (!title) throw Error(t("Enter a dataset name"));
-        const keys = headers.map((v) => v.trim());
-        if (keys.some((k) => !k) || new Set(keys.map((k) => k.toLowerCase())).size !== keys.length)
-          throw Error(t("Column names must be unique and nonempty"));
-        const id = keys.findIndex((k) => k.toLowerCase() === "id");
-        if (id < 0) throw Error(t("A column named id is required"));
-        autoColors();
-        const data = rows.filter((row) => row.some((cell) => cell?.trim()));
-        if (!data.length) throw Error(t("Enter at least one row"));
-        const missing = rows.findIndex((row) => row.some((cell) => cell?.trim()) && !row[id]?.trim());
-        if (missing >= 0) throw Error(t("Missing id in row {row}", { row: missing + 1 }));
-        if (data.some((row) => row.length > keys.length && row.slice(keys.length).some(Boolean)))
-          throw Error(t("Check the column headers and order"));
-        const lines =
-          root === "MSA"
-            ? data.map((row) => ">" + row[id] + "\n" + (row[1] || ""))
-            : [keys.join("\t"), ...data.map((row) => keys.map((_, j) => row[j] ?? "").join("\t"))];
-        const content = [...comments, ...lines].join("\n");
-        const settings = { ...metadata, name: title };
-        if ((root === "bar" || root === "binary") && !current) settings.color_palette = seriesColors();
-        if (root !== "MSA") settings.sep = "\t";
-        delete settings.data;
-        let source =
-          [
-            "[[dataset." + root + "]]",
-            ...Object.entries(settings).map(
-              ([key, val]) =>
-                (/^[a-zA-Z0-9_-]+$/.test(key) ? key : JSON.stringify(key)) + " = " + api.value(val),
-            ),
-            "data = " + api.block(content),
-          ].join("\n") + "\n";
-        if (original) {
-          // Keep comments and original formatting outside the data when editing ordinary TOML blocks.
-          try {
-            const marker = "sheet-" + crypto.randomUUID();
-            let preserved = api.replaceBody(original, marker);
-            for (const key of [
-              "name",
-              "sep",
-              styleOptions[root]?.[0],
-              "color_palette",
-              "color_min",
-              "color_mid",
-              "color_max",
-            ].filter(Boolean)) {
-              if (config[key] === settings[key]) continue;
-              const assignment = new RegExp("^([ \\t]*)" + key + "[ \\t]*=.*$", "m");
-              const value = settings[key];
-              const line = value === undefined ? "" : key + " = " + api.value(value);
-              if (assignment.test(preserved)) preserved = preserved.replace(assignment, () => line);
-              else if (line)
-                preserved = preserved.replace(/^(\s*\[\[dataset\.[^\n]+)$/m, (match) => match + "\n" + line);
-            }
-            const candidate = api.replaceBody(preserved, content);
-            const check = api.table(candidate, root);
-            if (
-              Object.keys({ ...metadata, ...settings, ...config }).every(
-                (k) => k === "data" || JSON.stringify(check[k]) === JSON.stringify(settings[k]),
-              )
-            )
-              source = candidate;
-          } catch {
-            /* Single-line data assignments use the parsed settings above. */
-          }
-        }
-        if (!ctx.tree) throw Error(t("Open a tree first"));
+        const { title, source } = readDraft();
         saveButton.disabled = true;
         if (current) {
           const { dataset } = api.apply(current, source, ctx.tree);
@@ -773,13 +834,13 @@ export function openDatasetSheet(ctx, current, api) {
         saveButton.disabled = false;
       }
     }
-    const actions = element("div", undefined, "sheet-tools"),
+    const actions = element("div", undefined, "sheet-tools sheet-actions"),
       saveButton = button(t("Save to tree"), save);
     saveButton.className = "primary";
-    actions.append(saveButton, button(t("Cancel"), close));
+    actions.append(saveButton, button(t("Cancel"), close), field(t("Live preview"), preview), previewStatus);
     error.textContent = "";
     body.replaceChildren(
-      element("h2", (current ? t("Edit") : t("Create")) + " · " + t(label)),
+      titleBar((current ? t("Edit") : t("Create")) + " · " + t(label)),
       top,
       colors,
       element(
@@ -787,7 +848,7 @@ export function openDatasetSheet(ctx, current, api) {
         t("Paste cells with an optional header. Double-click the fill handle to copy a value down."),
         "sheet-note",
       ),
-      element("p", t("Example") + " · " + sampleRows[root], "sheet-note"),
+      element("p", t("Example") + " · " + sampleRows[root], "sheet-note sheet-example"),
       grid,
       tools,
       error,

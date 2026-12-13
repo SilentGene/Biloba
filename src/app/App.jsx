@@ -83,7 +83,7 @@ export function App() {
   const {
     branchStats, displayTree, effectiveBranchStyles, effectiveCladeAnnotations, effectiveColoredRanges,
     effectiveLabelStyles, effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges,
-    selected, timeTree, tree, treeError, treeStats, treeSummaryById, visualDatasets
+    selected, timeTree, tree, treeError, treeStats, treeSummaryById, visualDatasets, setDatasetPreview
   } = useTreeData({
     activeTree, cladeAnnotations: previewCladeAnnotations || cladeAnnotations, collapsedNodeIds, datasets, newick,
     rotatedNodeIds, selectedDataset, settings, styleDatasets: previewDatasets, styleRulesDraft, treeTabs
@@ -215,7 +215,7 @@ export function App() {
     openStyleRules, removeStyleRule, styleRules, styleRulesOpen, tree, updateStyleRule,
     cancelTreeTask, canvasAlert, datasetGuideOpen, setDatasetGuideOpen, canvasScaleStore, canvasViewportStore, chooseTipSearchResult, cladeAnnotations: effectiveCladeAnnotations, clearCanvasAlertTimer,
     closeReplacePopover, closeRequest, confirmCloseWithoutSaving, currentFileName, currentFileTrees,
-    datasetDropTarget, datasetEditor, datasetElementModeById, datasets, deleteDataset, deleteLegend,
+    datasetDropTarget, datasetEditor, setDatasetPreview, datasetElementModeById, datasets, deleteDataset, deleteLegend,
     dismissCanvasAlert, displayTree, draggedDatasetId, effectiveLabelStyles, effectiveNodeStyles,
     exportAs, fileTabs, mcp, mcpDialogOpen, renewMcpToken, setMcpDialogOpen, setMcpEnabled, setMcpPort, gitHubAvailable, gitHubDialog, openFromGitHub, saveToGitHub, setGitHubDialog, finishDatasetDrag, handleNodeMenuAction, hasActiveTree, importPayloads,
     isReplacePopoverClosing, legends, liveColoredRanges, liveVisualDatasets, moveDataset,
