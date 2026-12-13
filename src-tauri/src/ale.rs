@@ -58,6 +58,35 @@ fn message(e: io::Error) -> String {
     e.to_string()
 }
 
+// The 2017 ALE 0.4 Docker build returns 1 even after saving a valid summary.
+// Never accept that code on its own, for other commands or for partial output.
+fn legacy_observation(stdout: &str, summary: &Path) -> bool {
+    if !stdout
+        .lines()
+        .any(|line| line.trim() == "ALEobserve using ALE v0.4")
+        || !stdout
+            .lines()
+            .any(|line| line.trim() == "# saved in genes.nwk.ale")
+        || !summary
+            .symlink_metadata()
+            .is_ok_and(|m| m.is_file() && m.len() <= 128 * 1024 * 1024)
+    {
+        return false;
+    }
+    let Ok(data) = fs::read_to_string(summary) else {
+        return false;
+    };
+    let mut lines = data.lines();
+    lines.next() == Some("#constructor_string")
+        && lines.next().is_some_and(|s| s.starts_with('('))
+        && lines.next() == Some("#observations")
+        && lines
+            .next()
+            .is_some_and(|s| s.trim().parse::<f64>().is_ok_and(|x| x == 1.0))
+        && lines.next() == Some("#Bip_counts")
+        && lines.next_back() == Some("#END")
+}
+
 fn run(req: Request, bin: Option<&Path>, stop: &AtomicBool) -> Result<Output, String> {
     let valid = |tree: &str| {
         tree.len() <= 16_000_000
@@ -131,16 +160,31 @@ fn run(req: Request, bin: Option<&Path>, stop: &AtomicBool) -> Result<Output, St
         };
         let err = base.join("stderr.log");
         let _ = fs::remove_file(&cid);
+        let observe_log = base.join("observe.log");
+        let stdout = if tool == "ALEobserve" {
+            Stdio::from(fs::File::create(&observe_log).map_err(message)?)
+        } else {
+            Stdio::null()
+        };
         let mut child = cmd
             .args(params)
             .current_dir(&cwd)
             .stdin(Stdio::null())
-            .stdout(Stdio::null())
+            .stdout(stdout)
             .stderr(fs::File::create(&err).map_err(message)?)
             .spawn()
             .map_err(|e| format!("{tool}: {e}"))?;
         loop {
             if let Some(status) = child.try_wait().map_err(message)? {
+                if tool == "ALEobserve"
+                    && status.code() == Some(1)
+                    && legacy_observation(
+                        &fs::read_to_string(&observe_log).unwrap_or_default(),
+                        &cwd.join("genes.nwk.ale"),
+                    )
+                {
+                    break;
+                }
                 if !status.success() {
                     let log = fs::read_to_string(&err).unwrap_or_default();
                     return Err(format!(
@@ -174,8 +218,14 @@ fn run(req: Request, bin: Option<&Path>, stop: &AtomicBool) -> Result<Output, St
             std::thread::sleep(Duration::from_millis(120));
         }
     }
+    // Use the same naming convention for both outputs of a run.
+    let prefix = if cwd.join("species.nwk_genes.nwk.ale.uml_rec").exists() {
+        "species.nwk_genes.nwk.ale"
+    } else {
+        "genes.nwk.ale"
+    };
     let read = |ext: &str| -> Result<String, String> {
-        let path = cwd.join(format!("species.nwk_genes.nwk.ale.{ext}"));
+        let path = cwd.join(format!("{prefix}.{ext}"));
         if ext == "uTs" && !path.exists() {
             return Ok(String::new());
         }
@@ -254,4 +304,28 @@ pub async fn run_ale(
         tauri::async_runtime::spawn_blocking(move || run(request, folder.as_deref(), &stop)).await;
     *state.active.lock().unwrap() = None;
     result.map_err(|e| e.to_string())?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn legacy_exit_requires_a_completed_observation() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("genes.nwk.ale");
+        let log = "ALEobserve using ALE v0.4\n# saved in genes.nwk.ale\n";
+        let data =
+            "#constructor_string\n(S1_G1,S2_G2);\n#observations\n1\n#Bip_counts\n1 1\n#END\n";
+        assert!(!legacy_observation(log, &path));
+        fs::write(&path, data.trim_end_matches("#END\n")).unwrap();
+        assert!(!legacy_observation(log, &path));
+        fs::write(&path, data).unwrap();
+        assert!(!legacy_observation(
+            "ALEobserve using ALE v0.4\nusage:\n",
+            &path
+        ));
+        assert!(!legacy_observation(&log.replace("v0.4", "v1.0"), &path));
+        assert!(legacy_observation(log, &path));
+    }
 }

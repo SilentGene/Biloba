@@ -1066,3 +1066,4 @@ Unmapped genes	未配对的基因	未配對的基因	未対応の遺伝子	매�
 Invalid ALE output	ALE 输出不完整或格式不兼容	ALE 輸出不完整或格式不相容	ALE 出力が無効です	잘못된 ALE 출력	Salida ALE no válida	Sortie ALE invalide	Ungültige ALE-Ausgabe
 Reduce crossings	减少交叉	減少交叉	交差を減らす	교차 줄이기	Reducir cruces	Réduire les croisements	Kreuzungen reduzieren
 Selected tree only	仅导出选中树	僅匯出所選樹	選択した樹のみ	선택한 계통수만	Solo árbol seleccionado	Arbre sélectionné uniquement	Nur gewählter Baum
+ALE 0.4 ignores the random seed.	ALE 0.4 不支持指定随机种子。	ALE 0.4 不支援指定隨機種子。	ALE 0.4 では乱数シードを指定できません。	ALE 0.4는 난수 시드를 무시합니다.	ALE 0.4 ignora la semilla aleatoria.	ALE 0.4 ignore la graine aléatoire.	ALE 0.4 ignoriert den Zufallsstartwert.

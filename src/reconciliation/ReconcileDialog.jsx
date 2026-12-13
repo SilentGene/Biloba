@@ -335,7 +335,11 @@ export function ReconcileDialog({ library, close }) {
                     </div>
                   )}
                   {engine === "docker" && (
-                    <small>Docker · boussau/alesuite · linux/amd64</small>
+                    <small>
+                      Docker · boussau/alesuite · linux/amd64
+                      <br />
+                      {t("ALE 0.4 ignores the random seed.")}
+                    </small>
                   )}
                   <div className="rc-grid">
                     {Object.keys(config).map((key, i) => (
@@ -465,6 +469,9 @@ export function ReconcileDialog({ library, close }) {
           {result && (
             <div className="rc-summary">
               <strong>{result.demo ? t("ALE example") : result.method}</strong>
+              {result.raw?.rec.includes("using ALE v0.4 ") && (
+                <small>{t("ALE 0.4 ignores the random seed.")}</small>
+              )}
               {result.samples && (
                 <>
                   <label>
