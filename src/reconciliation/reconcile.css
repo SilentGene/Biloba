@@ -1,0 +1,171 @@
+.reconcile {
+  display: grid;
+  grid-template-columns: clamp(235px, 21vw, 310px) minmax(0, 1fr);
+  height: 81vh;
+  gap: 16px;
+  font-size: 13px;
+  color: #233d33;
+}
+.reconcile fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 11px;
+}
+.reconcile button,
+.reconcile select,
+.reconcile textarea,
+.reconcile input[type="number"] {
+  color: inherit;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #cdd8d2;
+  border-radius: 6px;
+  padding: 6px 9px;
+  min-width: 0;
+}
+.reconcile button,
+.reconcile summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.reconcile button:hover:enabled,
+.reconcile button[aria-pressed="true"] {
+  color: #1b5e43;
+  background: #e7f3eb;
+  border-color: #679579;
+}
+.reconcile button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.reconcile button.rc-primary {
+  background: #2c694b;
+  color: white;
+}
+.reconcile small {
+  font-size: 12px;
+  color: #586c62;
+  overflow-wrap: anywhere;
+}
+.rc-settings {
+  overflow: auto;
+  padding: 1px 13px 8px 1px;
+  border-right: 1px solid #e3ebe6;
+}
+.rc-settings label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  font-weight: 550;
+}
+.rc-settings select,
+.rc-settings input,
+.rc-settings textarea {
+  width: 100%;
+  font-weight: 400;
+}
+.rc-settings details > *:not(summary) {
+  display: block;
+  margin-top: 6px;
+}
+.rc-settings table {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.rc-settings td {
+  padding: 4px 3px;
+  border-bottom: 1px solid #edf1eb;
+}
+.rc-settings td:last-child {
+  color: #995120;
+  text-align: right;
+  white-space: nowrap;
+}
+.rc-settings > details {
+  margin-top: 16px;
+}
+.rc-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+.rc-grid label {
+  grid-column: span 2;
+}
+.rc-grid label:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.rc-result {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rc-toolbar,
+.rc-path,
+.rc-summary,
+.rc-toolbar label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rc-toolbar input {
+  accent-color: #2c694b;
+}
+.rc-toolbar input[type="range"] {
+  width: 70px;
+}
+.rc-toolbar input[type="color"] {
+  width: 32px;
+  border: none;
+  background: transparent;
+}
+.rc-summary {
+  background: #ecf4ee;
+  padding: 8px 12px;
+  border-radius: 6px;
+  gap: 14px;
+  font-size: 12px;
+}
+.rc-summary select {
+  padding: 2px;
+}
+.rc-error {
+  padding: 7px;
+  background: #fff1ea;
+  color: #962d19;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  max-height: 120px;
+}
+.rc-plot {
+  overflow: auto;
+  flex: 1;
+  border: 1px solid #dbe5de;
+  border-radius: 8px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+.rc-plot > div {
+  margin: auto;
+  flex-shrink: 0;
+}
+.rc-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rc-empty {
+  text-align: center;
+  color: #426453;
+  font-size: 15px;
+}
+.rc-exports {
+  margin-left: auto;
+}

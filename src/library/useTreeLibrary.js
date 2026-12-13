@@ -387,6 +387,7 @@ export function useTreeLibrary({
     task,
     choose,
     refresh,
+    readEntry,
     openEntry,
     versions: activeRecord?.versions || [],
     openVersion,

@@ -1034,3 +1034,35 @@ Compact view	窄窗模式	窄視窗模式	コンパクト表示	간결하게 보
 Full view	恢复宽窗	還原寬視窗	標準表示	전체 보기	Vista completa	Vue complète	Vollansicht
 Live preview	实时预览	即時預覽	ライブプレビュー	실시간 미리보기	Vista previa en vivo	Aperçu en direct	Live-Vorschau
 Preview paused	预览已暂停	預覽已暫停	プレビューを一時停止中	미리보기 일시 중지	Vista previa en pausa	Aperçu en pause	Vorschau pausiert
+Reconcile trees	树调和	樹調和	系統樹の調停	계통수 조정	Reconciliar árboles	Réconcilier les arbres	Bäume abgleichen
+Gene tree	基因树	基因樹	遺伝子樹	유전자 계통수	Árbol génico	Arbre de gènes	Genbaum
+Species tree	物种树	物種樹	種系統樹	종 계통수	Árbol de especies	Arbre des espèces	Artenbaum
+Choose the ALE folder or use Docker	请选择 ALE 程序目录，或使用 Docker	請選擇 ALE 程式目錄，或使用 Docker	ALE フォルダを選択するか Docker を使用してください	ALE 폴더를 선택하거나 Docker를 사용하세요	Elija la carpeta de ALE o utilice Docker	Choisissez le dossier ALE ou utilisez Docker	ALE-Ordner wählen oder Docker nutzen
+Sample	调和样本	調和樣本	サンプル	표본	Muestra	Échantillon	Stichprobe
+Duplication	复制	複製	重複	중복	Duplicación	Duplication	Duplikation
+Transfer	转移	轉移	転移	전이	Transferencia	Transfert	Transfer
+Speciation	物种形成	物種形成	種分化	종 분화	Especiación	Spéciation	Artbildung
+Tip mapping	叶节点配对	葉節點配對	末端の対応	말단 매핑	Asignación de hojas	Correspondance des feuilles	Blattzuordnung
+View ALE example	查看 ALE 示例	查看 ALE 範例	ALE の例を表示	ALE 예제 보기	Ver ejemplo de ALE	Voir l’exemple ALE	ALE-Beispiel anzeigen
+Match names or species prefixes. Override with gene TAB species.	自动匹配同名或物种名前缀。可用两列覆盖，基因名和物种名用制表符分隔。	自動配對同名或物種名前綴。可用兩欄覆寫，基因名和物種名用 Tab 分隔。	同名または種名の接頭辞で対応。上書きは遺伝子名と種名をタブで区切ります。	이름이나 종 접두사로 매핑합니다. 유전자와 종 이름을 탭으로 구분해 덮어씁니다.	Coinciden nombres o prefijos de especie. Para cambiar, separe gen y especie con tabulador.	Noms ou préfixes d’espèces identiques. Pour corriger, séparez gène et espèce par une tabulation.	Namen oder Artpräfixe zuordnen. Zum Ändern Gen und Art durch Tabulator trennen.
+Method	方法	方法	手法	방법	Método	Méthode	Methode
+Loss	丢失	丟失	消失	손실	Pérdida	Perte	Verlust
+ALE folder	ALE 程序目录	ALE 程式目錄	ALE フォルダ	ALE 폴더	Carpeta ALE	Dossier ALE	ALE-Ordner
+Samples	采样次数	取樣次數	サンプル数	표본 수	Muestras	Échantillons	Stichproben
+Seed	随机种子	隨機種子	乱数シード	난수 시드	Semilla	Graine	Startwert
+One input gene tree. Blank rates are estimated.	输入单棵基因树。速率留空时由 ALE 估计。	輸入單棵基因樹。速率留空時由 ALE 估計。	入力は遺伝子樹 1 本。空欄の率は推定します。	유전자 계통수 1개를 사용합니다. 빈 비율은 추정합니다.	Un árbol génico. Se estiman las tasas en blanco.	Un arbre de gènes. Les taux vides sont estimés.	Ein Genbaum. Leere Raten werden geschätzt.
+Run reconciliation	运行调和	執行調和	調停を実行	조정 실행	Reconciliar	Lancer la réconciliation	Abgleich starten
+Transfers per sample	转移方向与每次采样的平均次数	轉移方向與每次取樣的平均次數	サンプル当たりの平均転移数	표본당 평균 전이	Transferencias por muestra	Transferts par échantillon	Transfers pro Stichprobe
+Curved links	曲线连接	曲線連接	曲線で接続	곡선 연결	Enlaces curvos	Liens courbes	Gebogene Linien
+ALE example	ALE 示例	ALE 範例	ALE の例	ALE 예제	Ejemplo de ALE	Exemple ALE	ALE-Beispiel
+Mean	平均值	平均值	平均	평균	Media	Moyenne	Mittelwert
+Select two trees or view the ALE example.	从左侧选择两棵树，或查看 ALE 示例。	從左側選擇兩棵樹，或查看 ALE 範例。	左で系統樹を 2 本選ぶか ALE の例を表示します。	계통수 두 개를 선택하거나 ALE 예제를 보세요.	Elija dos árboles o vea el ejemplo de ALE.	Choisissez deux arbres ou consultez l’exemple ALE.	Zwei Bäume wählen oder ALE-Beispiel anzeigen.
+Links show tip mapping. Dashed lines indicate multiple copies.	连线表示基因与物种的对应关系，虚线表示多拷贝。	連線表示基因與物種的對應關係，虛線表示多拷貝。	線は末端の対応、破線は複数コピーを示します。	연결선은 말단 매핑을, 점선은 여러 사본을 나타냅니다.	Las líneas unen hojas. Las discontinuas indican varias copias.	Les liens relient les feuilles. Les pointillés indiquent plusieurs copies.	Linien verbinden Blätter. Gestrichelte Linien zeigen mehrere Kopien.
+Root the tree first	请先为树定根	請先為樹定根	先に根を指定してください	먼저 뿌리를 지정하세요	Enraíce primero el árbol	Enracinez d’abord l’arbre	Baum zuerst wurzeln
+Resolve polytomies first	请先处理非二分节点	請先處理非二分節點	多分岐を先に解消してください	다분기를 먼저 해소하세요	Resuelva las politomías	Résolvez les polytomies	Polytomien zuerst auflösen
+Missing or duplicate tip	叶节点名称为空或重复	葉節點名稱為空或重複	末端名が空または重複しています	말단 이름이 없거나 중복됨	Hoja sin nombre o duplicada	Feuille sans nom ou en double	Blattname fehlt oder ist doppelt
+Invalid mapping row	配对行无效或重复	配對列無效或重複	対応行が無効です	잘못된 매핑 행	Fila de asignación inválida	Ligne de correspondance invalide	Ungültige Zuordnungszeile
+Unmapped genes	未配对的基因	未配對的基因	未対応の遺伝子	매핑되지 않은 유전자	Genes sin asignar	Gènes sans correspondance	Nicht zugeordnete Gene
+Invalid ALE output	ALE 输出不完整或格式不兼容	ALE 輸出不完整或格式不相容	ALE 出力が無効です	잘못된 ALE 출력	Salida ALE no válida	Sortie ALE invalide	Ungültige ALE-Ausgabe
+Reduce crossings	减少交叉	減少交叉	交差を減らす	교차 줄이기	Reducir cruces	Réduire les croisements	Kreuzungen reduzieren
+Selected tree only	仅导出选中树	僅匯出所選樹	選択した樹のみ	선택한 계통수만	Solo árbol seleccionado	Arbre sélectionné uniquement	Nur gewählter Baum

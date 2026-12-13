@@ -160,6 +160,13 @@ function tauriDesktopApi() {
   const github = gitHubStorage();
   return {
     library: desktopLibrary(),
+    runAle: (request) => invoke("run_ale", { request }),
+    cancelAle: () => invoke("cancel_ale"),
+    selectAle: (reset) => invoke("select_ale", { reset }),
+    exportReconciliation: async (content) => {
+      const path = await save({ defaultPath: "reconciliation.json", filters: [{ name: "JSON", extensions: ["json"] }] });
+      if (path) await invoke("write_text_file", { path, content });
+    },
     openProjectPage: (page) => invoke("open_project_page", { page }),
     github,
     updates: appUpdater(),

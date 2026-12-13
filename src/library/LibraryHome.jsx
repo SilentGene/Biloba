@@ -1,7 +1,9 @@
+import { ReconcileDialog } from "../reconciliation/ReconcileDialog.jsx";
 import { useLanguage, languageOptions } from "../i18n.jsx";
 import { useState } from "react";
 import { Modal } from "antd";
 import {
+  GitMerge,
   Folder,
   FolderOpen,
   FolderPlus,
@@ -32,6 +34,7 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
     Number.isFinite(Date.parse(value))
       ? new Intl.DateTimeFormat(language, dateFormat).format(new Date(value))
       : "—";
+  const [reconciling,setReconciling]=useState(false);
   const [deleting, setDeleting] = useState(null);
   const [versionId, setVersionId] = useState("");
   const [query, setQuery] = useState(""),
@@ -222,6 +225,10 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
               <button disabled={l.busy} onClick={() => onImport("project")}>
                 <FolderOpen size={16} />
                 {t("Import BBA project")}
+              </button>
+              <button disabled={l.busy} onClick={()=>setReconciling(true)}>
+                <GitMerge size={16} />
+                {t("Reconcile trees")}
               </button>
               <label className="lib-search">
                 <Search size={15} />
@@ -428,6 +435,7 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
           </div>
         )}
       </Modal>
+      {reconciling && <ReconcileDialog library={l} close={()=>setReconciling(false)} />}
     </main>
   );
 }

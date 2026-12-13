@@ -1,3 +1,4 @@
+mod ale;
 mod tree_library;
 mod github;
 mod mcp;
@@ -94,6 +95,7 @@ fn read_file_payload(path: String) -> Result<FilePayload, String> {
 pub fn run() {
   tauri::Builder::default()
     .plugin(tauri_plugin_dialog::init())
+    .manage(ale::AleState::default())
     .manage(mcp::McpState::default())
     .setup(|app| {
       if cfg!(debug_assertions) {
@@ -114,6 +116,7 @@ pub fn run() {
       Ok(())
     })
     .invoke_handler(tauri::generate_handler![
+      ale::select_ale, ale::run_ale, ale::cancel_ale,
       tree_library::library_root, tree_library::library_set_root, tree_library::library_list, tree_library::library_mkdir,
       tree_library::library_trash, tree_library::library_move, tree_library::library_read, tree_library::library_write, tree_library::export_bba,
       read_file_payloads,
