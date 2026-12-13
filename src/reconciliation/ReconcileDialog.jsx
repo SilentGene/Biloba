@@ -9,24 +9,33 @@ import {
   untangle,
 } from "./model.js";
 import { PairPlot } from "./PairPlot.jsx";
-import demo from "./demo.json";
+import clockDemo from "./clockDemo.json";
+import undatedDemo from "./demo.json";
 import "./reconcile.css";
 
 const defaults = { samples: "100", seed: "42", delta: "", tau: "", lambda: "" };
 const fmt = (n) => Number(n.toPrecision(5));
 let binPath = "";
 
-function getRequest(pair, config, docker) {
-  const request = { ...pair.input, docker };
+function getRequest(pair, config, engine) {
+  const bundled = engine.startsWith("arm");
+  const dated = !!pair.height;
+  const request = {
+    ...pair.input,
+    docker: bundled || engine === "docker",
+    bundled,
+    dated,
+  };
   for (const [key, value] of Object.entries(config))
     request[key] = value === "" ? null : Number(value);
+  if (dated || engine === "docker") delete request.seed;
   return request;
 }
 
 export function ReconcileDialog({ library, close }) {
   const { t } = useLanguage();
   const api = window.biloba;
-  const [engine, setEngine] = useState("ale"),
+  const [engine, setEngine] = useState("arm"),
     [folder, setFolder] = useState(binPath);
   const [trees, setTrees] = useState([null, null]),
     [mapping, setMapping] = useState("");
@@ -56,15 +65,17 @@ export function ReconcileDialog({ library, close }) {
     })),
   );
   const labels = [t("Species tree"), t("Gene tree")],
-    ale = engine !== "lca";
+    ale = engine !== "lca",
+    dated = engine.endsWith("-clock"),
+    bundled = engine.startsWith("arm");
   const prepared = useMemo(() => {
     if (!trees.every(Boolean)) return {};
     try {
-      return { pair: prepare(...trees, mapping, !ale) };
+      return { pair: prepare(...trees, mapping, !ale, dated) };
     } catch (e) {
       return { problem: e.message };
     }
-  }, [trees, mapping, ale]);
+  }, [trees, mapping, ale, dated]);
   const { pair, problem } = prepared;
   const display = useMemo(() => {
     if (!pair) return {};
@@ -118,13 +129,14 @@ export function ReconcileDialog({ library, close }) {
       setTrees(next.map((v, i) => (i === side ? { ...tree, key } : v)));
     });
   }
-  function showDemo() {
+  function showDemo(clock = false) {
+    const demo = clock ? clockDemo : undatedDemo;
     clear();
     setMapping("");
-    setEngine("ale");
+    setEngine(clock ? "arm-clock" : "arm");
     setTrees(demo.trees.map((x, i) => ({ ...x, key: "demo" + i })));
     setConfig({ ...defaults, samples: String(demo.request.samples) });
-    const pair = prepare(...demo.trees);
+    const pair = prepare(...demo.trees, "", false, clock);
     setResult({
       ...parseAle(demo.raw, pair, demo.request.samples),
       demo: true,
@@ -141,7 +153,7 @@ export function ReconcileDialog({ library, close }) {
     }
     setBusy("ale");
     attempt(async () => {
-      const request = getRequest(pair, config, engine === "docker");
+      const request = getRequest(pair, config, engine);
       const raw = await api.runAle(request);
       setResult({ ...parseAle(raw, pair, request.samples), request });
     });
@@ -188,7 +200,7 @@ export function ReconcileDialog({ library, close }) {
     else await api.exportPdf(svg, name + ".pdf");
   }
   const caption = result?.samples
-    ? "ALE · " +
+    ? (result.dated ? "ALE Dated · " : "ALE Undated · ") +
       t("Sample") +
       " " +
       (index + 1) +
@@ -217,8 +229,11 @@ export function ReconcileDialog({ library, close }) {
         <div className="rc-settings">
           <form onSubmit={submit}>
             <fieldset disabled={!!busy}>
-              <button type="button" onClick={showDemo}>
+              <button type="button" onClick={() => showDemo(false)}>
                 {t("View ALE example")}
+              </button>
+              <button type="button" onClick={() => showDemo(true)}>
+                {t("View dated example")}
               </button>
               {labels.map((label, i) => (
                 <label key={i}>
@@ -290,8 +305,15 @@ export function ReconcileDialog({ library, close }) {
                     setEngine(e.target.value);
                   }}
                 >
-                  <option value="ale">ALEml_undated</option>
-                  <option value="docker">ALEml_undated · Docker</option>
+                  <option value="arm">ALE 1.0 · Undated · Docker ARM64</option>
+                  <option value="arm-clock">
+                    ALE 1.0 · Dated · Docker ARM64
+                  </option>
+                  <option value="ale">ALEml_undated · {t("ALE folder")}</option>
+                  <option value="ale-clock">
+                    ALEml · Dated · {t("ALE folder")}
+                  </option>
+                  <option value="docker">ALE 0.4 · Undated · Docker</option>
                   <option value="lca">
                     LCA · {t("Duplication")} + {t("Loss")}
                   </option>
@@ -299,7 +321,21 @@ export function ReconcileDialog({ library, close }) {
               </label>
               {ale && (
                 <>
-                  {engine === "ale" && (
+                  {bundled && (
+                    <small>
+                      {t(
+                        "Start Docker Desktop. First run loads the bundled ALE image.",
+                      )}
+                    </small>
+                  )}
+                  {dated && (
+                    <small>
+                      {t(
+                        "Use a rooted, ultrametric species tree with time lengths. Dated ALE does not set a seed.",
+                      )}
+                    </small>
+                  )}
+                  {engine.startsWith("ale") && (
                     <div className="rc-path">
                       <button
                         type="button"
@@ -342,30 +378,37 @@ export function ReconcileDialog({ library, close }) {
                     </small>
                   )}
                   <div className="rc-grid">
-                    {Object.keys(config).map((key, i) => (
-                      <label key={key}>
-                        {
-                          [t("Samples"), t("Seed"), "δ · D", "τ · T", "λ · L"][
-                            i
-                          ]
-                        }
-                        <input
-                          type="number"
-                          required={i < 2}
-                          min={i === 0 ? 1 : 0}
-                          max={
-                            i === 0 ? 10000 : i === 1 ? 2147483647 : undefined
+                    {Object.keys(config).map((key, i) =>
+                      key === "seed" &&
+                      (dated || engine === "docker") ? null : (
+                        <label key={key}>
+                          {
+                            [
+                              t("Samples"),
+                              t("Seed"),
+                              "δ · D",
+                              "τ · T",
+                              "λ · L",
+                            ][i]
                           }
-                          step={i < 2 ? 1 : "any"}
-                          placeholder={t("Auto")}
-                          value={config[key]}
-                          onChange={(e) => {
-                            clear();
-                            setConfig({ ...config, [key]: e.target.value });
-                          }}
-                        />
-                      </label>
-                    ))}
+                          <input
+                            type="number"
+                            required={i < 2}
+                            min={i === 0 ? 1 : 0}
+                            max={
+                              i === 0 ? 10000 : i === 1 ? 2147483647 : undefined
+                            }
+                            step={i < 2 ? 1 : "any"}
+                            placeholder={t("Auto")}
+                            value={config[key]}
+                            onChange={(e) => {
+                              clear();
+                              setConfig({ ...config, [key]: e.target.value });
+                            }}
+                          />
+                        </label>
+                      ),
+                    )}
                   </div>
                   <small>
                     {t("One input gene tree. Blank rates are estimated.")}
@@ -385,6 +428,9 @@ export function ReconcileDialog({ library, close }) {
           {result?.rows?.length > 0 && (
             <details open>
               <summary>{t("Transfers per sample")}</summary>
+              {result.dated && (
+                <small>{t("? indicates an unidentified lineage.")}</small>
+              )}
               <table>
                 <tbody>
                   {result.rows.map((r, i) => (
@@ -468,7 +514,11 @@ export function ReconcileDialog({ library, close }) {
           </div>
           {result && (
             <div className="rc-summary">
-              <strong>{result.demo ? t("ALE example") : result.method}</strong>
+              <strong>
+                {result.demo ? t("ALE example") : result.method}{" "}
+                {result.version && "v" + result.version}{" "}
+                {result.dated && "· Dated"}
+              </strong>
               {result.raw?.rec.includes("using ALE v0.4 ") && (
                 <small>{t("ALE 0.4 ignores the random seed.")}</small>
               )}

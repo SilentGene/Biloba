@@ -1,4 +1,4 @@
-// Only the two ALE executables (or their fixed Docker equivalents) get run.
+// Only the three ALE executables (or their fixed Docker equivalents) get run.
 // Neither the library nor a path supplied by a project is exposed to the process.
 use serde::{Deserialize, Serialize};
 use std::{
@@ -17,11 +17,16 @@ pub struct Request {
     species: String,
     genes: String,
     samples: u32,
+    #[serde(default)]
     seed: u32,
     delta: Option<f64>,
     tau: Option<f64>,
     lambda: Option<f64>,
     docker: bool,
+    #[serde(default)]
+    dated: bool,
+    #[serde(default)]
+    bundled: bool,
 }
 
 #[derive(Serialize)]
@@ -87,6 +92,48 @@ fn legacy_observation(stdout: &str, summary: &Path) -> bool {
         && lines.next_back() == Some("#END")
 }
 
+// The local image is shipped alongside the signed app resources. It has
+// a separate name from the 2017 image. Never pull a substitute from a registry.
+const IMAGE: &str = "biloba-ale:1.0-b59dfaf-arm64";
+fn ensure_image(docker: &Path, stop: &AtomicBool) -> Result<(), String> {
+    let output = Command::new(docker)
+        .args(["image", "inspect", IMAGE])
+        .stdout(Stdio::null())
+        .output()
+        .map_err(message)?;
+    if output.status.success() {
+        return Ok(());
+    }
+    let app = std::env::current_exe().map_err(message)?;
+    let archive = app
+        .parent()
+        .and_then(|dir| dir.parent())
+        .ok_or("Missing Resources")?
+        .join("Resources")
+        .join("ale-arm64.tar");
+    if !archive.is_file() {
+        return Err(format!("Missing {} · {IMAGE}", archive.display()));
+    }
+    if stop.load(Ordering::Relaxed) {
+        return Err("Cancelled".into());
+    }
+    let output = Command::new(docker)
+        .args(["image", "load", "--input"])
+        .arg(archive)
+        .output()
+        .map_err(message)?;
+    if !output.status.success() {
+        return Err(format!(
+            "Docker Desktop · {IMAGE} · {}",
+            String::from_utf8_lossy(&output.stderr)
+                .chars()
+                .take(1000)
+                .collect::<String>()
+        ));
+    }
+    Ok(())
+}
+
 fn run(req: Request, bin: Option<&Path>, stop: &AtomicBool) -> Result<Output, String> {
     let valid = |tree: &str| {
         tree.len() <= 16_000_000
@@ -107,8 +154,13 @@ fn run(req: Request, bin: Option<&Path>, stop: &AtomicBool) -> Result<Output, St
         "genes.nwk.ale".to_owned(),
         format!("sample={}", req.samples),
         "separators=_".into(),
-        format!("seed={}", req.seed),
     ];
+    if !req.dated {
+        args.push(format!("seed={}", req.seed));
+    }
+    if req.bundled && !req.docker || req.docker && !req.bundled && req.dated {
+        return Err("Invalid ALE mode".into());
+    }
     for (key, value) in [
         ("delta", req.delta),
         ("tau", req.tau),
@@ -131,29 +183,48 @@ fn run(req: Request, bin: Option<&Path>, stop: &AtomicBool) -> Result<Output, St
     let cid = base.join("container.id");
     fs::write(cwd.join("species.nwk"), req.species + "\n").map_err(message)?;
     fs::write(cwd.join("genes.nwk"), req.genes + "\n").map_err(message)?;
+    if req.bundled {
+        ensure_image(&executable("docker", None)?, stop)?;
+    }
     let started = Instant::now();
     for (tool, params) in [
         ("ALEobserve", vec!["genes.nwk".into()]),
-        ("ALEml_undated", args),
+        (if req.dated { "ALEml" } else { "ALEml_undated" }, args),
     ] {
         if stop.load(Ordering::Relaxed) {
             return Err("Cancelled".into());
         }
         let mut cmd = if req.docker {
             let mut docker = Command::new(executable("docker", None)?);
+            docker.arg("run");
+            if req.bundled {
+                docker.arg("--pull=never");
+            }
             docker
                 .args([
-                    "run",
                     "--rm",
                     "--network=none",
                     "--platform",
-                    "linux/amd64",
+                    if req.bundled {
+                        "linux/arm64"
+                    } else {
+                        "linux/amd64"
+                    },
                     "--cidfile",
                 ])
                 .arg(&cid)
                 .arg("-v")
                 .arg(format!("{}:/work", cwd.display()))
-                .args(["-w", "/work", "boussau/alesuite", tool]);
+                .args([
+                    "-w",
+                    "/work",
+                    if req.bundled {
+                        IMAGE
+                    } else {
+                        "boussau/alesuite"
+                    },
+                    tool,
+                ]);
             docker
         } else {
             Command::new(executable(tool, bin)?)
@@ -219,7 +290,15 @@ fn run(req: Request, bin: Option<&Path>, stop: &AtomicBool) -> Result<Output, St
         }
     }
     // Use the same naming convention for both outputs of a run.
-    let prefix = if cwd.join("species.nwk_genes.nwk.ale.uml_rec").exists() {
+    let (rec, transfer_ext) = if req.dated {
+        ("ml_rec", "Ts")
+    } else {
+        ("uml_rec", "uTs")
+    };
+    let prefix = if cwd
+        .join(format!("species.nwk_genes.nwk.ale.{rec}"))
+        .exists()
+    {
         "species.nwk_genes.nwk.ale"
     } else {
         "genes.nwk.ale"
@@ -236,8 +315,8 @@ fn run(req: Request, bin: Option<&Path>, stop: &AtomicBool) -> Result<Output, St
         fs::read_to_string(path).map_err(message)
     };
     Ok(Output {
-        rec: read("uml_rec")?,
-        transfers: read("uTs")?,
+        rec: read(rec)?,
+        transfers: read(transfer_ext)?,
     })
 }
 
@@ -260,15 +339,14 @@ pub async fn select_ale(
         let Some(choice) = app
             .dialog()
             .file()
-            .set_title("ALEobserve + ALEml_undated")
+            .set_title("ALEobserve + ALEml / ALEml_undated")
             .blocking_pick_folder()
         else {
             return Ok(None);
         };
         let path = choice.into_path().map_err(|e| e.to_string())?;
-        for name in ["ALEobserve", "ALEml_undated"] {
-            executable(name, Some(&path))?;
-        }
+        executable("ALEobserve", Some(&path))?;
+        executable("ALEml", Some(&path)).or_else(|_| executable("ALEml_undated", Some(&path)))?;
         Some(path)
     };
     let label = folder

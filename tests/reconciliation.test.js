@@ -90,3 +90,45 @@ test("untangling rotates sisters without mutating the original", () => {
   assert.deepEqual(labels(untangle(pair).genes), labels(pair.species));
   assert.deepEqual(labels(pair.genes), ["D", "C", "B", "A"]);
 });
+
+test("dated mode requires a clock tree and never fills in missing lengths", () => {
+  const dated = (s) => prepare(tree(s), species, "", false, true);
+  assert.throws(() => dated("((A:1,B:1):1,C:3);"), /ultrametric/);
+  assert.throws(() => dated("((A:1,B:1),C:2);"), /positive/);
+  assert.throws(() => dated("((A:1,B:0):1,C:2);"), /positive/);
+  const pair = dated("((A:1,B:1):1,C:2);");
+  assert.equal(pair.height, 2);
+  assert.ok(pair.input.species.endsWith(");"));
+  assert.throws(() => parseAle(demo.raw, pair, 50), /Invalid ALE/);
+});
+
+test("ALEml dated format counts arrivals, including leaf events and unidentified donors", () => {
+  const fixture = JSON.parse(
+    readFileSync(
+      new URL("../src/reconciliation/clockDemo.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const pair = prepare(...fixture.trees, "", false, true);
+  assert.equal(pair.input.species, fixture.request.species);
+  assert.equal(pair.input.genes, fixture.request.genes);
+  const result = parseAle(fixture.raw, pair, 50);
+  assert.equal(result.dated, true);
+  assert.equal(result.version, "1.0");
+  let D = 0,
+    T = 0;
+  for (let i = 0; i < 50; i++) {
+    const view = viewSample(pair, result, i);
+    assert.deepEqual(labels(view.genes).sort(), labels(pair.genes).sort());
+    for (const { event } of Object.values(view.events)) {
+      D += event.split("D").length - 1;
+      T += event.split("T").length - 1;
+    }
+  }
+  assert.equal(D / 50, result.totals.D);
+  assert.equal(T / 50, result.totals.T);
+  assert.ok(
+    Math.abs(result.rows.reduce((s, x) => s + x.mean, 0) - T / 50) < 1e-6,
+  );
+  assert.ok(result.rows.some((x) => x.from === "?"));
+});

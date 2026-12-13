@@ -36,19 +36,56 @@ function guess(gene, species) {
       return gene.slice(0, i);
 }
 
-function encode(node, aliases, species = false) {
+// Dated ALE internally normalizes the root age to one. Do not feed it
+// placeholder lengths or silently treat a substitution tree as a clock tree.
+function clockHeight(root) {
+  let min = Infinity,
+    max = 0;
+  function visit(node, distance) {
+    if (node !== root && !(Number.isFinite(node.length) && node.length > 0))
+      throw Error(
+        t("Dated ALE needs positive branch lengths on the species tree."),
+      );
+    if (!node.children.length) {
+      min = Math.min(min, distance);
+      max = Math.max(max, distance);
+    }
+    for (const child of node.children) visit(child, distance + child.length);
+  }
+  visit(root, 0);
+  if (!Number.isFinite(max) || max - min > max * 1e-5)
+    throw Error(
+      t("The species tree is not ultrametric.") +
+        " (" +
+        min +
+        " – " +
+        max +
+        ")",
+    );
+  return max;
+}
+
+function encode(node, aliases, species = false, datedRoot = false) {
   const label = node.children.length
     ? "(" +
       node.children.map((n) => encode(n, aliases, species)).join(",") +
       ")"
     : aliases.get(node.name);
+  if (datedRoot) return label;
   // ALE requires lengths on every species edge even in its default unscaled model.
   return label + (node.length > 0 ? ":" + node.length : species ? ":1" : "");
 }
 
-export function prepare(speciesTree, geneTree, tsv = "", lca = false) {
+export function prepare(
+  speciesTree,
+  geneTree,
+  tsv = "",
+  lca = false,
+  dated = false,
+) {
   const s = inspect(speciesTree, true, lca),
     g = inspect(geneTree, false, lca);
+  const height = dated ? clockHeight(s.root) : null;
   const links = new Map();
   for (const line of tsv.split(/\r?\n/)) {
     if (!line.trim()) continue;
@@ -90,11 +127,12 @@ export function prepare(speciesTree, geneTree, tsv = "", lca = false) {
     Object.fromEntries([...map].map(([name, id]) => [id, name]));
   return {
     species: s.root,
+    height,
     genes: g.root,
     links,
     aliases: { species: reverse(speciesIds), genes: reverse(geneIds) },
     input: {
-      species: encode(s.root, speciesIds, true) + ";",
+      species: encode(s.root, speciesIds, true, dated) + ";",
       genes: encode(g.root, geneIds) + ";",
     },
   };
@@ -138,8 +176,42 @@ export function reconcileLca(pair) {
 function invalid() {
   return Error(t("Invalid ALE output"));
 }
+// Dated .Ts records list an exit followed by an arrival. An arrival with
+// no named donor (or branch -1) must not be assigned to a sampled species.
+function datedTransfers(source, branches, count) {
+  const totals = new Map();
+  for (const line of source.split(/\r?\n/)) {
+    const token = line.trim();
+    if (
+      !token ||
+      token.startsWith("#") ||
+      token.startsWith(";#") ||
+      token.startsWith("D|")
+    )
+      continue;
+    const [start, ...ends] = token.split(">");
+    if (!ends.length || (start && !start.startsWith("T|"))) throw invalid();
+    let donor = start ? start.split("|")[3] : "-1";
+    for (const end of ends) {
+      const recipient = end.split("|")[2];
+      const label = (id) => (id === "-1" ? "?" : branches[id]);
+      if (!label(recipient) || !label(donor)) throw invalid();
+      const key = donor + ">" + recipient;
+      if (!totals.has(key))
+        totals.set(key, { from: label(donor), to: label(recipient), n: 0 });
+      totals.get(key).n++;
+      donor = recipient;
+    }
+  }
+  return [...totals.values()]
+    .map(({ from, to, n }) => ({ from, to, mean: n / count }))
+    .sort((a, b) => b.mean - a.mean);
+}
+
 export function parseAle(raw, pair, expected) {
   const { rec, transfers } = raw;
+  const dated = /^#ALEml using ALE /m.test(rec);
+  if (Boolean(pair.height) !== dated) throw invalid();
   const species = rec.match(/^S:\s*(\(.+;)/m)?.[1];
   const logL = Number(rec.match(/^>logl:\s*(\S+)/m)?.[1]);
   const rates = rec
@@ -174,19 +246,23 @@ export function parseAle(raw, pair, expected) {
       ? "#" + n.name
       : pair.aliases.species[n.name];
   });
-  const rows = transfers
-    .split(/\r?\n/)
-    .filter((x) => x.trim() && !x.startsWith("#"))
-    .map((line) => {
-      const [a, b, count] = line.trim().split(/\s+/);
-      const label = (id) => branches[id?.split("(")[0]];
-      if (!label(a) || !label(b) || !Number.isFinite(Number(count)))
-        throw invalid();
-      return { from: label(a), to: label(b), mean: Number(count) };
-    })
-    .sort((a, b) => b.mean - a.mean);
+  const rows = dated
+    ? datedTransfers(transfers, branches, expected)
+    : transfers
+        .split(/\r?\n/)
+        .filter((x) => x.trim() && !x.startsWith("#"))
+        .map((line) => {
+          const [a, b, count] = line.trim().split(/\s+/);
+          const label = (id) => branches[id?.split("(")[0]];
+          if (!label(a) || !label(b) || !Number.isFinite(Number(count)))
+            throw invalid();
+          return { from: label(a), to: label(b), mean: Number(count) };
+        })
+        .sort((a, b) => b.mean - a.mean);
   return {
-    method: "ALE",
+    method: dated ? "ALEml" : "ALE",
+    dated,
+    version: rec.match(/using ALE v([\d.]+)/)?.[1],
     logL,
     rates,
     totals: { D, T, L, S },
@@ -211,17 +287,28 @@ export function viewSample(pair, result, index = 0) {
     [species, pair.aliases.species],
   ]) {
     walk(root, (n) => {
-      const [id, ...annotations] = n.name.split(".");
+      const datedGene = result.dated && root === genes;
+      const id = datedGene
+        ? n.name.match(/^S\d+_G\d+/)?.[0] || ""
+        : n.name.split(".")[0];
+      const annotations = n.name.slice(id.length).split(".").filter(Boolean);
       if (!n.children.length) {
         if (!Object.hasOwn(dict, id) || seen.has(id)) throw invalid();
         seen.add(id);
         n.name = dict[id];
       } else if (root === species) n.branch = "#" + id;
       if (root === genes) {
-        const event = annotations
-          .filter((a) => /^[DT]@/.test(a))
-          .map((a) => a[0])
-          .join("");
+        // In .ml_rec T@ is an exit and @ (or Tb@) the arrival. Count
+        // each transfer once at the arrival, including unsampled donors.
+        const event = datedGene
+          ? [...annotations.join(".").matchAll(/(D|T|Tb)?@/g)]
+              .filter((m) => m[1] !== "T")
+              .map((m) => (m[1] === "D" ? "D" : "T"))
+              .join("")
+          : annotations
+              .filter((a) => /^[DT]@/.test(a))
+              .map((a) => a[0])
+              .join("");
         if (event)
           events[n.id] = {
             event,

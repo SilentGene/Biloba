@@ -12,7 +12,7 @@ const colors = [
 ];
 const eventColor = { D: "#964793", T: "#cc570f", S: "#247b6b" };
 
-function layout(root, start, tip, height) {
+function layout(root, start, tip, height, clock = null) {
   let depth = 0,
     count = 0;
   walk(root, (n, d) => {
@@ -22,9 +22,13 @@ function layout(root, start, tip, height) {
   const nodes = [],
     tips = new Map(),
     edges = [];
-  function visit(node, d) {
-    const children = node.children.map((c) => visit(c, d + 1));
-    const x = children.length ? start + ((tip - start) * d) / depth : tip;
+  function visit(node, d, distance = 0) {
+    const children = node.children.map((c) =>
+      visit(c, d + 1, distance + c.length),
+    );
+    const x = children.length
+      ? start + (tip - start) * (clock ? distance / clock : d / depth)
+      : tip;
     const y = children.length
       ? (children[0].y + children.at(-1).y) / 2
       : 68 + ((height - 136) * tips.size) / (count - 1);
@@ -89,7 +93,13 @@ export function PairPlot({
     right = left + s.width + 246 + g.width,
     width = right + g.span + 35;
   const trees = [
-    layout(view.species, 35, left, height),
+    layout(
+      view.species,
+      35,
+      left,
+      height,
+      view.height ? (view.events ? 1 : view.height) : null,
+    ),
     layout(view.genes, width - 35, right, height),
   ];
   const palette = new Map(
@@ -229,13 +239,14 @@ export function PairPlot({
                         fill="white"
                         fontWeight="bold"
                       >
-                        {event.event[0]}
+                        {[...new Set(event.event)].join("")}
                       </text>
-                      {event.event.length > 1 && (
-                        <text x="10" y="-5" fontSize="10">
-                          ×{event.event.length}
-                        </text>
-                      )}
+                      {event.event.length > 1 &&
+                        new Set(event.event).size === 1 && (
+                          <text x="10" y="-5" fontSize="10">
+                            ×{event.event.length}
+                          </text>
+                        )}
                     </g>
                   )}
                 </g>
