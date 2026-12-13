@@ -1,0 +1,55 @@
+--- a/src/sample_scaled.cpp
++++ b/src/sample_scaled.cpp
+@@ -1,3 +1,4 @@
++// Modified by Biloba, 2026-12-13: correct dated time-slice boundaries.
+ #include "exODT.h"
+ using namespace std;
+ using namespace bpp;
+@@ -212,7 +213,6 @@
+ 
+   //int rank_to=rank;
+   //int t_i_to=t_i; 
+-  bool set_S_node=false;
+   // proceed a single "D" subslice
+   if(t_i>0)
+     {
+@@ -229,11 +229,17 @@
+       //if e defines the time slice we have to look at speciaitons 
+       else if (e==time_slices[rank][n-1])
+ 	{
+-	  set_S_node=true;
++	  // Biloba Dated 1: qvec at the terminating branch's lower
++          // boundary is already the speciation recurrence. Sampling
++          // another time interval here double-counts the first interval.
++          S_node=true;
+ 	}
+       else
+ 	{
+ 	  rank-=1;
++          // The younger slice has one more represented branch. Include
++          // it in the virtual-lineage transfer sum, as in model_scaled.
++          n=time_slices[rank].size();
+ 	  t_i=time_slice_times[rank].size()-1;
+ 	}
+     }
+@@ -795,10 +801,6 @@
+       t_i=time_slice_times[rank].size()-1;  
+       S_node=false;      
+     }
+-  if (set_S_node) 
+-    {
+-      S_node=true;
+-    }
+   int step_i=-1;
+   scalar_type reresum=0;
+   scalar_type r=RandomTools::giveRandomNumberBetweenZeroAndEntry(1);
+@@ -822,6 +824,9 @@
+     }
+   if (max_rec)
+     step_i=max_i;
++  // A degenerate conditional distribution must never yield a fabricated event.
++  if (step_i < 0 || sample_steps.empty() || !(resum > 0) || !std::isfinite(resum))
++    throw std::runtime_error("ALEml: no valid dated sampling step. No complete result.");
+   step back_step=sample_steps.at(step_i);
+   sample_steps.clear();
+   sample_ps.clear();

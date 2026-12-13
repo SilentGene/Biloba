@@ -155,6 +155,7 @@ export function ReconcileDialog({ library, close }) {
     attempt(async () => {
       const request = getRequest(pair, config, engine);
       const raw = await api.runAle(request);
+      if (request.dated && request.bundled) request.sampler = "Biloba Dated 1";
       setResult({ ...parseAle(raw, pair, request.samples), request });
     });
   }
@@ -307,7 +308,7 @@ export function ReconcileDialog({ library, close }) {
                 >
                   <option value="arm">ALE 1.0 · Undated · Docker ARM64</option>
                   <option value="arm-clock">
-                    ALE 1.0 · Dated · Docker ARM64
+                    ALE 1.0 · Dated · Docker ARM64 · B1
                   </option>
                   <option value="ale">ALEml_undated · {t("ALE folder")}</option>
                   <option value="ale-clock">
@@ -517,7 +518,7 @@ export function ReconcileDialog({ library, close }) {
               <strong>
                 {result.demo ? t("ALE example") : result.method}{" "}
                 {result.version && "v" + result.version}{" "}
-                {result.dated && "· Dated"}
+                {result.dated && (result.request?.sampler ? "· Dated B1" : "· Dated")}
               </strong>
               {result.raw?.rec.includes("using ALE v0.4 ") && (
                 <small>{t("ALE 0.4 ignores the random seed.")}</small>

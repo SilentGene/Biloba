@@ -5,7 +5,7 @@ from pathlib import Path
 from hashlib import sha256
 import io, json, sys, tarfile
 root, binary, out = map(Path,sys.argv[1:])
-tag='biloba-ale:1.0-b59dfaf-arm64'
+tag='biloba-ale:1.0-b59dfaf-dated1-arm64'
 def encode(data):
     return json.dumps(data,sort_keys=True,separators=(',',':')).encode()
 def add(tar,path,content=None,mode=0o755):
@@ -32,7 +32,7 @@ def desc(kind,content):
 def name(ref):
     return "blobs/sha256/"+ref['digest'].split(':')[1]
 ld=desc('layer.v1.tar',layer)
-config=encode(dict(architecture="arm64",os="linux",config=dict(Env=["PATH=/bin","LD_LIBRARY_PATH=/lib"],WorkingDir="/work",Cmd=["ALEml"]),rootfs=dict(type="layers",diff_ids=[ld["digest"]]),history=[dict(created_by="Biloba ALE b59dfaf")]))
+config=encode(dict(architecture="arm64",os="linux",config=dict(Env=["PATH=/bin","LD_LIBRARY_PATH=/lib"],WorkingDir="/work",Cmd=["ALEml"]),rootfs=dict(type="layers",diff_ids=[ld["digest"]]),history=[dict(created_by="Biloba ALE b59dfaf Dated 1")]))
 cd=desc('config.v1+json',config)
 manifest=encode(dict(schemaVersion=2,mediaType="application/vnd.oci.image.manifest.v1+json",config=cd,layers=[ld]))
 md=desc('manifest.v1+json',manifest)

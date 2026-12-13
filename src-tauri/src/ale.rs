@@ -94,7 +94,7 @@ fn legacy_observation(stdout: &str, summary: &Path) -> bool {
 
 // The local image is shipped alongside the signed app resources. It has
 // a separate name from the 2017 image. Never pull a substitute from a registry.
-const IMAGE: &str = "biloba-ale:1.0-b59dfaf-arm64";
+const IMAGE: &str = "biloba-ale:1.0-b59dfaf-dated1-arm64";
 fn ensure_image(docker: &Path, stop: &AtomicBool) -> Result<(), String> {
     let output = Command::new(docker)
         .args(["image", "inspect", IMAGE])
