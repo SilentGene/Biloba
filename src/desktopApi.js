@@ -162,6 +162,13 @@ function tauriDesktopApi() {
     library: desktopLibrary(),
     onOpenFiles: (notify) => listen("biloba-open-files", notify),
     takeOpenFiles: () => invoke("take_open_files"),
+    exportAges: async (content, fileName) => {
+      const path = await save({ defaultPath: fileName, filters: [{ name: "TSV", extensions: ["tsv"] }] });
+      if (path) await invoke("write_text_file", { path, content });
+    },
+    runDating: (request) => invoke("run_dating", { request }),
+    cancelDating: () => invoke("cancel_dating"),
+    showDating: () => invoke("show_dating"),
     runAle: (request) => invoke("run_ale", { request }),
     cancelAle: () => invoke("cancel_ale"),
     selectAle: (reset) => invoke("select_ale", { reset }),

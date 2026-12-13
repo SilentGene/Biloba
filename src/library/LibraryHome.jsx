@@ -1,8 +1,10 @@
+import { DatingDialog } from "../dating/DatingDialog.jsx";
 import { ReconcileDialog } from "../reconciliation/ReconcileDialog.jsx";
 import { useLanguage, languageOptions } from "../i18n.jsx";
 import { useState } from "react";
 import { Modal } from "antd";
 import {
+  Clock3,
   GitMerge,
   Folder,
   FolderOpen,
@@ -34,6 +36,8 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
     Number.isFinite(Date.parse(value))
       ? new Intl.DateTimeFormat(language, dateFormat).format(new Date(value))
       : "—";
+  const [dating,setDating]=useState(false);
+  const [datedTree,setDatedTree]=useState(null);
   const [reconciling,setReconciling]=useState(false);
   const [deleting, setDeleting] = useState(null);
   const [versionId, setVersionId] = useState("");
@@ -225,6 +229,10 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
               <button disabled={l.busy} onClick={() => onImport("project")}>
                 <FolderOpen size={16} />
                 {t("Import BBA project")}
+              </button>
+              <button disabled={l.busy} onClick={()=>setDating(true)}>
+                <Clock3 size={16} />
+                {t("Divergence dating")}
               </button>
               <button disabled={l.busy} onClick={()=>setReconciling(true)}>
                 <GitMerge size={16} />
@@ -435,7 +443,10 @@ export function LibraryHome({ library: l, readDroppedFiles }) {
           </div>
         )}
       </Modal>
-      {reconciling && <ReconcileDialog library={l} close={()=>setReconciling(false)} />}
+      {dating && <DatingDialog library={l} close={()=>setDating(false)}
+        reconcile={tree=>{setDatedTree(tree);setDating(false);setReconciling(true);}} />}
+      {reconciling && <ReconcileDialog library={l} initialSpecies={datedTree}
+        close={()=>{setReconciling(false);setDatedTree(null);}} />}
     </main>
   );
 }

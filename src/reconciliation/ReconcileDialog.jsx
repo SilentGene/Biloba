@@ -35,12 +35,12 @@ function getRequest(pair, config, engine) {
   return request;
 }
 
-export function ReconcileDialog({ library, close }) {
+export function ReconcileDialog({ library, close, initialSpecies = null }) {
   const { t } = useLanguage();
   const api = window.biloba;
-  const [engine, setEngine] = useState("arm"),
+  const [engine, setEngine] = useState(initialSpecies ? "arm-clock" : "arm"),
     [folder, setFolder] = useState(binPath);
-  const [trees, setTrees] = useState([null, null]),
+  const [trees, setTrees] = useState([initialSpecies, null]),
     [mapping, setMapping] = useState("");
   const [config, setConfig] = useState(defaults),
     [busy, setBusy] = useState(""),

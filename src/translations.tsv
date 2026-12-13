@@ -1074,3 +1074,37 @@ Start Docker Desktop. First run loads the bundled ALE image.	请启动 Docker De
 Use a rooted, ultrametric species tree with time lengths. Dated ALE does not set a seed.	请使用有根、等距且枝长表示时间的物种树。Dated 模式不指定随机种子。	請使用有根、等距且枝長表示時間的物種樹。Dated 模式不指定隨機種子。	時間を枝長とする有根の超距離木を使用します。乱数シードは指定できません。	시간을 가지 길이로 한 유근 초거리 계통수를 사용하세요. 시드는 설정할 수 없습니다.	Use un árbol ultramétrico enraizado con tiempos. No se fija la semilla.	Utilisez un arbre ultramétrique enraciné gradué en temps. La graine n’est pas fixée.	Verwurzelten ultrametrischen Zeitbaum verwenden. Kein fester Startwert möglich.
 ? indicates an unidentified lineage.	? 表示无法确定的谱系。	? 表示無法確定的譜系。	? は不明な系統です。	?는 미확인 계통을 나타냅니다.	? indica un linaje no identificado.	? indique une lignée non identifiée.	? kennzeichnet eine unbekannte Abstammungslinie.
 Editable trees · BBA for the tree library · TOML for original Biloba	导出可编辑的树 · 树库用 BBA · 原版 Biloba 用 TOML	匯出可編輯的樹 · 樹庫用 BBA · 原版 Biloba 用 TOML	編集可能な樹 · ライブラリは BBA · オリジナル版 Biloba は TOML	편집 가능한 계통수 · 라이브러리는 BBA · 원본 Biloba는 TOML	Árboles editables · BBA para la biblioteca · TOML para Biloba original	Arbres modifiables · BBA pour la bibliothèque · TOML pour Biloba d’origine	Editierbare Bäume · BBA für die Bibliothek · TOML für das ursprüngliche Biloba
+Divergence dating	分歧时间估算	分歧時間估算	分岐年代推定	분기 시기 추정	Datación de divergencias	Datation des divergences	Divergenzzeiten schätzen
+Sequence alignment	序列比对文件	序列比對檔案	配列アラインメント	서열 정렬	Alineamiento de secuencias	Alignement de séquences	Sequenzalignment
+Choose an alignment	选择比对文件	選擇比對檔案	アラインメントを選択	정렬 파일 선택	Elegir alineamiento	Choisir un alignement	Alignment auswählen
+Substitution model	替换模型	替換模型	置換モデル	치환 모델	Modelo de sustitución	Modèle de substitution	Substitutionsmodell
+Protein	蛋白质	蛋白質	タンパク質	단백질	Proteína	Protéine	Protein
+Approximate likelihood	近似似然	近似概似	近似尤度	근사 우도	Verosimilitud aproximada	Vraisemblance approchée	Approximierte Likelihood
+Exact likelihood	精确似然	精確概似	厳密尤度	정확한 우도	Verosimilitud exacta	Vraisemblance exacte	Exakte Likelihood
+Molecular clock	分子钟	分子鐘	分子時計	분자 시계	Reloj molecular	Horloge moléculaire	Molekulare Uhr
+Strict clock	严格分子钟	嚴格分子鐘	厳密な分子時計	엄격한 분자 시계	Reloj estricto	Horloge stricte	Strikte Uhr
+Independent rates	独立速率	獨立速率	独立速度	독립 속도	Tasas independientes	Taux indépendants	Unabhängige Raten
+Correlated rates	相关速率	相關速率	相関速度	상관 속도	Tasas correlacionadas	Taux corrélés	Korrelierte Raten
+Rate prior	速率先验	速率先驗	速度の事前分布	속도 사전분포	Distribución previa de la tasa	A priori du taux	Ratenprior
+Select a rooted species tree and a matching alignment.	请选择一棵有根物种树和与其叶名称匹配的比对文件。	請選擇一棵有根物種樹和與其葉名稱相符的比對檔案。	有根種系統樹と対応するアラインメントを選択してください。	뿌리가 있는 종 계통수와 일치하는 정렬을 선택하세요.	Elija un árbol de especies enraizado y su alineamiento.	Choisissez un arbre d’espèces enraciné et son alignement.	Gewurzelten Artenbaum und passendes Alignment wählen.
+Click an internal node to calibrate it.	点击内部节点添加校准，根节点必填。	點選內部節點新增校準，根節點必填。	内部節をクリックして較正します。根は必須です。	내부 노드를 눌러 보정하세요. 뿌리는 필수입니다.	Pulse un nodo interno para calibrarlo. La raíz es obligatoria.	Cliquez sur un nœud interne pour le calibrer. La racine est obligatoire.	Inneren Knoten zur Kalibrierung anklicken. Wurzel erforderlich.
+Soft bounds	软校准范围	軟校準範圍	ソフト境界	소프트 경계	Límites flexibles	Bornes souples	Weiche Grenzen
+Minimum	下限	下限	下限	하한	Mínimo	Minimum	Minimum
+Maximum	上限	上限	上限	상한	Máximo	Maximum	Maximum
+Minimum ESS	节点年龄最小 ESS	節點年齡最小 ESS	最小 ESS	최소 ESS	ESS mínimo	ESS minimal	Kleinste ESS
+Single chain. Compare independent runs and inspect traces.	本次为单链，需更换种子独立重复运行并检查采样轨迹。	本次為單鏈，請更換種子獨立重複執行並檢查取樣軌跡。	単一チェーンです。独立した実行結果を比較し、トレースを確認してください。	단일 체인입니다. 독립 실행을 비교하고 궤적을 확인하세요.	Una cadena. Compare ejecuciones independientes y revise las trazas.	Chaîne unique. Comparez les exécutions indépendantes et vérifiez les traces.	Eine Kette. Unabhängige Läufe vergleichen und Spuren prüfen.
+Output folder	打开结果目录	開啟結果目錄	出力フォルダ	결과 폴더	Carpeta de resultados	Dossier des résultats	Ausgabeordner
+Save to library	保存到树库	儲存到樹庫	ライブラリに保存	라이브러리에 저장	Guardar en biblioteca	Enregistrer dans la bibliothèque	In Bibliothek speichern
+Run MCMCtree	运行 MCMCtree	執行 MCMCtree	MCMCtree を実行	MCMCtree 실행	Ejecutar MCMCtree	Lancer MCMCtree	MCMCtree starten
+Select a rooted tree with 3–1,025 tips.	请选择有 3 至 1025 个叶子的有根树。	請選擇有 3 至 1025 個葉的有根樹。	葉が 3～1025 個の有根樹を選んでください。	잎이 3~1025개인 유근 트리를 선택하세요.	Elija un árbol enraizado de 3 a 1025 hojas.	Choisissez un arbre enraciné de 3 à 1025 feuilles.	Gewurzelten Baum mit 3 bis 1025 Blättern wählen.
+Use aligned FASTA or sequential PHYLIP with one sequence per tip.	请用已比对的 FASTA 或顺序式 PHYLIP，每个叶子一条序列。	請用已比對的 FASTA 或循序式 PHYLIP，每個葉一條序列。	整列済み FASTA または逐次 PHYLIP で各葉に 1 配列を指定してください。	정렬된 FASTA 또는 순차 PHYLIP에서 잎마다 서열 하나를 지정하세요.	Use FASTA alineado o PHYLIP secuencial con una secuencia por hoja.	Utilisez un FASTA aligné ou PHYLIP séquentiel avec une séquence par feuille.	Aligniertes FASTA oder sequenzielles PHYLIP mit einer Sequenz pro Blatt verwenden.
+Missing sequences	缺少序列	缺少序列	不足している配列	누락된 서열	Secuencias ausentes	Séquences manquantes	Fehlende Sequenzen
+Unknown tips	树上没有的序列名称	樹上沒有的序列名稱	樹にない配列名	트리에 없는 서열 이름	Nombres fuera del árbol	Noms absents de l’arbre	Namen außerhalb des Baums
+Check sequence type, characters and alignment length.	请检查序列类型、字符和比对长度。	請檢查序列類型、字元和比對長度。	配列の種類、文字、整列長を確認してください。	서열 유형, 문자와 정렬 길이를 확인하세요.	Revise el tipo de secuencia, caracteres y longitud del alineamiento.	Vérifiez le type, les caractères et la longueur de l’alignement.	Sequenztyp, Zeichen und Alignmentlänge prüfen.
+Alignment exceeds 100 million characters.	比对结果超过 1 亿个字符。	比對結果超過 1 億個字元。	アラインメントが 1 億文字を超えています。	정렬이 1억 자를 넘습니다.	El alineamiento supera los 100 millones de caracteres.	L’alignement dépasse 100 millions de caractères.	Alignment überschreitet 100 Millionen Zeichen.
+Check the MCMC settings and rate prior.	请检查 MCMC 参数和速率先验。	請檢查 MCMC 參數和速率先驗。	MCMC 設定と速度の事前分布を確認してください。	MCMC 설정과 속도 사전분포를 확인하세요.	Revise MCMC y la distribución previa de la tasa.	Vérifiez les paramètres MCMC et l’a priori du taux.	MCMC-Einstellungen und Ratenprior prüfen.
+Protein dating requires at least four tips.	蛋白质定年至少需要 4 个叶子。	蛋白質定年至少需要 4 個葉。	タンパク質の年代推定には 4 葉以上必要です。	단백질 연대 추정에는 잎이 4개 이상 필요합니다.	La datación con proteínas requiere al menos cuatro hojas.	La datation par protéines nécessite au moins quatre feuilles.	Proteindatierung erfordert mindestens vier Blätter.
+Enter positive lower and upper ages consistent with the ancestors.	请填写正数年龄下限和上限，下限须小于本节点及祖先的上限。	請填寫正數年齡下限和上限，下限須小於本節點及祖先的上限。	正の上下限を指定し、祖先の年代との整合性を確認してください。	조상 연대와 일치하는 양수 하한과 상한을 입력하세요.	Introduzca límites positivos compatibles con los ancestros.	Saisissez des bornes positives compatibles avec les ancêtres.	Positive, mit den Vorfahren vereinbare Altersgrenzen eingeben.
+At most 200 calibrations.	最多设置 200 个校准点。	最多設定 200 個校準點。	較正点は 200 個までです。	최대 200개까지 보정할 수 있습니다.	Máximo 200 calibraciones.	200 calibrations au maximum.	Maximal 200 Kalibrierungen.
+Incomplete or inconsistent MCMCtree output.	MCMCtree 输出不完整或与输入树不一致。	MCMCtree 輸出不完整或與輸入樹不一致。	MCMCtree の出力が不完全か、整合しません。	MCMCtree 출력이 불완전하거나 일치하지 않습니다.	Salida de MCMCtree incompleta o incoherente.	Sortie MCMCtree incomplète ou incohérente.	MCMCtree-Ausgabe unvollständig oder inkonsistent.
+File too large	文件过大	檔案過大	ファイルが大きすぎます	파일이 너무 큼	Archivo demasiado grande	Fichier trop volumineux	Datei zu groß

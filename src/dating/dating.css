@@ -1,0 +1,199 @@
+.dt-shell {
+  display: grid;
+  grid-template-columns: minmax(265px, 26%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 78vh;
+  border: 1px solid #d2dfd7;
+  border-radius: 9px;
+  color: #223d33;
+  overflow: hidden;
+  font-size: 13px;
+}
+.dt-shell fieldset {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+}
+.dt-shell .dt-inputs {
+  background: #f3f7f3;
+  border-right: 1px solid #d2dfd7;
+  overflow: auto;
+}
+.dt-inputs > * {
+  flex-shrink: 0;
+}
+.dt-shell button,
+.dt-shell select,
+.dt-shell input:not([type="file"]) {
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #c8d6ce;
+  padding: 6px 9px;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+}
+.dt-shell button,
+.dt-shell .dt-gamma {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dt-shell button span,
+.dt-head strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dt-shell button svg {
+  flex: none;
+}
+.dt-shell button:enabled:hover,
+.dt-shell .dt-current {
+  background: #e5f0ea;
+  border-color: #79a28c;
+}
+.dt-shell button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dt-shell .dt-primary {
+  background: #24634d;
+  color: white;
+  border-color: #24634d;
+}
+.dt-shell .dt-primary:enabled:hover {
+  background: #174c39;
+}
+.dt-shell small,
+.dt-shell label,
+.dt-status {
+  color: #5a7067;
+  font-size: 12px;
+}
+.dt-shell label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.dt-inputs strong {
+  font-size: 13px;
+  color: #223d33;
+}
+.dt-inputs > strong {
+  margin-top: 5px;
+}
+.dt-line,
+.dt-head,
+.dt-shell footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dt-line select {
+  flex: 1;
+}
+.dt-grid {
+  display: grid;
+  gap: 6px 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dt-view,
+.dt-empty {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+.dt-empty {
+  margin: auto;
+  text-align: center;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  color: #557668;
+}
+.dt-empty strong {
+  font-size: 18px;
+  color: #234e40;
+}
+.dt-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e4ebe6;
+  flex-wrap: wrap;
+}
+.dt-head span {
+  font-size: 12px;
+}
+.dt-plot {
+  overflow: auto;
+  flex: 1;
+  min-height: 160px;
+  display: flex;
+}
+.dt-plot svg {
+  flex: none;
+  margin: auto;
+  display: block;
+  height: auto;
+}
+.dt-shell .dt-details {
+  border-top: 1px solid #d2dfd7;
+  background: #fbfcfb;
+  flex: none;
+  padding: 12px 16px;
+}
+.dt-rows {
+  max-height: 14vh;
+  overflow: auto;
+  min-height: 35px;
+}
+.dt-bound {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 22% 22% 34px;
+  gap: 7px;
+  padding: 2px 0;
+}
+.dt-bound button:first-child {
+  justify-content: flex-start;
+}
+.dt-shell footer {
+  grid-column: 1/-1;
+  border-top: 1px solid #d2dfd7;
+  padding: 12px 16px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.dt-status {
+  flex: 1;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  min-width: 90px;
+  overflow: auto;
+  max-height: 80px;
+}
+.dt-status [role="alert"] {
+  color: #a73d24;
+}
+@media (max-width: 830px) {
+  .dt-shell {
+    grid-template-columns: 235px minmax(0, 1fr);
+  }
+  .dt-shell fieldset {
+    padding: 8px;
+  }
+  .dt-bound {
+    gap: 3px;
+  }
+  .dt-line {
+    flex-wrap: wrap;
+  }
+}
