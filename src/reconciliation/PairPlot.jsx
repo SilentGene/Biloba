@@ -1,4 +1,5 @@
 import { useLanguage } from "../i18n.jsx";
+import { eventColor } from "./project.js";
 import { walk } from "./model.js";
 
 const colors = [
@@ -10,7 +11,6 @@ const colors = [
   "#69933e",
   "#9d7726",
 ];
-const eventColor = { D: "#964793", T: "#cc570f", S: "#247b6b" };
 
 function layout(root, start, tip, height, clock = null) {
   let depth = 0,

@@ -1,7 +1,8 @@
+import { useFinderOpen } from "./useFinderOpen.js";
 import { t } from "../i18nCore.js";
 import { useEffect, useRef, useState } from "react";
 import { projectFromEditor } from "../state/projectEditor.js";
-import { archiveText, archiveWithHistory, asProject, catalogInfo, importKind, libraryInfo, planTreeDeletion, projectInfo, stem } from "./project.js";
+import { archiveText, archiveWithHistory, asProject, catalogInfo, finderKind, importKind, libraryInfo, planTreeDeletion, projectInfo, stem } from "./project.js";
 import { unpackVersions, checkpoint, editVersion } from "./versions.js";
 import { projectToToml, readProjectToml } from "../io/projectFile.js";
 
@@ -34,6 +35,33 @@ export function useTreeLibrary({
   const presentRef = useRef(editorState.present);
   presentRef.current = editorState.present;
   const full = (rel) => root.replace(/\/$/, "") + "/" + rel;
+  useFinderOpen({
+    ready: Boolean(api && root && !busy && !historyBusy),
+    onError: (message) => {
+      setError(message);
+      showCanvasError(message);
+    },
+    open: async (path) => {
+      // The library listing may still be loading, or a cloud sync may have
+      // added this file since the last scan. Read managed projects in place.
+      const prefix = root.replace(/\/$/, "") + "/";
+      if (/\.bba$/i.test(path) && path.startsWith(prefix)) {
+        const rel = path.slice(prefix.length);
+        const present = presentRef.current;
+        const tabs = present.treeTabs.filter(tab => tab.filePath === path);
+        if (tabs.length) {
+          const target = tabs.find(tab => tab.id === present.activeTreeId) || tabs[0];
+          dispatchEditor({ type: "navigate", update: state => ({ ...state, activeTreeId: target.id }) });
+          setHome(false);
+          return;
+        }
+        await openEntry(catalogRef.current.get(rel) || { rel });
+        return;
+      }
+      const payloads = await window.biloba.readFiles([path]);
+      await importFiles(payloads, "finder");
+    },
+  });
   async function refresh() {
     const cached = catalogRef.current;
     const known = Object.fromEntries([...cached].map(([rel, e]) => [rel, e.revision]));
@@ -153,7 +181,7 @@ export function useTreeLibrary({
     let added = false;
     try {
       for (const file of payloads) {
-        const kind = importKind(file, hint);
+        const kind = hint === "finder" ? finderKind(file) : importKind(file, hint);
         if (kind === "dataset") {
           if (home) throw Error(t("Open a tree first"));
           await loadRaw([file], "dataset");

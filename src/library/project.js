@@ -1,7 +1,7 @@
 import { t } from "../i18nCore.js";
 import { versionLines, unpackVersions } from "./versions.js";
 import { parse } from "smol-toml";
-import { projectToToml, readProjectToml } from "../io/projectFile.js";
+import { projectToToml, readProjectNexus, readProjectToml } from "../io/projectFile.js";
 import { newickSummary, convertTreeFileToTabs } from "../io/newick.js";
 import { inferImportFormat, hasBilobaNexusBlock } from "../io/formats.js";
 import { createDefaultSettings } from "../model/settings.js";
@@ -108,7 +108,19 @@ export function importKind(file, hint) {
   if (["toml", "biloba-nexus"].includes(format)) throw Error(t("Use a gzip-compressed .bba project"));
   return format;
 }
+// Finder may also send native upstream projects. Convert them to a new
+// archive without changing the source, including a project's datasets.
+export function finderKind(file) {
+  if (/\.bba$/i.test(file.name)) return "bba";
+  if (hasBilobaNexusBlock(file.content)) return "biloba-nexus";
+  if (/^\s*\[trees\]\s*(?:#.*)?$/im.test(file.content)) return "toml";
+  const format = inferImportFormat(file, "auto");
+  if (format === "dataset") throw Error(t("No Newick tree found"));
+  return format;
+}
 export function asProject(file, format) {
+  if (format === "toml") return readProjectToml(file.content);
+  if (format === "biloba-nexus") return readProjectNexus(file.content);
   if (format === "bba") return readProjectToml(unpackVersions(file.content).body);
   const tabs = convertTreeFileToTabs(file, format);
   const project = projectFromEditor(

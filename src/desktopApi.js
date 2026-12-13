@@ -160,6 +160,8 @@ function tauriDesktopApi() {
   const github = gitHubStorage();
   return {
     library: desktopLibrary(),
+    onOpenFiles: (notify) => listen("biloba-open-files", notify),
+    takeOpenFiles: () => invoke("take_open_files"),
     runAle: (request) => invoke("run_ale", { request }),
     cancelAle: () => invoke("cancel_ale"),
     selectAle: (reset) => invoke("select_ale", { reset }),

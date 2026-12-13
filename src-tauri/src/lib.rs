@@ -1,4 +1,5 @@
 mod ale;
+mod finder;
 mod tree_library;
 mod github;
 mod mcp;
@@ -96,6 +97,7 @@ pub fn run() {
   tauri::Builder::default()
     .plugin(tauri_plugin_dialog::init())
     .manage(ale::AleState::default())
+    .manage(finder::OpenFiles::default())
     .manage(mcp::McpState::default())
     .setup(|app| {
       if cfg!(debug_assertions) {
@@ -119,7 +121,7 @@ pub fn run() {
       ale::select_ale, ale::run_ale, ale::cancel_ale,
       tree_library::library_root, tree_library::library_set_root, tree_library::library_list, tree_library::library_mkdir,
       tree_library::library_trash, tree_library::library_move, tree_library::library_read, tree_library::library_write, tree_library::export_bba,
-      read_file_payloads,
+      finder::take_open_files, read_file_payloads,
       write_text_file,
       write_binary_file,
       open_project_page,
@@ -137,8 +139,14 @@ pub fn run() {
       mcp::mcp_status,
       mcp::mcp_respond
     ])
-    .run(tauri::generate_context!())
-    .expect("error while running tauri application");
+    .build(tauri::generate_context!())
+    .expect("error while building tauri application")
+    .run(|_app, _event| {
+      #[cfg(target_os = "macos")]
+      if let tauri::RunEvent::Opened { urls } = _event {
+        finder::opened(_app, urls);
+      }
+    });
 }
 
 #[cfg(test)]

@@ -44,7 +44,7 @@ export function desktopLibrary() {
       if (!path) return false;
       if (!/\.bba$/i.test(path)) throw Error(t("Use a gzip-compressed .bba project"));
       await invoke("export_bba", { path, content });
-      return true;
+      return path;
     },
   };
 }

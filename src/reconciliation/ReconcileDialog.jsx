@@ -11,6 +11,9 @@ import {
 import { PairPlot } from "./PairPlot.jsx";
 import clockDemo from "./clockDemo.json";
 import undatedDemo from "./demo.json";
+import { reconciliationProject } from "./project.js";
+import { archiveText, projectInfo, stem } from "../library/project.js";
+import { projectToToml } from "../io/projectFile.js";
 import "./reconcile.css";
 
 const defaults = { samples: "100", seed: "42", delta: "", tau: "", lambda: "" };
@@ -42,6 +45,7 @@ export function ReconcileDialog({ library, close }) {
   const [config, setConfig] = useState(defaults),
     [busy, setBusy] = useState(""),
     [error, setError] = useState("");
+  const [saved, setSaved] = useState("");
   const [result, setResult] = useState(null),
     [index, setIndex] = useState(0);
   const [side, setSide] = useState(0),
@@ -91,6 +95,7 @@ export function ReconcileDialog({ library, close }) {
     setStyles(styles.map((v, i) => (i === side ? { ...v, ...changes } : v)));
   }
   function clear() {
+    setSaved("");
     setResult(null);
     setIndex(0);
     setError("");
@@ -160,6 +165,45 @@ export function ReconcileDialog({ library, close }) {
     });
   }
   async function exportFile(format) {
+    setSaved("");
+    if (format === "BBA" || format === "TOML") {
+      setBusy("export");
+      const project = reconciliationProject({
+        trees,
+        view: display.view,
+        result,
+        index,
+        styles,
+        only: single ? side : null,
+      });
+      const base = stem(
+        [
+          result.method,
+          result.samples && index + 1,
+          single && labels[side],
+          trees[single ? side : 1].name,
+        ]
+          .filter(Boolean)
+          .join("-"),
+      );
+      const name = base + (format === "BBA" ? ".bba" : ".biloba.toml");
+      const ok =
+        format === "BBA"
+          ? await api.library.export(
+              archiveText(project, projectInfo(project)),
+              name,
+            )
+          : await api.saveProject(projectToToml(project), null, name);
+      if (ok) {
+        setSaved(
+          t("Saved {name}", {
+            name: typeof ok === "string" ? ok.split("/").pop() : name,
+          }),
+        );
+        if (format === "BBA") await library.refresh();
+      }
+      return;
+    }
     if (format === "JSON") {
       const report = {
         trees,
@@ -518,7 +562,8 @@ export function ReconcileDialog({ library, close }) {
               <strong>
                 {result.demo ? t("ALE example") : result.method}{" "}
                 {result.version && "v" + result.version}{" "}
-                {result.dated && (result.request?.sampler ? "· Dated B1" : "· Dated")}
+                {result.dated &&
+                  (result.request?.sampler ? "· Dated B1" : "· Dated")}
               </strong>
               {result.raw?.rec.includes("using ALE v0.4 ") && (
                 <small>{t("ALE 0.4 ignores the random seed.")}</small>
@@ -614,12 +659,14 @@ export function ReconcileDialog({ library, close }) {
               />
               {t("Selected tree only")}
             </label>
-            {["SVG", "PDF", "JSON"].map((format) => (
+            {["BBA", "TOML", "SVG", "PDF", "JSON"].map((format) => (
               <button
                 key={format}
+                className={format === "BBA" ? "rc-primary" : ""}
                 disabled={
                   !!busy ||
                   !display.view ||
+                  ((format === "BBA" || format === "TOML") && !result) ||
                   (format === "JSON" && (single || !result))
                 }
                 onClick={() => attempt(() => exportFile(format))}
@@ -628,6 +675,12 @@ export function ReconcileDialog({ library, close }) {
               </button>
             ))}
           </div>
+          <small role="status" className="rc-project-hint">
+            {saved ||
+              t(
+                "Editable trees · BBA for the tree library · TOML for original Biloba",
+              )}
+          </small>
         </section>
       </div>
     </Modal>

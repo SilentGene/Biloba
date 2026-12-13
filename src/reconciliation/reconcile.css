@@ -169,3 +169,7 @@
 .rc-exports {
   margin-left: auto;
 }
+
+.rc-project-hint {
+  text-align: right;
+}

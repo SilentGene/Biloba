@@ -100,7 +100,7 @@ export function treeToNeXml(phyloTree) {
     node.children.forEach((child) => walk(child, node));
   };
   walk(phyloTree.root);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<nex:nexml xmlns:nex="http://www.nexml.org/2009" version="0.9">\n  <trees id="trees1">\n    <tree id="tree1">\n${nodes.join("\n")}\n${edges.join("\n")}\n    </tree>\n  </trees>\n</nex:nexml>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<nex:nexml xmlns="http://www.nexml.org/2009" xmlns:nex="http://www.nexml.org/2009" version="0.9">\n  <trees id="trees1">\n    <tree id="tree1">\n${nodes.join("\n")}\n${edges.join("\n")}\n    </tree>\n  </trees>\n</nex:nexml>\n`;
 }
 
 export function treeToPhyJson(phyloTree) {
