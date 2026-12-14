@@ -1,6 +1,7 @@
 import { parse as parseTomlText } from "smol-toml";
 import { datasetConfigSections, datasetRootByType, describeDataset, isBilobaDataset } from "./parse.js";
 import { tomlTextBlock } from "./toml.js";
+import { geneCoordinates } from "./geneOrder.js";
 import { alignedFastaText } from "./msa.js";
 import { contentWithoutByteOrderMark } from "./table.js";
 import { datasetMatchSummary, styleDatasetTypes } from "./effects.js";
@@ -89,7 +90,10 @@ export function datasetEditableText(dataset, rowsOverride) {
   } else if (dataset.type === "COLORED_RANGE") {
     headers = ["id", "range_label", "rounded_corner", "gradient", "scope", "color", "fill_opacity", "border_opacity", "border_width", "show_border", "border_color", "show_label", "label_font_size", "rotate_label"];
     values = rows.map((row) => [row.id, row.label, row.roundedCorner, row.gradient, row.rangeScope, row.color, row.fillOpacity, row.borderOpacity, row.borderWidth, row.showBorder, row.borderColor, row.showLabel, row.labelFontSize, row.edgeAlignedLabel]);
-  } else if (["HEATMAP", "BAR", "BINARY"].includes(dataset.type)) {
+  } else if (["HEATMAP", "BAR", "BINARY", "GENE_ORDER"].includes(dataset.type)) {
+    if (dataset.type === "GENE_ORDER") {
+      config.gene = { ...config.gene, coordinates: geneCoordinates(rows.flatMap((row) => row.genes)) };
+    }
     headers = ["id", ...(dataset.columns || [])];
     values = rows.map((row) => [row.id, ...(dataset.columns || []).map((column) => row.values?.[column])]);
   } else if (dataset.type === "TIMESCALE") {

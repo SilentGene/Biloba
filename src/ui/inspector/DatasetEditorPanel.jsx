@@ -24,6 +24,7 @@ import { addColoredStripSections } from "./datasetSections/coloredStrip.jsx";
 import { addHeatmapSections } from "./datasetSections/heatmap.jsx";
 import { addBarSections } from "./datasetSections/bar.jsx";
 import { addBinarySections } from "./datasetSections/binary.jsx";
+import { addGeneSections } from "./datasetSections/geneOrder.jsx";
 import { addMsaSections } from "./datasetSections/msa.jsx";
 import { addTimescaleSections } from "./datasetSections/timescale.jsx";
 import { useLanguage } from "../../i18n.jsx";
@@ -149,6 +150,8 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
   addBarSections({ commonName, config, dataset, labelControls, marginControl, sections, t, update });
 
   addBinarySections({ commonName, config, dataset, labelControls, marginControl, sections, t, update });
+
+  addGeneSections({ commonName, dataset, marginControl, sections, t, update });
 
   addMsaSections({ commonName, config, dataset, marginControl, sections, t, update });
 

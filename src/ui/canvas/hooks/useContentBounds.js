@@ -1,5 +1,6 @@
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../../datasets/config.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
+import { geneLegend } from "../../../datasets/geneOrder.js";
 import { msaExtraExtent } from "../../../datasets/msa.js";
 import { barAxisFontSize } from "../../../datasets/barAxis.js";
 
@@ -33,6 +34,7 @@ export function useContentBounds({
   // Bar charts' value axes sit below the last tip, with their numbers under the ticks.
   function barAxisBoundsPadding() {
     return datasets.reduce((max, dataset) => {
+      if (dataset.type === "GENE_ORDER") return Math.max(max, leafGap / 2 + 5 + geneLegend(dataset).bottom);
       if (dataset.type !== "BAR" || !heatmapConfigBoolean(dataset.config?.bar || {}, "show_y_axis", false)) return max;
       return Math.max(max, leafGap / 2 + barAxisFontSize(dataset) * 1.2 + 12);
     }, 0);

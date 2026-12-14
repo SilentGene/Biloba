@@ -93,7 +93,8 @@ export function DatasetList() {
         {datasets.map((dataset) => {
           const layoutDisabled = !datasetShownInLayout(dataset, settings.layout);
           const visibilityTitle = layoutDisabled
-            ? dataset.type === "MSA" ? t("Alignments are shown only in the Rectangular layout") : t("Dataset is hidden in Unrooted layout")
+            ? dataset.type === "GENE_ORDER" ? t("Gene order is shown only in the Rectangular layout.")
+            : dataset.type === "MSA" ? t("Alignments are shown only in the Rectangular layout") : t("Dataset is hidden in Unrooted layout")
             : dataset.enabled ? t("Hide dataset") : t("Show dataset");
           const handleVisibilityToggle = (event) => {
             event.stopPropagation();

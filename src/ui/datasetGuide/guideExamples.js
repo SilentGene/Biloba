@@ -77,6 +77,17 @@ GCA_001234\t79.8\t2.7
 GCA_005678\t95.1\t0.4
 """
 `,
+  gene_order: `[[dataset.gene_order]]
+name = "Gene order"
+arrow_style = "block"
+coordinates = ["scf_A_1 1 435 1", "scf_A_2 511 900 -1", "scf_B_1 251 670 -1", "scf_B_2 727 1176 1"]
+sep = "\\t"
+data = """
+id\tsfg1\tsfg2
+Tip_A\tscf_A_1\tscf_A_2
+Tip_B\tscf_B_2\tscf_B_1
+"""
+`,
   binary: `[[dataset.binary]]
 name = "Genes present"
 shape = ["square", "circle", "star"]

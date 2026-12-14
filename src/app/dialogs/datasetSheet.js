@@ -1,3 +1,4 @@
+import { geneRows, geneCoordinates, savedGeneIndex, prodigalIndex, geneColors } from "../../datasets/geneOrder.js";
 import { sheetWindow } from "./sheetWindow.js";
 import { msg, t } from "../../i18nCore.js";
 // Biloba 0.6.2 local modification: spreadsheet editing for tree annotations.
@@ -9,11 +10,12 @@ const types = {
   colored_strip: [msg("Colored strips"), "id strip_label color"],
   heatmap: [msg("Heatmap"), "id Sample_A Sample_B"],
   bar: [msg("Bar"), "id Sample_A Sample_B"],
+  gene_order: [msg("Gene order"), "id Gene_A Gene_B"],
   binary: [msg("Binary matrix"), "id Gene_A Gene_B"],
   timescale: [msg("Timescale"), "id start end color short_label level"],
   MSA: [msg("Alignment"), "id sequence"],
 };
-const matrixTypes = new Set(["heatmap", "bar", "binary"]);
+const matrixTypes = new Set(["heatmap", "bar", "binary", "gene_order"]);
 const sampleRows = {
   leaf_label: "Tip_A  |  12  |  Bold  |  #356638  |  —  |  Tip_A1",
   node: "Tip_A  |  6  |  Circle  |  #356638  |  #222222  |  1  |  node",
@@ -22,6 +24,7 @@ const sampleRows = {
   colored_strip: "Tip_A  |  Marine  |  #356638",
   heatmap: "Tip_A  |  0.12  |  0.45",
   bar: "Tip_A  |  75  |  25",
+  gene_order: "Tip_A  |  scaffold_23_1  |  scaffold_23_2",
   binary: "Tip_A  |  1  |  0",
   timescale: "Cenozoic  |  66  |  0  |  #F2F91D  |  Cz  |  1",
   MSA: "Tip_A  |  MVK-TG",
@@ -283,6 +286,75 @@ export function openDatasetSheet(ctx, current, api) {
     const metadata = { ...config };
     const top = element("div", undefined, "sheet-tools");
     top.append(field(t("Name"), name));
+    let geneIndex, loadingGenes = false;
+    if (root === "gene_order") {
+      geneIndex = savedGeneIndex(config.coordinates);
+      const status = element("span", geneIndex.size ? t("Saved coordinates") + " · " + geneIndex.size : "", "sheet-note");
+      let reading = 0;
+      function fileButton(label, accept, read, multiple = false) {
+        const input = element("input");
+        input.type = "file";
+        input.hidden = true;
+        input.accept = accept;
+        input.multiple = multiple;
+        const control = button(label, () => input.click());
+        input.onchange = async () => {
+          const files = [...input.files];
+          if (!files.length) return;
+          input.value = "";
+          error.textContent = "";
+          control.disabled = true;
+          reading++;
+          saveButton.disabled = true;
+          try {
+            await read(files);
+            schedulePreview();
+          } catch (problem) {
+            error.textContent = problem.message;
+          } finally {
+            control.disabled = false;
+            saveButton.disabled = --reading > 0;
+          }
+        };
+        top.append(input, control);
+      }
+      fileButton(t("Import TSV"), ".tsv,.txt", async ([file]) => {
+        const data = clipboardRows((await file.text()).replace(/^\uFEFF/,"")).filter(r=>r.some(v=>v.trim()));
+        const fields = data.shift()?.map(v=>v.trim());
+        if (fields?.[0]?.toLowerCase() !== "id" || fields.length < 2 || !data.length ||
+            fields.some(v=>!v) || new Set(fields.map(v=>v.toLowerCase())).size !== fields.length)
+          throw Error(t("Start with id, then one unique column per gene."));
+        if (data.some(r=>r.slice(fields.length).some(Boolean))) throw Error(t("Check the column headers and order"));
+        const palette = seriesColors();
+        const oldColors = new Map(headers.slice(1).map((key,i)=>[key,palette[i]]));
+        headers = fields;
+        rows = [...data, Array(headers.length).fill("")];
+        metadata.color_palette = fields.slice(1).map((key,i)=>oldColors.get(key)||colorAt(i));
+        start = 0;
+        grid.scrollTop = 0;
+        configureColors();
+        draw();
+      });
+      fileButton(t("Load Prodigal FASTA"), ".faa,.ffn,.fna,.fa,.fasta,.fas,.txt", async files => {
+        loadingGenes = true;
+        status.textContent = "…";
+        try {
+          const next = new Map();
+          for (const f of files) await prodigalIndex(f,next);
+          geneIndex = next;
+          status.textContent = files.map(f=>f.name).join(", ")+" · "+geneIndex.size;
+        } finally {
+          loadingGenes = false;
+          if (status.textContent === "…") status.textContent = geneIndex.size ? t("Saved coordinates") + " · " + geneIndex.size : "";
+        }
+      }, true);
+      const shape = element("select");
+      for (const [key, text] of [["block", t("Block arrow")], ["swallowtail", t("Swallowtail arrow")],
+        ["thin", t("Thin arrow")], ["none", t("No arrow")]]) shape.add(new window.Option(text, key));
+      shape.value = metadata.arrow_style || "block";
+      shape.onchange = () => { metadata.arrow_style = shape.value; };
+      top.append(field(t("Arrow style"), shape), status);
+    }
     if (styleOptions[root]) {
       const [key, enumValues] = styleOptions[root];
       top.append(
@@ -347,6 +419,7 @@ export function openDatasetSheet(ctx, current, api) {
     let activeSeries = 0;
     function seriesColors() {
       const old = metadata.color_palette;
+      if (root === "gene_order" && current) return geneColors({columns:headers.slice(1),config:{gene:metadata}});
       const legacy =
         root === "bar"
           ? ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728"]
@@ -716,6 +789,14 @@ export function openDatasetSheet(ctx, current, api) {
       const content = [...comments, ...lines].join("\n");
       const settings = { ...metadata, name: title };
       if ((root === "bar" || root === "binary") && !current) settings.color_palette = seriesColors();
+      if (root === "gene_order") {
+        if (loadingGenes || !geneIndex.size) throw Error(t("Select a Prodigal FASTA file."));
+        const parsed = geneRows({text:lines.join("\n"),sep:"\t"}, (_,record,message) =>
+          Error(t("Line {line}",{line:record.lineNumber})+" · "+message), geneIndex);
+        if (!parsed.rows.some(r=>r.genes.length)) throw Error(t("Enter at least one row"));
+        settings.coordinates = geneCoordinates(parsed.rows.flatMap(r=>r.genes));
+        settings.color_palette = seriesColors();
+      }
       if (root !== "MSA") settings.sep = "\t";
       delete settings.data;
       let source =
@@ -737,6 +818,8 @@ export function openDatasetSheet(ctx, current, api) {
             "sep",
             styleOptions[root]?.[0],
             "color_palette",
+            "arrow_style",
+            "coordinates",
             "color_min",
             "color_mid",
             "color_max",
@@ -775,7 +858,12 @@ export function openDatasetSheet(ctx, current, api) {
           const { source } = readDraft();
           ctx.setDatasetPreview(api.preview(source, previewId));
           previewStatus.textContent = "";
-        } catch {
+        } catch (problem) {
+          if (root === "gene_order") {
+            previewStatus.textContent = rows.some(r=>r.some(Boolean)) ? problem.message : "";
+            ctx.setDatasetPreview(null);
+            return;
+          }
           // Incomplete numbers, colors or rows should not clear the last valid rendering.
           previewStatus.textContent = t("Preview paused");
         }
@@ -845,6 +933,7 @@ export function openDatasetSheet(ctx, current, api) {
       colors,
       element(
         "p",
+        root === "gene_order" ? t("Paste or import a TSV. Use one tip per row and one gene per column. Enter short IDs from the same contig. Separate copies with a semicolon.") :
         t("Paste cells with an optional header. Double-click the fill handle to copy a value down."),
         "sheet-note",
       ),

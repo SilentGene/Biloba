@@ -2,6 +2,7 @@ import { barColorPalette, binaryColorPalette, parseDatasetBoolean } from "./conf
 import { contentWithoutByteOrderMark, datasetLines, readDatasetTable } from "./table.js";
 import { datasetDataBlock, datasetRootOf, datasetTable, splitDatasetDocuments } from "./toml.js";
 import { symbolShapeOptions } from "../model/settings.js";
+import { geneRows, savedGeneIndex, geneColors } from "./geneOrder.js";
 import { msaAlignmentLength, parseAlignedFasta } from "./msa.js";
 import { msg, t } from "../i18nCore.js";
 
@@ -41,6 +42,7 @@ export function datasetTypeColor(type, index = 0) {
   if (type === "COLORED_STRIP") return "#356638";
   if (type === "BAR") return "#1f77b4";
   if (type === "BINARY") return "#f8766d";
+  if (type === "GENE_ORDER") return "#246c79";
   if (type === "MSA") return "#7a5195";
   if (type === "TIMESCALE") return "#c08a2d";
   return ["#d79a27", "#3b8bbf", "#b3528b", "#6d6bb8"][index % 4];
@@ -134,6 +136,14 @@ export function describeDataset(content) {
       config: parsed.config
     };
   }
+  if (datasetRootOf(content) === "gene_order") {
+    const config = parseDatasetConfig(content, "gene_order");
+    const { columns, rows } = geneRows(datasetDataBlock(content, "gene_order"), rowError, savedGeneIndex(config.gene.coordinates));
+    return {
+      type: "GENE_ORDER", name: config.general.name, items: rows.length, columns, rows, config,
+      color: geneColors({ config, columns })[0]
+    };
+  }
   if (isMsaDataset(content)) {
     const parsed = parseMsaDataset(content);
     return {
@@ -206,6 +216,9 @@ export const datasetConfigSections = {
   timescale: {
     band: listed("position", "band_height", "opacity", "border_width", "border_color", "level_gap"),
     label: labelKey
+  },
+  gene_order: {
+    gene: listed("arrow_style", "coordinates", "track_width", "height_factor", "border_width", "color_palette", "show_axis", "show_labels", "show_legend")
   },
   MSA: {
     highlight: listed("highlight", "references", "highlight_disagreements", "colored_dots", "mark_references", "reference_fill", "reference_border_color", "reference_border_width"),
@@ -706,6 +719,7 @@ export const datasetRootByType = {
   COLORED_STRIP: coloredStripTomlRoot,
   BAR: barTomlRoot,
   BINARY: binaryTomlRoot,
+  GENE_ORDER: "gene_order",
   MSA: msaTomlRoot,
   TIMESCALE: timescaleTomlRoot
 };

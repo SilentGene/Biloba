@@ -1108,3 +1108,20 @@ Enter positive lower and upper ages consistent with the ancestors.	请填写正�
 At most 200 calibrations.	最多设置 200 个校准点。	最多設定 200 個校準點。	較正点は 200 個までです。	최대 200개까지 보정할 수 있습니다.	Máximo 200 calibraciones.	200 calibrations au maximum.	Maximal 200 Kalibrierungen.
 Incomplete or inconsistent MCMCtree output.	MCMCtree 输出不完整或与输入树不一致。	MCMCtree 輸出不完整或與輸入樹不一致。	MCMCtree の出力が不完全か、整合しません。	MCMCtree 출력이 불완전하거나 일치하지 않습니다.	Salida de MCMCtree incompleta o incoherente.	Sortie MCMCtree incomplète ou incohérente.	MCMCtree-Ausgabe unvollständig oder inkonsistent.
 File too large	文件过大	檔案過大	ファイルが大きすぎます	파일이 너무 큼	Archivo demasiado grande	Fichier trop volumineux	Datei zu groß
+Gene order	基因排布	基因排列	遺伝子配列順序	유전자 배열	Orden génico	Ordre des gènes	Genreihenfolge
+Invalid Prodigal header	无法解析 Prodigal 标题	無法解析 Prodigal 標題	Prodigal ヘッダーが無効です	잘못된 Prodigal 헤더	Cabecera de Prodigal no válida	En-tête Prodigal non valide	Ungültiger Prodigal-Header
+Duplicate gene ID	基因 ID 重复	基因 ID 重複	遺伝子 ID が重複しています	중복 유전자 ID	ID de gen duplicado	Identifiant de gène en double	Doppelte Gen-ID
+Gene ID not found	找不到基因 ID	找不到基因 ID	遺伝子 ID が見つかりません	유전자 ID를 찾을 수 없습니다	No se encontró el ID de gen	Identifiant de gène introuvable	Gen-ID nicht gefunden
+Mixed contigs in one row	同一行包含不同 contig	同一列包含不同 contig	同じ行に複数のコンティグがあります	같은 행에 다른 컨티그가 있습니다	Varios contigs en una fila	Plusieurs contigs dans une ligne	Verschiedene Contigs in einer Zeile
+Start with id, then one unique column per gene.	首列须为 id，其后每种基因一列，列名不能重复或留空。	首欄須為 id，之後每種基因一欄，欄名不可重複或留空。	先頭列は id とし、遺伝子ごとに一意の列名を付けてください。	첫 열은 id이며 유전자별로 고유한 열 이름을 지정하세요.	Empiece por id y use una columna única por gen.	Commencez par id, puis une colonne distincte par gène.	Mit id beginnen, dann eine eindeutige Spalte pro Gen.
+Import TSV	导入 TSV	匯入 TSV	TSV を読み込む	TSV 가져오기	Importar TSV	Importer un TSV	TSV importieren
+Load Prodigal FASTA	载入 Prodigal FASTA	載入 Prodigal FASTA	Prodigal FASTA を読み込む	Prodigal FASTA 불러오기	Cargar FASTA de Prodigal	Charger un FASTA Prodigal	Prodigal-FASTA laden
+Saved coordinates	已保存坐标	已儲存座標	保存済みの座標	저장된 좌표	Coordenadas guardadas	Coordonnées enregistrées	Gespeicherte Koordinaten
+Select a Prodigal FASTA file.	请载入 Prodigal 输出的 FASTA 文件。	請載入 Prodigal 輸出的 FASTA 檔案。	Prodigal の FASTA ファイルを選択してください。	Prodigal FASTA 파일을 선택하세요.	Seleccione un archivo FASTA de Prodigal.	Sélectionnez un fichier FASTA Prodigal.	Eine Prodigal-FASTA-Datei auswählen.
+Paste or import a TSV. Use one tip per row and one gene per column. Enter short IDs from the same contig. Separate copies with a semicolon.	粘贴表格或导入 TSV。每行一个叶节点，每列一种基因。同一行只填同一条 contig 上的短 ID，多拷贝用分号分隔。	貼上表格或匯入 TSV。每列一個葉節點，每欄一種基因。同一列只填同一條 contig 上的短 ID，多個拷貝用分號分隔。	TSV を貼り付けるか読み込みます。行は葉、列は遺伝子です。同じ行には同一コンティグの短い ID を入力し、複数のコピーはセミコロンで区切ります。	TSV를 붙여 넣거나 가져오세요. 행은 잎, 열은 유전자입니다. 한 행에는 같은 컨티그의 짧은 ID만 입력하고 여러 사본은 세미콜론으로 구분하세요.	Pegue o importe un TSV. Una hoja por fila y un gen por columna. Use ID cortos del mismo contig en cada fila y separe copias con punto y coma.	Collez ou importez un TSV. Une feuille par ligne et un gène par colonne. Utilisez les identifiants courts du même contig par ligne. Séparez les copies par un point-virgule.	TSV einfügen oder importieren. Ein Blatt pro Zeile, ein Gen pro Spalte. Nur kurze IDs desselben Contigs je Zeile eintragen. Kopien durch Semikolon trennen.
+Gene order is shown only in the Rectangular layout.	基因排布仅在矩形布局中显示。	基因排列僅在矩形布局中顯示。	遺伝子の並びは矩形レイアウトでのみ表示されます。	유전자 배열은 직사각형 레이아웃에서만 표시됩니다.	El orden génico solo se muestra en la vista rectangular.	L’ordre des gènes s’affiche uniquement en mode rectangulaire.	Die Genreihenfolge ist nur im rechteckigen Layout sichtbar.
+Arrow style	箭头样式	箭頭樣式	矢印の形	화살표 스타일	Estilo de flecha	Style de flèche	Pfeilform
+Block arrow	实心箭头	實心箭頭	ブロック矢印	블록 화살표	Flecha de bloque	Flèche pleine	Blockpfeil
+Swallowtail arrow	燕尾箭头	燕尾箭頭	燕尾矢印	제비꼬리 화살표	Flecha con muesca	Flèche échancrée	Pfeil mit Kerbe
+Thin arrow	细箭头	細箭頭	細い矢印	가는 화살표	Flecha fina	Flèche fine	Schmaler Pfeil
+No arrow	无箭头	無箭頭	矢印なし	화살표 없음	Sin flecha	Sans flèche	Ohne Pfeil
