@@ -33,7 +33,7 @@ export function useHitTesting({
     return {
       left: sx - 10,
       top: sy - 13,
-      right: sx + scaleBarLength + 10,
+      right: sx + scaleBarLength * viewport.scale + 10,
       bottom: sy + 34
     };
   }

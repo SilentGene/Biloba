@@ -5,7 +5,7 @@ import { arrayMax, arrayMin } from "../../../utils/numbers.js";
 // Label sampling, scale bar, node lookup, and what is hovered, highlighted or selected.
 export function useCanvasMeta({
   cladeAnnotations, hoveredLeafId, hoveredNodeId, invertedRectLabelX, isRectangular, isUnrooted,
-  layout, leaves, maxDistance, nodeMenu, positions, radialOuter, rectLabelX, rectPoint, rectWidth,
+  layout, leaves, maxDistance, nodeMenu, positions, radialLayoutScale, radialOuter, rectLabelX, rectPoint, rectWidth,
   scaleMenu, selectedTipId, settings, showAllTipLabels, tree, unrootedScale
 }) {
   const labelSampling = showAllTipLabels ? null : tipLabelSamplingInfo(leaves.length, layout);
@@ -28,9 +28,12 @@ export function useCanvasMeta({
 
   const scaleBarValue = Number.isFinite(customScaleBarValue) && customScaleBarValue > 0 ? customScaleBarValue : autoScaleBarValue;
 
-  const branchPixelsPerUnit = (isRectangular ? rectWidth : isUnrooted ? unrootedScale : radialOuter) / maxDistance;
+  const horizontal = settings.layoutScaleX || 1;
+  const branchPixelsPerUnit = isRectangular ? rectWidth * horizontal / maxDistance
+    : isUnrooted ? unrootedScale * horizontal * (settings.unrootedStyle === "daylight" ? 1.12 : 1)
+    : radialOuter * radialLayoutScale / maxDistance;
 
-  const scaleBarLength = Math.max(8, scaleBarValue * branchPixelsPerUnit);
+  const scaleBarLength = scaleBarValue * branchPixelsPerUnit;
 
   const rectAlignedLabelX = useMemo(() => {
     if (!isRectangular || !leaves.length) return settings.invertTree ? invertedRectLabelX : rectLabelX;
@@ -42,7 +45,7 @@ export function useCanvasMeta({
     if (!tipXs.length) return settings.invertTree ? invertedRectLabelX : rectLabelX;
     const longestTipX = settings.invertTree ? arrayMin(tipXs) : arrayMax(tipXs);
     return longestTipX + (settings.invertTree ? -12 : 12);
-  }, [isRectangular, leaves, positions, settings.invertTree, invertedRectLabelX, rectLabelX]);
+  }, [isRectangular, rectPoint, leaves, positions, settings.invertTree, invertedRectLabelX, rectLabelX]);
 
   const nodeMeta = useMemo(() => {
     const meta = new Map();

@@ -934,3 +934,194 @@ Open a tree before collapsing	请先打开一棵树再折叠	請先開啟一棵�
 Collapsed {count} clades; {shown} tips and clades shown	已折叠 {count} 个分支；显示 {shown} 个末端与折叠分支	已摺疊 {count} 個分支；顯示 {shown} 個末端與摺疊分支	{count} 個のクレードを折りたたみました。{shown} 個の先端とクレードを表示	클레이드 {count}개를 접었습니다. 끝과 클레이드 {shown}개 표시	Se contrajeron {count} clados; se muestran {shown} puntas y clados	{count} clades repliés ; {shown} feuilles et clades affichés	{count} Klade zugeklappt; {shown} Blätter und Klade angezeigt
 No collapsed clades to expand	没有可展开的折叠分支	沒有可展開的摺疊分支	展開する折りたたみクレードがありません	펼칠 접힌 클레이드가 없습니다	No hay clados contraídos que expandir	Aucun clade replié à déplier	Keine zugeklappten Klade zum Aufklappen
 Expanded {count} collapsed clades	已展开 {count} 个折叠分支	已展開 {count} 個摺疊分支	{count} 個の折りたたみクレードを展開しました	접힌 클레이드 {count}개를 펼쳤습니다	Se expandieron {count} clados contraídos	{count} clades repliés dépliés	{count} zugeklappte Klade aufgeklappt
+Tree library	进化树库	樹庫	ツリーライブラリ	트리 라이브러리	Biblioteca de árboles	Bibliothèque d’arbres	Baumbibliothek
+Choose library location	选择存储位置	選擇儲存位置	保存場所を選択	저장 위치 선택	Elegir ubicación	Choisir un emplacement	Speicherort wählen
+Choose a folder for Biloba_library. You can use iCloud Drive or another synced folder.	选择 Biloba_library 的存储位置，可使用 iCloud 云盘或其他同步目录。	選擇 Biloba_library 的儲存位置，可使用 iCloud 雲碟或其他同步目錄。	Biloba_library の保存場所に iCloud Drive などの同期フォルダを指定できます。	Biloba_library 위치로 iCloud Drive 등 동기화 폴더를 선택할 수 있습니다.	Elige dónde guardar Biloba_library. Puedes usar iCloud Drive u otra carpeta sincronizada.	Choisissez où enregistrer Biloba_library, par exemple dans iCloud Drive ou un dossier synchronisé.	Wähle einen Ordner für Biloba_library, etwa in iCloud Drive oder einem anderen synchronisierten Verzeichnis.
+Folders	目录	目錄	フォルダ	폴더	Carpetas	Dossiers	Ordner
+All trees	全部进化树	全部演化樹	すべてのツリー	모든 트리	Todos los árboles	Tous les arbres	Alle Bäume
+Current library	当前树库	目前樹庫	現在のライブラリ	현재 라이브러리	Biblioteca actual	Bibliothèque actuelle	Aktuelle Bibliothek
+Change location	更换目录	更換目錄	場所を変更	위치 변경	Cambiar ubicación	Changer d’emplacement	Speicherort ändern
+Detect tree format	自动识别树格式	自動辨識樹格式	形式を自動判別	트리 형식 자동 감지	Detectar formato	Détecter le format	Baumformat erkennen
+Import trees	导入原始树	匯入原始樹	ツリーを読み込む	트리 가져오기	Importar árboles	Importer des arbres	Bäume importieren
+Import BBA project	导入 BBA 项目	匯入 BBA 專案	BBA プロジェクトを読み込む	BBA 프로젝트 가져오기	Importar proyecto BBA	Importer un projet BBA	BBA-Projekt importieren
+Search trees, descriptions or datasets	搜索树名、描述或数据集	搜尋樹名、描述或資料集	ツリー名、説明、データセットを検索	트리 이름, 설명 또는 데이터셋 검색	Buscar árboles, descripciones o datos	Rechercher des arbres, descriptions ou jeux de données	Bäume, Beschreibungen oder Datensätze suchen
+Tree name	树名	樹名	ツリー名	트리 이름	Nombre del árbol	Nom de l’arbre	Baumname
+Description	描述	描述	説明	설명	Descripción	Description	Beschreibung
+Library root	树库根目录	樹庫根目錄	ルートフォルダ	라이브러리 루트	Raíz de la biblioteca	Racine de la bibliothèque	Bibliothekswurzel
+Move project	移动项目	移動專案	プロジェクトを移動	프로젝트 이동	Mover proyecto	Déplacer le projet	Projekt verschieben
+Created	创建时间	建立時間	作成日時	만든 날짜	Creación	Création	Erstellt
+Modified	最后修改	最後修改	更新日時	수정 날짜	Modificación	Modification	Geändert
+Actions	操作	操作	操作	작업	Acciones	Actions	Aktionen
+Edit details	编辑详情	編輯詳細資料	詳細を編集	정보 편집	Editar detalles	Modifier les détails	Details bearbeiten
+Export BBA project	导出 BBA 项目	匯出 BBA 專案	BBA プロジェクトを書き出す	BBA 프로젝트 내보내기	Exportar proyecto BBA	Exporter le projet BBA	BBA-Projekt exportieren
+No matching trees	没有符合条件的进化树	沒有符合條件的樹	一致するツリーはありません	일치하는 트리 없음	No hay árboles coincidentes	Aucun arbre correspondant	Keine passenden Bäume
+Import a tree or BBA project to this folder.	可将原始树或 BBA 项目导入此目录。	可將原始樹或 BBA 專案匯入此目錄。	このフォルダにツリーまたは BBA を読み込めます。	이 폴더에 트리 또는 BBA 프로젝트를 가져오세요.	Importa un árbol o proyecto BBA a esta carpeta.	Importez un arbre ou un projet BBA dans ce dossier.	Einen Baum oder ein BBA-Projekt in diesen Ordner importieren.
+{count} trees	{count} 棵树	{count} 棵樹	{count} 本のツリー	트리 {count}개	{count} árboles	{count} arbres	{count} Bäume
+Save current version	保存当前版本	儲存目前版本	現在のバージョンを保存	현재 버전 저장	Guardar versión actual	Enregistrer la version actuelle	Aktuelle Version speichern
+Saved versions	已存版本	已存版本	保存済みバージョン	저장된 버전	Versiones guardadas	Versions enregistrées	Gespeicherte Versionen
+Version name (optional)	版本名称（可选）	版本名稱（選填）	バージョン名（任意）	버전 이름(선택)	Nombre de versión (opcional)	Nom de version (facultatif)	Versionsname (optional)
+Open this version	打开此版本	開啟此版本	このバージョンを開く	이 버전 열기	Abrir esta versión	Ouvrir cette version	Diese Version öffnen
+Version unavailable	此版本不可用	此版本無法使用	バージョンを利用できません	버전을 사용할 수 없습니다	Versión no disponible	Version indisponible	Version nicht verfügbar
+Refresh and reopen the project	项目已更改，请刷新并重新打开	專案已變更，請重新整理後開啟	更新してプロジェクトを開き直してください	새로 고친 후 프로젝트를 다시 여세요	Actualiza y vuelve a abrir el proyecto	Actualisez et rouvrez le projet	Projekt aktualisieren und erneut öffnen
+Invalid project name	项目名称无效	專案名稱無效	無効なプロジェクト名	잘못된 프로젝트 이름	Nombre de proyecto no válido	Nom de projet invalide	Ungültiger Projektname
+A project with this name already exists	已有同名项目	已有同名專案	同名のプロジェクトがあります	같은 이름의 프로젝트가 있습니다	Ya existe un proyecto con ese nombre	Un projet porte déjà ce nom	Ein Projekt mit diesem Namen existiert bereits
+Archive exceeds 512 MiB	项目解压后超过 512 MiB	專案解壓後超過 512 MiB	展開後のサイズが 512 MiB を超えます	압축 해제 크기가 512 MiB를 초과합니다	El archivo supera los 512 MiB	L’archive dépasse 512 Mio	Das Archiv überschreitet 512 MiB
+Open a tree first	请先打开一棵树	請先開啟一棵樹	先にツリーを開いてください	먼저 트리를 여세요	Abre primero un árbol	Ouvrez d’abord un arbre	Zuerst einen Baum öffnen
+Use a gzip-compressed .bba project	请选择 gzip 压缩的 .bba 项目	請選取 gzip 壓縮的 .bba 專案	gzip 圧縮の .bba を選んでください	gzip으로 압축된 .bba를 선택하세요	Usa un proyecto .bba comprimido con gzip	Choisissez un projet .bba compressé avec gzip	Ein gzip-komprimiertes .bba-Projekt wählen
+Invalid BBA project	BBA 项目无效	BBA 專案無效	無効な BBA プロジェクト	잘못된 BBA 프로젝트	Proyecto BBA no válido	Projet BBA invalide	Ungültiges BBA-Projekt
+Invalid folder	目录无效	目錄無效	無効なフォルダ	잘못된 폴더	Carpeta no válida	Dossier invalide	Ungültiger Ordner
+Choose another library location	请选择其他树库存储位置	請選擇其他樹庫儲存位置	別の保存場所を選んでください	다른 라이브러리 위치를 선택하세요	Elige otra ubicación para la biblioteca	Choisissez un autre emplacement	Anderen Speicherort wählen
+Use a different tree name	请使用不同的树名	請使用不同的樹名	別のツリー名を入力してください	다른 트리 이름을 사용하세요	Usa otro nombre para el árbol	Choisissez un autre nom d’arbre	Anderen Baumnamen verwenden
+Saved {name}	已保存 {name}	已儲存 {name}	{name} を保存しました	{name} 저장됨	Se guardó {name}	{name} enregistré	{name} gespeichert
+New dataset	新建数据集	新增資料集	新規データセット	새 데이터셋	Nuevo conjunto de datos	Nouveau jeu de données	Neuer Datensatz
+Dataset spreadsheet	数据集表格编辑器	資料集表格編輯器	データセット表エディター	데이터셋 표 편집기	Editor tabular de datos	Éditeur de données tabulaires	Datensatztabelle
+Row number	行号	列號	行番号	행 번호	Número de fila	Numéro de ligne	Zeilennummer
+Go to row	跳至行	跳至列	行に移動	행으로 이동	Ir a la fila	Aller à la ligne	Zur Zeile
+Go	前往	前往	移動	이동	Ir	Aller	Gehe zu
+Clear middle color	清除中值色	清除中間色	中間色を解除	중간색 지우기	Quitar color medio	Effacer la couleur médiane	Mittlere Farbe entfernen
+Data column	数据列	資料欄	データ列	데이터 열	Columna de datos	Colonne de données	Datenspalte
+Column color	列颜色	欄色彩	列の色	열 색상	Color de columna	Couleur de colonne	Spaltenfarbe
+Color by column	按列配色	依欄配色	列ごとに配色	열별 색상 지정	Colorear por columna	Colorer par colonne	Spalten einfärben
+Group by	分组列	分組欄	グループ列	그룹 기준	Agrupar por	Grouper par	Gruppieren nach
+Color column	颜色列	色彩欄	色の列	색상 열	Columna de color	Colonne de couleur	Farbspalte
+Fill missing colors	补全类别颜色	補齊類別色彩	未設定の色を補う	누락된 색상 채우기	Completar colores	Compléter les couleurs	Fehlende Farben ergänzen
+Reassign colors	重新配色	重新配色	色を再割当	색상 다시 지정	Reasignar colores	Réattribuer les couleurs	Farben neu zuweisen
+Link colors within group	同组颜色联动	同組色彩連動	グループ内の色を連動	그룹 내 색상 연결	Vincular colores del grupo	Lier les couleurs du groupe	Farben innerhalb der Gruppe koppeln
+{count} rows	{count} 行	{count} 列	{count} 行	{count}행	{count} filas	{count} lignes	{count} Zeilen
+Colored {count} rows	已为 {count} 行配色	已為 {count} 列配色	{count} 行に配色しました	{count}행 색상 적용	{count} filas coloreadas	{count} lignes colorées	{count} Zeilen eingefärbt
+Filled {count} rows	已向下填充 {count} 行	已向下填滿 {count} 列	{count} 行にコピーしました	{count}행 채움	{count} filas rellenadas	{count} lignes remplies	{count} Zeilen ausgefüllt
+Pasted {count} rows	已粘贴 {count} 行	已貼上 {count} 列	{count} 行を貼り付けました	{count}행 붙여넣음	{count} filas pegadas	{count} lignes collées	{count} Zeilen eingefügt
+Fill down	向下填充	向下填滿	下方向にコピー	아래로 채우기	Rellenar hacia abajo	Recopier vers le bas	Nach unten ausfüllen
+Enter a dataset name	请输入数据集名称	請輸入資料集名稱	データセット名を入力してください	데이터셋 이름을 입력하세요	Indica un nombre	Saisissez le nom du jeu de données	Datensatznamen eingeben
+Column names must be unique and nonempty	列名不能为空或重复	欄名必須非空且唯一	空欄や重複のない列名が必要です	열 이름은 비어 있거나 중복될 수 없습니다	Las columnas requieren nombres únicos	Les noms de colonnes doivent être uniques et non vides	Eindeutige, nicht leere Spaltennamen erforderlich
+A column named id is required	须保留 id 列	必須保留 id 欄	id 列が必要です	id 열이 필요합니다	Se requiere una columna id	La colonne id est obligatoire	Die Spalte id ist erforderlich
+Enter at least one row	请至少填写一行	請至少填寫一列	少なくとも一行入力してください	한 행 이상 입력하세요	Introduce al menos una fila	Saisissez au moins une ligne	Mindestens eine Zeile eingeben
+Missing id in row {row}	第 {row} 行缺少 id	第 {row} 列缺少 id	{row} 行目に id がありません	{row}행에 id가 없습니다	Falta el id en la fila {row}	Identifiant manquant à la ligne {row}	In Zeile {row} fehlt die id
+Check the column headers and order	请核对列名和列顺序	請核對欄名與欄位順序	列名と列順を確認してください	열 이름과 순서를 확인하세요	Comprueba los nombres y el orden de las columnas	Vérifiez les noms et l’ordre des colonnes	Spaltennamen und Reihenfolge prüfen
+Check the quotation marks in the pasted cells	请检查粘贴内容的引号	請檢查貼上內容的引號	貼り付けたセルの引用符を確認してください	붙여넣은 셀의 따옴표를 확인하세요	Comprueba las comillas en las celdas pegadas	Vérifiez les guillemets des cellules collées	Anführungszeichen der eingefügten Zellen prüfen
+Remove tabs and line breaks inside cells	请移除单元格内的制表符和换行	請移除儲存格內的定位字元與換行	セル内のタブと改行を取り除いてください	셀 안의 탭과 줄바꿈을 제거하세요	Elimina tabulaciones y saltos de línea de las celdas	Supprimez les tabulations et les sauts de ligne dans les cellules	Tabulatoren und Zeilenumbrüche aus Zellen entfernen
+Save to tree	保存到树	儲存至樹	ツリーに保存	트리에 저장	Guardar en el árbol	Enregistrer dans l’arbre	Im Baum speichern
+Paste cells with an optional header. Double-click the fill handle to copy a value down.	可粘贴带表头或不带表头的数据。双击单元格右下角填充柄，可将值复制到下方各行。	可貼上含或不含標頭的資料。按兩下儲存格右下角的填滿控點，可向下複製。	見出し付きでも貼り付けできます。セル右下のハンドルをダブルクリックすると下方向にコピーします。	머리글을 포함해 붙여넣을 수 있습니다. 셀 오른쪽 아래 핸들을 두 번 클릭하면 아래로 복사합니다.	Pega celdas con o sin encabezado. Haz doble clic en el controlador para copiar hacia abajo.	Collez les cellules avec ou sans en-tête. Double-cliquez sur la poignée pour recopier vers le bas.	Zellen mit oder ohne Kopfzeile einfügen. Ein Doppelklick auf das Ausfüllkästchen kopiert nach unten.
+Example	示例	範例	例	예시	Ejemplo	Exemple	Beispiel
+Open text editor	打开文本编辑器	開啟文字編輯器	テキストエディターを開く	텍스트 편집기 열기	Abrir editor de texto	Ouvrir l’éditeur de texte	Texteditor öffnen
+Default	默认	預設	既定	기본값	Predeterminado	Par défaut	Standard
+Heatmap	热图	熱圖	ヒートマップ	히트맵	Mapa de calor	Carte thermique	Heatmap
+Binary matrix	二元矩阵	二元矩陣	二値行列	이진 행렬	Matriz binaria	Matrice binaire	Binärmatrix
+Timescale	地质时间尺度	地質時間尺度	地質年代尺度	지질 시간 척도	Escala geológica	Échelle géologique	Geologische Zeitskala
+Low	低值	低值	低値	낮음	Bajo	Bas	Niedrig
+Middle	中值	中值	中間値	중간	Medio	Médian	Mittel
+High	高值	高值	高値	높음	Alto	Haut	Hoch
+Column {number}	第 {number} 列	第 {number} 欄	列 {number}	{number}열	Columna {number}	Colonne {number}	Spalte {number}
+Matched {matched}/{total}	匹配 {matched}/{total}	符合 {matched}/{total}	一致 {matched}/{total}	일치 {matched}/{total}	Coinciden {matched}/{total}	Correspondances {matched}/{total}	Treffer {matched}/{total}
+Edit	编辑	編輯	編集	편집	Editar	Modifier	Bearbeiten
+Use id and sequence as the alignment headers	序列比对的表头须为 id 和 sequence	序列比對的標頭須為 id 和 sequence	配列の見出しには id と sequence を使ってください	정렬 머리글에 id와 sequence를 사용하세요	Usa id y sequence como encabezados	Utilisez id et sequence comme en-têtes	id und sequence als Spaltennamen verwenden
+Save a copy before changing libraries	更换树库前请导出副本	更換樹庫前請匯出副本	保存先の変更前にコピーを保存してください	라이브러리를 바꾸기 전에 복사본을 저장하세요	Guarda una copia antes de cambiar de biblioteca	Enregistrez une copie avant de changer de bibliothèque	Vor dem Bibliothekswechsel eine Kopie speichern
+Use at most three folder levels when creating folders	新建目录最多三级	新增目錄最多三層	作成できるフォルダは3階層までです	폴더는 최대 3단계까지 만들 수 있습니다	Crea carpetas de hasta tres niveles	Créez au maximum trois niveaux de dossiers	Beim Erstellen höchstens drei Ordnerebenen verwenden
+Versions	历史版本	歷史版本	バージョン履歴	버전 기록	Versiones	Versions	Versionen
+Use “Save current version” to add a version here.	点击“保存当前版本”后，版本会显示在这里。	按一下「儲存目前版本」後，版本會顯示在這裡。	「現在のバージョンを保存」を押すと、ここに表示されます。	‘현재 버전 저장’을 누르면 여기에 버전이 표시됩니다.	Usa «Guardar versión actual» para añadir una versión aquí.	Utilisez « Enregistrer la version actuelle » pour ajouter une version ici.	Mit „Aktuelle Version speichern“ fügst du hier eine Version hinzu.
+Rename version	重命名版本	重新命名版本	バージョン名を変更	버전 이름 변경	Renombrar versión	Renommer la version	Version umbenennen
+Delete version	删除版本	刪除版本	バージョンを削除	버전 삭제	Eliminar versión	Supprimer la version	Version löschen
+Version deleted	已删除版本	已刪除版本	バージョンを削除しました	버전을 삭제했습니다	Versión eliminada	Version supprimée	Version gelöscht
+Version renamed	已重命名版本	已重新命名版本	バージョン名を変更しました	버전 이름을 변경했습니다	Versión renombrada	Version renommée	Version umbenannt
+This permanently deletes only this version. The current project and other versions will be kept.	仅永久删除此版本。当前项目和其他版本都会保留。	僅永久刪除此版本。目前的專案和其他版本都會保留。	このバージョンのみを完全に削除します。現在のプロジェクトと他のバージョンは保持されます。	이 버전만 영구적으로 삭제합니다. 현재 프로젝트와 다른 버전은 유지됩니다.	Solo se eliminará definitivamente esta versión. Se conservarán el proyecto actual y las demás versiones.	Seule cette version sera supprimée définitivement. Le projet actuel et les autres versions seront conservés.	Nur diese Version wird endgültig gelöscht. Das aktuelle Projekt und die anderen Versionen bleiben erhalten.
+Delete tree	删除进化树	刪除演化樹	系統樹を削除	계통수 삭제	Eliminar árbol	Supprimer l’arbre	Baum löschen
+The BBA file and all its saved versions will move to the system Trash.	此 BBA 文件及其全部历史版本将移到系统废纸篓。	此 BBA 檔案及其所有歷史版本將移至系統垃圾桶。	この BBA ファイルと保存済みの全バージョンをシステムのゴミ箱に移動します。	이 BBA 파일과 저장된 모든 버전을 시스템 휴지통으로 이동합니다.	El archivo BBA y todas sus versiones guardadas se moverán a la papelera del sistema.	Le fichier BBA et toutes ses versions enregistrées seront placés dans la corbeille du système.	Die BBA-Datei und alle gespeicherten Versionen werden in den Papierkorb verschoben.
+Only this tree will be removed from the current project. Other trees and saved versions will be kept.	仅从当前项目中移除这棵树，其他树和历史版本都会保留。	僅從目前的專案中移除此樹，其他樹和歷史版本都會保留。	現在のプロジェクトからこの系統樹のみを削除します。他の系統樹と保存済みのバージョンは保持されます。	현재 프로젝트에서 이 계통수만 삭제합니다. 다른 계통수와 저장된 버전은 유지됩니다.	Solo se eliminará este árbol del proyecto actual. Se conservarán los demás árboles y las versiones guardadas.	Seul cet arbre sera retiré du projet actuel. Les autres arbres et les versions enregistrées seront conservés.	Nur dieser Baum wird aus dem aktuellen Projekt entfernt. Andere Bäume und gespeicherte Versionen bleiben erhalten.
+If this folder is synced, the change will also apply to your other devices.	如果此文件夹已开启同步，其他设备也会同步这次更改。	如果此資料夾已啟用同步，其他裝置也會同步此變更。	このフォルダを同期している場合、変更は他のデバイスにも反映されます。	이 폴더가 동기화되면 다른 기기에도 변경 사항이 적용됩니다.	Si esta carpeta está sincronizada, el cambio también se aplicará a tus otros dispositivos.	Si ce dossier est synchronisé, la modification sera également appliquée à vos autres appareils.	Wenn dieser Ordner synchronisiert wird, gilt die Änderung auch auf Ihren anderen Geräten.
+Save changes to this project before deleting a tree.	请先保存此项目的修改，再删除进化树。	請先儲存此專案的變更，再刪除演化樹。	系統樹を削除する前にプロジェクトの変更を保存してください。	계통수를 삭제하기 전에 프로젝트의 변경 사항을 저장하세요.	Guarda los cambios del proyecto antes de eliminar un árbol.	Enregistrez les modifications du projet avant de supprimer un arbre.	Speichern Sie die Änderungen am Projekt, bevor Sie einen Baum löschen.
+Tips	叶节点数	葉節點數	葉の数	말단 노드 수	Hojas	Feuilles	Blätter
+Compact view	窄窗模式	窄視窗模式	コンパクト表示	간결하게 보기	Vista compacta	Vue compacte	Kompaktansicht
+Full view	恢复宽窗	還原寬視窗	標準表示	전체 보기	Vista completa	Vue complète	Vollansicht
+Live preview	实时预览	即時預覽	ライブプレビュー	실시간 미리보기	Vista previa en vivo	Aperçu en direct	Live-Vorschau
+Preview paused	预览已暂停	預覽已暫停	プレビューを一時停止中	미리보기 일시 중지	Vista previa en pausa	Aperçu en pause	Vorschau pausiert
+Reconcile trees	树调和	樹調和	系統樹の調停	계통수 조정	Reconciliar árboles	Réconcilier les arbres	Bäume abgleichen
+Gene tree	基因树	基因樹	遺伝子樹	유전자 계통수	Árbol génico	Arbre de gènes	Genbaum
+Species tree	物种树	物種樹	種系統樹	종 계통수	Árbol de especies	Arbre des espèces	Artenbaum
+Choose the ALE folder or use Docker	请选择 ALE 程序目录，或使用 Docker	請選擇 ALE 程式目錄，或使用 Docker	ALE フォルダを選択するか Docker を使用してください	ALE 폴더를 선택하거나 Docker를 사용하세요	Elija la carpeta de ALE o utilice Docker	Choisissez le dossier ALE ou utilisez Docker	ALE-Ordner wählen oder Docker nutzen
+Sample	调和样本	調和樣本	サンプル	표본	Muestra	Échantillon	Stichprobe
+Duplication	复制	複製	重複	중복	Duplicación	Duplication	Duplikation
+Transfer	转移	轉移	転移	전이	Transferencia	Transfert	Transfer
+Speciation	物种形成	物種形成	種分化	종 분화	Especiación	Spéciation	Artbildung
+Tip mapping	叶节点配对	葉節點配對	末端の対応	말단 매핑	Asignación de hojas	Correspondance des feuilles	Blattzuordnung
+View ALE example	查看 ALE 示例	查看 ALE 範例	ALE の例を表示	ALE 예제 보기	Ver ejemplo de ALE	Voir l’exemple ALE	ALE-Beispiel anzeigen
+Match names or species prefixes. Override with gene TAB species.	自动匹配同名或物种名前缀。可用两列覆盖，基因名和物种名用制表符分隔。	自動配對同名或物種名前綴。可用兩欄覆寫，基因名和物種名用 Tab 分隔。	同名または種名の接頭辞で対応。上書きは遺伝子名と種名をタブで区切ります。	이름이나 종 접두사로 매핑합니다. 유전자와 종 이름을 탭으로 구분해 덮어씁니다.	Coinciden nombres o prefijos de especie. Para cambiar, separe gen y especie con tabulador.	Noms ou préfixes d’espèces identiques. Pour corriger, séparez gène et espèce par une tabulation.	Namen oder Artpräfixe zuordnen. Zum Ändern Gen und Art durch Tabulator trennen.
+Method	方法	方法	手法	방법	Método	Méthode	Methode
+Loss	丢失	丟失	消失	손실	Pérdida	Perte	Verlust
+ALE folder	ALE 程序目录	ALE 程式目錄	ALE フォルダ	ALE 폴더	Carpeta ALE	Dossier ALE	ALE-Ordner
+Samples	采样次数	取樣次數	サンプル数	표본 수	Muestras	Échantillons	Stichproben
+Seed	随机种子	隨機種子	乱数シード	난수 시드	Semilla	Graine	Startwert
+One input gene tree. Blank rates are estimated.	输入单棵基因树。速率留空时由 ALE 估计。	輸入單棵基因樹。速率留空時由 ALE 估計。	入力は遺伝子樹 1 本。空欄の率は推定します。	유전자 계통수 1개를 사용합니다. 빈 비율은 추정합니다.	Un árbol génico. Se estiman las tasas en blanco.	Un arbre de gènes. Les taux vides sont estimés.	Ein Genbaum. Leere Raten werden geschätzt.
+Run reconciliation	运行调和	執行調和	調停を実行	조정 실행	Reconciliar	Lancer la réconciliation	Abgleich starten
+Transfers per sample	转移方向与每次采样的平均次数	轉移方向與每次取樣的平均次數	サンプル当たりの平均転移数	표본당 평균 전이	Transferencias por muestra	Transferts par échantillon	Transfers pro Stichprobe
+Curved links	曲线连接	曲線連接	曲線で接続	곡선 연결	Enlaces curvos	Liens courbes	Gebogene Linien
+ALE example	ALE 示例	ALE 範例	ALE の例	ALE 예제	Ejemplo de ALE	Exemple ALE	ALE-Beispiel
+Mean	平均值	平均值	平均	평균	Media	Moyenne	Mittelwert
+Select two trees or view the ALE example.	从左侧选择两棵树，或查看 ALE 示例。	從左側選擇兩棵樹，或查看 ALE 範例。	左で系統樹を 2 本選ぶか ALE の例を表示します。	계통수 두 개를 선택하거나 ALE 예제를 보세요.	Elija dos árboles o vea el ejemplo de ALE.	Choisissez deux arbres ou consultez l’exemple ALE.	Zwei Bäume wählen oder ALE-Beispiel anzeigen.
+Links show tip mapping. Dashed lines indicate multiple copies.	连线表示基因与物种的对应关系，虚线表示多拷贝。	連線表示基因與物種的對應關係，虛線表示多拷貝。	線は末端の対応、破線は複数コピーを示します。	연결선은 말단 매핑을, 점선은 여러 사본을 나타냅니다.	Las líneas unen hojas. Las discontinuas indican varias copias.	Les liens relient les feuilles. Les pointillés indiquent plusieurs copies.	Linien verbinden Blätter. Gestrichelte Linien zeigen mehrere Kopien.
+Root the tree first	请先为树定根	請先為樹定根	先に根を指定してください	먼저 뿌리를 지정하세요	Enraíce primero el árbol	Enracinez d’abord l’arbre	Baum zuerst wurzeln
+Resolve polytomies first	请先处理非二分节点	請先處理非二分節點	多分岐を先に解消してください	다분기를 먼저 해소하세요	Resuelva las politomías	Résolvez les polytomies	Polytomien zuerst auflösen
+Missing or duplicate tip	叶节点名称为空或重复	葉節點名稱為空或重複	末端名が空または重複しています	말단 이름이 없거나 중복됨	Hoja sin nombre o duplicada	Feuille sans nom ou en double	Blattname fehlt oder ist doppelt
+Invalid mapping row	配对行无效或重复	配對列無效或重複	対応行が無効です	잘못된 매핑 행	Fila de asignación inválida	Ligne de correspondance invalide	Ungültige Zuordnungszeile
+Unmapped genes	未配对的基因	未配對的基因	未対応の遺伝子	매핑되지 않은 유전자	Genes sin asignar	Gènes sans correspondance	Nicht zugeordnete Gene
+Invalid ALE output	ALE 输出不完整或格式不兼容	ALE 輸出不完整或格式不相容	ALE 出力が無効です	잘못된 ALE 출력	Salida ALE no válida	Sortie ALE invalide	Ungültige ALE-Ausgabe
+Reduce crossings	减少交叉	減少交叉	交差を減らす	교차 줄이기	Reducir cruces	Réduire les croisements	Kreuzungen reduzieren
+Selected tree only	仅导出选中树	僅匯出所選樹	選択した樹のみ	선택한 계통수만	Solo árbol seleccionado	Arbre sélectionné uniquement	Nur gewählter Baum
+ALE 0.4 ignores the random seed.	ALE 0.4 不支持指定随机种子。	ALE 0.4 不支援指定隨機種子。	ALE 0.4 では乱数シードを指定できません。	ALE 0.4는 난수 시드를 무시합니다.	ALE 0.4 ignora la semilla aleatoria.	ALE 0.4 ignore la graine aléatoire.	ALE 0.4 ignoriert den Zufallsstartwert.
+View dated example	查看 Dated 时间树示例	查看 Dated 時間樹範例	時間樹の例を表示	시간 계통수 예제 보기	Ver ejemplo con fechas	Voir l’exemple daté	Datiertes Beispiel anzeigen
+Dated ALE needs positive branch lengths on the species tree.	Dated 模式要求物种树每条分支都有正的时间长度。	Dated 模式要求物種樹每條分支都有正的時間長度。	時間樹の全ての枝に正の長さが必要です。	시간 종 계통수의 모든 가지 길이가 양수여야 합니다.	El árbol de especies requiere longitudes de rama positivas.	Les branches de l’arbre des espèces doivent avoir des longueurs positives.	Alle Äste des Artenbaums benötigen positive Längen.
+The species tree is not ultrametric.	物种树不是超度量树，根到各叶的距离不一致。	物種樹不是超度量樹，根到各葉的距離不一致。	種系統樹の根から各末端までの距離が異なります。	종 계통수의 뿌리와 각 말단 사이의 거리가 다릅니다.	El árbol de especies no es ultramétrico.	L’arbre des espèces n’est pas ultramétrique.	Der Artenbaum ist nicht ultrametrisch.
+Start Docker Desktop. First run loads the bundled ALE image.	请启动 Docker Desktop。首次运行会加载随附的 ALE 镜像。	請啟動 Docker Desktop。首次執行會載入隨附的 ALE 映像。	Docker Desktop を起動してください。初回に付属の ALE イメージを読み込みます。	Docker Desktop을 시작하세요. 처음 실행 시 포함된 ALE 이미지를 불러옵니다.	Inicie Docker Desktop. El primer uso carga la imagen ALE incluida.	Lancez Docker Desktop. La première exécution charge l’image ALE fournie.	Docker Desktop starten. Beim ersten Lauf wird das ALE-Image geladen.
+Use a rooted, ultrametric species tree with time lengths. Dated ALE does not set a seed.	请使用有根、等距且枝长表示时间的物种树。Dated 模式不指定随机种子。	請使用有根、等距且枝長表示時間的物種樹。Dated 模式不指定隨機種子。	時間を枝長とする有根の超距離木を使用します。乱数シードは指定できません。	시간을 가지 길이로 한 유근 초거리 계통수를 사용하세요. 시드는 설정할 수 없습니다.	Use un árbol ultramétrico enraizado con tiempos. No se fija la semilla.	Utilisez un arbre ultramétrique enraciné gradué en temps. La graine n’est pas fixée.	Verwurzelten ultrametrischen Zeitbaum verwenden. Kein fester Startwert möglich.
+? indicates an unidentified lineage.	? 表示无法确定的谱系。	? 表示無法確定的譜系。	? は不明な系統です。	?는 미확인 계통을 나타냅니다.	? indica un linaje no identificado.	? indique une lignée non identifiée.	? kennzeichnet eine unbekannte Abstammungslinie.
+Editable trees · BBA for the tree library · TOML for original Biloba	导出可编辑的树 · 树库用 BBA · 原版 Biloba 用 TOML	匯出可編輯的樹 · 樹庫用 BBA · 原版 Biloba 用 TOML	編集可能な樹 · ライブラリは BBA · オリジナル版 Biloba は TOML	편집 가능한 계통수 · 라이브러리는 BBA · 원본 Biloba는 TOML	Árboles editables · BBA para la biblioteca · TOML para Biloba original	Arbres modifiables · BBA pour la bibliothèque · TOML pour Biloba d’origine	Editierbare Bäume · BBA für die Bibliothek · TOML für das ursprüngliche Biloba
+Divergence dating	分歧时间估算	分歧時間估算	分岐年代推定	분기 시기 추정	Datación de divergencias	Datation des divergences	Divergenzzeiten schätzen
+Sequence alignment	序列比对文件	序列比對檔案	配列アラインメント	서열 정렬	Alineamiento de secuencias	Alignement de séquences	Sequenzalignment
+Choose an alignment	选择比对文件	選擇比對檔案	アラインメントを選択	정렬 파일 선택	Elegir alineamiento	Choisir un alignement	Alignment auswählen
+Substitution model	替换模型	替換模型	置換モデル	치환 모델	Modelo de sustitución	Modèle de substitution	Substitutionsmodell
+Protein	蛋白质	蛋白質	タンパク質	단백질	Proteína	Protéine	Protein
+Approximate likelihood	近似似然	近似概似	近似尤度	근사 우도	Verosimilitud aproximada	Vraisemblance approchée	Approximierte Likelihood
+Exact likelihood	精确似然	精確概似	厳密尤度	정확한 우도	Verosimilitud exacta	Vraisemblance exacte	Exakte Likelihood
+Molecular clock	分子钟	分子鐘	分子時計	분자 시계	Reloj molecular	Horloge moléculaire	Molekulare Uhr
+Strict clock	严格分子钟	嚴格分子鐘	厳密な分子時計	엄격한 분자 시계	Reloj estricto	Horloge stricte	Strikte Uhr
+Independent rates	独立速率	獨立速率	独立速度	독립 속도	Tasas independientes	Taux indépendants	Unabhängige Raten
+Correlated rates	相关速率	相關速率	相関速度	상관 속도	Tasas correlacionadas	Taux corrélés	Korrelierte Raten
+Rate prior	速率先验	速率先驗	速度の事前分布	속도 사전분포	Distribución previa de la tasa	A priori du taux	Ratenprior
+Select a rooted species tree and a matching alignment.	请选择一棵有根物种树和与其叶名称匹配的比对文件。	請選擇一棵有根物種樹和與其葉名稱相符的比對檔案。	有根種系統樹と対応するアラインメントを選択してください。	뿌리가 있는 종 계통수와 일치하는 정렬을 선택하세요.	Elija un árbol de especies enraizado y su alineamiento.	Choisissez un arbre d’espèces enraciné et son alignement.	Gewurzelten Artenbaum und passendes Alignment wählen.
+Click an internal node to calibrate it.	点击内部节点添加校准，根节点必填。	點選內部節點新增校準，根節點必填。	内部節をクリックして較正します。根は必須です。	내부 노드를 눌러 보정하세요. 뿌리는 필수입니다.	Pulse un nodo interno para calibrarlo. La raíz es obligatoria.	Cliquez sur un nœud interne pour le calibrer. La racine est obligatoire.	Inneren Knoten zur Kalibrierung anklicken. Wurzel erforderlich.
+Soft bounds	软校准范围	軟校準範圍	ソフト境界	소프트 경계	Límites flexibles	Bornes souples	Weiche Grenzen
+Minimum	下限	下限	下限	하한	Mínimo	Minimum	Minimum
+Maximum	上限	上限	上限	상한	Máximo	Maximum	Maximum
+Minimum ESS	节点年龄最小 ESS	節點年齡最小 ESS	最小 ESS	최소 ESS	ESS mínimo	ESS minimal	Kleinste ESS
+Single chain. Compare independent runs and inspect traces.	本次为单链，需更换种子独立重复运行并检查采样轨迹。	本次為單鏈，請更換種子獨立重複執行並檢查取樣軌跡。	単一チェーンです。独立した実行結果を比較し、トレースを確認してください。	단일 체인입니다. 독립 실행을 비교하고 궤적을 확인하세요.	Una cadena. Compare ejecuciones independientes y revise las trazas.	Chaîne unique. Comparez les exécutions indépendantes et vérifiez les traces.	Eine Kette. Unabhängige Läufe vergleichen und Spuren prüfen.
+Output folder	打开结果目录	開啟結果目錄	出力フォルダ	결과 폴더	Carpeta de resultados	Dossier des résultats	Ausgabeordner
+Save to library	保存到树库	儲存到樹庫	ライブラリに保存	라이브러리에 저장	Guardar en biblioteca	Enregistrer dans la bibliothèque	In Bibliothek speichern
+Run MCMCtree	运行 MCMCtree	執行 MCMCtree	MCMCtree を実行	MCMCtree 실행	Ejecutar MCMCtree	Lancer MCMCtree	MCMCtree starten
+Select a rooted tree with 3–1,025 tips.	请选择有 3 至 1025 个叶子的有根树。	請選擇有 3 至 1025 個葉的有根樹。	葉が 3～1025 個の有根樹を選んでください。	잎이 3~1025개인 유근 트리를 선택하세요.	Elija un árbol enraizado de 3 a 1025 hojas.	Choisissez un arbre enraciné de 3 à 1025 feuilles.	Gewurzelten Baum mit 3 bis 1025 Blättern wählen.
+Use aligned FASTA or sequential PHYLIP with one sequence per tip.	请用已比对的 FASTA 或顺序式 PHYLIP，每个叶子一条序列。	請用已比對的 FASTA 或循序式 PHYLIP，每個葉一條序列。	整列済み FASTA または逐次 PHYLIP で各葉に 1 配列を指定してください。	정렬된 FASTA 또는 순차 PHYLIP에서 잎마다 서열 하나를 지정하세요.	Use FASTA alineado o PHYLIP secuencial con una secuencia por hoja.	Utilisez un FASTA aligné ou PHYLIP séquentiel avec une séquence par feuille.	Aligniertes FASTA oder sequenzielles PHYLIP mit einer Sequenz pro Blatt verwenden.
+Missing sequences	缺少序列	缺少序列	不足している配列	누락된 서열	Secuencias ausentes	Séquences manquantes	Fehlende Sequenzen
+Unknown tips	树上没有的序列名称	樹上沒有的序列名稱	樹にない配列名	트리에 없는 서열 이름	Nombres fuera del árbol	Noms absents de l’arbre	Namen außerhalb des Baums
+Check sequence type, characters and alignment length.	请检查序列类型、字符和比对长度。	請檢查序列類型、字元和比對長度。	配列の種類、文字、整列長を確認してください。	서열 유형, 문자와 정렬 길이를 확인하세요.	Revise el tipo de secuencia, caracteres y longitud del alineamiento.	Vérifiez le type, les caractères et la longueur de l’alignement.	Sequenztyp, Zeichen und Alignmentlänge prüfen.
+Alignment exceeds 100 million characters.	比对结果超过 1 亿个字符。	比對結果超過 1 億個字元。	アラインメントが 1 億文字を超えています。	정렬이 1억 자를 넘습니다.	El alineamiento supera los 100 millones de caracteres.	L’alignement dépasse 100 millions de caractères.	Alignment überschreitet 100 Millionen Zeichen.
+Check the MCMC settings and rate prior.	请检查 MCMC 参数和速率先验。	請檢查 MCMC 參數和速率先驗。	MCMC 設定と速度の事前分布を確認してください。	MCMC 설정과 속도 사전분포를 확인하세요.	Revise MCMC y la distribución previa de la tasa.	Vérifiez les paramètres MCMC et l’a priori du taux.	MCMC-Einstellungen und Ratenprior prüfen.
+Protein dating requires at least four tips.	蛋白质定年至少需要 4 个叶子。	蛋白質定年至少需要 4 個葉。	タンパク質の年代推定には 4 葉以上必要です。	단백질 연대 추정에는 잎이 4개 이상 필요합니다.	La datación con proteínas requiere al menos cuatro hojas.	La datation par protéines nécessite au moins quatre feuilles.	Proteindatierung erfordert mindestens vier Blätter.
+Enter positive lower and upper ages consistent with the ancestors.	请填写正数年龄下限和上限，下限须小于本节点及祖先的上限。	請填寫正數年齡下限和上限，下限須小於本節點及祖先的上限。	正の上下限を指定し、祖先の年代との整合性を確認してください。	조상 연대와 일치하는 양수 하한과 상한을 입력하세요.	Introduzca límites positivos compatibles con los ancestros.	Saisissez des bornes positives compatibles avec les ancêtres.	Positive, mit den Vorfahren vereinbare Altersgrenzen eingeben.
+At most 200 calibrations.	最多设置 200 个校准点。	最多設定 200 個校準點。	較正点は 200 個までです。	최대 200개까지 보정할 수 있습니다.	Máximo 200 calibraciones.	200 calibrations au maximum.	Maximal 200 Kalibrierungen.
+Incomplete or inconsistent MCMCtree output.	MCMCtree 输出不完整或与输入树不一致。	MCMCtree 輸出不完整或與輸入樹不一致。	MCMCtree の出力が不完全か、整合しません。	MCMCtree 출력이 불완전하거나 일치하지 않습니다.	Salida de MCMCtree incompleta o incoherente.	Sortie MCMCtree incomplète ou incohérente.	MCMCtree-Ausgabe unvollständig oder inkonsistent.
+File too large	文件过大	檔案過大	ファイルが大きすぎます	파일이 너무 큼	Archivo demasiado grande	Fichier trop volumineux	Datei zu groß
+Gene order	基因排布	基因排列	遺伝子配列順序	유전자 배열	Orden génico	Ordre des gènes	Genreihenfolge
+Invalid Prodigal header	无法解析 Prodigal 标题	無法解析 Prodigal 標題	Prodigal ヘッダーが無効です	잘못된 Prodigal 헤더	Cabecera de Prodigal no válida	En-tête Prodigal non valide	Ungültiger Prodigal-Header
+Duplicate gene ID	基因 ID 重复	基因 ID 重複	遺伝子 ID が重複しています	중복 유전자 ID	ID de gen duplicado	Identifiant de gène en double	Doppelte Gen-ID
+Gene ID not found	找不到基因 ID	找不到基因 ID	遺伝子 ID が見つかりません	유전자 ID를 찾을 수 없습니다	No se encontró el ID de gen	Identifiant de gène introuvable	Gen-ID nicht gefunden
+Mixed contigs in one row	同一行包含不同 contig	同一列包含不同 contig	同じ行に複数のコンティグがあります	같은 행에 다른 컨티그가 있습니다	Varios contigs en una fila	Plusieurs contigs dans une ligne	Verschiedene Contigs in einer Zeile
+Start with id, then one unique column per gene.	首列须为 id，其后每种基因一列，列名不能重复或留空。	首欄須為 id，之後每種基因一欄，欄名不可重複或留空。	先頭列は id とし、遺伝子ごとに一意の列名を付けてください。	첫 열은 id이며 유전자별로 고유한 열 이름을 지정하세요.	Empiece por id y use una columna única por gen.	Commencez par id, puis une colonne distincte par gène.	Mit id beginnen, dann eine eindeutige Spalte pro Gen.
+Import TSV	导入 TSV	匯入 TSV	TSV を読み込む	TSV 가져오기	Importar TSV	Importer un TSV	TSV importieren
+Load Prodigal FASTA	载入 Prodigal FASTA	載入 Prodigal FASTA	Prodigal FASTA を読み込む	Prodigal FASTA 불러오기	Cargar FASTA de Prodigal	Charger un FASTA Prodigal	Prodigal-FASTA laden
+Saved coordinates	已保存坐标	已儲存座標	保存済みの座標	저장된 좌표	Coordenadas guardadas	Coordonnées enregistrées	Gespeicherte Koordinaten
+Select a Prodigal FASTA file.	请载入 Prodigal 输出的 FASTA 文件。	請載入 Prodigal 輸出的 FASTA 檔案。	Prodigal の FASTA ファイルを選択してください。	Prodigal FASTA 파일을 선택하세요.	Seleccione un archivo FASTA de Prodigal.	Sélectionnez un fichier FASTA Prodigal.	Eine Prodigal-FASTA-Datei auswählen.
+Paste or import a TSV. Use one tip per row and one gene per column. Enter short IDs from the same contig. Separate copies with a semicolon.	粘贴表格或导入 TSV。每行一个叶节点，每列一种基因。同一行只填同一条 contig 上的短 ID，多拷贝用分号分隔。	貼上表格或匯入 TSV。每列一個葉節點，每欄一種基因。同一列只填同一條 contig 上的短 ID，多個拷貝用分號分隔。	TSV を貼り付けるか読み込みます。行は葉、列は遺伝子です。同じ行には同一コンティグの短い ID を入力し、複数のコピーはセミコロンで区切ります。	TSV를 붙여 넣거나 가져오세요. 행은 잎, 열은 유전자입니다. 한 행에는 같은 컨티그의 짧은 ID만 입력하고 여러 사본은 세미콜론으로 구분하세요.	Pegue o importe un TSV. Una hoja por fila y un gen por columna. Use ID cortos del mismo contig en cada fila y separe copias con punto y coma.	Collez ou importez un TSV. Une feuille par ligne et un gène par colonne. Utilisez les identifiants courts du même contig par ligne. Séparez les copies par un point-virgule.	TSV einfügen oder importieren. Ein Blatt pro Zeile, ein Gen pro Spalte. Nur kurze IDs desselben Contigs je Zeile eintragen. Kopien durch Semikolon trennen.
+Gene order is shown only in the Rectangular layout.	基因排布仅在矩形布局中显示。	基因排列僅在矩形布局中顯示。	遺伝子の並びは矩形レイアウトでのみ表示されます。	유전자 배열은 직사각형 레이아웃에서만 표시됩니다.	El orden génico solo se muestra en la vista rectangular.	L’ordre des gènes s’affiche uniquement en mode rectangulaire.	Die Genreihenfolge ist nur im rechteckigen Layout sichtbar.
+Arrow style	箭头样式	箭頭樣式	矢印の形	화살표 스타일	Estilo de flecha	Style de flèche	Pfeilform
+Block arrow	实心箭头	實心箭頭	ブロック矢印	블록 화살표	Flecha de bloque	Flèche pleine	Blockpfeil
+Swallowtail arrow	燕尾箭头	燕尾箭頭	燕尾矢印	제비꼬리 화살표	Flecha con muesca	Flèche échancrée	Pfeil mit Kerbe
+Thin arrow	细箭头	細箭頭	細い矢印	가는 화살표	Flecha fina	Flèche fine	Schmaler Pfeil
+No arrow	无箭头	無箭頭	矢印なし	화살표 없음	Sin flecha	Sans flèche	Ohne Pfeil

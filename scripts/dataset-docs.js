@@ -28,7 +28,7 @@ export function datasetDocs() {
   const anchors = {
     leaf_label: "dataset-leaf-label", node: "dataset-node", branch: "dataset-branch",
     colored_range: "dataset-colored-range", colored_strip: "dataset-colored-strip",
-    heatmap: "dataset-heatmap", bar: "dataset-bar", binary: "dataset-binary", MSA: "dataset-msa",
+    heatmap: "dataset-heatmap", bar: "dataset-bar", binary: "dataset-binary", gene_order: "dataset-gene-order", MSA: "dataset-msa",
     timescale: "dataset-timescale",
   };
 

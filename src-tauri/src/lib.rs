@@ -1,3 +1,7 @@
+mod ale;
+mod dating;
+mod finder;
+mod tree_library;
 mod github;
 mod mcp;
 
@@ -69,7 +73,9 @@ fn open_project_page(page: String) -> Result<(), String> {
 }
 
 fn read_file_payload(path: String) -> Result<FilePayload, String> {
-  let content = fs::read_to_string(&path).map_err(|error| format!("Could not read {path}: {error}"))?;
+  let content = if Path::new(&path).extension().and_then(|v|v.to_str()).is_some_and(|v|v.eq_ignore_ascii_case("bba")) {
+    tree_library::decode(Path::new(&path))?
+  } else {fs::read_to_string(&path).map_err(|error| format!("Could not read {path}: {error}"))?};
   let file_path = Path::new(&path);
   Ok(FilePayload {
     name: file_path
@@ -91,6 +97,9 @@ fn read_file_payload(path: String) -> Result<FilePayload, String> {
 pub fn run() {
   tauri::Builder::default()
     .plugin(tauri_plugin_dialog::init())
+    .manage(ale::AleState::default())
+    .manage(dating::DatingState::default())
+    .manage(finder::OpenFiles::default())
     .manage(mcp::McpState::default())
     .setup(|app| {
       if cfg!(debug_assertions) {
@@ -111,7 +120,11 @@ pub fn run() {
       Ok(())
     })
     .invoke_handler(tauri::generate_handler![
-      read_file_payloads,
+      dating::run_dating, dating::cancel_dating, dating::show_dating,
+      ale::select_ale, ale::run_ale, ale::cancel_ale,
+      tree_library::library_root, tree_library::library_set_root, tree_library::library_list, tree_library::library_mkdir,
+      tree_library::library_trash, tree_library::library_move, tree_library::library_read, tree_library::library_write, tree_library::export_bba,
+      finder::take_open_files, read_file_payloads,
       write_text_file,
       write_binary_file,
       open_project_page,
@@ -129,8 +142,14 @@ pub fn run() {
       mcp::mcp_status,
       mcp::mcp_respond
     ])
-    .run(tauri::generate_context!())
-    .expect("error while running tauri application");
+    .build(tauri::generate_context!())
+    .expect("error while building tauri application")
+    .run(|_app, _event| {
+      #[cfg(target_os = "macos")]
+      if let tauri::RunEvent::Opened { urls } = _event {
+        finder::opened(_app, urls);
+      }
+    });
 }
 
 #[cfg(test)]

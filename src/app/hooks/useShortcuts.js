@@ -10,6 +10,7 @@ export function useShortcuts({
   useEffect(() => {
     const isMac = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
     const handleShortcut = (event) => {
+      if(document.querySelector("[data-library-home]")) return;
       const key = event.key.toLowerCase();
       const primaryModifier = isMac ? event.metaKey : event.ctrlKey;
       const hasUnexpectedModifier = event.altKey || (isMac ? event.ctrlKey : event.metaKey);

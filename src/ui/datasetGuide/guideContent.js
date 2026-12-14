@@ -932,6 +932,28 @@ const sepSetting = {
   "zh-TW": ["sep", "欄分隔符：'\\s'（任意空白和定位字元）、\"\\t\"、\",\" 或 \";\"。預設 '\\s'。"],
 };
 
+en.types.gene_order = {
+  name: "Gene order",
+  columnsNote: "Start with id and include at least one gene column. Use tab separators so empty cells retain their positions.",
+  summary: "In a rectangular tree, plot genes by position and strand. Paste or import a TSV and load the matching Prodigal FASTA. The bp axis starts at the leftmost selected base of each row, with the same scale for all tips.",
+  columns: [["id", "One tree tip per row."], ["any other column", "Use a gene name as the column heading. Enter short IDs from one contig per row. Leave absent genes blank. Separate copies with a semicolon."]],
+  settings: [["coordinates", "Saved automatically from FASTA for the IDs in the table."], ["arrow_style", "block, swallowtail, thin or none."], ["track_width, height_factor, border_width", "Track width, relative gene height and outline width."], ["color_palette", "Colors in column order."], ["show_axis, show_legend, show_labels", "Show the bp scale, color key and names that fit."]]
+};
+zhCN.types.gene_order = {
+  name: "基因排布",
+  columnsNote: "首列为 id，后面至少一列基因。建议使用制表符分隔，保留缺失基因的空单元格。",
+  summary: "使用矩形树布局，粘贴或导入 TSV 并载入匹配的 Prodigal FASTA 文件。各行从最左侧所选基因的起点开始，按统一的 bp 比例展示基因的位置和方向。",
+  columns: [["id", "每行一个叶节点。"], ["其他任意列", "列名为基因名，单元格填短 ID。每行必须来自同一条 contig。缺失留空，多拷贝用分号分隔。"]],
+  settings: [["coordinates", "从 FASTA 自动保存表中 ID 对应的坐标和方向。"], ["arrow_style", "block 实心、swallowtail 燕尾、thin 细箭头或 none 无箭头。"], ["track_width, height_factor, border_width", "轨道宽度、相对高度和边框宽度。"], ["color_palette", "按列排列的基因颜色。"], ["show_axis, show_legend, show_labels", "显示长度轴、图例和能放下的基因名。"]]
+};
+zhTW.types.gene_order = {
+  name: "基因排列",
+  columnsNote: "首欄為 id，之後至少一欄基因。建議使用定位字元分隔，保留缺失基因的空白儲存格。",
+  summary: "使用矩形樹布局，貼上或匯入 TSV 並載入對應的 Prodigal FASTA 檔案。各列從最左側所選基因的起點開始，使用同一 bp 比例顯示位置與方向。",
+  columns: [["id", "每列一個葉節點。"], ["其他任意欄", "欄名為基因名，儲存格填短 ID。每列須來自同一條 contig。缺失留空，多個拷貝用分號分隔。"]],
+  settings: [["coordinates", "從 FASTA 自動儲存表中 ID 的座標和方向。"], ["arrow_style", "block 實心、swallowtail 燕尾、thin 細箭頭或 none 無箭頭。"], ["track_width, height_factor, border_width", "軌道寬度、相對高度和邊框寬度。"], ["color_palette", "依欄排列的基因顏色。"], ["show_axis, show_legend, show_labels", "顯示長度軸、圖例與放得下的基因名。"]]
+};
+
 const withSep = (guide, language) => ({
   ...guide,
   types: Object.fromEntries(Object.entries(guide.types).map(([type, text]) => [
@@ -942,7 +964,7 @@ const withSep = (guide, language) => ({
 
 const guides = { en: withSep(en, "en"), "zh-CN": withSep(zhCN, "zh-CN"), "zh-TW": withSep(zhTW, "zh-TW") };
 
-export const guideTypeOrder = ["leaf_label", "node", "branch", "colored_range", "colored_strip", "heatmap", "bar", "binary", "MSA", "timescale"];
+export const guideTypeOrder = ["leaf_label", "node", "branch", "colored_range", "colored_strip", "heatmap", "bar", "binary", "gene_order", "MSA", "timescale"];
 
 // First cells of the data format tables that describe rows or columns instead of naming them. They are
 // found by their English text: every language lists the same entries in the same order.

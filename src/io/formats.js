@@ -8,7 +8,7 @@ export const importFormats = [
   { id: "phyloxml", label: "phyloXML", extensions: ".xml, .phyloxml" },
   { id: "nexml", label: "NeXML", extensions: ".xml, .nexml" },
   { id: "phyjson", label: "phyJSON", extensions: ".json" },
-  { id: "project", label: "Biloba Project", extensions: ".toml" }
+  { id: "project", label: "Biloba Project", extensions: ".bba" }
 ];
 
 export const exportFormats = [
@@ -40,10 +40,10 @@ export function inferImportFormat(file, selectedFormat) {
   const trimmed = file.content.trim();
   if (hasBilobaNexusBlock(file.content)) return "biloba-nexus";
   if (lower.endsWith(".toml") || lower.endsWith(".biloba")) return "toml";
-  if (lower.endsWith(".nex") || lower.endsWith(".nexus") || trimmed.toLowerCase().startsWith("#nexus")) return "nexus";
-  if (lower.endsWith(".phyloxml") || trimmed.includes("<phyloxml") || trimmed.includes("<phylogeny")) return "phyloxml";
-  if (lower.endsWith(".nexml") || trimmed.includes("<nex:nexml") || trimmed.includes("<nexml")) return "nexml";
-  if (lower.endsWith(".json") || trimmed.startsWith("{")) return "phyjson";
+  if (lower.endsWith(".nex") || lower.endsWith(".nexus") || lower.endsWith(".nxs") || trimmed.toLowerCase().startsWith("#nexus")) return "nexus";
+  if (lower.endsWith(".phyloxml") || /<(?:[\w.-]+:)?(?:phyloxml|phylogeny)\b/i.test(trimmed)) return "phyloxml";
+  if (lower.endsWith(".nexml") || /<(?:[\w.-]+:)?nexml\b/i.test(trimmed)) return "nexml";
+  if (lower.endsWith(".json") || lower.endsWith(".phyjson") || trimmed.startsWith("{")) return "phyjson";
   if (isLeafLabelDataset(file.content) || isNodeDataset(file.content) || isColoredRangeDataset(file.content)) return "dataset";
   return "newick";
 }

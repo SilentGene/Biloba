@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   cloneTreeForView,
   collectNodeLabelRange,
@@ -108,15 +108,23 @@ export function useTreeData({
     max: defaultSettings.nodeLabelMax
   });
 
-  const visualDatasets = useMemo(() => datasets.filter((dataset) => (
+  // A draft is for rendering only. It must never enter file state, undo history or exports.
+  const [datasetPreview, setDatasetPreview] = useState(null);
+  const renderedDatasets = useMemo(() => {
+    if (!datasetPreview) return datasets;
+    if (!datasets.some((item) => item.id === datasetPreview.id)) return [...datasets, datasetPreview];
+    return datasets.map((item) => item.id === datasetPreview.id ? datasetPreview : item);
+  }, [datasetPreview, datasets]);
+
+  const visualDatasets = useMemo(() => renderedDatasets.filter((dataset) => (
     dataset.enabled
       && !styleDatasetTypes.includes(dataset.type)
       && datasetShownInLayout(dataset, settings.layout)
-  )), [datasets, settings.layout]);
+  )), [renderedDatasets, settings.layout]);
 
   const { labelColor, labelSize } = settings;
 
-  const stylingDatasets = styleDatasets || datasets;
+  const stylingDatasets = styleDatasets || renderedDatasets;
 
   // Style rules and the node symbol / branch columns of leaf_label datasets, matched to this tree.
   const liveEffects = useMemo(
@@ -160,6 +168,6 @@ export function useTreeData({
   return {
     branchStats, displayTree, effectiveBranchStyles, effectiveCladeAnnotations, effectiveColoredRanges,
     effectiveLabelStyles, effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges, selected, timeTree, tree, treeError, treeStats,
-    treeSummaryById, visualDatasets
+    treeSummaryById, visualDatasets, setDatasetPreview
   };
 }

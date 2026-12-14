@@ -155,7 +155,7 @@ export function matchedDatasetRowsForProject(dataset, tree) {
   if (["NODE", "COLORED_RANGE"].includes(dataset.type)) {
     return rows.filter((row) => resolveDatasetNodeTargets(row, indexes, leaves).length > 0);
   }
-  if (["HEATMAP", "BAR", "BINARY"].includes(dataset.type)) {
+  if (["HEATMAP", "BAR", "BINARY", "GENE_ORDER"].includes(dataset.type)) {
     const leafTokens = new Set(leaves.flatMap((leaf) => [leaf.id, leaf.name].filter(Boolean).map((value) => String(value).toLowerCase())));
     return rows.filter((row) => leafTokens.has(String(row.id || "").toLowerCase()));
   }

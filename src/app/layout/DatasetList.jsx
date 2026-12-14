@@ -1,3 +1,4 @@
+import { openSheet } from "../dialogs/openSheet.js";
 import {
   ChevronDown,
   Eye,
@@ -14,6 +15,11 @@ import { useLanguage } from "../../i18n.jsx";
 // The datasets of the current file: show/hide, reorder, delete, edit.
 export function DatasetList() {
   const { t } = useLanguage();
+  const context = useAppContext();
+  function editSheet(dataset) {
+    context.selectDatasetForEditing(dataset);
+    openSheet(context, dataset);
+  }
   const {
     datasetDropTarget,
     datasets,
@@ -22,14 +28,12 @@ export function DatasetList() {
     finishDatasetDrag,
     moveDataset,
     moveDatasetByOffset,
-    openDatasetFiles,
-    selectDatasetForEditing,
     selectedDataset,
     setDatasetDropTarget,
     setDraggedDatasetId,
     settings,
     toggleDatasetVisibility
-  } = useAppContext();
+  } = context;
 
   // Reordering by mouse uses pointer events (the window's native file drop
   // disables the webview's own drag and drop).
@@ -78,7 +82,7 @@ export function DatasetList() {
       <div className="sidebar-section-title">
         <ChevronDown size={14} />
         <h2>{t("Datasets")}</h2>
-        <button type="button" aria-label={t("Import dataset")} title={t("Import dataset")} onClick={openDatasetFiles}>
+        <button type="button" aria-label={t("New dataset")} title={t("New dataset")} onClick={() => openSheet(context)}>
           <Plus size={15} />
         </button>
       </div>
@@ -89,7 +93,8 @@ export function DatasetList() {
         {datasets.map((dataset) => {
           const layoutDisabled = !datasetShownInLayout(dataset, settings.layout);
           const visibilityTitle = layoutDisabled
-            ? dataset.type === "MSA" ? t("Alignments are shown only in the Rectangular layout") : t("Dataset is hidden in Unrooted layout")
+            ? dataset.type === "GENE_ORDER" ? t("Gene order is shown only in the Rectangular layout.")
+            : dataset.type === "MSA" ? t("Alignments are shown only in the Rectangular layout") : t("Dataset is hidden in Unrooted layout")
             : dataset.enabled ? t("Hide dataset") : t("Show dataset");
           const handleVisibilityToggle = (event) => {
             event.stopPropagation();
@@ -127,11 +132,11 @@ export function DatasetList() {
                 tabIndex={0}
                 className={`sidebar-row dataset-row ${selectedDataset === dataset.id ? "active" : ""} ${dataset.enabled ? "" : "disabled"} ${layoutDisabled ? "layout-disabled" : ""}`}
                 style={{ "--dataset-line-color": dataset.color }}
-                onClick={() => selectDatasetForEditing(dataset)}
+                onClick={() => editSheet(dataset)}
                 onKeyDown={(event) => {
                   if (event.key !== "Enter" && event.key !== " ") return;
                   event.preventDefault();
-                  selectDatasetForEditing(dataset);
+                  editSheet(dataset);
                 }}
                 title={t("Edit {name} in Dataset Editor", { name: dataset.name })}
               >

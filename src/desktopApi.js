@@ -1,3 +1,4 @@
+import { desktopLibrary } from "./library/service.js";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { documentDir, join } from "@tauri-apps/api/path";
@@ -27,14 +28,14 @@ const importFilters = {
   phyloxml: [{ name: msg("phyloXML trees"), extensions: ["phyloxml", "xml"] }],
   nexml: [{ name: msg("NeXML trees"), extensions: ["nexml", "xml"] }],
   phyjson: [{ name: msg("phyJSON trees"), extensions: ["json"] }],
-  project: [{ name: msg("Biloba project"), extensions: ["toml", "biloba"] }],
+  project: [{ name: msg("Biloba project"), extensions: ["bba"] }],
   dataset: [{ name: msg("Biloba dataset"), extensions: ["toml"] }]
 };
 
 const allImportFilters = [
   {
     name: msg("Biloba supported files"),
-    extensions: ["nwk", "newick", "tree", "treefile", "nex", "nexus", "phyloxml", "nexml", "xml", "json", "toml", "biloba", "txt"]
+    extensions: ["nwk", "newick", "tree", "treefile", "nex", "nexus", "phyloxml", "nexml", "xml", "json", "toml", "bba", "txt"]
   }
 ];
 
@@ -44,7 +45,7 @@ function isTauriRuntime() {
 
 function filtersFor(format) {
   const filters = (importFilters[format] || allImportFilters).map((filter) => ({ ...filter, name: t(filter.name) }));
-  return format === "dataset"
+  return format === "dataset" || format === "project"
     ? filters
     : [...filters, { name: t("All files"), extensions: ["*"] }];
 }
@@ -158,6 +159,23 @@ function appUpdater() {
 function tauriDesktopApi() {
   const github = gitHubStorage();
   return {
+    library: desktopLibrary(),
+    onOpenFiles: (notify) => listen("biloba-open-files", notify),
+    takeOpenFiles: () => invoke("take_open_files"),
+    exportAges: async (content, fileName) => {
+      const path = await save({ defaultPath: fileName, filters: [{ name: "TSV", extensions: ["tsv"] }] });
+      if (path) await invoke("write_text_file", { path, content });
+    },
+    runDating: (request) => invoke("run_dating", { request }),
+    cancelDating: () => invoke("cancel_dating"),
+    showDating: () => invoke("show_dating"),
+    runAle: (request) => invoke("run_ale", { request }),
+    cancelAle: () => invoke("cancel_ale"),
+    selectAle: (reset) => invoke("select_ale", { reset }),
+    exportReconciliation: async (content) => {
+      const path = await save({ defaultPath: "reconciliation.json", filters: [{ name: "JSON", extensions: ["json"] }] });
+      if (path) await invoke("write_text_file", { path, content });
+    },
     openProjectPage: (page) => invoke("open_project_page", { page }),
     github,
     updates: appUpdater(),

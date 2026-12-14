@@ -12,6 +12,7 @@ export function Workspace() {
     canvasAlert,
     currentFileName,
     displayTree,
+    library,
     openFiles,
     openFilesAs,
     replacePopoverVisible,
@@ -32,6 +33,7 @@ export function Workspace() {
         <TreeErrorState fileName={currentFileName} message={treeError} />
       ) : (
         <EmptyWorkspace
+          onOpenLibrary={library.enabled ? openFiles : null}
           onImportTree={openFiles}
           onOpenProject={() => openFilesAs("project")}
         />

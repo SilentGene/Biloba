@@ -8,12 +8,13 @@ import {
   heatmapDatasetStats,
   heatmapDatasetTrackWidth
 } from "../../datasets/tracks.js";
+import { geneStyle } from "../../datasets/geneOrder.js";
 import { msaTrackWidth } from "../../datasets/msa.js";
 
 // All dataset tracks, and the halo drawn around the hovered node.
 export function createTrackDrawing({
   addContent, datasets, drawBarDataset, drawBinaryDataset, drawColoredStripDataset,
-  drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap,
+  drawHeatmapDataset, drawGeneDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap,
   markDataset = (_dataset, draw) => draw(), outer, rectDatasetStartX, rectHeight, rectTop, scope, settings
 }) {
   const attachEnabled = !isUnrooted && !(isRectangular && settings.invertTree);
@@ -51,6 +52,12 @@ export function createTrackDrawing({
         if (isUnrooted) return;
         drawBinaryDataset(dataset, trackOffset);
         trackOffset += binaryDatasetTrackWidth(dataset, leafGap);
+        return;
+      }
+      if (dataset.type === "GENE_ORDER") {
+        if (!isRectangular) return;
+        drawGeneDataset(dataset, trackOffset);
+        trackOffset += geneStyle(dataset).width;
         return;
       }
       if (dataset.type === "MSA") {

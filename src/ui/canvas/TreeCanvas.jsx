@@ -108,7 +108,7 @@ export function TreeCanvas({
     tooltipIsTip, tooltipMeta, tooltipTitle, visibleLabelEvery
   } = useCanvasMeta({
     cladeAnnotations, hoveredLeafId, hoveredNodeId, invertedRectLabelX, isRectangular, isUnrooted,
-    layout, leaves, maxDistance, nodeMenu, positions, radialOuter, rectLabelX, rectPoint, rectWidth,
+    layout, leaves, maxDistance, nodeMenu, positions, radialLayoutScale, radialOuter, rectLabelX, rectPoint, rectWidth,
     scaleMenu, selectedTipId, settings, showAllTipLabels, tree, unrootedScale
   });
 

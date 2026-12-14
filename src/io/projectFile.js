@@ -187,10 +187,10 @@ function editsTable(project) {
 // The dataset's rows that match any of the trees, with nodes named by tips where they came from
 // styles of the shown tree. Style rules are all kept: a rule matching nothing now may match a tree
 // opened later.
-function datasetSource(dataset, project) {
+function datasetSource(dataset, project, keepAllRows) {
   const active = project.trees[project.activeTree] || project.trees[0];
   const rows = datasetRowsForEditor(dataset);
-  const matched = new Set(isStyleRulesDataset(dataset) ? rows : []);
+  const matched = new Set(keepAllRows || isStyleRulesDataset(dataset) ? rows : []);
   project.trees.forEach((tree) => {
     matchedDatasetRowsForProject(dataset, cachedNewickTree(tree.newick)).forEach((row) => matched.add(row));
   });
@@ -223,9 +223,10 @@ function legendEntriesText(entries) {
 
 /**
  * @param {Project} project
+ * @param {{ keepAllDatasetRows?: boolean }} [options] Retain shared data when removing a tree from a project.
  * @returns {string}
  */
-export function projectToToml(project) {
+export function projectToToml(project, { keepAllDatasetRows = false } = {}) {
   // Only Biloba's own dataset types can be saved in a project.
   const datasets = (project.datasets || []).filter((dataset) => datasetRootByType[dataset.type]);
   const treeKeys = uniqueKeys(project.trees.map((tree) => tree.name));
@@ -254,7 +255,7 @@ export function projectToToml(project) {
   });
   // Each dataset as its [[dataset.<type>]] table, in drawing order.
   datasets.forEach((dataset) => {
-    const [header, ...rest] = datasetSource(dataset, project).split("\n");
+    const [header, ...rest] = datasetSource(dataset, project, keepAllDatasetRows).split("\n");
     sections.push([header, ...(dataset.enabled === false ? ["enabled = false"] : []), ...rest].join("\n"));
   });
   return [head, ...sections].join("\n\n") + "\n";

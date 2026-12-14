@@ -1,0 +1,10 @@
+[[dataset.gene_order]]
+name = "Gene order"
+arrow_style = "block"
+coordinates = ["scf_A_1 1 435 1", "scf_A_2 511 900 -1", "scf_B_1 251 670 -1", "scf_B_2 727 1176 1"]
+sep = "\t"
+data = """
+id	sfg1	sfg2
+Tip_A	scf_A_1	scf_A_2
+Tip_B	scf_B_2	scf_B_1
+"""

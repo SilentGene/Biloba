@@ -26,6 +26,7 @@ The same explanations are in the app under Preferences → Dataset guide.
 | ![Heatmap](../_static/datasets/heatmap.svg) | [Heatmap](#dataset-heatmap) | A grid of colored cells beside the tips, one column per sample or variable, colored by value. |
 | ![Bar chart](../_static/datasets/bar.svg) | [Bar chart](#dataset-bar) | Bars beside the tips, one bar (or bar segment) per column, for values such as genome size or quality. |
 | ![Binary (presence/absence)](../_static/datasets/binary.svg) | [Binary (presence/absence)](#dataset-binary) | One symbol per trait beside each tip: filled when present, outlined when absent, left out when unknown. Good for genes or traits. |
+| ![Gene order](../_static/datasets/gene_order.svg) | [Gene order](#dataset-gene-order) | In a rectangular tree, plot genes by position and strand. Paste or import a TSV and load the matching Prodigal FASTA. The bp axis starts at the leftmost selected base of each row, with the same scale for all tips. |
 | ![Sequence alignment](../_static/datasets/MSA.svg) | [Sequence alignment](#dataset-msa) | A multiple sequence alignment beside the tips, residues colored by scheme, with a consensus row, a conservation graph and a position ruler (rectangular layout only). |
 | ![Timescale](../_static/datasets/timescale.svg) | [Timescale](#dataset-timescale) | Named intervals of the time axis, such as geological periods, drawn as colored bands beside the axis or behind the tree. Drawn only while the time axis is shown (Time Tree section), and not in the unrooted layout. |
 
@@ -520,6 +521,49 @@ data = """
 id	nosZ	nirK	amoA
 GCA_001234	1	0	-1
 GCA_005678	0	1	1
+"""
+```
+
+(dataset-gene-order)=
+
+### Gene order `[[dataset.gene_order]]`
+
+In a rectangular tree, plot genes by position and strand. Paste or import a TSV and load the matching Prodigal FASTA. The bp axis starts at the leftmost selected base of each row, with the same scale for all tips.
+
+![Gene order](../_static/datasets/gene_order.svg)
+
+#### Settings
+
+| Setting | Meaning |
+|---|---|
+| `coordinates` | Saved automatically from FASTA for the IDs in the table. |
+| `arrow_style` | block, swallowtail, thin or none. |
+| `track_width, height_factor, border_width` | Track width, relative gene height and outline width. |
+| `color_palette` | Colors in column order. |
+| `show_axis, show_legend, show_labels` | Show the bp scale, color key and names that fit. |
+| `sep` | Column separator: '\s' (any spaces and tabs), "\t", "," or ";". Default '\s'. |
+
+#### Data format
+
+Start with id and include at least one gene column. Use tab separators so empty cells retain their positions.
+
+| Column | Meaning |
+|---|---|
+| `id` | One tree tip per row. |
+| *any other column* | Use a gene name as the column heading. Enter short IDs from one contig per row. Leave absent genes blank. Separate copies with a semicolon. |
+
+#### Example file `gene_order.toml`
+
+```toml
+[[dataset.gene_order]]
+name = "Gene order"
+arrow_style = "block"
+coordinates = ["scf_A_1 1 435 1", "scf_A_2 511 900 -1", "scf_B_1 251 670 -1", "scf_B_2 727 1176 1"]
+sep = "\t"
+data = """
+id	sfg1	sfg2
+Tip_A	scf_A_1	scf_A_2
+Tip_B	scf_B_2	scf_B_1
 """
 ```
 

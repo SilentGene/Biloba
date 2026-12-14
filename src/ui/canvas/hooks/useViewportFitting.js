@@ -34,7 +34,7 @@ export function useViewportFitting({
       boxes.push({ minX: legend.x, minY: legend.y, maxX: legend.x + width, maxY: legend.y + height });
     });
     if (showScale) {
-      boxes.push({ minX: 18, minY: 24, maxX: 32 + scaleBarLength, maxY: 62 });
+      boxes.push({ minX: 18, minY: 24, maxX: 32 + scaleBarLength * viewport.scale, maxY: 62 });
     }
     const minX = arrayMin(boxes.map((box) => box.minX)) - margin;
     const minY = arrayMin(boxes.map((box) => box.minY)) - margin;

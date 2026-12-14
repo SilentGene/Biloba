@@ -131,6 +131,18 @@ const drawings = {
       </>
     );
   },
+  gene_order: () => (
+    <>
+      <BaseTree />
+      {tips.map((y,i)=><g key={y} transform={`translate(151 ${y})`} stroke="#23433c" strokeWidth=".7">
+        <path d="M0 0 H70" />
+        <path d="M0 -5 H19 L24 0 L19 5 H0 Z" fill="#d94432" />
+        <path d="M46 -5 H32 L27 0 L32 5 H46 Z" fill={i===2?"#efaa36":"#52b9ca"} />
+        <path d="M50 -5 H65 L70 0 L65 5 H50 Z" fill="#3957a1" />
+      </g>)}
+      <path stroke="#23433c" d="M151 116 V111 H221 V116 M186 111 V116" fill="none" />
+    </>
+  ),
   binary: () => {
     const values = [[1, 0, -1], [0, 1, 1], [1, 1, 0], [-1, 0, 1], [1, 0, 1]];
     const colors = ["#f8766d", "#00bfc4", "#7cae00"];

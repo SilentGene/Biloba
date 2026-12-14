@@ -153,6 +153,21 @@ export function checkedNewick(treeSource, label) {
   return treeSource;
 }
 
+// phylojs looks up tree elements by unprefixed tag, and NeXML nodes
+// by namespace. Older Biloba files declared only xmlns:nex on the root.
+export function treeXmlForReader(text, format) {
+  if (format !== "nexml" && format !== "phyloxml") return text;
+  const root = format === "nexml" ? "nexml" : "phyloxml";
+  const tag = text.match(/<(?:([\w.-]+):)?(nexml|phyloxml)\b[^>]*>/);
+  if (!tag || tag[2] !== root) return text;
+  if (format === "nexml" && !/\sxmlns\s*=/.test(tag[0])) {
+    text = text.replace(tag[0], () => tag[0].slice(0, -1) + ' xmlns="http://www.nexml.org/2009">');
+  }
+  if (!tag[1]) return text;
+  return text.replace(/<(\/?)([\w.-]+):([\w.-]+)(?=[\s/>])/g,
+    (full, slash, prefix, name) => prefix === tag[1] ? "<" + slash + name : full);
+}
+
 export function convertTreeFileToTabs(file, format) {
   const baseName = file.name.replace(/\.[^.]+$/, "");
   const treeLabel = (index, count) => (count > 1 ? t("Tree {number} in {name}", { number: index + 1, name: file.name }) : file.name);
@@ -171,7 +186,7 @@ export function convertTreeFileToTabs(file, format) {
     }));
   }
 
-  const trees = format === "nexus" ? readNexusTrees(file.content) : read(file.content, format).map((tree) => ({ name: "", rooted: null, tree }));
+  const trees = format === "nexus" ? readNexusTrees(file.content) : read(treeXmlForReader(file.content, format), format).map((tree) => ({ name: "", rooted: null, tree }));
   if (!trees.length) throw new Error(t("No {format} tree found", { format }));
   return trees.map(({ name, rooted, tree: phyloTree }, index) => {
     const newick = checkedNewick(writeNewickTree(phyloTree), treeLabel(index, trees.length));

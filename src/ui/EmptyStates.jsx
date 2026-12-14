@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { FileJson, Upload } from "lucide-react";
+import { FileJson, FolderOpen, Upload } from "lucide-react";
 import { DropOverlay } from "./DropOverlay.jsx";
 import { useLanguage } from "../i18n.jsx";
 
@@ -33,7 +33,7 @@ function useFileDragActive() {
   };
 }
 
-export function EmptyWorkspace({ onImportTree, onOpenProject }) {
+export function EmptyWorkspace({ onOpenLibrary, onImportTree, onOpenProject }) {
   const { t } = useLanguage();
   const { active, handlers } = useFileDragActive();
   return (
@@ -45,14 +45,23 @@ export function EmptyWorkspace({ onImportTree, onOpenProject }) {
           <p>{t("Import a phylogenetic tree or open an existing Biloba project file")}</p>
         </div>
         <div className="empty-workspace-actions">
-          <button type="button" onClick={onImportTree}>
-            <Upload size={17} />
-            <span>{t("Import phylogenetic tree")}</span>
-          </button>
-          <button type="button" onClick={onOpenProject}>
-            <FileJson size={17} />
-            <span>{t("Open Biloba Project (.toml)")}</span>
-          </button>
+          {onOpenLibrary ? (
+            <button type="button" onClick={onOpenLibrary}>
+              <FolderOpen size={17} />
+              <span>{t("Tree library")}</span>
+            </button>
+          ) : (
+            <>
+              <button type="button" onClick={onImportTree}>
+                <Upload size={17} />
+                <span>{t("Import phylogenetic tree")}</span>
+              </button>
+              <button type="button" onClick={onOpenProject}>
+                <FileJson size={17} />
+                <span>{t("Open Biloba Project (.toml)")}</span>
+              </button>
+            </>
+          )}
         </div>
       </div>
       <DropOverlay

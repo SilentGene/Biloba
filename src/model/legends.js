@@ -1,3 +1,4 @@
+import { geneColors } from "../datasets/geneOrder.js";
 import { msaLegendEntries } from "../datasets/msa.js";
 import {
   AlignCenterHorizontal,
@@ -161,6 +162,9 @@ export function inferLegendFromDataset(dataset, index = 0, position = {}) {
   let candidates = [];
   if (dataset.type === "HEATMAP") {
     candidates = inferHeatmapLegendEntries(dataset);
+  } else if (dataset.type === "GENE_ORDER") {
+    const colors = geneColors(dataset);
+    candidates = dataset.columns.map((label, i) => ({ label, fillColor: colors[i] }));
   } else if (dataset.type === "MSA") {
     candidates = msaLegendEntries(dataset);
   } else if (["BAR", "BINARY"].includes(dataset.type) && dataset.columns?.length) {

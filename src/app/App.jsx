@@ -1,3 +1,5 @@
+import { LibraryHome } from "../library/LibraryHome.jsx";
+import { useTreeLibrary } from "../library/useTreeLibrary.js";
 import { InspectorHost } from "./layout/InspectorHost.jsx";
 import { Toolbar } from "./layout/Toolbar.jsx";
 import { Sidebar } from "./layout/Sidebar.jsx";
@@ -81,7 +83,7 @@ export function App() {
   const {
     branchStats, displayTree, effectiveBranchStyles, effectiveCladeAnnotations, effectiveColoredRanges,
     effectiveLabelStyles, effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges,
-    selected, timeTree, tree, treeError, treeStats, treeSummaryById, visualDatasets
+    selected, timeTree, tree, treeError, treeStats, treeSummaryById, visualDatasets, setDatasetPreview
   } = useTreeData({
     activeTree, cladeAnnotations: previewCladeAnnotations || cladeAnnotations, collapsedNodeIds, datasets, newick,
     rotatedNodeIds, selectedDataset, settings, styleDatasets: previewDatasets, styleRulesDraft, treeTabs
@@ -118,23 +120,31 @@ export function App() {
   } = useDatasetSourceEditor({
     datasets, selected, setSelectedDataset, setStatus, tree, updateEditor
   });
-  const { importPayloads } = useImportFiles({
+  const { importPayloads:loadRaw } = useImportFiles({
     addTreeTabs, datasets,
     rememberRecentFile, replaceEditorState, setDatasets, setSelectedDataset, setStatus,
     showDatasetSuccess, showDuplicateTipWarning, showTipLabelSamplingWarning, summarizeDatasetMatches, tree
   });
-  const { saveNexusProject, saveProject, saveProjectToGitHub, savingTreeIds, withTreeSaving } = useSaveProject({
+  const { saveNexusProject, saveProject:legacySave, saveProjectToGitHub, savingTreeIds, withTreeSaving } = useSaveProject({
     activeTree, canvasViewportStore, currentFileTrees, dispatchEditor, editorState, rememberRecentFile, setStatus
   });
+  const library=useTreeLibrary({loadRaw,closeTreeTab,removeRecentFile,activeTree,currentFileTrees,editorState,dispatchEditor,canvasViewportStore,setStatus,showCanvasError});
+  const importPayloads=library.enabled ? library.importFiles : loadRaw;
+  const saveProject=library.enabled ? library.save : legacySave;
   const {
     gitHubAvailable, gitHubDialog, openFromGitHub, openGitHubDialog, saveToGitHub, setGitHubDialog
   } = useGitHubStorage({ importPayloads, saveProjectToGitHub, setOpenMenu, setStatus });
-  const { onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openRecentFile, readDroppedFiles } = useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError });
-  const { saveAs, saveCurrentFile } = useSaveFile({
+  const { onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openRecentFile, readDroppedFiles } = useOpenFiles({
+    importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError,
+    openLibrary: library.enabled ? library.showHome : null
+  });
+  const { saveAs:legacyAs, saveCurrentFile:legacyCurrent } = useSaveFile({
     activeTree, cladeAnnotations, currentFileTrees, dispatchEditor, editorState, effectiveLabelStyles, newick,
     rememberRecentFile, rotatedNodeIds, saveNexusProject, saveProject, setOpenMenu, setStatus,
     showCanvasError, treeStats, withTreeSaving, openGitHubDialog
   });
+  const saveCurrentFile=library.enabled ? ()=>library.save(false) : legacyCurrent;
+  const saveAs=library.enabled ? ()=>{setOpenMenu(null);return library.save(true);} : legacyAs;
   const { exportAs } = useExport({ activeTree, setOpenMenu, setStatus, svgRef });
   const { closeRequest, confirmCloseWithoutSaving, requestCloseTreeTab, saveThenClose, setCloseRequest } = useCloseConfirmation({
     activeFileId, activeTree, closeTreeTab, fileTabs, saveCurrentFile, saveProject, treeTabs,
@@ -194,6 +204,7 @@ export function App() {
 
   // Everything the layout and dialog components read from the app.
   const appContext = {
+    library,
     aboutOpen, activeFile, activeHistory,
     applyAutoCollapse, collapseDialog, collapseDraft, collapsedNodeIds, collapsePreview, collapseTips, collapseTopological,
     selectCollapseAction, setCollapseDialog, setCollapseDraft, activeTree, activeTreeId, addInferredLegend,
@@ -204,7 +215,7 @@ export function App() {
     openStyleRules, removeStyleRule, styleRules, styleRulesOpen, tree, updateStyleRule,
     cancelTreeTask, canvasAlert, datasetGuideOpen, setDatasetGuideOpen, canvasScaleStore, canvasViewportStore, chooseTipSearchResult, cladeAnnotations: effectiveCladeAnnotations, clearCanvasAlertTimer,
     closeReplacePopover, closeRequest, confirmCloseWithoutSaving, currentFileName, currentFileTrees,
-    datasetDropTarget, datasetEditor, datasetElementModeById, datasets, deleteDataset, deleteLegend,
+    datasetDropTarget, datasetEditor, setDatasetPreview, datasetElementModeById, datasets, deleteDataset, deleteLegend,
     dismissCanvasAlert, displayTree, draggedDatasetId, effectiveLabelStyles, effectiveNodeStyles,
     exportAs, fileTabs, mcp, mcpDialogOpen, renewMcpToken, setMcpDialogOpen, setMcpEnabled, setMcpPort, gitHubAvailable, gitHubDialog, openFromGitHub, saveToGitHub, setGitHubDialog, finishDatasetDrag, handleNodeMenuAction, hasActiveTree, importPayloads,
     isReplacePopoverClosing, legends, liveColoredRanges, liveVisualDatasets, moveDataset,
@@ -229,7 +240,7 @@ export function App() {
 
   return (
     <AppContext.Provider value={appContext}>
-      <main className="app" onDragOver={onDragOver} onDrop={onDrop}>
+      {library.home ? <LibraryHome library={library} readDroppedFiles={readDroppedFiles}/> : <main className="app" onDragOver={onDragOver} onDrop={onDrop}>
         <Toolbar />
 
         <StyleRulesWindow />
@@ -241,7 +252,7 @@ export function App() {
         <InspectorHost />
 
         <StatusBar />
-      </main>
+      </main>}
       <CloseConfirmDialog />
       <UnmatchedRowsDialog />
       <NodeStyleDialogHost />

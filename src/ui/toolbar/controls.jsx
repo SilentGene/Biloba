@@ -25,7 +25,7 @@ export function prepareMenuLabelScroll(event) {
   label.style.setProperty("--scroll-distance", `${distance}px`);
 }
 
-export function DropdownTool({ icon: Icon, iconSrc, label, open, onToggle, items, onSelect, onRemove, selectedId, disabled = false, emptyText, menuClassName = "" }) {
+export function DropdownTool({ icon: Icon, iconSrc, label, open, onToggle, items, onSelect, onRemove, renderActions, selectedId, disabled = false, emptyText, menuClassName = "" }) {
   const { t } = useLanguage();
   const selectedItem = items.find((item) => item.id === selectedId);
   const buttonIconSrc = selectedItem?.iconSrc || iconSrc;
@@ -62,6 +62,7 @@ export function DropdownTool({ icon: Icon, iconSrc, label, open, onToggle, items
                   </span>
                 </span>
               </button>
+              {renderActions?.(item)}
               {onRemove && (
                 <button
                   className="toolbar-menu-remove"

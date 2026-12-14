@@ -191,8 +191,8 @@ export function ScaleInput({ value, onChange }) {
   return (
     <InputNumber
       value={value}
-      min={1}
-      step={0.5}
+      min={0.1}
+      step={0.1}
       changeOnWheel
       formatter={(input) => `${input ?? 1}x`}
       parser={(input) => input?.replace("x", "") || "1"}
