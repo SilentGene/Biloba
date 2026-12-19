@@ -13,6 +13,7 @@ import { ClipboardPaste, Plus, Trash2 } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { AppearanceControlRow } from "./controls.jsx";
 import { ColorPicker } from "../ColorPicker.jsx";
+import { PencilSparkles } from "../icons/PencilSparkles.js";
 import { colorToHex } from "../../utils/color.js";
 import { legendAlignmentOptions, legendShapeOptions, normalizeLegendEntry } from "../../model/legends.js";
 import { translateOptions, useLanguage } from "../../i18n.jsx";
@@ -58,10 +59,10 @@ export function LegendPanel({
   return (
     <div className="legend-panel">
       <div className="legend-create-actions">
-        <Button type="primary" block disabled={!datasets.length} onClick={openInferenceDialog} title={datasets.length ? t("Choose a dataset to infer from") : t("Import a dataset first")}>
-          {t("Infer from dataset")}
+        <Button type="primary" block disabled={!datasets.length} icon={<PencilSparkles size={14} />} onClick={openInferenceDialog} title={datasets.length ? t("Choose a dataset to infer from") : t("Import a dataset first")}>
+          {t("Auto-infer")}
         </Button>
-        <Button block icon={<Plus size={14} />} onClick={onAddManualLegend}>{t("Add manually")}</Button>
+        <Button block icon={<Plus size={14} />} onClick={onAddManualLegend}>{t("Manually")}</Button>
       </div>
       <Modal
         open={inferenceDialogOpen}

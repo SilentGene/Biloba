@@ -45,7 +45,7 @@ textarea {
   height: 100vh;
   display: grid;
   grid-template-rows: var(--toolbar-height) minmax(0, 1fr) 44px;
-  grid-template-columns: 286px minmax(620px, 1fr) 348px;
+  grid-template-columns: 286px minmax(var(--canvas-min-width, 620px), 1fr) var(--inspector-column, var(--inspector-width, 348px));
   background: #fbfbfb;
   overflow: hidden;
 }
@@ -3531,7 +3531,7 @@ textarea {
 
 @media (max-width: 1180px) {
   .app {
-    grid-template-columns: 246px minmax(560px, 1fr) 312px;
+    grid-template-columns: 246px minmax(var(--canvas-min-width, 560px), 1fr) var(--inspector-column, var(--inspector-width, 312px));
   }
 
   .toolbar-group.mode-switch button {
@@ -3541,10 +3541,37 @@ textarea {
 
 /* Right panel: icon rail + one scrolling list of sections. */
 .appearance-panel {
+  position: relative;
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   padding: 0;
   overflow: hidden;
+}
+
+/* Dragging the panel's left edge sets its width (useInspectorResize). */
+.inspector-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  width: 6px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.inspector-resize-handle:hover,
+.inspector-resize-handle:focus-visible,
+.is-resizing-inspector .inspector-resize-handle {
+  background: var(--brand-green-soft);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--brand-green, #2f6f3e);
+}
+
+.is-resizing-inspector,
+.is-resizing-inspector * {
+  cursor: col-resize !important;
+  user-select: none;
 }
 
 .inspector-rail {
@@ -3595,6 +3622,41 @@ textarea {
   height: 1px;
   margin: 4px 0;
   background: #d8ddd1;
+}
+
+/* Collapsed: only the rail, each icon with its section's name (AppearancePanel). */
+.app.inspector-collapsed {
+  --inspector-column: max-content;
+}
+
+.appearance-panel.is-collapsed {
+  grid-template-columns: max-content;
+}
+
+.appearance-panel.is-collapsed .inspector-rail {
+  align-items: stretch;
+  padding: 10px 6px;
+  border-right: 0;
+  overflow-y: auto;
+}
+
+.appearance-panel.is-collapsed .inspector-rail-button {
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 10px 0 5px;
+}
+
+.appearance-panel.is-collapsed .inspector-rail-divider {
+  width: auto;
+  margin: 4px 5px;
+}
+
+.inspector-rail-label {
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .inspector-scroll {

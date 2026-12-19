@@ -1,4 +1,4 @@
-﻿en	zh-CN	zh-TW	ja	ko	es	fr	de
+en	zh-CN	zh-TW	ja	ko	es	fr	de
 Preferences	偏好设置	偏好設定	設定	환경설정	Preferencias	Préférences	Einstellungen
 Documentation	文档	文件	ドキュメント	문서	Documentación	Documentation	Dokumentation
 Language	语言	語言	言語	언어	Idioma	Langue	Sprache
@@ -792,8 +792,8 @@ Zappo	Zappo	Zappo	Zappo	Zappo	Zappo	Zappo	Zappo
 Taylor	Taylor	Taylor	Taylor	Taylor	Taylor	Taylor	Taylor
 Choose a dataset to infer from	选择用于生成图例的数据集	選擇用於產生圖例的資料集	推定に使うデータセットを選ぶ	범례를 만들 데이터셋 선택	Elija un conjunto de datos del que deducirla	Choisissez un jeu de données source	Datensatz als Quelle wählen
 Import a dataset first	请先导入数据集	請先匯入資料集	先にデータセットを読み込んでください	먼저 데이터셋을 가져오세요	Importe primero un conjunto de datos	Importez d’abord un jeu de données	Importieren Sie zuerst einen Datensatz
-Infer from dataset	从数据集生成	從資料集產生	データセットから推定	데이터셋에서 만들기	Deducir del conjunto de datos	Déduire du jeu de données	Aus Datensatz ableiten
-Add manually	手动添加	手動新增	手動で追加	직접 추가	Añadir a mano	Ajouter manuellement	Manuell hinzufügen
+Auto-infer	自动推断	自動推斷	自動推定	자동 추론	Inferir automáticamente	Déduire automatiquement	Automatisch ableiten
+Manually	手动	手動	手動	직접	Manualmente	Manuellement	Manuell
 Choose a dataset	选择数据集	選擇資料集	データセットを選ぶ	데이터셋 선택	Elija un conjunto de datos	Choisissez un jeu de données	Datensatz wählen
 Create legend	创建图例	建立圖例	凡例を作成	범례 만들기	Crear leyenda	Créer la légende	Legende anlegen
 Select the dataset whose categories, colors, and symbols should be used.	选择要使用其类别、颜色和符号的数据集。	選擇要使用其類別、顏色和符號的資料集。	カテゴリ、色、記号を使うデータセットを選んでください。	범주, 색, 기호를 가져올 데이터셋을 선택하세요.	Seleccione el conjunto de datos cuyas categorías, colores y símbolos se usarán.	Sélectionnez le jeu de données dont les catégories, couleurs et symboles seront utilisés.	Wählen Sie den Datensatz, dessen Kategorien, Farben und Symbole verwendet werden sollen.
@@ -934,3 +934,5 @@ Open a tree before collapsing	请先打开一棵树再折叠	請先開啟一棵�
 Collapsed {count} clades; {shown} tips and clades shown	已折叠 {count} 个分支；显示 {shown} 个末端与折叠分支	已摺疊 {count} 個分支；顯示 {shown} 個末端與摺疊分支	{count} 個のクレードを折りたたみました。{shown} 個の先端とクレードを表示	클레이드 {count}개를 접었습니다. 끝과 클레이드 {shown}개 표시	Se contrajeron {count} clados; se muestran {shown} puntas y clados	{count} clades repliés ; {shown} feuilles et clades affichés	{count} Klade zugeklappt; {shown} Blätter und Klade angezeigt
 No collapsed clades to expand	没有可展开的折叠分支	沒有可展開的摺疊分支	展開する折りたたみクレードがありません	펼칠 접힌 클레이드가 없습니다	No hay clados contraídos que expandir	Aucun clade replié à déplier	Keine zugeklappten Klade zum Aufklappen
 Expanded {count} collapsed clades	已展开 {count} 个折叠分支	已展開 {count} 個摺疊分支	{count} 個の折りたたみクレードを展開しました	접힌 클레이드 {count}개를 펼쳤습니다	Se expandieron {count} clados contraídos	{count} clades repliés dépliés	{count} zugeklappte Klade aufgeklappt
+Resize panel	调整面板宽度	調整面板寬度	パネルの幅を変更	패널 너비 조절	Cambiar el ancho del panel	Redimensionner le panneau	Breite des Bedienfelds ändern
+Drag to resize the panel; double-click to reset its width	拖动以调整面板宽度；双击恢复默认宽度	拖曳以調整面板寬度；按兩下恢復預設寬度	ドラッグでパネルの幅を変更、ダブルクリックで元の幅に戻します	드래그하여 패널 너비를 조절하고, 두 번 클릭하면 기본 너비로 돌아갑니다	Arrastra para cambiar el ancho del panel; doble clic para restablecerlo	Faites glisser pour redimensionner le panneau ; double-cliquez pour rétablir sa largeur	Ziehen, um die Breite des Bedienfelds zu ändern; Doppelklick stellt sie zurück
