@@ -1,5 +1,5 @@
 import { Tooltip } from "antd";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { AppearanceSectionReset, AppearanceSectionTitle } from "./controls.jsx";
 import { colorToHex } from "../../utils/color.js";
 import { MaskedIcon } from "../toolbar/controls.jsx";
@@ -7,7 +7,7 @@ import { useSectionNavigation } from "./useSectionNavigation.js";
 import { createSectionResets } from "./sectionResets.js";
 import { buildInspectorSections } from "./inspectorSections.jsx";
 import { useLanguage } from "../../i18n.jsx";
-import { useInspectorResize } from "./useInspectorResize.js";
+import { usePanelResize } from "../usePanelResize.js";
 import { readInspectorCollapsed, writeInspectorCollapsed } from "../../state/preferences.js";
 
 const sectionKeys = ["layout", "tips", "branch", "node-labels", "node-symbol", "time-tree", "datasets", "legend"];
@@ -38,7 +38,8 @@ export function AppearancePanel({
   onAlignLegends
 }) {
   const { t } = useLanguage();
-  const resize = useInspectorResize();
+  const resize = usePanelResize("inspector");
+  const panelRef = useRef(null);
   // Clicking the chosen section's icon again hides the sections and leaves the rail, with names.
   const [collapsed, setCollapsed] = useState(readInspectorCollapsed);
   const update = (patch) => setSettings((value) => ({ ...value, ...patch }));
@@ -67,8 +68,8 @@ export function AppearancePanel({
 
   // The grid column of the panel follows (styles.css, `.app.inspector-collapsed`).
   useEffect(() => {
-    resize.panelRef.current?.closest(".app")?.classList.toggle("inspector-collapsed", collapsed);
-  }, [collapsed, resize.panelRef]);
+    panelRef.current?.closest(".app")?.classList.toggle("inspector-collapsed", collapsed);
+  }, [collapsed]);
 
   function chooseSection(key) {
     if (!collapsed && navigation.activeKey === key) {
@@ -106,16 +107,18 @@ export function AppearancePanel({
   }, [scrollRequest, scrollToSection]);
 
   return (
-    <aside className={`inspector appearance-panel${collapsed ? " is-collapsed" : ""}`} ref={resize.panelRef}>
-      {!collapsed && <div
-        className="inspector-resize-handle"
+    <aside className={`inspector appearance-panel${collapsed ? " is-collapsed" : ""}`} ref={panelRef}>
+      <div
+        ref={resize.handleRef}
+        hidden={collapsed}
+        className="panel-resize-handle inspector-resize-handle"
         role="separator"
         aria-orientation="vertical"
         aria-label={t("Resize panel")}
         title={t("Drag to resize the panel; double-click to reset its width")}
         tabIndex={0}
         {...resize.handleProps}
-      />}
+      />
       <nav className="inspector-rail" aria-label={t("Panel sections")}>
         {sections.map((section) => (
           <Fragment key={section.key}>

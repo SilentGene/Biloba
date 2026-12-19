@@ -16,22 +16,20 @@ export function writeSkipDatasetElementWarning(value) {
   }
 }
 
-export const inspectorWidthStorageKey = "biloba.inspectorWidth";
-
-// The width the right-hand panel was dragged to, in pixels, or null for the default.
-export function readInspectorWidth() {
+// The width a side panel was dragged to (`usePanelResize`), in pixels, or null for the default.
+export function readPanelWidth(storageKey) {
   try {
-    const value = Number(window.localStorage?.getItem(inspectorWidthStorageKey));
+    const value = Number(window.localStorage?.getItem(storageKey));
     return Number.isFinite(value) && value > 0 ? value : null;
   } catch {
     return null;
   }
 }
 
-export function writeInspectorWidth(value) {
+export function writePanelWidth(storageKey, value) {
   try {
-    if (value === null) window.localStorage?.removeItem(inspectorWidthStorageKey);
-    else window.localStorage?.setItem(inspectorWidthStorageKey, String(Math.round(value)));
+    if (value === null) window.localStorage?.removeItem(storageKey);
+    else window.localStorage?.setItem(storageKey, String(Math.round(value)));
   } catch {
     // The width still applies for the current session when storage is unavailable.
   }

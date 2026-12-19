@@ -34,7 +34,6 @@ Notes	备注	備註	メモ	메모	Notas	Notes	Notizen
 Project	项目	專案	プロジェクト	프로젝트	Proyecto	Projet	Projekt
 Trees	树	樹	ツリー	트리	Árboles	Arbres	Bäume
 Datasets	数据集	資料集	データセット	데이터셋	Conjuntos de datos	Jeux de données	Datensätze
-No trees imported	未导入树	未匯入樹	ツリーが読み込まれていません	가져온 트리가 없습니다	No se ha importado ningún árbol	Aucun arbre importé	Keine Bäume importiert
 No datasets imported	未导入数据集	未匯入資料集	データセットが読み込まれていません	가져온 데이터셋이 없습니다	No se ha importado ningún conjunto de datos	Aucun jeu de données importé	Keine Datensätze importiert
 Import dataset	导入数据集	匯入資料集	データセットを読み込む	데이터셋 가져오기	Importar conjunto de datos	Importer un jeu de données	Datensatz importieren
 Write project notes...	添加项目备注……	新增專案備註……	プロジェクトのメモを書く…	프로젝트 메모 작성...	Escribir notas del proyecto...	Écrire des notes de projet...	Projektnotizen schreiben...
@@ -936,3 +935,5 @@ No collapsed clades to expand	没有可展开的折叠分支	沒有可展開的�
 Expanded {count} collapsed clades	已展开 {count} 个折叠分支	已展開 {count} 個摺疊分支	{count} 個の折りたたみクレードを展開しました	접힌 클레이드 {count}개를 펼쳤습니다	Se expandieron {count} clados contraídos	{count} clades repliés dépliés	{count} zugeklappte Klade aufgeklappt
 Resize panel	调整面板宽度	調整面板寬度	パネルの幅を変更	패널 너비 조절	Cambiar el ancho del panel	Redimensionner le panneau	Breite des Bedienfelds ändern
 Drag to resize the panel; double-click to reset its width	拖动以调整面板宽度；双击恢复默认宽度	拖曳以調整面板寬度；按兩下恢復預設寬度	ドラッグでパネルの幅を変更、ダブルクリックで元の幅に戻します	드래그하여 패널 너비를 조절하고, 두 번 클릭하면 기본 너비로 돌아갑니다	Arrastra para cambiar el ancho del panel; doble clic para restablecerlo	Faites glisser pour redimensionner le panneau ; double-cliquez pour rétablir sa largeur	Ziehen, um die Breite des Bedienfelds zu ändern; Doppelklick stellt sie zurück
+Show the other trees	显示其他树	顯示其他樹	他のツリーを表示	다른 트리 보기	Mostrar los otros árboles	Afficher les autres arbres	Andere Bäume anzeigen
+Hide the other trees	收起其他树	收起其他樹	他のツリーを隠す	다른 트리 숨기기	Ocultar los otros árboles	Masquer les autres arbres	Andere Bäume ausblenden

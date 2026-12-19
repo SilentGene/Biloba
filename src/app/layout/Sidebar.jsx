@@ -4,11 +4,14 @@ import { TipSearch } from "./TipSearch.jsx";
 import { TreeList } from "./TreeList.jsx";
 import { DatasetList } from "./DatasetList.jsx";
 import { useAppContext } from "../AppContext.js";
+import { usePanelResize } from "../../ui/usePanelResize.js";
 
 // The left sidebar: project, leaf search, trees, datasets and notes.
 export function Sidebar() {
   const { currentFileName, notes, setNotes, setSettings, settings, t } = useAppContext();
+  const resize = usePanelResize("sidebar");
   return (
+    <>
     <aside className="sidebar">
       <div className="sidebar-project">
         <div>
@@ -41,5 +44,17 @@ export function Sidebar() {
         />
       </section>
     </aside>
+    {/* A grid item of .app over the sidebar's right edge, so it does not scroll with the sidebar. */}
+    <div
+      ref={resize.handleRef}
+      className="panel-resize-handle sidebar-resize-handle"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label={t("Resize panel")}
+      title={t("Drag to resize the panel; double-click to reset its width")}
+      tabIndex={0}
+      {...resize.handleProps}
+    />
+    </>
   );
 }
