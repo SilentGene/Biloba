@@ -1,6 +1,5 @@
 import { useMemo } from "react";
-import { polar } from "../../../layout/radial.js";
-import { arrayMin } from "../../../utils/numbers.js";
+import { polar, radialLeafAngularGap } from "../../../layout/radial.js";
 
 // Turning layout positions into canvas points for each layout. The functions only change when the
 // layout does, so what is built from them can be memoised.
@@ -79,19 +78,7 @@ function createPointMapping({
   }
 
   function currentRadialLeafAngularGap() {
-    const full = Math.PI * 2;
-    const angles = leaves
-      .map((leaf) => positions.get(leaf.id)?.angle)
-      .filter(Number.isFinite)
-      .map((angle) => ((angle % full) + full) % full)
-      .sort((a, b) => a - b);
-    if (angles.length < 2) return Math.PI / 36;
-    const gaps = angles.slice(1).map((angle, index) => angle - angles[index]).filter((gap) => gap > 0.000001);
-    if (Math.abs(settings.radialArc || 0) >= 300) {
-      const wrapGap = angles[0] + full - angles[angles.length - 1];
-      if (wrapGap > 0.000001) gaps.push(wrapGap);
-    }
-    return Math.max(Math.min(arrayMin(gaps), Math.PI / 24), Math.PI / 180);
+    return radialLeafAngularGap(leaves.map((leaf) => positions.get(leaf.id)?.angle), settings.radialArc);
   }
 
   function normalizeAngleDelta(startAngle, endAngle) {

@@ -1,5 +1,4 @@
-import { polar } from "../../layout/radial.js";
-import { arrayMin } from "../../utils/numbers.js";
+import { polar, radialLeafAngularGap as leafAngularGap } from "../../layout/radial.js";
 
 // Rings, sectors and angles used by datasets in circular layouts.
 export function createRadialTrackGeometry({
@@ -108,18 +107,7 @@ export function createRadialTrackGeometry({
   }
 
   function radialLeafAngularGap() {
-    const angles = leaves
-      .map((leaf) => positions.get(leaf.id)?.angle)
-      .filter(Number.isFinite)
-      .map(normalizeRadians)
-      .sort((a, b) => a - b);
-    if (angles.length < 2) return Math.PI / 36;
-    const gaps = angles.slice(1).map((angle, index) => angle - angles[index]).filter((gap) => gap > 0.000001);
-    if (Math.abs(settings.radialArc || 0) >= 300) {
-      const wrapGap = angles[0] + Math.PI * 2 - angles[angles.length - 1];
-      if (wrapGap > 0.000001) gaps.push(wrapGap);
-    }
-    return Math.max(Math.min(arrayMin(gaps), Math.PI / 24), Math.PI / 180);
+    return leafAngularGap(leaves.map((leaf) => positions.get(leaf.id)?.angle), settings.radialArc);
   }
 
   function drawRadialRing(radius, options = {}) {

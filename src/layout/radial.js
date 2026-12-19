@@ -1,4 +1,4 @@
-import { arrayMax, coerceNumber } from "../utils/numbers.js";
+import { arrayMax, arrayMin, coerceNumber } from "../utils/numbers.js";
 import { defaultSettings } from "../model/settings.js";
 
 export function assignPolar(root, settings = defaultSettings) {
@@ -103,4 +103,23 @@ export function assignUnrooted(root) {
 
 export function polar(cx, cy, radius, angle) {
   return [cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius];
+}
+
+// The smallest angle between neighbouring leaves of a circular layout, in radians: the width a
+// leaf's cell, strip end or bar may take without covering its neighbours. At most 7.5°, so a few
+// leaves do not get huge cells. There is no lower limit: on a tree with thousands of leaves the
+// gap is a small fraction of a degree, and a larger value made neighbouring cells overlap.
+export function radialLeafAngularGap(angles, radialArc) {
+  const full = Math.PI * 2;
+  const sorted = angles
+    .filter(Number.isFinite)
+    .map((angle) => ((angle % full) + full) % full)
+    .sort((a, b) => a - b);
+  if (sorted.length < 2) return Math.PI / 36;
+  const gaps = sorted.slice(1).map((angle, index) => angle - sorted[index]).filter((gap) => gap > 0.000001);
+  if (Math.abs(radialArc || 0) >= 300) {
+    const wrapGap = sorted[0] + full - sorted[sorted.length - 1];
+    if (wrapGap > 0.000001) gaps.push(wrapGap);
+  }
+  return gaps.length ? Math.min(arrayMin(gaps), Math.PI / 24) : Math.PI / 36;
 }
