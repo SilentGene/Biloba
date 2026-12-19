@@ -25,6 +25,7 @@ import { useSceneRenderer } from "./hooks/useSceneRenderer.js";
 import { useTimeAxis } from "./hooks/useTimeAxis.js";
 import { useNodeBars } from "./hooks/useNodeBars.js";
 import { useLanguage } from "../../i18n.jsx";
+import { scaleBarForZoom } from "../../model/scaleBar.js";
 
 const noDatasets = [];
 
@@ -104,13 +105,14 @@ export function TreeCanvas({
 
   const {
     highlightedIds, highlightedLeafIds, hoveredMeta, hoveredTriangleMeta, menuMeta, menuTitle,
-    nodeMeta, rectAlignedLabelX, scaleBarLength, scaleBarValue, selectedTipIds, tooltipCladeName,
+    fixedScaleBarValue, nodeMeta, rectAlignedLabelX, scaleBarPixelsPerUnit, selectedTipIds, tooltipCladeName,
     tooltipIsTip, tooltipMeta, tooltipTitle, visibleLabelEvery
   } = useCanvasMeta({
     cladeAnnotations, hoveredLeafId, hoveredNodeId, invertedRectLabelX, isRectangular, isUnrooted,
-    layout, leaves, maxDistance, nodeMenu, positions, radialOuter, rectLabelX, rectPoint, rectWidth,
+    layout, leaves, maxDistance, nodeMenu, positions, radialLayoutScale, radialOuter, rectLabelX, rectPoint, rectWidth,
     scaleMenu, selectedTipId, settings, showAllTipLabels, tree, unrootedScale
   });
+  const scaleBarAtZoom = (zoomScale) => scaleBarForZoom({ pixelsPerUnit: scaleBarPixelsPerUnit, zoom: zoomScale, value: fixedScaleBarValue });
 
   const { extraAge, nodeBars } = useNodeBars({
     isRectangular, isUnrooted, maxDistance, nodeMeta, nodes, positions, radialInner, radialOuter,
@@ -164,9 +166,12 @@ export function TreeCanvas({
   const { canvasPoint, fitViewport, getExportBounds, screenToWorld, shownViewport, zoomViewport } = useViewportFitting({
     autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
     focusedTipIdRef, getContentBounds, incomingLinkByChildId, isRectangular, isUnrooted, leafLabelTargets,
-    legends, nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
+    legends, nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarAtZoom, selectedTipId,
     setViewport, settings, showScale, viewHeight, viewKey, viewSizeMeasured, viewWidth, viewport
   });
+
+  // The scale bar is drawn in screen space; its value can change with the zoom.
+  const { length: scaleBarLength, value: scaleBarValue } = scaleBarAtZoom(shownViewport.scale);
 
   const { hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt } = useHitTesting({
     collapsedMarkerPoints, isRectangular, leafLabelTargets, legends, nodes, scaleBarLength, settings,

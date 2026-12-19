@@ -13,7 +13,7 @@ function savedViewport(settings) {
 export function useViewportFitting({
   autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
   focusedTipIdRef, getContentBounds, isRectangular, incomingLinkByChildId, isUnrooted, leafLabelTargets, legends,
-  nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarLength, selectedTipId,
+  nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarAtZoom, selectedTipId,
   setViewport, settings, showScale, viewHeight, viewKey, viewSizeMeasured = true, viewWidth, viewport
 }) {
   const lastFitRef = useRef(null);
@@ -34,7 +34,7 @@ export function useViewportFitting({
       boxes.push({ minX: legend.x, minY: legend.y, maxX: legend.x + width, maxY: legend.y + height });
     });
     if (showScale) {
-      boxes.push({ minX: 18, minY: 24, maxX: 32 + scaleBarLength, maxY: 62 });
+      boxes.push({ minX: 18, minY: 24, maxX: 32 + scaleBarAtZoom(viewport.scale).length, maxY: 62 });
     }
     const minX = arrayMin(boxes.map((box) => box.minX)) - margin;
     const minY = arrayMin(boxes.map((box) => box.minY)) - margin;

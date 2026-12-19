@@ -5,32 +5,27 @@ import { arrayMax, arrayMin } from "../../../utils/numbers.js";
 // Label sampling, scale bar, node lookup, and what is hovered, highlighted or selected.
 export function useCanvasMeta({
   cladeAnnotations, hoveredLeafId, hoveredNodeId, invertedRectLabelX, isRectangular, isUnrooted,
-  layout, leaves, maxDistance, nodeMenu, positions, radialOuter, rectLabelX, rectPoint, rectWidth,
+  layout, leaves, maxDistance, nodeMenu, positions, radialLayoutScale, radialOuter, rectLabelX, rectPoint, rectWidth,
   scaleMenu, selectedTipId, settings, showAllTipLabels, tree, unrootedScale
 }) {
   const labelSampling = showAllTipLabels ? null : tipLabelSamplingInfo(leaves.length, layout);
 
   const visibleLabelEvery = labelSampling?.every || 1;
 
-  const autoScaleBarValue = useMemo(() => {
-    const raw = maxDistance / 4;
-    const magnitude = 10 ** Math.floor(Math.log10(raw || 1));
-    const normalized = raw / magnitude;
-    const nice = normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10;
-    return nice * magnitude;
-  }, [maxDistance]);
-
-  // While the scale bar menu is open, a valid value typed in it is shown at once.
+  // While the scale bar menu is open, a valid value typed in it is shown at once. Without a set
+  // value the scale bar picks a power of ten for the zoom (`model/scaleBar.js`).
   const draftScaleBarValue = scaleMenu && String(scaleMenu.draft ?? "").trim() !== "" ? Number(scaleMenu.draft) : NaN;
   const customScaleBarValue = Number.isFinite(draftScaleBarValue) && draftScaleBarValue > 0
     ? draftScaleBarValue
     : Number(settings.scaleBarValue);
+  const fixedScaleBarValue = Number.isFinite(customScaleBarValue) && customScaleBarValue > 0 ? customScaleBarValue : null;
 
-  const scaleBarValue = Number.isFinite(customScaleBarValue) && customScaleBarValue > 0 ? customScaleBarValue : autoScaleBarValue;
-
-  const branchPixelsPerUnit = (isRectangular ? rectWidth : isUnrooted ? unrootedScale : radialOuter) / maxDistance;
-
-  const scaleBarLength = Math.max(8, scaleBarValue * branchPixelsPerUnit);
+  // Drawing pixels per branch length unit at zoom 1, with the layout's scaling factor
+  // (`usePointMapping`: rectPoint, radialPointAt, unrootedPoint).
+  const horizontalScale = settings.layoutScaleX || 1;
+  const scaleBarPixelsPerUnit = isRectangular ? rectWidth * horizontalScale / maxDistance
+    : isUnrooted ? unrootedScale * (settings.unrootedStyle === "daylight" ? 1.12 : 1) * horizontalScale
+    : radialOuter * radialLayoutScale / maxDistance;
 
   const rectAlignedLabelX = useMemo(() => {
     if (!isRectangular || !leaves.length) return settings.invertTree ? invertedRectLabelX : rectLabelX;
@@ -95,7 +90,7 @@ export function useCanvasMeta({
 
   return {
     highlightedIds, highlightedLeafIds, hoveredMeta, hoveredTriangleMeta, menuMeta, menuTitle,
-    nodeMeta, rectAlignedLabelX, scaleBarLength, scaleBarValue, selectedTipIds, tooltipCladeName,
+    nodeMeta, rectAlignedLabelX, fixedScaleBarValue, scaleBarPixelsPerUnit, selectedTipIds, tooltipCladeName,
     tooltipIsTip, tooltipMeta, tooltipTitle, visibleLabelEvery
   };
 }
