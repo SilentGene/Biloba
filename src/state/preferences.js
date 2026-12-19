@@ -54,6 +54,25 @@ export function writeInspectorCollapsed(value) {
   }
 }
 
+export const sidebarCollapsedStorageKey = "biloba.sidebarCollapsed";
+
+// Whether the left sidebar is folded to a thin strip with only its expand button.
+export function readSidebarCollapsed() {
+  try {
+    return window.localStorage?.getItem(sidebarCollapsedStorageKey) === "true";
+  } catch {
+    return false;
+  }
+}
+
+export function writeSidebarCollapsed(value) {
+  try {
+    window.localStorage?.setItem(sidebarCollapsedStorageKey, String(value));
+  } catch {
+    // The sidebar still stays as it is for the current session when storage is unavailable.
+  }
+}
+
 export const updateNoticeStorageKey = "biloba.skipUpdateCheckOnStart";
 
 // Whether the desktop app should skip its quiet update check (and notice) on start.

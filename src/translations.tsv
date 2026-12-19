@@ -943,3 +943,5 @@ Hide legend	隐藏图例	隱藏圖例	凡例を非表示	범례 숨기기	Oculta
 Show legend	显示图例	顯示圖例	凡例を表示	범례 표시	Mostrar leyenda	Afficher la légende	Legende einblenden
 Hidden legend {name}	已隐藏图例 {name}	已隱藏圖例 {name}	凡例 {name} を非表示にしました	범례 {name} 숨김	Leyenda {name} oculta	Légende {name} masquée	Legende {name} ausgeblendet
 Shown legend {name}	已显示图例 {name}	已顯示圖例 {name}	凡例 {name} を表示しました	범례 {name} 표시	Leyenda {name} visible	Légende {name} affichée	Legende {name} eingeblendet
+Collapse sidebar	折叠侧栏	收合側欄	サイドバーを折りたたむ	사이드바 접기	Contraer la barra lateral	Réduire la barre latérale	Seitenleiste einklappen
+Expand sidebar	展开侧栏	展開側欄	サイドバーを展開	사이드바 펼치기	Expandir la barra lateral	Déployer la barre latérale	Seitenleiste ausklappen

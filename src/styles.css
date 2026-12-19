@@ -45,7 +45,7 @@ textarea {
   height: 100vh;
   display: grid;
   grid-template-rows: var(--toolbar-height) minmax(0, 1fr) 44px;
-  grid-template-columns: var(--sidebar-width, 286px) minmax(var(--canvas-min-width, 620px), 1fr) var(--inspector-column, var(--inspector-width, 348px));
+  grid-template-columns: var(--sidebar-column, var(--sidebar-width, 286px)) minmax(var(--canvas-min-width, 620px), 1fr) var(--inspector-column, var(--inspector-width, 348px));
   background: #fbfbfb;
   overflow: hidden;
 }
@@ -3430,7 +3430,7 @@ textarea {
 
 @media (max-width: 1180px) {
   .app {
-    grid-template-columns: var(--sidebar-width, 246px) minmax(var(--canvas-min-width, 560px), 1fr) var(--inspector-column, var(--inspector-width, 312px));
+    grid-template-columns: var(--sidebar-column, var(--sidebar-width, 246px)) minmax(var(--canvas-min-width, 560px), 1fr) var(--inspector-column, var(--inspector-width, 312px));
   }
 
   .toolbar-group.mode-switch button {
@@ -4660,4 +4660,43 @@ textarea {
 .dataset-settings-footer-end {
   display: inline-flex;
   gap: 8px;
+}
+
+/* The folded left sidebar (Sidebar.jsx): a strip with only its expand button. The dragged width
+   (--sidebar-width) is kept for when it opens again. */
+.app.sidebar-collapsed {
+  --sidebar-column: 44px;
+}
+
+.sidebar.is-collapsed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 0;
+  overflow: hidden;
+}
+
+.sidebar-collapse-button {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  border: 0;
+  border-radius: 6px;
+  color: #4f5f53;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sidebar.is-collapsed .sidebar-collapse-button {
+  align-self: center;
+}
+
+.sidebar-collapse-button:hover,
+.sidebar-collapse-button:focus-visible {
+  background: #eef5ee;
+  color: var(--brand-green);
+  outline: none;
 }
