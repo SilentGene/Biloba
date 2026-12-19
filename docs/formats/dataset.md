@@ -10,7 +10,7 @@ The same explanations are in the app under Preferences → Dataset guide.
 
 1. Open a tree first.
 2. Drag a dataset file onto the window, or click + next to Datasets in the left sidebar.
-3. The dataset appears in the Datasets list. Click it to change its settings in the right panel, hide it with its eye button, or drag to reorder the tracks.
+3. The dataset appears in the Datasets list. Click it to open a window with its settings, hide it with its eye button, or drag to reorder the tracks.
 4. To change the file itself, choose "Edit Dataset TOML manually"; errors point at the line to fix.
 5. Datasets are saved inside the project file, so they come back when you open the project.
 

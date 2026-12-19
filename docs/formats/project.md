@@ -247,6 +247,7 @@ One table per legend shown on the canvas, in drawing order. Legends and entries 
 |---|---|
 | `name` | The legend's title. Several legends may have the same name. |
 | `show_name` | Whether the title is drawn above the entries. A hidden title takes no room, and no divider is drawn under it. Default true. |
+| `enabled` | `false` for a legend hidden with its eye button in the sidebar; it is not drawn or exported. Written only when false. Default true. |
 | `x`, `y` | Position on the canvas, in pixels. Default 24, 72. |
 | `show_border`, `border_color`, `border_width` | The frame around the legend. Default false, #6b756b, 1. |
 | `show_divider` | A line under the title. Default false. |

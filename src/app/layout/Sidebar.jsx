@@ -3,10 +3,11 @@ import { ChevronDown } from "lucide-react";
 import { TipSearch } from "./TipSearch.jsx";
 import { TreeList } from "./TreeList.jsx";
 import { DatasetList } from "./DatasetList.jsx";
+import { LegendList } from "./LegendList.jsx";
 import { useAppContext } from "../AppContext.js";
 import { usePanelResize } from "../../ui/usePanelResize.js";
 
-// The left sidebar: project, leaf search, trees, datasets and notes.
+// The left sidebar: project, leaf search, trees, datasets, legends and notes.
 export function Sidebar() {
   const { currentFileName, notes, setNotes, setSettings, settings, t } = useAppContext();
   const resize = usePanelResize("sidebar");
@@ -22,6 +23,7 @@ export function Sidebar() {
       <TipSearch />
       <TreeList />
       <DatasetList />
+      <LegendList />
       <section className="sidebar-section sidebar-section--notes">
         <div className="sidebar-section-title">
           <ChevronDown size={14} />

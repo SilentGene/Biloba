@@ -78,7 +78,7 @@ timescale dataset with the intervals of the International Chronostratigraphic Ch
 within the tree's ages, in the chart's official colors, and turns the time axis on. The ages of the
 chart are in millions of years, so this needs the unit Ma and ages before present.
 
-In the dataset's own settings (Datasets section):
+In the dataset's own settings (click it in the Datasets list):
 
 - **Position**: *Below* or *Above* (rows beside the axis), or *Behind* (the finest rank as bands
   behind the whole tree).

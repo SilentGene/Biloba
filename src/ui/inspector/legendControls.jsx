@@ -1,7 +1,6 @@
 import {
   Button,
   Checkbox,
-  Collapse,
   Divider,
   Input,
   InputNumber,
@@ -13,124 +12,64 @@ import { ClipboardPaste, Plus, Trash2 } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { AppearanceControlRow } from "./controls.jsx";
 import { ColorPicker } from "../ColorPicker.jsx";
-import { PencilSparkles } from "../icons/PencilSparkles.js";
 import { colorToHex } from "../../utils/color.js";
 import { legendAlignmentOptions, legendShapeOptions, normalizeLegendEntry } from "../../model/legends.js";
 import { translateOptions, useLanguage } from "../../i18n.jsx";
 
-export function LegendPanel({
-  dataset,
-  datasets = [],
-  legends = [],
-  selectedLegendId,
-  openRequest,
-  onSelectLegend,
-  onAddManualLegend,
-  onAddInferredLegend,
-  onUpdateLegend,
-  onDeleteLegend,
-  onAlignLegends
-}) {
+// Choose the dataset a new legend is inferred from. `open` starts on `preferredDatasetId`.
+export function LegendInferenceDialog({ open, datasets = [], preferredDatasetId, onCancel, onConfirm }) {
   const { t } = useLanguage();
-  const [inferenceDialogOpen, setInferenceDialogOpen] = useState(false);
-  const [inferenceDatasetId, setInferenceDatasetId] = useState(null);
-  const [openLegendId, setOpenLegendId] = useState(null);
+  const [datasetId, setDatasetId] = useState(null);
   useEffect(() => {
-    if (selectedLegendId && legends.some((legend) => legend.id === selectedLegendId)) setOpenLegendId(selectedLegendId);
-  }, [selectedLegendId]);
-  // A click on a legend on the canvas opens its card again, even when it is already the chosen one.
-  useEffect(() => {
-    if (openRequest?.legendId && legends.some((legend) => legend.id === openRequest.legendId)) setOpenLegendId(openRequest.legendId);
-  }, [openRequest]);
-  useEffect(() => {
-    if (openLegendId && !legends.some((legend) => legend.id === openLegendId)) setOpenLegendId(null);
-  }, [legends, openLegendId]);
-  const openInferenceDialog = () => {
-    const preferredDatasetId = dataset && datasets.some((item) => item.id === dataset.id) ? dataset.id : datasets[0]?.id || null;
-    setInferenceDatasetId(preferredDatasetId);
-    setInferenceDialogOpen(true);
-  };
-  const confirmInference = () => {
-    if (!inferenceDatasetId) return;
-    onAddInferredLegend(inferenceDatasetId);
-    setInferenceDialogOpen(false);
-  };
-
+    if (!open) return;
+    setDatasetId(datasets.some((item) => item.id === preferredDatasetId) ? preferredDatasetId : datasets[0]?.id || null);
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps -- chosen once, when it opens
   return (
-    <div className="legend-panel">
-      <div className="legend-create-actions">
-        <Button type="primary" block disabled={!datasets.length} icon={<PencilSparkles size={14} />} onClick={openInferenceDialog} title={datasets.length ? t("Choose a dataset to infer from") : t("Import a dataset first")}>
-          {t("Auto-infer")}
-        </Button>
-        <Button block icon={<Plus size={14} />} onClick={onAddManualLegend}>{t("Manually")}</Button>
-      </div>
-      <Modal
-        open={inferenceDialogOpen}
-        title={t("Choose a dataset")}
-        okText={t("Create legend")}
-        cancelText={t("Cancel")}
-        okButtonProps={{ disabled: !inferenceDatasetId }}
-        onOk={confirmInference}
-        onCancel={() => setInferenceDialogOpen(false)}
-      >
-        <div className="legend-dataset-picker">
-          <p>{t("Select the dataset whose categories, colors, and symbols should be used.")}</p>
-          <Select
-            autoFocus
-            value={inferenceDatasetId}
-            placeholder={t("Select a dataset")}
-            options={datasets.map((item) => ({
-              value: item.id,
-              label: `${item.name} · ${item.type} · ${t("{count} values", { count: item.items || item.matched || item.rows?.length || 0 })}`
-            }))}
-            onChange={setInferenceDatasetId}
-          />
-        </div>
-      </Modal>
-
-      {legends.length > 1 && (
-        <div className="legend-align-panel">
-          <span className="legend-align-label">{t("Align legends")}</span>
-          <div className="legend-align-buttons" role="group" aria-label={t("Align all legends")}>
-            {legendAlignmentOptions.map((option) => (
-              <Button
-                key={option.value}
-                className="legend-align-button"
-                icon={React.createElement(option.icon, { className: "legend-alignment-icon", size: 22, strokeWidth: 1.8 })}
-                aria-label={t(option.label)}
-                title={t(option.label)}
-                onClick={() => onAlignLegends(option.value)}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {!legends.length ? (
-        <div className="dataset-editor-placeholder legend-empty">{t("Add a legend group to place it on the canvas.")}</div>
-      ) : (
-        <Collapse
-          className="legend-settings-collapse"
-          accordion
-          activeKey={openLegendId ? [openLegendId] : []}
-          onChange={(keys) => {
-            const nextLegendId = (Array.isArray(keys) ? keys[0] : keys) || null;
-            setOpenLegendId(nextLegendId);
-            if (nextLegendId) onSelectLegend(nextLegendId);
-          }}
-          items={legends.map((legend, index) => ({
-            key: legend.id,
-            label: (
-              <span className="legend-collapse-label" data-legend-id={legend.id}>
-                <span>{index + 1}</span>
-                <strong>{legend.title}</strong>
-                <small>{legend.entries.length}</small>
-              </span>
-            ),
-            children: <LegendGroupEditor legend={legend} onUpdate={onUpdateLegend} onDelete={onDeleteLegend} />
+    <Modal
+      open={open}
+      title={t("Choose a dataset")}
+      okText={t("Create legend")}
+      cancelText={t("Cancel")}
+      okButtonProps={{ disabled: !datasetId }}
+      onOk={() => datasetId && onConfirm(datasetId)}
+      onCancel={onCancel}
+      destroyOnHidden
+    >
+      <div className="legend-dataset-picker">
+        <p>{t("Select the dataset whose categories, colors, and symbols should be used.")}</p>
+        <Select
+          autoFocus
+          value={datasetId}
+          placeholder={t("Select a dataset")}
+          options={datasets.map((item) => ({
+            value: item.id,
+            label: `${item.name} · ${item.type} · ${t("{count} values", { count: item.items || item.matched || item.rows?.length || 0 })}`
           }))}
+          onChange={setDatasetId}
         />
-      )}
+      </div>
+    </Modal>
+  );
+}
+
+// Buttons that align or space out all legend groups on the canvas.
+export function LegendAlignPanel({ onAlign }) {
+  const { t } = useLanguage();
+  return (
+    <div className="legend-align-panel">
+      <span className="legend-align-label">{t("Align legends")}</span>
+      <div className="legend-align-buttons" role="group" aria-label={t("Align all legends")}>
+        {legendAlignmentOptions.map((option) => (
+          <Button
+            key={option.value}
+            className="legend-align-button"
+            icon={React.createElement(option.icon, { className: "legend-alignment-icon", size: 22, strokeWidth: 1.8 })}
+            aria-label={t(option.label)}
+            title={t(option.label)}
+            onClick={() => onAlign(option.value)}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -168,7 +107,7 @@ export function LegendGroupEditor({ legend, onUpdate, onDelete }) {
     <div className="legend-editor">
       <div className="legend-editor-heading">
         <strong>{t("Group appearance")}</strong>
-        <Button danger type="text" size="small" icon={<Trash2 size={14} />} onClick={() => onDelete(legend.id)}>{t("Remove")}</Button>
+        {onDelete && <Button danger type="text" size="small" icon={<Trash2 size={14} />} onClick={() => onDelete(legend.id)}>{t("Remove")}</Button>}
       </div>
       <div className="appearance-form">
         <AppearanceControlRow label={t("Title")}><Input value={legend.title} onChange={(event) => patchLegend({ title: event.target.value })} /></AppearanceControlRow>

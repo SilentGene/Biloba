@@ -440,7 +440,7 @@ Hide dataset	隐藏数据集	隱藏資料集	データセットを非表示	데�
 Show dataset	显示数据集	顯示資料集	データセットを表示	데이터셋 표시	Mostrar conjunto de datos	Afficher le jeu de données	Datensatz einblenden
 Drag to reorder {name}	拖动以调整 {name} 的顺序	拖曳以調整 {name} 的順序	ドラッグして {name} を並べ替え	끌어서 {name} 순서 변경	Arrastre para reordenar {name}	Faites glisser pour réordonner {name}	Ziehen, um {name} neu anzuordnen
 Drag to reorder {name}. Use arrow keys to move it.	拖动以调整 {name} 的顺序，也可以用方向键移动。	拖曳以調整 {name} 的順序，也可以用方向鍵移動。	ドラッグして {name} を並べ替えます。矢印キーでも移動できます。	끌어서 {name} 순서를 바꿉니다. 화살표 키로도 옮길 수 있습니다.	Arrastre para reordenar {name}. Use las flechas para moverlo.	Faites glisser pour réordonner {name}. Utilisez les flèches pour le déplacer.	Ziehen, um {name} neu anzuordnen. Mit den Pfeiltasten verschieben.
-Edit {name} in Dataset Editor	在数据集编辑器中编辑 {name}	在資料集編輯器中編輯 {name}	データセットエディターで {name} を編集	데이터셋 편집기에서 {name} 편집	Editar {name} en el editor de conjuntos de datos	Modifier {name} dans l’éditeur de jeux de données	{name} im Datensatz-Editor bearbeiten
+Edit the settings of {name}	修改 {name} 的设置	修改 {name} 的設定	{name} の設定を編集	{name} 설정 편집	Editar la configuración de {name}	Modifier les réglages de {name}	Einstellungen von {name} bearbeiten
 Delete dataset	删除数据集	刪除資料集	データセットを削除	데이터셋 삭제	Eliminar conjunto de datos	Supprimer le jeu de données	Datensatz löschen
 Open tree files	已打开的树文件	已開啟的樹檔案	開いているツリーファイル	열린 트리 파일	Archivos de árbol abiertos	Fichiers d’arbre ouverts	Geöffnete Baumdateien
 Modified, not saved	已修改，未保存	已修改，未儲存	変更あり、未保存	수정됨, 저장 안 됨	Modificado, sin guardar	Modifié, non enregistré	Geändert, nicht gespeichert
@@ -759,7 +759,6 @@ Move shape {number} up	上移形状 {number}	上移形狀 {number}	形 {number} 
 Move shape {number} down	下移形状 {number}	下移形狀 {number}	形 {number} を下へ	모양 {number} 아래로 이동	Bajar la forma {number}	Descendre la forme {number}	Form {number} nach unten
 Remove shape {number}	移除形状 {number}	移除形狀 {number}	形 {number} を削除	모양 {number} 제거	Quitar la forma {number}	Retirer la forme {number}	Form {number} entfernen
 Add shape	添加形状	新增形狀	形を追加	모양 추가	Añadir forma	Ajouter une forme	Form hinzufügen
-No dataset has been added.	尚未添加数据集。	尚未新增資料集。	データセットはまだ追加されていません。	아직 추가한 데이터셋이 없습니다.	Todavía no se ha añadido ningún conjunto de datos.	Aucun jeu de données n’a encore été ajouté.	Es wurde noch kein Datensatz hinzugefügt.
 Edit Dataset TOML manually	手动编辑数据集 TOML	手動編輯資料集 TOML	データセットの TOML を手で編集	데이터셋 TOML 직접 편집	Editar el TOML del conjunto de datos a mano	Modifier le TOML du jeu de données à la main	Datensatz-TOML von Hand bearbeiten
 Left margin	左边距	左邊距	左の余白	왼쪽 여백	Margen izquierdo	Marge gauche	Linker Rand
 Dataset element settings	数据集元素设置	資料集元素設定	データセット要素の設定	데이터셋 요소 설정	Ajustes de los elementos del conjunto de datos	Réglages des éléments du jeu de données	Einstellungen der Datensatzelemente
@@ -800,7 +799,6 @@ Select a dataset	选择数据集	選擇資料集	データセットを選択	데
 {count} values	{count} 个值	{count} 個值	{count} 個の値	값 {count}개	{count} valores	{count} valeurs	{count} Werte
 Align legends	对齐图例	對齊圖例	凡例を整列	범례 정렬	Alinear leyendas	Aligner les légendes	Legenden ausrichten
 Align all legends	对齐所有图例	對齊所有圖例	すべての凡例を整列	모든 범례 정렬	Alinear todas las leyendas	Aligner toutes les légendes	Alle Legenden ausrichten
-Add a legend group to place it on the canvas.	添加图例组即可放到画布上。	新增圖例組即可放到畫布上。	凡例グループを追加するとキャンバスに配置されます。	범례 그룹을 추가하면 캔버스에 놓입니다.	Añada un grupo de leyenda para colocarlo en el lienzo.	Ajoutez un groupe de légende pour le placer sur le canevas.	Fügen Sie eine Legendengruppe hinzu, um sie auf der Zeichenfläche zu platzieren.
 Sync category style?	同步类别样式？	同步類別樣式？	カテゴリのスタイルを揃えますか？	범주 스타일을 맞출까요?	¿Sincronizar el estilo de las categorías?	Synchroniser le style des catégories ?	Kategoriestil angleichen?
 Sync style	同步样式	同步樣式	スタイルを揃える	스타일 맞추기	Sincronizar estilo	Synchroniser le style	Stil angleichen
 Group appearance	组外观	群組外觀	グループの外観	그룹 모양	Aspecto del grupo	Apparence du groupe	Gruppendarstellung
@@ -937,3 +935,11 @@ Resize panel	调整面板宽度	調整面板寬度	パネルの幅を変更	패�
 Drag to resize the panel; double-click to reset its width	拖动以调整面板宽度；双击恢复默认宽度	拖曳以調整面板寬度；按兩下恢復預設寬度	ドラッグでパネルの幅を変更、ダブルクリックで元の幅に戻します	드래그하여 패널 너비를 조절하고, 두 번 클릭하면 기본 너비로 돌아갑니다	Arrastra para cambiar el ancho del panel; doble clic para restablecerlo	Faites glisser pour redimensionner le panneau ; double-cliquez pour rétablir sa largeur	Ziehen, um die Breite des Bedienfelds zu ändern; Doppelklick stellt sie zurück
 Show the other trees	显示其他树	顯示其他樹	他のツリーを表示	다른 트리 보기	Mostrar los otros árboles	Afficher les autres arbres	Andere Bäume anzeigen
 Hide the other trees	收起其他树	收起其他樹	他のツリーを隠す	다른 트리 숨기기	Ocultar los otros árboles	Masquer les autres arbres	Andere Bäume ausblenden
+Legends	图例	圖例	凡例	범례	Leyendas	Légendes	Legenden
+Add legend	添加图例	新增圖例	凡例を追加	범례 추가	Añadir leyenda	Ajouter une légende	Legende hinzufügen
+No legends added	尚未添加图例	尚未新增圖例	凡例はまだありません	추가된 범례 없음	No se han añadido leyendas	Aucune légende ajoutée	Keine Legenden hinzugefügt
+{count} categories	{count} 个类别	{count} 個類別	{count} カテゴリ	범주 {count}개	{count} categorías	{count} catégories	{count} Kategorien
+Hide legend	隐藏图例	隱藏圖例	凡例を非表示	범례 숨기기	Ocultar leyenda	Masquer la légende	Legende ausblenden
+Show legend	显示图例	顯示圖例	凡例を表示	범례 표시	Mostrar leyenda	Afficher la légende	Legende einblenden
+Hidden legend {name}	已隐藏图例 {name}	已隱藏圖例 {name}	凡例 {name} を非表示にしました	범례 {name} 숨김	Leyenda {name} oculta	Légende {name} masquée	Legende {name} ausgeblendet
+Shown legend {name}	已显示图例 {name}	已顯示圖例 {name}	凡例 {name} を表示しました	범례 {name} 표시	Leyenda {name} visible	Légende {name} affichée	Legende {name} eingeblendet

@@ -10,7 +10,7 @@ import { useLanguage } from "../../i18n.jsx";
 import { usePanelResize } from "../usePanelResize.js";
 import { readInspectorCollapsed, writeInspectorCollapsed } from "../../state/preferences.js";
 
-const sectionKeys = ["layout", "tips", "branch", "node-labels", "node-symbol", "time-tree", "datasets", "legend"];
+const sectionKeys = ["layout", "tips", "branch", "node-labels", "node-symbol", "time-tree"];
 
 export function AppearancePanel({
   settings,
@@ -19,23 +19,7 @@ export function AppearancePanel({
   nodeLabelRange,
   nodeLabelRanges,
   timeTree,
-  dataset,
-  datasets,
-  scrollRequest,
-  onDatasetConfigChange,
-  datasetElementModeById,
-  onDatasetElementModeChange,
-  onSelectDataset,
-  onOpenManualDatasetEditor,
-  legends,
-  selectedLegendId,
-  onSelectLegend,
-  onAddManualLegend,
-  onAddInferredLegend,
-  onAddDatasetText,
-  onUpdateLegend,
-  onDeleteLegend,
-  onAlignLegends
+  onAddDatasetText
 }) {
   const { t } = useLanguage();
   const resize = usePanelResize("inspector");
@@ -49,16 +33,12 @@ export function AppearancePanel({
   const updateColor = (key) => (value) => update({ [key]: colorToHex(value, settings[key]) });
 
   const { sections } = buildInspectorSections({
-    dataset, datasetElementModeById, datasets, legends, nodeLabelRange, nodeLabelRanges,
-    onAddDatasetText, onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
-    onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
-    onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-    resetTimeTree, resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor
+    nodeLabelRange, nodeLabelRanges, onAddDatasetText, resetBranchLabels, resetBranches, resetLayout,
+    resetNodeSymbols, resetTimeTree, resetTipLabels, settings, t, timeTree, tipCount, update, updateColor
   });
 
   const navigation = useSectionNavigation(sectionKeys, { storageKey: "biloba.inspectorScrollTop" });
 
-  // Other parts of the app (for example choosing a dataset in the sidebar) can ask for a section.
   const { scrollToSection } = navigation;
 
   function changeCollapsed(value) {
@@ -85,27 +65,6 @@ export function AppearancePanel({
     requestAnimationFrame(() => scrollToSection(key));
   }
 
-  useEffect(() => {
-    if (!scrollRequest?.section) return undefined;
-    // A requested section is shown, so an icon-only panel opens again.
-    setCollapsed(false);
-    writeInspectorCollapsed(false);
-    // Wait a frame so a section that is opening (such as the chosen dataset) has its final height.
-    const frame = requestAnimationFrame(() => {
-      // A chosen dataset's or legend's own card, when the request names one.
-      const [attribute, key, id] = scrollRequest.datasetId
-        ? ["data-dataset-id", "datasetId", scrollRequest.datasetId]
-        : ["data-legend-id", "legendId", scrollRequest.legendId];
-      const item = id
-        ? [...document.querySelectorAll(`.inspector [${attribute}]`)]
-          .find((element) => element.dataset[key] === id)
-          ?.closest(".ant-collapse-item")
-        : null;
-      scrollToSection(scrollRequest.section, { item });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [scrollRequest, scrollToSection]);
-
   return (
     <aside className={`inspector appearance-panel${collapsed ? " is-collapsed" : ""}`} ref={panelRef}>
       <div
@@ -122,8 +81,8 @@ export function AppearancePanel({
       <nav className="inspector-rail" aria-label={t("Panel sections")}>
         {sections.map((section) => (
           <Fragment key={section.key}>
-            {/* Dividers before the Time Tree section and before the datasets. */}
-            {(section.key === "time-tree" || section.key === "datasets") && <span className="inspector-rail-divider" aria-hidden="true" />}
+            {/* A divider before the Time Tree section. */}
+            {section.key === "time-tree" && <span className="inspector-rail-divider" aria-hidden="true" />}
             <Tooltip title={collapsed ? null : section.label} placement="left">
               <button
                 type="button"

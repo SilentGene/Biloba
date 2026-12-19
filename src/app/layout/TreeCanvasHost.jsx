@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { TreeCanvas } from "../../ui/canvas/TreeCanvas.jsx";
 import { useAppContext } from "../AppContext.js";
 
@@ -37,6 +37,9 @@ export function TreeCanvasHost() {
   } = useAppContext();
   // Leaves matching the leaf search; a change re-renders only the canvas (see useTipSearch).
   const tipSearchLeafIds = useSyncExternalStore(tipSearchHighlightStore.subscribe, tipSearchHighlightStore.get);
+  // Legends switched off in the sidebar are not drawn, hit or exported (kept as the same array when
+  // none is hidden, so the scene is not built again).
+  const shownLegends = useMemo(() => legends.some((legend) => legend.enabled === false) ? legends.filter((legend) => legend.enabled !== false) : legends, [legends]);
   return (
     <TreeCanvas
       refEl={svgRef}
@@ -48,7 +51,7 @@ export function TreeCanvasHost() {
       labelStyles={effectiveLabelStyles}
       nodeStyles={effectiveNodeStyles}
       cladeAnnotations={cladeAnnotations}
-      legends={legends}
+      legends={shownLegends}
       notes={settings.showNotes ? notes : ""}
       selectedTipId={selectedTipSearchId}
       searchLeafIds={tipSearchLeafIds}

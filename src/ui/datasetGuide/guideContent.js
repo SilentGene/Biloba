@@ -492,7 +492,7 @@ const en = {
     steps: [
       "Open a tree first.",
       "Drag a dataset file onto the window, or click + next to Datasets in the left sidebar.",
-      "The dataset appears in the Datasets list. Click it to change its settings in the right panel, hide it with its eye button, or drag to reorder the tracks.",
+      "The dataset appears in the Datasets list. Click it to open a window with its settings, hide it with its eye button, or drag to reorder the tracks.",
       "To change the file itself, choose \"Edit Dataset TOML manually\"; errors point at the line to fix.",
       "Datasets are saved inside the project file, so they come back when you open the project.",
     ],
@@ -669,7 +669,7 @@ const zhCN = {
     steps: [
       "先打开一棵树。",
       "把数据集文件拖进窗口，或点击左侧边栏“Datasets”旁边的 +。",
-      "数据集会出现在数据集列表里。点击它可以在右侧面板修改设置；点眼睛按钮可以隐藏；拖动可以调整轨道顺序。",
+      "数据集会出现在数据集列表里。点击它会打开一个窗口来修改它的设置；点眼睛按钮可以隐藏；拖动可以调整轨道顺序。",
       "要直接修改文件内容，选择“Edit Dataset TOML manually”；有错误时会指出是哪一行。",
       "数据集会保存在项目文件里，下次打开项目时还在。",
     ],

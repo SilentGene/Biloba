@@ -303,6 +303,17 @@ test("legends are [[legends]] tables with name, show_name and a data table, with
   assert.ok(read.legends[0].id && read.legends[0].entries[0].id);
 });
 
+test("a hidden legend is written as enabled = false and read back hidden; shown ones write nothing", () => {
+  const base = readProjectToml(fixture("project.toml"));
+  const legends = [{ ...base.legends[0], title: "Shown" }, { ...base.legends[0], title: "Hidden", enabled: false }];
+  const text = projectToToml({ ...base, legends });
+  assert.equal(text.match(/^enabled = false$/gm).length, 1);
+  assert.match(text, /^name = "Hidden"\nshow_name = true\nenabled = false$/m);
+  assert.doesNotMatch(text, /^enabled = true$/m);
+  const read = readProjectToml(text);
+  assert.deepEqual(read.legends.map((legend) => [legend.title, legend.enabled]), [["Shown", true], ["Hidden", false]]);
+});
+
 test("hand-written legends: show_name defaults to true, data columns in any order, empty cells take defaults", () => {
   const read = readProjectToml(`[trees]
 t = '(A,B);'

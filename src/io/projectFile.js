@@ -240,11 +240,12 @@ export function projectToToml(project) {
   ];
   const edits = tomlLines(editsTable(project));
   if (edits.length) sections.push(tomlSection("edits", edits));
-  // One [[legends]] table per legend: its title as name, whether it is drawn as show_name, its
-  // settings, and its entries as a tab-separated data = """ ... """ table like a dataset's. Legend
-  // and entry ids are not written; reading gives them new ones.
-  normalizeLegends(project.legends || []).forEach(({ id, title, showTitle, entries, ...rest }) => {
-    const table = { name: title, show_name: showTitle, ...toFileValue(rest) };
+  // One [[legends]] table per legend: its title as name, whether its title is drawn as show_name,
+  // enabled = false for a hidden legend (like a dataset's), its settings, and its entries as a
+  // tab-separated data = """ ... """ table like a dataset's. Legend and entry ids are not written;
+  // reading gives them new ones.
+  normalizeLegends(project.legends || []).forEach(({ id, title, showTitle, enabled, entries, ...rest }) => {
+    const table = { name: title, show_name: showTitle, ...(enabled === false ? { enabled: false } : {}), ...toFileValue(rest) };
     sections.push([
       "[[legends]]",
       ...tomlLines(table),

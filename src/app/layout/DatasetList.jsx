@@ -3,21 +3,19 @@ import {
   Eye,
   EyeOff,
   GripVertical,
-  Plus,
-  Trash2
+  Plus
 } from "lucide-react";
 import { useRef } from "react";
 import { useAppContext } from "../AppContext.js";
 import { datasetShownInLayout } from "../../datasets/tracks.js";
 import { useLanguage } from "../../i18n.jsx";
 
-// The datasets of the current file: show/hide, reorder, delete, edit.
+// The datasets of the current file: show/hide, reorder, open one's settings (where it is deleted).
 export function DatasetList() {
   const { t } = useLanguage();
   const {
     datasetDropTarget,
     datasets,
-    deleteDataset,
     draggedDatasetId,
     finishDatasetDrag,
     moveDataset,
@@ -133,7 +131,7 @@ export function DatasetList() {
                   event.preventDefault();
                   selectDatasetForEditing(dataset);
                 }}
-                title={t("Edit {name} in Dataset Editor", { name: dataset.name })}
+                title={t("Edit the settings of {name}", { name: dataset.name })}
               >
               <span className="sidebar-row-copy dataset-row-copy">
                 <strong>{dataset.name}</strong>
@@ -155,25 +153,6 @@ export function DatasetList() {
                   }}
                 >
                   {dataset.enabled ? <Eye size={15} /> : <EyeOff size={15} />}
-                </span>
-                <span
-                  className="dataset-icon-button dataset-delete-button"
-                  role="button"
-                  tabIndex={0}
-                  title={t("Delete dataset")}
-                  aria-label={t("Delete dataset")}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    deleteDataset(dataset.id);
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key !== "Enter" && event.key !== " ") return;
-                    event.preventDefault();
-                    event.stopPropagation();
-                    deleteDataset(dataset.id);
-                  }}
-                >
-                  <Trash2 size={15} />
                 </span>
               </span>
               </div>

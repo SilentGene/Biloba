@@ -62,6 +62,8 @@ export function normalizeLegend(legend = {}, index = 0) {
     id: String(legend.id || crypto.randomUUID()),
     title: String(legend.title || `Legend ${index + 1}`),
     showTitle: legend.showTitle !== false,
+    // Whether it is drawn: switched with the eye button in the sidebar's legend list.
+    enabled: legend.enabled !== false,
     x: Number.isFinite(Number(legend.x)) ? Number(legend.x) : LEGEND_DEFAULT_X,
     y: Number.isFinite(Number(legend.y)) ? Number(legend.y) : LEGEND_DEFAULT_Y + index * 140,
     showBorder: legend.showBorder === true,

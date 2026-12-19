@@ -7,6 +7,8 @@ import { CloseConfirmDialog } from "./dialogs/CloseConfirmDialog.jsx";
 import { UnmatchedRowsDialog } from "./dialogs/UnmatchedRowsDialog.jsx";
 import { NodeStyleDialogHost } from "./dialogs/NodeStyleDialogHost.jsx";
 import { DatasetSourceDialog } from "./dialogs/DatasetSourceDialog.jsx";
+import { DatasetSettingsDialog } from "./dialogs/DatasetSettingsDialog.jsx";
+import { LegendSettingsDialog } from "./dialogs/LegendSettingsDialog.jsx";
 import { AboutDialog } from "./dialogs/AboutDialog.jsx";
 import { DatasetGuideDialog } from "./dialogs/DatasetGuideDialog.jsx";
 import { PruneDialog } from "./dialogs/PruneDialog.jsx";
@@ -24,7 +26,6 @@ import { useTreeData } from "./hooks/useTreeData.js";
 import { useAutoSettings } from "./hooks/useAutoSettings.js";
 import { useTipSearch } from "./hooks/useTipSearch.js";
 import { useLegendActions } from "./hooks/useLegendActions.js";
-import { usePanelScroll } from "./hooks/usePanelScroll.js";
 import { useRecentFiles } from "./hooks/useRecentFiles.js";
 import { useReplaceLabels } from "./hooks/useReplaceLabels.js";
 import { useTreeTabs } from "./hooks/useTreeTabs.jsx";
@@ -91,11 +92,10 @@ export function App() {
     chooseTipSearchResult, selectedTipSearch, selectedTipSearchId, setSelectedTipSearchId,
     tipSearchHighlightStore, tipSearchOptions, tipSearchStore
   } = useTipSearch({ displayTree, effectiveLabelStyles, setStatus });
-  const { panelScrollRequest, requestPanelScroll } = usePanelScroll();
   const {
     addInferredLegend, addManualLegend, alignLegends, deleteLegend, selectedLegendId,
-    selectLegendForEditing, setSelectedLegendId, updateLegend
-  } = useLegendActions({ datasets, legends, requestPanelScroll, selectedDataset, setLegends, setStatus });
+    selectLegendForEditing, setSelectedLegendId, setSettingsLegendId, settingsLegendId, toggleLegendVisibility, updateLegend
+  } = useLegendActions({ datasets, legends, selectedDataset, setLegends, setStatus });
   const { recentMenuItems, rememberRecentFile, removeRecentFile } = useRecentFiles();
   const {
     closeReplacePopover, isReplacePopoverClosing, replaceAllTipLabels, replaceDraft,
@@ -107,8 +107,8 @@ export function App() {
   const {
     datasetDropTarget, deleteDataset, draggedDatasetId, finishDatasetDrag, moveDataset,
     moveDatasetByOffset, selectDatasetForEditing, setDatasetDropTarget,
-    setDraggedDatasetId, toggleDatasetVisibility
-  } = useDatasetList({ datasets, requestPanelScroll, setDatasets, setSelectedDataset, setStatus, updateEditor });
+    setDraggedDatasetId, setSettingsDatasetId, settingsDatasetId, toggleDatasetVisibility
+  } = useDatasetList({ datasets, setDatasets, setSelectedDataset, setStatus, updateEditor });
   const { datasetElementModeById, setDatasetElementModeById, updateDatasetConfig } = useDatasetConfig({
     datasets, setStatus, updateEditor
   });
@@ -209,14 +209,14 @@ export function App() {
     exportAs, fileTabs, mcp, mcpDialogOpen, renewMcpToken, setMcpDialogOpen, setMcpEnabled, setMcpPort, gitHubAvailable, gitHubDialog, openFromGitHub, saveToGitHub, setGitHubDialog, finishDatasetDrag, handleNodeMenuAction, hasActiveTree, importPayloads,
     isReplacePopoverClosing, legends, liveColoredRanges, liveVisualDatasets, moveDataset,
     moveDatasetByOffset, nodeLabelRange, nodeLabelRanges, notes, openDatasetEditor, openDatasetFiles,
-    openFiles, openFilesAs, openMenu, openPruneDialog, openRecentFile, panelScrollRequest,
+    openFiles, openFilesAs, openMenu, openPruneDialog, openRecentFile,
     pruneActiveTree, pruneDialog, pruneDraft, readDroppedFiles, recentMenuItems, redoEditor,
     removeRecentFile, replaceAllTipLabels, replaceDraft, replaceNextTipLabel, replacePopoverVisible,
     requestCloseTreeTab, rerootActiveTree, saveAs, saveCurrentFile, saveThenClose, savingTreeIds,
     scheduleCanvasAlertDismiss, selectDatasetForEditing, selected, selectedDataset, selectedLegendId, selectLegendForEditing,
     selectedTipSearch, selectedTipSearchId, selectedTreeByFileRef, setAboutOpen,
     setCloseRequest, setDatasetDropTarget, setDatasetEditor,
-    setDatasetElementModeById, setDraggedDatasetId, setNotes, setOpenMenu, setPruneDialog,
+    setDatasetElementModeById, setDraggedDatasetId, setNotes, setSettingsDatasetId, settingsDatasetId, setSettingsLegendId, settingsLegendId, toggleLegendVisibility, setOpenMenu, setPruneDialog,
     setPruneDraft, setReplaceCursorId, setReplaceDraft, setSelectedDataset, setSelectedLegendId,
     setSelectedTipSearchId, setSettings, setStatus, setStyleDialog,
     setUnmatchedRowsDialog, settings, showCanvasError, status, styleDialog, svgRef, t, timeTree,
@@ -245,6 +245,8 @@ export function App() {
       <CloseConfirmDialog />
       <UnmatchedRowsDialog />
       <NodeStyleDialogHost />
+      <DatasetSettingsDialog />
+      <LegendSettingsDialog />
       <DatasetSourceDialog />
       <AboutDialog />
       <DatasetGuideDialog />

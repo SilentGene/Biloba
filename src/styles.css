@@ -505,7 +505,8 @@ textarea {
 
 .sidebar-section--trees::before,
 .sidebar-section--datasets.sidebar-section--empty::before,
-.sidebar-section:not(.sidebar-section--trees):not(.sidebar-section--notes):not(.sidebar-section--datasets)::before {
+.sidebar-section--legends.sidebar-section--empty::before,
+.sidebar-section:not(.sidebar-section--trees):not(.sidebar-section--notes):not(.sidebar-section--datasets):not(.sidebar-section--legends)::before {
   content: "";
   position: absolute;
   left: 6px;
@@ -642,6 +643,25 @@ textarea {
 .dataset-row-copy small {
   line-height: 1.45;
   padding-bottom: 2px;
+  font-size: 11px;
+}
+
+/* The buttons sit beside the name only: the type and count line below runs under them, over the
+   whole row, so it is cut off less often. */
+.dataset-row > .dataset-row-copy {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.dataset-row > .dataset-row-copy strong {
+  padding-right: 72px;
+}
+
+.dataset-row > .dataset-actions {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .dataset-actions {
@@ -3087,18 +3107,6 @@ textarea {
   width: 100%;
 }
 
-.dataset-editor-placeholder {
-  min-height: 140px;
-  display: grid;
-  place-items: center;
-  border: 1px dashed #d5dbd0;
-  border-radius: 7px;
-  color: #697468;
-  text-align: center;
-  font-size: 12px;
-  padding: 16px;
-}
-
 .dataset-panel-editor {
   display: grid;
   gap: 10px;
@@ -3186,107 +3194,12 @@ textarea {
   flex: none;
 }
 
-.dataset-collapse-label > .dataset-manual-edit-button {
-  grid-column: 3;
-  grid-row: 1 / span 2;
-  align-self: center;
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: #758075;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.dataset-collapse-label > .dataset-manual-edit-button:hover {
-  background: var(--brand-green-soft, #e6efe3);
-  color: var(--brand-green, #356638);
-}
-
-.appearance-panel .dataset-settings-collapse.ant-collapse {
-  display: grid;
-  gap: 6px;
-  background: transparent;
-}
-
-.appearance-panel .dataset-settings-collapse.ant-collapse > .ant-collapse-item {
-  overflow: hidden;
-}
-
-.appearance-panel .dataset-settings-collapse.ant-collapse > .ant-collapse-item > .ant-collapse-header {
-  padding: 7px 9px;
-  text-transform: none;
-}
-
-.appearance-panel .dataset-settings-collapse.ant-collapse > .ant-collapse-item-active {
-  border-color: var(--brand-green-border);
-}
-
-.appearance-panel .dataset-settings-collapse > .ant-collapse-item > .ant-collapse-content > .ant-collapse-content-box {
-  padding: 1px 9px 10px;
-}
-
-.dataset-collapse-label {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 7px;
-  row-gap: 1px;
-  color: #344239;
-}
-
-.dataset-collapse-label > span {
-  grid-row: 1 / span 2;
-  align-self: center;
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  border-radius: 4px;
-  color: #ffffff;
-  background: var(--dataset-color, var(--brand-green));
-  font-size: 10px;
-  font-weight: 750;
-}
-
-.dataset-collapse-label strong {
-  min-width: 0;
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-
-.dataset-collapse-label small {
-  grid-column: 2;
-  min-width: 0;
-  color: #758075;
-  font-size: 10px;
-}
-
-.legend-panel,
 .legend-editor,
-.legend-entry-list {
+.legend-entry-list,
+.legend-settings-body {
   display: grid;
   gap: 10px;
   min-width: 0;
-}
-
-.legend-create-actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 7px;
-}
-
-/* Translations of the two labels can be longer than the buttons: wrap them instead of overlapping. */
-.legend-create-actions .ant-btn {
-  height: auto;
-  min-height: var(--ant-control-height, 30px);
-  white-space: normal;
 }
 
 .legend-dataset-picker {
@@ -3350,66 +3263,6 @@ textarea {
   height: 22px;
   display: block;
   margin: auto;
-}
-
-.appearance-panel .legend-settings-collapse.ant-collapse {
-  gap: 6px;
-  background: transparent;
-}
-
-.appearance-panel .legend-settings-collapse.ant-collapse > .ant-collapse-item {
-  overflow: hidden;
-}
-
-.appearance-panel .legend-settings-collapse.ant-collapse > .ant-collapse-item > .ant-collapse-header {
-  padding: 7px 9px;
-  text-transform: none;
-}
-
-.appearance-panel .legend-settings-collapse.ant-collapse > .ant-collapse-item-active {
-  border-color: var(--brand-green-border);
-}
-
-.appearance-panel .legend-settings-collapse .ant-collapse-content-box {
-  padding: 1px 9px 10px;
-}
-
-.legend-collapse-label {
-  width: 100%;
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 7px;
-  color: #344239;
-}
-
-.legend-collapse-label > span {
-  width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  border-radius: 4px;
-  color: var(--brand-green);
-  background: #ffffff;
-  font-size: 10px;
-  font-weight: 750;
-}
-
-.legend-collapse-label strong {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
-}
-
-.legend-collapse-label small {
-  color: #758075;
-  font-size: 10px;
-}
-
-.legend-empty {
-  min-height: 112px;
 }
 
 .legend-editor {
@@ -4745,4 +4598,66 @@ textarea {
   word-break: break-all;
   max-height: 160px;
   overflow: auto;
+}
+
+/* Dataset settings dialog (DatasetSettingsDialog): one dataset, opened from the sidebar list. */
+.dataset-settings-modal-wrap {
+  pointer-events: none;
+}
+
+.dataset-settings-title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding-right: 28px;
+}
+
+.dataset-settings-title-swatch {
+  width: 4px;
+  height: 18px;
+  flex: none;
+  border-radius: 2px;
+}
+
+.dataset-settings-title strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataset-settings-title small {
+  flex: none;
+  color: #758075;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dataset-settings-modal .ant-modal-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dataset-settings-body {
+  padding-right: 2px;
+}
+
+.dataset-settings-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Legend rows (LegendList) line up with the dataset rows but have no drag handle. */
+.legend-row-shell {
+  position: relative;
+  min-width: 0;
+  padding-right: 18px;
+}
+
+.dataset-settings-footer-end {
+  display: inline-flex;
+  gap: 8px;
 }

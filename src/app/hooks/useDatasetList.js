@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { t } from "../../i18nCore.js";
 
-// The dataset list: show/hide, reorder, delete, choose for editing.
-export function useDatasetList({ datasets, requestPanelScroll, setDatasets, setSelectedDataset, setStatus, updateEditor }) {
+// The dataset list: show/hide, reorder, delete, choose for editing (in the dataset settings dialog).
+export function useDatasetList({ datasets, setDatasets, setSelectedDataset, setStatus, updateEditor }) {
   const [draggedDatasetId, setDraggedDatasetId] = useState(null);
 
   const [datasetDropTarget, setDatasetDropTarget] = useState(null);
+
+  // The dataset whose settings dialog (DatasetSettingsDialog) is open, or null.
+  const [settingsDatasetId, setSettingsDatasetId] = useState(null);
 
   function toggleDatasetVisibility(datasetId) {
     updateEditor((present) => ({
@@ -64,12 +67,12 @@ export function useDatasetList({ datasets, requestPanelScroll, setDatasets, setS
 
   function selectDatasetForEditing(dataset) {
     setSelectedDataset(dataset.id);
-    requestPanelScroll({ section: "datasets", datasetId: dataset.id });
+    setSettingsDatasetId(dataset.id);
   }
 
   return {
     datasetDropTarget, deleteDataset, draggedDatasetId, finishDatasetDrag, moveDataset,
     moveDatasetByOffset, selectDatasetForEditing, setDatasetDropTarget,
-    setDraggedDatasetId, toggleDatasetVisibility
+    setDraggedDatasetId, setSettingsDatasetId, settingsDatasetId, toggleDatasetVisibility
   };
 }

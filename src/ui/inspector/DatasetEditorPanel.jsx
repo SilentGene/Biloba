@@ -1,12 +1,4 @@
-import {
-  Alert,
-  Button,
-  Checkbox,
-  Collapse,
-  Radio
-} from "antd";
-import { EditOutlined } from "@ant-design/icons";
-import { useEffect, useState } from "react";
+import { Alert, Checkbox, Radio } from "antd";
 import { CompactRow, FieldPair } from "./controls.jsx";
 import { parseDatasetBoolean } from "../../datasets/config.js";
 import { labelAttachableTypes } from "../../datasets/tracks.js";
@@ -27,78 +19,7 @@ import { addBinarySections } from "./datasetSections/binary.jsx";
 import { addMsaSections } from "./datasetSections/msa.jsx";
 import { addTimescaleSections } from "./datasetSections/timescale.jsx";
 import { useLanguage } from "../../i18n.jsx";
-export function DatasetEditorListPanel({
-  datasets = [],
-  selectedDatasetId,
-  onSelectDataset,
-  onConfigChange,
-  datasetElementModeById,
-  onDatasetElementModeChange,
-  onOpenManualEditor,
-  viewSettings
-}) {
-  const { t } = useLanguage();
-  const [openDatasetId, setOpenDatasetId] = useState(null);
-
-  useEffect(() => {
-    if (selectedDatasetId && datasets.some((dataset) => dataset.id === selectedDatasetId)) {
-      setOpenDatasetId(selectedDatasetId);
-    }
-  }, [datasets, selectedDatasetId]);
-
-  useEffect(() => {
-    if (openDatasetId && !datasets.some((dataset) => dataset.id === openDatasetId)) {
-      setOpenDatasetId(null);
-    }
-  }, [datasets, openDatasetId]);
-
-  if (!datasets.length) {
-    return <div className="dataset-editor-placeholder">{t("No dataset has been added.")}</div>;
-  }
-
-  return (
-    <Collapse
-      className="dataset-settings-collapse"
-      accordion
-      activeKey={openDatasetId ? [openDatasetId] : []}
-      onChange={(keys) => {
-        const nextDatasetId = (Array.isArray(keys) ? keys[0] : keys) || null;
-        setOpenDatasetId(nextDatasetId);
-        if (nextDatasetId) onSelectDataset(nextDatasetId);
-      }}
-      items={datasets.map((dataset, index) => ({
-        key: dataset.id,
-        label: (
-          <span className="dataset-collapse-label" data-dataset-id={dataset.id}>
-            <span style={{ "--dataset-color": dataset.color }}>{index + 1}</span>
-            <strong>{dataset.name}</strong>
-            <small>{dataset.type} · {dataset.items || dataset.matched || 0}</small>
-            <button
-              type="button"
-              className="dataset-manual-edit-button"
-              title={t("Edit Dataset TOML manually")}
-              aria-label={t("Edit Dataset TOML manually")}
-              onClick={(event) => { event.stopPropagation(); onOpenManualEditor(dataset); }}
-              onKeyDown={(event) => event.stopPropagation()}
-            >
-              <EditOutlined />
-            </button>
-          </span>
-        ),
-        children: (
-          <DatasetEditorPanel
-            dataset={dataset}
-            onConfigChange={(section, patch) => onConfigChange(dataset.id, section, patch)}
-            elementMode={datasetElementModeById[dataset.id] || "all"}
-            onElementModeChange={(mode) => onDatasetElementModeChange(dataset.id, mode)}
-            viewSettings={viewSettings}
-          />
-        )
-      }))}
-    />
-  );
-}
-
+// One dataset's settings (DatasetSettingsDialog).
 export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onElementModeChange, viewSettings }) {
   const { t } = useLanguage();
   const config = (section, key, fallback) => datasetConfigValue(dataset, section, key, fallback);

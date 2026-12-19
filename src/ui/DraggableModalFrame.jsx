@@ -1,21 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
-export function DraggableModalFrame({ children, resetKey }) {
+// width / height: the frame's size when it opens; minWidth / minHeight: how small it can be resized.
+export function DraggableModalFrame({ children, resetKey, width: startWidth = 860, height: startHeight = 680, minWidth = 560, minHeight = 380 }) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [size, setSize] = useState(() => ({
-    width: Math.min(860, window.innerWidth - 24),
-    height: Math.min(680, window.innerHeight - 24)
-  }));
+  const [size, setSize] = useState(() => fittedSize(startWidth, startHeight));
   const dragRef = useRef(null);
   const resizeRef = useRef(null);
 
   useEffect(() => {
     setPosition({ x: 0, y: 0 });
-    setSize({
-      width: Math.min(860, window.innerWidth - 24),
-      height: Math.min(680, window.innerHeight - 24)
-    });
-  }, [resetKey]);
+    setSize(fittedSize(startWidth, startHeight));
+  }, [resetKey, startWidth, startHeight]);
 
   function beginDrag(event) {
     if (event.button !== 0 || !event.target.closest(".ant-modal-header") || event.target.closest("button")) return;
@@ -46,17 +41,17 @@ export function DraggableModalFrame({ children, resetKey }) {
       let x = resize.originX;
       let y = resize.originY;
       if (resize.direction.includes("e")) {
-        width = Math.min(Math.max(resize.width + deltaX, 560), Math.max(560, window.innerWidth - resize.left - 8));
+        width = Math.min(Math.max(resize.width + deltaX, minWidth), Math.max(minWidth, window.innerWidth - resize.left - 8));
       }
       if (resize.direction.includes("s")) {
-        height = Math.min(Math.max(resize.height + deltaY, 380), Math.max(380, window.innerHeight - resize.top - 8));
+        height = Math.min(Math.max(resize.height + deltaY, minHeight), Math.max(minHeight, window.innerHeight - resize.top - 8));
       }
       if (resize.direction.includes("w")) {
-        width = Math.min(Math.max(resize.width - deltaX, 560), Math.max(560, resize.right - 8));
+        width = Math.min(Math.max(resize.width - deltaX, minWidth), Math.max(minWidth, resize.right - 8));
         x = resize.originX + resize.width - width;
       }
       if (resize.direction.includes("n")) {
-        height = Math.min(Math.max(resize.height - deltaY, 380), Math.max(380, resize.bottom - 8));
+        height = Math.min(Math.max(resize.height - deltaY, minHeight), Math.max(minHeight, resize.bottom - 8));
         y = resize.originY + resize.height - height;
       }
       setSize({ width, height });
@@ -124,4 +119,9 @@ export function DraggableModalFrame({ children, resetKey }) {
       ))}
     </div>
   );
+}
+
+// The opening size, at most the window less a margin.
+function fittedSize(width, height) {
+  return { width: Math.min(width, window.innerWidth - 24), height: Math.min(height, window.innerHeight - 24) };
 }

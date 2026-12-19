@@ -10,23 +10,25 @@ import { arrayMax, arrayMin } from "../../utils/numbers.js";
 import { t } from "../../i18nCore.js";
 
 // Adding, inferring, editing, deleting and aligning legends.
-export function useLegendActions({ datasets, legends, requestPanelScroll, selectedDataset, setLegends, setStatus }) {
+export function useLegendActions({ datasets, legends, selectedDataset, setLegends, setStatus }) {
   const [selectedLegendId, setSelectedLegendId] = useState(null);
+  // The legend whose settings dialog (LegendSettingsDialog) is open, or null.
+  const [settingsLegendId, setSettingsLegendId] = useState(null);
 
   useEffect(() => {
     if (selectedLegendId && !legends.some((legend) => legend.id === selectedLegendId)) setSelectedLegendId(legends[0]?.id || null);
   }, [legends, selectedLegendId]);
 
-  // A click on a legend on the canvas: choose it and show its settings in the right-hand panel.
+  // A click on a legend in the sidebar or on the canvas: choose it and open its settings.
   function selectLegendForEditing(legendId) {
     setSelectedLegendId(legendId);
-    requestPanelScroll({ section: "legend", legendId });
+    setSettingsLegendId(legendId);
   }
 
   function addManualLegend() {
     const legend = createManualLegend(legends.length, nextLegendPosition(legends));
     setLegends((items) => [...items, legend]);
-    setSelectedLegendId(legend.id);
+    selectLegendForEditing(legend.id);
     setStatus(t("Added a manual legend group"));
   }
 
@@ -38,12 +40,20 @@ export function useLegendActions({ datasets, legends, requestPanelScroll, select
       return;
     }
     setLegends((items) => [...items, legend]);
-    setSelectedLegendId(legend.id);
+    selectLegendForEditing(legend.id);
     setStatus(t("Added a legend inferred from {name}", { name: sourceDataset.name }));
   }
 
   function updateLegend(legendId, patch) {
     setLegends((items) => items.map((legend) => legend.id === legendId ? normalizeLegend({ ...legend, ...patch }) : legend));
+  }
+
+  // The eye button in the sidebar's legend list: draw the legend or not.
+  function toggleLegendVisibility(legendId) {
+    const legend = legends.find((item) => item.id === legendId);
+    if (!legend) return;
+    updateLegend(legendId, { enabled: legend.enabled === false });
+    setStatus(legend.enabled === false ? t("Shown legend {name}", { name: legend.title }) : t("Hidden legend {name}", { name: legend.title }));
   }
 
   function deleteLegend(legendId) {
@@ -90,6 +100,6 @@ export function useLegendActions({ datasets, legends, requestPanelScroll, select
 
   return {
     addInferredLegend, addManualLegend, alignLegends, deleteLegend, selectedLegendId,
-    selectLegendForEditing, setSelectedLegendId, updateLegend
+    selectLegendForEditing, setSelectedLegendId, setSettingsLegendId, settingsLegendId, toggleLegendVisibility, updateLegend
   };
 }

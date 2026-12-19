@@ -1,4 +1,3 @@
-import { Database } from "lucide-react";
 import {
   BranchControls,
   LayoutControls,
@@ -6,18 +5,12 @@ import {
   NodeSymbolControls,
   TipLabelControls
 } from "./appearanceSections.jsx";
-import { DatasetEditorListPanel } from "./DatasetEditorPanel.jsx";
 import { TimeTreeControls } from "./timeTreeSection.jsx";
-import { LegendIcon } from "./LegendIcon.jsx";
-import { LegendPanel } from "./LegendPanel.jsx";
 
 // The panel's sections in order: their titles, icons, toggles, reset actions and content.
 export function buildInspectorSections({
-  dataset, datasetElementModeById, datasets, legends, nodeLabelRange, nodeLabelRanges,
-  onAddDatasetText, onAddInferredLegend, onAddManualLegend, onAlignLegends, onDatasetConfigChange,
-  onDatasetElementModeChange, onDeleteLegend, onOpenManualDatasetEditor, onSelectDataset,
-  onSelectLegend, onUpdateLegend, resetBranchLabels, resetBranches, resetLayout, resetNodeSymbols,
-  resetTimeTree, resetTipLabels, scrollRequest, selectedLegendId, settings, t, timeTree, tipCount, update, updateColor
+  nodeLabelRange, nodeLabelRanges, onAddDatasetText, resetBranchLabels, resetBranches, resetLayout,
+  resetNodeSymbols, resetTimeTree, resetTipLabels, settings, t, timeTree, tipCount, update, updateColor
 }) {
   const sectionIcons = {
     layout: "./tool-icons/icon-layout.svg",
@@ -62,43 +55,6 @@ export function buildInspectorSections({
       iconSrc: sectionIcons["time-tree"],
       onReset: resetTimeTree,
       content: <TimeTreeControls settings={settings} timeTree={timeTree} update={update} updateColor={updateColor} onAddDatasetText={onAddDatasetText} />
-    },
-    {
-      key: "datasets",
-      label: t("Datasets"),
-      Icon: Database,
-      content: (
-        <DatasetEditorListPanel
-          datasets={datasets}
-          selectedDatasetId={dataset?.id || null}
-          onSelectDataset={onSelectDataset}
-          onConfigChange={onDatasetConfigChange}
-          datasetElementModeById={datasetElementModeById}
-          onDatasetElementModeChange={onDatasetElementModeChange}
-          onOpenManualEditor={onOpenManualDatasetEditor}
-          viewSettings={{ settings, update, updateColor }}
-        />
-      )
-    },
-    {
-      key: "legend",
-      label: t("Legend"),
-      Icon: LegendIcon,
-      content: (
-        <LegendPanel
-          dataset={dataset}
-          datasets={datasets}
-          legends={legends}
-          selectedLegendId={selectedLegendId}
-          openRequest={scrollRequest?.legendId ? scrollRequest : null}
-          onSelectLegend={onSelectLegend}
-          onAddManualLegend={onAddManualLegend}
-          onAddInferredLegend={onAddInferredLegend}
-          onUpdateLegend={onUpdateLegend}
-          onDeleteLegend={onDeleteLegend}
-          onAlignLegends={onAlignLegends}
-        />
-      )
     }
   ];
 

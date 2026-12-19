@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 12:53+1000\n"
+"POT-Creation-Date: 2026-12-20 04:05+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -65,10 +65,9 @@ msgstr "把数据集文件拖进窗口，或点击左侧边栏“Datasets”旁�
 
 #: ../../formats/dataset.md:13
 msgid ""
-"The dataset appears in the Datasets list. Click it to change its settings"
-" in the right panel, hide it with its eye button, or drag to reorder the "
-"tracks."
-msgstr "数据集会出现在数据集列表里。点击它可以在右侧面板修改设置；点眼睛按钮可以隐藏；拖动可以调整轨道顺序。"
+"The dataset appears in the Datasets list. Click it to open a window with "
+"its settings, hide it with its eye button, or drag to reorder the tracks."
+msgstr "数据集会出现在数据集列表里。点击它会打开一个窗口来修改它的设置；点眼睛按钮可以隐藏；拖动可以调整轨道顺序。"
 
 #: ../../formats/dataset.md:14
 msgid ""
