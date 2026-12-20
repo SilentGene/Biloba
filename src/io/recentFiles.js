@@ -3,7 +3,12 @@ import { t } from "../i18nCore.js";
 
 export const recentFilesStorageKey = "biloba.recentFiles";
 
-export const maxRecentFiles = 6;
+// Recent keeps more files than it lists, so that the list is still full without the files open now.
+export const maxRecentFiles = 20;
+
+// How many recent files the Library window and the start page list.
+export const libraryRecentLength = 10;
+export const startRecentLength = 5;
 
 export function normalizeRecentFiles(items) {
   if (!Array.isArray(items)) return [];
@@ -25,6 +30,23 @@ export function normalizeRecentFiles(items) {
       return true;
     })
     .slice(0, maxRecentFiles);
+}
+
+// The recent files after the user located a moved file: its entry gets the new path.
+export function relocateRecentFile(items, oldPath, file) {
+  const oldKey = String(oldPath || "").toLowerCase();
+  return normalizeRecentFiles(items.map((item) => (
+    item.path.toLowerCase() === oldKey
+      ? { ...item, path: file.path, name: file.name || file.path.split(/[\\/]/).pop() || file.path }
+      : item
+  )));
+}
+
+// The recent files to list: at most `limit`, leaving out those open now (`openPaths`), which the
+// Library window lists under "Open now".
+export function shownRecentFiles(items, openPaths, limit) {
+  const open = new Set([...openPaths].map((path) => String(path).toLowerCase()));
+  return items.filter((item) => !open.has(item.path.toLowerCase())).slice(0, limit);
 }
 
 export function readRecentFiles() {
@@ -56,6 +78,14 @@ export function recentFileFolderPath(path) {
   const normalized = String(path || "").replace(/[\\/]+$/, "");
   const separatorIndex = Math.max(normalized.lastIndexOf("\\"), normalized.lastIndexOf("/"));
   return separatorIndex >= 0 ? normalized.slice(0, separatorIndex) : "";
+}
+
+// A folder split before its last folder, so that the start can be cut with an ellipsis while the
+// last folder stays whole: C:\data\trees → "C:\data" and "\trees".
+export function splitFolderPath(folderPath) {
+  const text = String(folderPath || "");
+  const separatorIndex = Math.max(text.lastIndexOf("\\"), text.lastIndexOf("/"));
+  return separatorIndex > 0 ? [text.slice(0, separatorIndex), text.slice(separatorIndex)] : ["", text];
 }
 
 export function abbreviateRecentFolderPath(path, maxLength = 80) {

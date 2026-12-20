@@ -1,4 +1,5 @@
-import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Popover } from "antd";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Search, X } from "lucide-react";
 import { useAppContext } from "../AppContext.js";
 import { useLanguage } from "../../i18n.jsx";
@@ -37,8 +38,9 @@ function useResultsPosition(anchorRef, open) {
   return position;
 }
 
-// Search box for leaf names, with its results list.
-export function TipSearch() {
+// Search box for leaf names, with its results list. `autoFocus` focuses the box when it appears;
+// `onEscape` is called on Escape in an empty box (the folded sidebar's popup closes then).
+export function TipSearch({ autoFocus = false, onEscape } = {}) {
   const {
     chooseTipSearchResult,
     selectedTipSearch,
@@ -64,6 +66,13 @@ export function TipSearch() {
   const resultsOpen = tipSearchMatches.length > 0 && !selectedTipSearch;
   const resultsPosition = useResultsPosition(boxRef, resultsOpen);
 
+  useEffect(() => {
+    if (!autoFocus) return undefined;
+    // After the popup's opening animation has placed the box.
+    const timer = setTimeout(() => inputRef.current?.focus(), 0);
+    return () => clearTimeout(timer);
+  }, [autoFocus]);
+
   const clearSearch = () => {
     setTipSearch("");
     clearSelection();
@@ -87,7 +96,9 @@ export function TipSearch() {
           }}
           onKeyDown={(event) => {
             if (event.key === "Enter" && tipSearchMatches[0]) chooseTipSearchResult(tipSearchMatches[0]);
-            if (event.key === "Escape") setTipSearch("");
+            if (event.key !== "Escape") return;
+            if (tipSearch) setTipSearch("");
+            else onEscape?.();
           }}
         />
         {tipSearch && (
@@ -146,5 +157,38 @@ export function TipSearch() {
         </div>
       )}
     </div>
+  );
+}
+
+// The folded sidebar's magnifier: opens the leaf search in a popup beside the strip. It is marked
+// while a search or a chosen leaf is active, since the box itself is hidden then.
+export function CollapsedTipSearch() {
+  const { selectedTipSearch, tipSearchStore } = useAppContext();
+  const { t } = useLanguage();
+  const tipSearch = useSyncExternalStore(tipSearchStore.subscribe, tipSearchStore.get);
+  const [open, setOpen] = useState(false);
+  const active = Boolean(tipSearch.trim() || selectedTipSearch);
+  const label = t("Search leaf names");
+  return (
+    <Popover
+      open={open}
+      onOpenChange={setOpen}
+      trigger="click"
+      placement="rightTop"
+      arrow={false}
+      destroyOnHidden
+      classNames={{ root: "collapsed-tip-search-popover" }}
+      content={<TipSearch autoFocus onEscape={() => setOpen(false)} />}
+    >
+      <button
+        type="button"
+        className={`sidebar-collapse-button sidebar-search-button${active ? " is-active" : ""}`}
+        aria-label={label}
+        title={label}
+        aria-expanded={open}
+      >
+        <Search size={17} />
+      </button>
+    </Popover>
   );
 }

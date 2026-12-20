@@ -8,6 +8,7 @@ import {
 import { useRef } from "react";
 import { useAppContext } from "../AppContext.js";
 import { datasetShownInLayout } from "../../datasets/tracks.js";
+import { DatasetTypeSymbol } from "../../ui/DatasetTypeSymbols.jsx";
 import { useLanguage } from "../../i18n.jsx";
 
 // The datasets of the current file: show/hide, reorder, open one's settings (where it is deleted).
@@ -135,7 +136,10 @@ export function DatasetList() {
               >
               <span className="sidebar-row-copy dataset-row-copy">
                 <strong>{dataset.name}</strong>
-                <small>{dataset.type} · {t("{count} values", { count: dataset.items || dataset.matched || 0 })}</small>
+                <small className="dataset-row-type">
+                  <DatasetTypeSymbol type={dataset.type} />
+                  <span>{dataset.type} · {t("{count} values", { count: dataset.items || dataset.matched || 0 })}</span>
+                </small>
               </span>
               <span className="dataset-actions">
                 <span

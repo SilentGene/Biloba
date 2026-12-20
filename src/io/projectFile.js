@@ -411,6 +411,41 @@ function readProjectDocument(doc, source) {
   };
 }
 
+// The part of a project before its first table: the top-level keys, of which notes is the only
+// one. A line that starts with "[" inside a multi-line string is text, not a table.
+function topLevelText(text) {
+  const lines = String(text).split(/\r?\n/);
+  let open = null;
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (!open && /^\s*\[/.test(line)) return lines.slice(0, index).join("\n");
+    for (const [delimiter] of line.matchAll(/'''|"""/g)) {
+      if (!open) open = delimiter;
+      else if (open === delimiter) open = null;
+    }
+  }
+  return lines.join("\n");
+}
+
+/**
+ * The notes of a project from the start of its file (the Library's search reads no more): "" for
+ * a project without notes or text that is not one. Notes cut short by the read are kept as far as
+ * they go.
+ * @param {string} head
+ * @returns {string}
+ */
+export function readProjectNotes(head) {
+  if (!head) return "";
+  const text = topLevelText(contentWithoutByteOrderMark(head));
+  try {
+    const notes = parseToml(text).notes;
+    return typeof notes === "string" ? withoutFinalLineBreak(notes) : "";
+  } catch {
+    const cut = /^\s*notes\s*=\s*('''|""")\r?\n?([\s\S]*)$/m.exec(text);
+    return cut ? cut[2].split(cut[1])[0] : "";
+  }
+}
+
 /**
  * Read a Biloba project (.toml).
  * @param {string} content

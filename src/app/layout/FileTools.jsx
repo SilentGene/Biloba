@@ -1,7 +1,7 @@
 import {
   FolderOpen,
   HardDriveDownload,
-  History,
+  Library,
   Save,
   SquareArrowRight
 } from "lucide-react";
@@ -10,7 +10,7 @@ import { exportFormats, gitHubOpenItem, gitHubSaveItem, importFormats, saveForma
 import { useAppContext } from "../AppContext.js";
 import { translateOptions, useLanguage } from "../../i18n.jsx";
 
-// Open, recent files, save, save as and export.
+// The Library (recent files, examples, collections), open, save, save as and export.
 export function FileTools() {
   const { t } = useLanguage();
   const {
@@ -19,15 +19,21 @@ export function FileTools() {
     hasActiveTree,
     openFilesAs,
     openMenu,
-    openRecentFile,
-    recentMenuItems,
-    removeRecentFile,
     saveAs,
     saveCurrentFile,
+    setLibraryOpen,
     setOpenMenu
   } = useAppContext();
   return (
     <div className="toolbar-group file-tools">
+      <ToolButton
+        icon={Library}
+        label={t("Library")}
+        onClick={() => {
+          setOpenMenu(null);
+          setLibraryOpen(true);
+        }}
+      />
       <DropdownTool
         icon={FolderOpen}
         label={t("Open")}
@@ -35,17 +41,6 @@ export function FileTools() {
         onToggle={() => setOpenMenu((value) => (value === "open" ? null : "open"))}
         items={translateOptions(gitHubAvailable ? [...importFormats, gitHubOpenItem] : importFormats, t)}
         onSelect={openFilesAs}
-      />
-      <DropdownTool
-        icon={History}
-        label={t("Recent")}
-        open={openMenu === "recent"}
-        onToggle={() => setOpenMenu((value) => (value === "recent" ? null : "recent"))}
-        items={recentMenuItems}
-        onSelect={openRecentFile}
-        onRemove={removeRecentFile}
-        emptyText={t("No recent files")}
-        menuClassName="recent-menu"
       />
       <ToolButton icon={Save} label={t("Save")} onClick={saveCurrentFile} disabled={!hasActiveTree} />
       <DropdownTool

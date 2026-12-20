@@ -11,7 +11,7 @@ The Biloba desktop app can save project files (`.biloba.toml`) to the user's **o
 
 After that:
 - A file opened from GitHub is saved back to the same file with Ctrl+S. Every save is a commit in the repository, so Git keeps the version history.
-- These files also appear under **Recent**, with addresses like `github:owner/repo/path/file.toml`.
+- These files also appear under **Recent** in the Library, with addresses like `github:owner/repo/path/file.toml`, and can be put in collections (see {doc}`../user-guide/library`).
 - If the file was changed elsewhere (another computer, the GitHub website) after it was opened, saving is refused so that those changes are not overwritten. Use Save As to keep a separate copy.
 
 ## For developers: registering the GitHub App (once)
@@ -41,7 +41,7 @@ After that:
 
 - `src-tauri/src/github.rs`: device-flow sign-in, token storage (`keyring`, the system credential store: Windows Credential Manager / macOS Keychain / Linux Secret Service), and listing, reading and writing through the GitHub Contents API. **The token stays on the Rust side; the web page never sees it.** Repository names and paths are checked on the Rust side before they go into a URL.
 - `src/githubStorage.js`: calls these commands from the front end and remembers the version (blob sha) of every opened file for conflict detection.
-- `src/desktopApi.js`: `readFiles` / `writeTextFile` / `saveProject` send `github:` paths to GitHub, so Recent and Ctrl+S need no special handling.
+- `src/desktopApi.js`: `readFiles` / `writeTextFile` / `saveProject` send `github:` paths to GitHub, so the Library and Ctrl+S need no special handling.
 - `src/io/githubPaths.js`: parses `github:` paths (unit tested).
 - `src/app/hooks/useGitHubStorage.js` + `src/app/dialogs/GitHubDialog.jsx`: the dialog.
 - The browser version (`npm run dev:vite`, GitHub Pages) does not have this feature, because GitHub's sign-in endpoints do not allow cross-origin calls from a browser.

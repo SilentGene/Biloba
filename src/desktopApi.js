@@ -126,6 +126,59 @@ async function writeTextAnywhere(path, content, github) {
   return path;
 }
 
+// The tree library's library.json in the app's config folder (src-tauri/src/library.rs); the
+// page never names its path. Only the desktop app has it: the web version has no collections.
+function libraryStorage() {
+  return {
+    // Resolves to { path, content, setAside }: content is null when there is no library yet,
+    // setAside the path an unreadable library.json was moved to.
+    read: () => invoke("library_read"),
+    write: (content) => invoke("library_write", { content }),
+    reveal: () => invoke("library_reveal"),
+    // Shows a local file selected in the file manager (its folder, if the file is gone).
+    revealFile: (path) => invoke("reveal_file", { path }),
+    // The start of each local file (null where it cannot be read), for searching project notes.
+    fileHeads: (paths) => invoke("file_heads", { paths }),
+    // The dataset types of each local project: [{ path, modified }] in, [{ modified, types }] out
+    // (types null when unchanged since modified; null where the file cannot be read).
+    datasetTypes: (files) => invoke("dataset_types", { files }),
+    // Library archives (io/libraryArchive.js). saveArchive asks where to save the zip and
+    // resolves to its path, or null when cancelled.
+    saveArchive: async (bytes, fileName) => {
+      const path = await save({
+        defaultPath: await defaultSavePath(fileName),
+        filters: [{ name: t("Biloba library"), extensions: ["zip"] }]
+      });
+      if (!path) return null;
+      await invoke("write_binary_file", { path, bytes: Array.from(bytes) });
+      return path;
+    },
+    // Picks a library zip and resolves to { path, bytes }, or null when cancelled.
+    pickArchive: async () => {
+      const [path] = normalizePaths(await open({
+        multiple: false,
+        directory: false,
+        filters: [{ name: t("Biloba library"), extensions: ["zip"] }]
+      }));
+      if (!path) return null;
+      return { path, bytes: new Uint8Array(await invoke("read_library_archive", { path })) };
+    },
+    // Picks the folder an imported library's trees go into; null when cancelled.
+    pickFolder: async (title) => normalizePaths(await open({ multiple: false, directory: true, title }))[0] || null,
+    // Writes the files [{ name, content }] into a new folder named `folder` (numbered when taken)
+    // in `parent`; resolves to { folder, paths }.
+    unpack: (parent, folder, files) => invoke("library_unpack", { parent, folder, files }),
+    // Whether each file still exists. GitHub files are not checked (that needs the network)
+    // and count as existing; opening one that is gone reports the error.
+    pathsExist: async (paths) => {
+      const localPaths = paths.filter((path) => !isGitHubPath(path));
+      const found = localPaths.length ? await invoke("paths_exist", { paths: localPaths }) : [];
+      const exists = new Map(localPaths.map((path, index) => [path, found[index]]));
+      return paths.map((path) => (isGitHubPath(path) ? true : Boolean(exists.get(path))));
+    }
+  };
+}
+
 // In-app updates (desktop only; the web version is always current). The updater plugin reads
 // latest.json from the newest GitHub release and checks the update's signature against the
 // public key in tauri.conf.json. The found update is kept here until it is installed.
@@ -160,6 +213,7 @@ function tauriDesktopApi() {
   return {
     openProjectPage: (page) => invoke("open_project_page", { page }),
     github,
+    library: libraryStorage(),
     updates: appUpdater(),
     openFiles: async (format = "auto") => {
       const selection = await open({
@@ -170,6 +224,13 @@ function tauriDesktopApi() {
       const paths = normalizePaths(selection);
       return paths.length ? invoke("read_file_payloads", { paths }) : [];
     },
+    // Paths of tree or project files the user picks, without reading them (adding files to a
+    // collection, locating a moved file). An empty list when cancelled.
+    pickFilePaths: async ({ multiple = true } = {}) => normalizePaths(await open({
+      multiple,
+      directory: false,
+      filters: filtersFor("auto")
+    })),
     readFiles: async (paths) => {
       const normalizedPaths = normalizePaths(paths);
       return normalizedPaths.length ? readFilesAnywhere(normalizedPaths, github) : [];

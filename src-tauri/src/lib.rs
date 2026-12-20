@@ -1,4 +1,5 @@
 mod github;
+mod library;
 mod mcp;
 
 use serde::Serialize;
@@ -14,11 +15,12 @@ struct FilePayload {
 
 // Biloba only ever writes trees, projects, datasets and exported figures. Refusing every
 // other kind of file means a compromised page cannot overwrite programs, scripts or settings.
-const TEXT_EXTENSIONS: &[&str] = &[
+pub(crate) const TEXT_EXTENSIONS: &[&str] = &[
   "nwk", "newick", "tree", "trees", "treefile", "tre", "txt", "nex", "nexus", "nxs", "xml", "phyloxml",
   "nexml", "json", "toml", "biloba", "svg", "csv", "tsv",
 ];
-const BINARY_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "pdf"];
+// zip: a library archive (Library window → Export).
+const BINARY_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "pdf", "zip"];
 
 fn check_write_target(path: &str, allowed: &[&str]) -> Result<(), String> {
   let file_path = Path::new(path);
@@ -124,6 +126,15 @@ pub fn run() {
       github::github_list,
       github::github_read,
       github::github_write,
+      library::library_read,
+      library::library_write,
+      library::library_reveal,
+      library::paths_exist,
+      library::reveal_file,
+      library::file_heads,
+      library::dataset_types,
+      library::read_library_archive,
+      library::library_unpack,
       mcp::mcp_start,
       mcp::mcp_stop,
       mcp::mcp_status,
@@ -146,7 +157,7 @@ mod tests {
     for name in ["tree.nwk", "project.biloba.toml", "trees.NEX", "figure.svg", "data.tsv"] {
       assert!(check_write_target(&absolute(name), TEXT_EXTENSIONS).is_ok(), "{name}");
     }
-    for name in ["figure.png", "figure.JPG", "figure.pdf"] {
+    for name in ["figure.png", "figure.JPG", "figure.pdf", "library.zip"] {
       assert!(check_write_target(&absolute(name), BINARY_EXTENSIONS).is_ok(), "{name}");
     }
   }

@@ -1,7 +1,24 @@
 import { useRef, useState } from "react";
-import { FileJson, Upload } from "lucide-react";
+import { FileBracketT } from "./icons/FileBracketT.js";
+import { FileTree } from "./icons/FileTree.js";
 import { DropOverlay } from "./DropOverlay.jsx";
 import { useLanguage } from "../i18n.jsx";
+
+// Format names are the same in every language, so they are not translated.
+// The tree formats are those useImportFiles.js opens as trees.
+const treeFormats = ["Newick", "Nexus", "phyloXML", "NeXML", "phyJSON"];
+const projectFormats = [".toml"];
+
+// One of the two start actions, side by side: an icon, what it does and the formats it takes.
+function StartAction({ icon, title, formats, onClick }) {
+  return (
+    <button type="button" className="start-action" onClick={onClick}>
+      <span className="start-action-icon" aria-hidden="true">{icon}</span>
+      <span className="start-action-title">{title}</span>
+      <span className="start-action-formats">{formats.join(" ")}</span>
+    </button>
+  );
+}
 
 function hasDraggedFiles(event) {
   return [...(event.dataTransfer?.types || [])].includes("Files");
@@ -33,27 +50,34 @@ function useFileDragActive() {
   };
 }
 
-export function EmptyWorkspace({ onImportTree, onOpenProject }) {
+// The start page: the start actions and, under them in the same column, the recent files and
+// collections (`library`: StartLibrary of app/layout/LibraryView.jsx).
+export function EmptyWorkspace({ onImportTree, onOpenProject, library = null }) {
   const { t } = useLanguage();
   const { active, handlers } = useFileDragActive();
   return (
-    <div className={`empty-workspace ${active ? "dataset-drag-active" : ""}`} {...handlers}>
+    <div className={`empty-workspace ${library ? "empty-workspace--library" : ""} ${active ? "dataset-drag-active" : ""}`} {...handlers}>
       <div className="empty-workspace-content">
         <img className="empty-workspace-logo" src="./logo-360px.png" alt="" />
         <div>
           <h1>{t("Open a tree to begin")}</h1>
-          <p>{t("Import a phylogenetic tree or open an existing Biloba project file")}</p>
+          <p>{t("Import a phylogenetic tree or open a Biloba project file")}</p>
         </div>
         <div className="empty-workspace-actions">
-          <button type="button" onClick={onImportTree}>
-            <Upload size={17} />
-            <span>{t("Import phylogenetic tree")}</span>
-          </button>
-          <button type="button" onClick={onOpenProject}>
-            <FileJson size={17} />
-            <span>{t("Open Biloba Project (.toml)")}</span>
-          </button>
+          <StartAction
+            icon={<FileTree size={19} strokeWidth={1.8} />}
+            title={t("Import phylogenetic tree")}
+            formats={treeFormats}
+            onClick={onImportTree}
+          />
+          <StartAction
+            icon={<FileBracketT size={19} strokeWidth={1.8} />}
+            title={t("Open Biloba project")}
+            formats={projectFormats}
+            onClick={onOpenProject}
+          />
         </div>
+        {library}
       </div>
       <DropOverlay
         active={active}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 14:17+1000\n"
+"POT-Creation-Date: 2026-12-20 14:31+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -56,8 +56,9 @@ msgid "A file opened from GitHub is saved back to the same file with Ctrl+S. Eve
 msgstr "从 GitHub 打开的文件按 Ctrl+S 会存回原文件。每次保存都是仓库里的一次提交，版本历史由 Git 保留。"
 
 #: ../../development/github-storage.md:14
-msgid "These files also appear under **Recent**, with addresses like `github:owner/repo/path/file.toml`."
-msgstr "这些文件也会出现在 **最近** 里，地址形如 `github:owner/repo/path/file.toml`。"
+#, python-brace-format
+msgid "These files also appear under **Recent** in the Library, with addresses like `github:owner/repo/path/file.toml`, and can be put in collections (see {doc}`../user-guide/library`)."
+msgstr "这些文件也会出现在树库的 **最近** 里，地址形如 `github:owner/repo/path/file.toml`，也可以放进分类（见 {doc}`../user-guide/library`）。"
 
 #: ../../development/github-storage.md:15
 msgid "If the file was changed elsewhere (another computer, the GitHub website) after it was opened, saving is refused so that those changes are not overwritten. Use Save As to keep a separate copy."
@@ -132,8 +133,8 @@ msgid "`src/githubStorage.js`: calls these commands from the front end and remem
 msgstr "`src/githubStorage.js`：在前端调用这些命令，并记住每个已打开文件的版本（blob sha），用于冲突检测。"
 
 #: ../../development/github-storage.md:44
-msgid "`src/desktopApi.js`: `readFiles` / `writeTextFile` / `saveProject` send `github:` paths to GitHub, so Recent and Ctrl+S need no special handling."
-msgstr "`src/desktopApi.js`：`readFiles` / `writeTextFile` / `saveProject` 遇到 `github:` 路径时转给 GitHub，所以“最近”列表和 Ctrl+S 不需要特别处理。"
+msgid "`src/desktopApi.js`: `readFiles` / `writeTextFile` / `saveProject` send `github:` paths to GitHub, so the Library and Ctrl+S need no special handling."
+msgstr "`src/desktopApi.js`：`readFiles` / `writeTextFile` / `saveProject` 遇到 `github:` 路径时转给 GitHub，所以树库和 Ctrl+S 不需要特别处理。"
 
 #: ../../development/github-storage.md:45
 msgid "`src/io/githubPaths.js`: parses `github:` paths (unit tested)."

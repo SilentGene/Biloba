@@ -1,5 +1,8 @@
 import { useEffect } from "react";
+import { findExample } from "../../examples.js";
 import { t } from "../../i18nCore.js";
+import { filePathKey } from "../../io/library.js";
+import { selectedTreeForFile } from "../../treeFiles.js";
 
 let openParamHandled = false;
 
@@ -19,8 +22,12 @@ function sameSiteOpenUrl() {
   return url.origin === window.location.origin ? url : null;
 }
 
-// Opening files from dialogs, recent files, drag and drop, and the `?open=` link.
-export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError }) {
+// Opening files from dialogs, the Library (recent files, collections, examples), drag and drop,
+// and the `?open=` link.
+export function useOpenFiles({
+  activeTreeId, fileTabs, importPayloads, openGitHubDialog, selectedTreeByFileRef, setLibraryOpen, setOpenMenu,
+  setStatus, showCanvasError, updateEditor
+}) {
 
   useEffect(() => {
     const url = sameSiteOpenUrl();
@@ -80,14 +87,47 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
     }
   }
 
-  async function openRecentFile(path) {
-    setOpenMenu(null);
+  // Shows an open file's tab (the tree of it that was shown last).
+  function showOpenFile(fileId) {
+    setLibraryOpen(false);
+    const file = fileTabs.find((item) => item.id === fileId);
+    if (!file) return;
+    const tab = selectedTreeForFile(file, activeTreeId, selectedTreeByFileRef.current.get(file.id));
+    updateEditor((present) => ({ ...present, activeTreeId: tab.id }), { preserveDirty: true });
+  }
+
+  // Opens a file of Recent or a collection; one that is already open is shown, not opened twice.
+  async function openLibraryFile(path) {
+    const example = findExample(path);
+    if (example) {
+      await openExample(example);
+      return;
+    }
+    setLibraryOpen(false);
+    const key = filePathKey(path);
+    const openFile = fileTabs.find((file) => file.trees.some((tree) => tree.filePath && filePathKey(tree.filePath) === key));
+    if (openFile) {
+      showOpenFile(openFile.id);
+      return;
+    }
     if (!window.biloba?.readFiles) return;
     try {
       const files = await window.biloba.readFiles([path]);
       await importPayloads(files);
     } catch (error) {
-      showCanvasError(t("Could not open recent file: {message}", { message: error.message }));
+      showCanvasError(t("Could not open file: {message}", { message: error?.message || String(error) }));
+    }
+  }
+
+  // Opens an example (examples.js) without a path, as a new untitled copy.
+  async function openExample(example) {
+    setLibraryOpen(false);
+    try {
+      const content = await example.load();
+      const name = example.fileName;
+      await importPayloads([{ path: "", name, ext: name.slice(name.lastIndexOf(".")).toLowerCase(), content }]);
+    } catch (error) {
+      showCanvasError(t("Could not open file: {message}", { message: error?.message || String(error) }));
     }
   }
 
@@ -139,5 +179,7 @@ export function useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, se
     }
   }
 
-  return { onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openRecentFile, readDroppedFiles };
+  return {
+    onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openLibraryFile, readDroppedFiles, showOpenFile
+  };
 }

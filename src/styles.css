@@ -71,8 +71,7 @@ textarea {
   border-left: 1px solid #d8ddd1;
 }
 
-.brand,
-.sidebar-project {
+.brand {
   display: flex;
   align-items: center;
 }
@@ -80,12 +79,6 @@ textarea {
 .brand {
   gap: 12px;
   margin-bottom: 18px;
-}
-
-.sidebar-project {
-  justify-content: space-between;
-  gap: 10px;
-  padding: 1px 8px 10px;
 }
 
 .brand-mark {
@@ -101,7 +94,6 @@ textarea {
 }
 
 .brand span,
-.sidebar-project span,
 .tree-file span,
 .sidebar-row small,
 .dataset-row small {
@@ -109,25 +101,6 @@ textarea {
   font-size: 12px;
 }
 
-.sidebar-project strong {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 17px;
-  line-height: 1;
-}
-
-.sidebar-project span {
-  display: block;
-  max-width: 190px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: #2a332d;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.sidebar-project button,
 .sidebar-section-title button:not(.ant-switch) {
   width: 28px;
   height: 28px;
@@ -141,10 +114,30 @@ textarea {
   cursor: pointer;
 }
 
-.sidebar-project button:hover,
 .sidebar-section-title button:not(.ant-switch):hover {
   background: #eef5ee;
   color: var(--brand-green);
+}
+
+/* The leaf search with the sidebar's fold button on its right (Sidebar.jsx). */
+.sidebar-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 0 0 0 7px;
+}
+
+.sidebar-top .tip-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+/* Centred on the search box (its height: 8px padding, 1.4 line, 1px borders). */
+.sidebar-top .sidebar-collapse-button {
+  margin-top: 4px;
 }
 
 .tip-search {
@@ -646,6 +639,24 @@ textarea {
   font-size: 11px;
 }
 
+/* The type line starts with the type's symbol (ui/DatasetTypeSymbols.jsx). */
+.dataset-row-copy small.dataset-row-type {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dataset-row-type > svg {
+  flex: none;
+}
+
+.dataset-row-type > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 /* The buttons sit beside the name only: the type and count line below runs under them, over the
    whole row, so it is cut off less often. */
 .dataset-row > .dataset-row-copy {
@@ -1143,12 +1154,6 @@ textarea {
   box-shadow: 0 16px 34px rgb(39 52 44 / 0.16);
 }
 
-.toolbar-menu.recent-menu {
-  width: max-content;
-  min-width: min(320px, calc(100vw - 28px));
-  max-width: min(calc(80ch + 48px), calc(100vw - 28px));
-}
-
 .toolbar-menu-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1220,10 +1225,6 @@ textarea {
   min-width: 0;
 }
 
-.recent-menu .menu-item-label {
-  max-width: 50ch;
-}
-
 .menu-item-label-text {
   display: inline-block;
   max-width: 100%;
@@ -1261,10 +1262,6 @@ textarea {
   color: #4f5b51;
   font-size: 11px;
   line-height: 1.3;
-}
-
-.recent-menu .menu-item-detail {
-  white-space: nowrap;
 }
 
 .toolbar-menu-remove {
@@ -1821,7 +1818,7 @@ textarea {
 }
 
 .empty-workspace-content {
-  width: min(520px, 100%);
+  width: min(560px, 100%);
   display: grid;
   justify-items: center;
   gap: 18px;
@@ -1849,29 +1846,85 @@ textarea {
   line-height: 1.5;
 }
 
+/* Two equal start actions side by side; they stack only where the page is too narrow for both. */
 .empty-workspace-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 6px;
 }
 
-.empty-workspace-actions button {
-  min-height: 38px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid #c8d9c3;
-  border-radius: 7px;
-  padding: 0 13px;
+.start-action {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  border: 1px solid #e4ebe1;
+  border-radius: 12px;
+  padding: 18px 12px 15px;
   color: #173823;
-  background: #ffffff;
+  background: rgb(255 255 255 / 0.72);
+  font: inherit;
+  text-align: center;
   cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
 }
 
-.empty-workspace-actions button:hover {
+.start-action:hover {
+  border-color: #c9dac4;
+  background: var(--brand-green-softer);
+  box-shadow: 0 6px 18px rgb(39 52 44 / 0.06);
+}
+
+.start-action:active {
   background: var(--brand-green-soft);
+  box-shadow: none;
+}
+
+.start-action:focus-visible {
+  outline: 2px solid rgb(51 102 51 / 0.45);
+  outline-offset: 2px;
+}
+
+.start-action-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  border-radius: 50%;
   color: var(--brand-green);
+  background: var(--brand-green-soft);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.start-action:hover .start-action-icon {
+  color: #ffffff;
+  background: var(--brand-green);
+}
+
+.start-action-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Format names spaced apart rather than joined by dots, which would start a wrapped line; a
+   wrapped list is balanced, so no name is left alone on a line. */
+.start-action-formats {
+  color: #7a877c;
+  font-size: 11px;
+  line-height: 1.5;
+  word-spacing: 4px;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-action,
+  .start-action-icon {
+    transition: none;
+  }
 }
 
 .node-tooltip {
@@ -4694,9 +4747,1062 @@ textarea {
   align-self: center;
 }
 
+.sidebar.is-collapsed .sidebar-search-button {
+  position: relative;
+  margin-top: 6px;
+}
+
+/* A search or a chosen leaf is active while the box is hidden in the folded sidebar. */
+.sidebar-search-button.is-active {
+  color: var(--brand-green);
+  background: #eef5ee;
+}
+
+.sidebar-search-button.is-active::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-green);
+}
+
+/* The leaf search opened from the folded sidebar's magnifier (CollapsedTipSearch). */
+.collapsed-tip-search-popover .ant-popover-container {
+  padding: 8px;
+}
+
+.collapsed-tip-search-popover .tip-search {
+  width: 260px;
+  margin-bottom: 0;
+  padding: 0;
+}
+
 .sidebar-collapse-button:hover,
 .sidebar-collapse-button:focus-visible {
   background: #eef5ee;
   color: var(--brand-green);
   outline: none;
+}
+
+/* The Library (LibraryView.jsx): Recent, Examples and collections, in its window (LibraryDialog)
+   and on the start page (EmptyWorkspace). */
+.library-modal .ant-modal-body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.library-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #173823;
+}
+
+.library-modal-title strong {
+  font-size: 14px;
+}
+
+.library-modal-body {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.library-open-files {
+  display: grid;
+  flex: none;
+  gap: 1px;
+  max-height: 136px;
+  overflow: auto;
+  border: 1px solid #e0e6dc;
+  border-radius: 8px;
+  padding: 7px 8px;
+  background: #f7faf6;
+}
+
+.library-open-files-title {
+  margin: 0 0 2px 4px;
+  color: #6b776c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.library-open-file {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.library-open-file-name {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 5px;
+  padding: 3px 4px;
+  color: #223029;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.library-open-file-name svg {
+  flex: none;
+  color: #7b867b;
+}
+
+.library-open-file.active .library-open-file-name svg {
+  color: var(--brand-green);
+}
+
+/* The whole name, on more lines when it is long. */
+.library-open-file-name strong {
+  min-width: 3em;
+  max-width: 65%;
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.library-open-file-name:hover strong {
+  color: var(--brand-green);
+}
+
+.library-open-file-name small {
+  flex: 0 1 auto;
+}
+
+.library-open-file-name small,
+.library-open-file-hint {
+  min-width: 0;
+  overflow: hidden;
+  color: #7b867b;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-open-file-hint {
+  flex: none;
+  padding-right: 6px;
+}
+
+.library-view {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #dde3d8;
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: left;
+  flex: 1 1 auto;
+}
+
+.library-nav {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  border-right: 1px solid #e3e8df;
+  padding: 10px 8px;
+  background: #fbfcfa;
+}
+
+.library-nav .library-search {
+  flex: none;
+  margin-bottom: 6px;
+}
+
+.library-nav .library-search .ant-input-prefix {
+  color: #7a877c;
+}
+
+.library-list-count {
+  flex: none;
+  color: #7a877c;
+  font-size: 12px;
+}
+
+.library-nav-item {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 8px;
+  color: #2a3a30;
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.library-nav-item:hover {
+  background: var(--brand-green-softer);
+}
+
+.library-nav-item.active {
+  color: #173823;
+  background: var(--brand-green-soft);
+  font-weight: 600;
+}
+
+.library-nav-item svg {
+  flex: none;
+  color: #6b776c;
+}
+
+.library-nav-item.active svg {
+  color: var(--brand-green);
+}
+
+.library-nav-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-nav-item small {
+  flex: none;
+  color: #7b867b;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.library-nav-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 2px 4px 8px;
+  color: #6b776c;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.library-nav-title button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  color: #5d6a5f;
+  background: transparent;
+  cursor: pointer;
+}
+
+.library-nav-title button:hover {
+  color: var(--brand-green);
+  background: var(--brand-green-soft);
+}
+
+.library-collections {
+  display: grid;
+  gap: 2px;
+}
+
+.library-nav .library-nav-hint {
+  margin: 4px 8px;
+  color: #7b867b;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.library-nav-editor {
+  padding: 2px 0 2px 18px;
+}
+
+.library-collection-shell {
+  position: relative;
+  min-width: 0;
+  padding-left: 18px;
+}
+
+.library-drag-handle {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: grid;
+  width: 18px;
+  height: 24px;
+  place-items: center;
+  border-radius: 4px;
+  color: #8a958b;
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 140ms ease;
+}
+
+.library-collection-shell:hover .library-drag-handle,
+.library-collection-shell:focus-within .library-drag-handle,
+.library-collection-shell.dragging .library-drag-handle {
+  opacity: 1;
+}
+
+.library-drag-handle:hover,
+.library-drag-handle:focus-visible {
+  color: var(--brand-green);
+  background: #edf5ea;
+  outline: none;
+}
+
+.library-drag-handle:active {
+  cursor: grabbing;
+}
+
+.library-collection-shell.dragging {
+  opacity: 0.5;
+}
+
+.library-collection-shell.drop-before::before,
+.library-collection-shell.drop-after::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  right: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--brand-green);
+}
+
+.library-collection-shell.drop-before::before {
+  top: -2px;
+}
+
+.library-collection-shell.drop-after::after {
+  bottom: -2px;
+}
+
+.library-collection-shell.file-target .library-nav-item {
+  outline: 2px dashed var(--brand-green-border);
+  outline-offset: -2px;
+  background: var(--brand-green-soft);
+}
+
+.library-main {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  container-type: inline-size;
+}
+
+.library-list-header {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #edf0ea;
+  padding: 7px 10px 7px 16px;
+}
+
+.library-list-header h3 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #173823;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-list-header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.library-header-editor {
+  max-width: 320px;
+  flex: 1 1 auto;
+}
+
+.library-list {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 0 6px 8px;
+}
+
+.library-file-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  border-radius: 7px;
+  padding: 9px 8px 9px 10px;
+  cursor: pointer;
+}
+
+/* The Library window's file list in columns: name and folder, last opened, leaves, dataset
+   types, collections, and the row's buttons. The header row uses the same columns. */
+.library-table-row,
+.library-table-head {
+  grid-template-columns: minmax(0, 4fr) 78px 52px 150px minmax(0, 1fr) 82px;
+  align-items: center;
+}
+
+.library-table-head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: grid;
+  gap: 10px;
+  margin: 0 -6px 2px;
+  border-bottom: 1px solid #edf0ea;
+  padding: 6px 14px 5px 16px;
+  color: #7a877c;
+  background: #ffffff;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.library-table-head > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-cell-name {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.library-table-row .library-cell-date,
+.library-table-row .library-cell-leaves {
+  color: #56665a;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.library-table-head .library-cell-leaves,
+.library-table-row .library-cell-leaves {
+  text-align: right;
+}
+
+.library-cell-datasets,
+.library-cell-collections {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.library-cell-collections .library-chip {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-table-row.is-missing .library-cell-date,
+.library-table-row.is-missing .library-cell-leaves,
+.library-table-row.is-missing .library-cell-datasets {
+  opacity: 0.55;
+}
+
+/* In a narrow window the leaves and collections columns go. */
+@container (max-width: 600px) {
+  .library-table-row,
+  .library-table-head {
+    grid-template-columns: minmax(0, 1fr) 78px 150px 82px;
+  }
+
+  .library-table-row .library-cell-leaves,
+  .library-table-row .library-cell-collections,
+  .library-table-head .library-cell-leaves,
+  .library-table-head .library-cell-collections {
+    display: none;
+  }
+}
+
+/* Narrower still, the date goes too, so the name keeps room. */
+@container (max-width: 520px) {
+  .library-table-row,
+  .library-table-head {
+    grid-template-columns: minmax(0, 1fr) 150px 82px;
+  }
+
+  .library-table-row .library-cell-date,
+  .library-table-head .library-cell-date {
+    display: none;
+  }
+}
+
+/* The dataset types of a project (ui/DatasetTypeSymbols.jsx), told apart by color. */
+.dataset-type-symbols {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.dataset-type-symbol {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.dataset-type-symbol small {
+  color: #6b776c;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.library-file-row:hover,
+.library-file-row:focus-visible {
+  background: var(--brand-green-softer);
+  outline: none;
+}
+
+.library-file-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #6f8a6f;
+}
+
+.library-file-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.library-file-name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.library-file-name strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #1d2e24;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-file-copy small {
+  overflow: hidden;
+  color: #6b776c;
+  font-size: 11px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-file-copy small.library-file-description {
+  white-space: normal;
+}
+
+.library-file-copy small.library-file-missing {
+  color: #b0473c;
+}
+
+/* In search results: the words of a project's notes around what was found, on up to two lines. */
+.library-file-copy small.library-file-notes {
+  display: -webkit-box;
+  color: #56665a;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.library-file-notes svg {
+  margin-right: 4px;
+  color: #a0561a;
+  vertical-align: -2px;
+}
+
+/* The words searched for, in the orange of the collection tags. */
+.library-file-row mark {
+  border-radius: 2px;
+  padding: 0;
+  color: inherit;
+  background: #fbe1c6;
+}
+
+/* In the Library window the whole name is shown, on more lines when it is long. */
+.library-table-row .library-file-name {
+  display: block;
+}
+
+.library-table-row .library-file-name strong {
+  overflow: visible;
+  white-space: normal;
+  word-break: break-all;
+}
+
+.library-table-row .library-file-name .library-badge {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+
+/* A folder whose start gives way to an ellipsis while its last folder stays (FolderPath). */
+.library-file-copy small.library-file-folder {
+  display: flex;
+  min-width: 0;
+}
+
+.library-file-folder-note {
+  flex: none;
+  white-space: pre;
+}
+
+.folder-path {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.folder-path-head,
+.folder-path-tail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-path-head {
+  flex: 0 100000 auto;
+}
+
+.folder-path-tail {
+  flex: 0 1 auto;
+}
+
+.library-file-row.is-missing .library-file-name strong {
+  color: #7d867c;
+}
+
+.library-badge {
+  flex: none;
+  border-radius: 4px;
+  padding: 0 5px;
+  color: var(--brand-green);
+  background: var(--brand-green-soft);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.library-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+/* The collections a file is also in, in the canvas's highlight orange (#d07b2c, render/scene):
+   a tint of it behind, a darker shade for the text so it stays readable. */
+.library-chip {
+  border: 1px solid #f0d4ba;
+  border-radius: 4px;
+  padding: 0 5px;
+  color: #a0561a;
+  background: #fdf4eb;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.library-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.library-file-row:hover .library-file-actions,
+.library-file-row:focus-within .library-file-actions,
+.library-file-row.is-missing .library-file-actions {
+  opacity: 1;
+}
+
+.library-icon-button {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  color: #66726a;
+  background: transparent;
+  cursor: pointer;
+}
+
+.library-icon-button:hover,
+.library-icon-button:focus-visible {
+  color: var(--brand-green);
+  background: var(--brand-green-soft);
+  outline: none;
+}
+
+.library-icon-button--danger:hover,
+.library-icon-button--danger:focus-visible {
+  color: #bf3f35;
+  background: #fbeeec;
+}
+
+.library-picker-anchor {
+  display: inline-flex;
+}
+
+.library-picker {
+  display: grid;
+  width: 220px;
+  gap: 8px;
+}
+
+.library-picker-list {
+  display: grid;
+  max-height: 200px;
+  gap: 4px;
+  overflow: auto;
+}
+
+.library-picker-add {
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  color: var(--brand-green);
+  background: transparent;
+  cursor: pointer;
+}
+
+.library-empty {
+  display: grid;
+  flex: 1 1 auto;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 24px;
+  color: #6b776c;
+  font-size: 12px;
+  text-align: center;
+}
+
+.library-empty strong {
+  color: #2a3a30;
+  font-size: 13px;
+}
+
+.library-footer {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  grid-column: 1 / -1;
+  border-top: 1px solid #e3e8df;
+  padding: 4px 8px;
+  background: #fbfcfa;
+}
+
+.library-footer > button {
+  min-width: 0;
+}
+
+.library-footer .library-footer-actions {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.library-footer .library-footer-actions .ant-btn {
+  color: #6b776c;
+  font-size: 12px;
+}
+
+.library-archive-hint {
+  color: #6b776c;
+  font-size: 12px;
+}
+
+.library-archive-all {
+  margin: 4px 0 6px;
+  font-weight: 600;
+}
+
+.library-archive-list {
+  display: flex;
+  max-height: 320px;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+  border: 1px solid #e3e8df;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.library-archive-list small {
+  margin-left: 8px;
+  color: #8a958b;
+}
+
+.library-footer > button {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 5px;
+  padding: 3px 6px;
+  color: #6b776c;
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.library-footer > button svg {
+  flex: none;
+}
+
+.library-footer > button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.library-footer > button:hover {
+  color: var(--brand-green);
+  background: var(--brand-green-soft);
+}
+
+.library-view.is-dragging-file,
+.library-view.is-dragging-file * {
+  cursor: grabbing !important;
+}
+
+/* Follows the pointer while a file is dragged onto a collection; it must not catch the pointer. */
+.library-drag-ghost {
+  position: fixed;
+  z-index: 3000;
+  display: flex;
+  max-width: 260px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--brand-green-border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: #173823;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgb(39 52 44 / 0.16);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.library-drag-ghost span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Names cut with an ellipsis need room below the baseline, or the underscores of file names are cut off. */
+.library-nav-label,
+.library-list-header h3,
+.library-file-name strong,
+.library-open-file-name strong,
+.library-drag-ghost span {
+  line-height: 1.4;
+}
+
+/* The start page's recent files and collections (StartLibrary): in the column of the start
+   actions, without a frame of their own. The page scrolls when the window is low. */
+.empty-workspace--library {
+  align-content: safe center;
+  overflow: auto;
+}
+
+.start-library {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+  text-align: left;
+}
+
+/* The line under the tabs is a shadow, so the active tab's line can cover it inside the scrolling
+   tab strip (a negative margin would be clipped there). */
+.start-library-head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  box-shadow: inset 0 -1px 0 #e1e8dd;
+}
+
+/* Tab text lines up with the file icons below. */
+.start-library-tabs {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 0 4px 0 10px;
+  scrollbar-width: none;
+}
+
+.start-library-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.start-library-tabs.fade-right {
+  mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+}
+
+.start-library-tabs.fade-left {
+  mask-image: linear-gradient(to left, #000 calc(100% - 36px), transparent);
+}
+
+.start-library-tabs.fade-left.fade-right {
+  mask-image: linear-gradient(to right, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+
+.start-library-tab {
+  display: inline-flex;
+  flex: none;
+  max-width: 180px;
+  align-items: baseline;
+  gap: 5px;
+  border: 0;
+  padding: 7px 0 8px;
+  color: #66756a;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.start-library-tab span {
+  overflow: hidden;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.start-library-tab small {
+  flex: none;
+  color: #9aab9c;
+  font-size: 11px;
+}
+
+.start-library-tab:hover {
+  color: #173823;
+}
+
+.start-library-tab.active {
+  box-shadow: inset 0 -2px 0 var(--brand-green);
+  color: #173823;
+  font-weight: 600;
+}
+
+.start-library-tab.active small {
+  color: var(--brand-green);
+}
+
+.start-library-tab:focus-visible,
+.start-library-manage:focus-visible,
+.start-library-more:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid rgb(51 102 51 / 0.45);
+  outline-offset: 2px;
+}
+
+/* Inside the tab strip, which clips what is drawn outside a tab. */
+.start-library-tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.start-library-manage {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 6px;
+  color: #5e6b60;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.start-library-manage:hover {
+  color: var(--brand-green);
+  background: var(--brand-green-softer);
+}
+
+/* Room for the longest list (StartLibrary sets the counts): a file row with the gap after it is
+   about 54px, the "Show all" line about 22px. */
+.start-library-list {
+  display: grid;
+  min-height: calc(var(--start-rows, 1) * 54px + var(--start-more, 0) * 22px);
+  align-content: start;
+  gap: 1px;
+}
+
+.start-library .start-library-empty {
+  margin: 0;
+  padding: 10px;
+  color: #7a877c;
+  font-size: 12px;
+}
+
+.start-library-more {
+  justify-self: start;
+  margin: 2px 0 0 10px;
+  border: 0;
+  padding: 2px 0;
+  color: var(--brand-green);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.start-library-more:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-drag-handle,
+  .library-file-actions {
+    transition: none;
+  }
 }

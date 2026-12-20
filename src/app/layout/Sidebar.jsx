@@ -1,7 +1,7 @@
 import { Switch } from "antd";
 import { ChevronDown, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { TipSearch } from "./TipSearch.jsx";
+import { CollapsedTipSearch, TipSearch } from "./TipSearch.jsx";
 import { TreeList } from "./TreeList.jsx";
 import { DatasetList } from "./DatasetList.jsx";
 import { LegendList } from "./LegendList.jsx";
@@ -9,10 +9,11 @@ import { useAppContext } from "../AppContext.js";
 import { usePanelResize } from "../../ui/usePanelResize.js";
 import { readSidebarCollapsed, writeSidebarCollapsed } from "../../state/preferences.js";
 
-// The left sidebar: project, leaf search, trees, datasets, legends and notes. The button beside
-// Project folds it to a thin strip with only that button (remembered between sessions).
+// The left sidebar: leaf search, trees, datasets, legends and notes. The button beside the search
+// box folds it to a thin strip with that button and a magnifier that opens the leaf search
+// (remembered between sessions).
 export function Sidebar() {
-  const { currentFileName, notes, setNotes, setSettings, settings, t } = useAppContext();
+  const { notes, setNotes, setSettings, settings, t } = useAppContext();
   const resize = usePanelResize("sidebar");
   const asideRef = useRef(null);
   const [collapsed, setCollapsed] = useState(readSidebarCollapsed);
@@ -37,16 +38,17 @@ export function Sidebar() {
   return (
     <>
     <aside className={`sidebar${collapsed ? " is-collapsed" : ""}`} ref={asideRef}>
-      {collapsed ? toggleButton : (
+      {collapsed ? (
         <>
-          <div className="sidebar-project">
-            <div>
-              <strong>{t("Project")}</strong>
-              <span>{currentFileName || "untitled.toml"}</span>
-            </div>
+          {toggleButton}
+          <CollapsedTipSearch />
+        </>
+      ) : (
+        <>
+          <div className="sidebar-top">
+            <TipSearch />
             {toggleButton}
           </div>
-          <TipSearch />
           <TreeList />
           <DatasetList />
           <LegendList />

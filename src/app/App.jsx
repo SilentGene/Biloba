@@ -17,6 +17,7 @@ import { TreeTaskDialog } from "./dialogs/TreeTaskDialog.jsx";
 import { GitHubDialog } from "./dialogs/GitHubDialog.jsx";
 import { McpDialog } from "./dialogs/McpDialog.jsx";
 import { UpdateDialog } from "./dialogs/UpdateDialog.jsx";
+import { LibraryDialog } from "./dialogs/LibraryDialog.jsx";
 import { AppContext } from "./AppContext.js";
 import { useEditorStore } from "./hooks/useEditorStore.js";
 import { useAppUi } from "./hooks/useAppUi.js";
@@ -26,7 +27,7 @@ import { useTreeData } from "./hooks/useTreeData.js";
 import { useAutoSettings } from "./hooks/useAutoSettings.js";
 import { useTipSearch } from "./hooks/useTipSearch.js";
 import { useLegendActions } from "./hooks/useLegendActions.js";
-import { useRecentFiles } from "./hooks/useRecentFiles.js";
+import { useLibrary } from "./hooks/useLibrary.js";
 import { useReplaceLabels } from "./hooks/useReplaceLabels.js";
 import { useTreeTabs } from "./hooks/useTreeTabs.jsx";
 import { useDatasetMatching } from "./hooks/useDatasetMatching.js";
@@ -96,7 +97,13 @@ export function App() {
     addInferredLegend, addManualLegend, alignLegends, deleteLegend, selectedLegendId,
     selectLegendForEditing, setSelectedLegendId, setSettingsLegendId, settingsLegendId, toggleLegendVisibility, updateLegend
   } = useLegendActions({ datasets, legends, selectedDataset, setLegends, setStatus });
-  const { recentMenuItems, rememberRecentFile, removeRecentFile } = useRecentFiles();
+  const {
+    addPickedFilesToCollection, addToCollection, canRevealFile, createCollection, datasetTypes, deleteLibraryCollection, exportLibraryArchive,
+    importLibraryArchive, library, libraryAvailable, readLibraryArchiveFile,
+    libraryOpen, libraryPath, libraryStatus, locateFile, missingPaths, moveLibraryCollection, readLibraryNotes, recentFiles, refreshDatasetTypes,
+    refreshMissingPaths, rememberRecentFile, removeFromCollection, removeRecentFile, renameLibraryCollection,
+    revealFile, revealLibrary, setLibraryOpen
+  } = useLibrary({ setStatus, showCanvasError, showCanvasWarning });
   const {
     closeReplacePopover, isReplacePopoverClosing, replaceAllTipLabels, replaceDraft,
     replaceNextTipLabel, replacePopoverVisible, setReplaceCursorId, setReplaceDraft,
@@ -129,7 +136,12 @@ export function App() {
   const {
     gitHubAvailable, gitHubDialog, openFromGitHub, openGitHubDialog, saveToGitHub, setGitHubDialog
   } = useGitHubStorage({ importPayloads, saveProjectToGitHub, setOpenMenu, setStatus });
-  const { onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openRecentFile, readDroppedFiles } = useOpenFiles({ importPayloads, openGitHubDialog, setOpenMenu, setStatus, showCanvasError });
+  const {
+    onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openLibraryFile, readDroppedFiles, showOpenFile
+  } = useOpenFiles({
+    activeTreeId, fileTabs, importPayloads, openGitHubDialog, selectedTreeByFileRef, setLibraryOpen, setOpenMenu,
+    setStatus, showCanvasError, updateEditor
+  });
   const { saveAs, saveCurrentFile } = useSaveFile({
     activeTree, cladeAnnotations, currentFileTrees, dispatchEditor, editorState, effectiveLabelStyles, newick,
     rememberRecentFile, rotatedNodeIds, saveNexusProject, saveProject, setOpenMenu, setStatus,
@@ -209,8 +221,13 @@ export function App() {
     exportAs, fileTabs, mcp, mcpDialogOpen, renewMcpToken, setMcpDialogOpen, setMcpEnabled, setMcpPort, gitHubAvailable, gitHubDialog, openFromGitHub, saveToGitHub, setGitHubDialog, finishDatasetDrag, handleNodeMenuAction, hasActiveTree, importPayloads,
     isReplacePopoverClosing, legends, liveColoredRanges, liveVisualDatasets, moveDataset,
     moveDatasetByOffset, nodeLabelRange, nodeLabelRanges, notes, openDatasetEditor, openDatasetFiles,
-    openFiles, openFilesAs, openMenu, openPruneDialog, openRecentFile,
-    pruneActiveTree, pruneDialog, pruneDraft, readDroppedFiles, recentMenuItems, redoEditor,
+    openFiles, openFilesAs, openMenu, openPruneDialog,
+    addPickedFilesToCollection, addToCollection, canRevealFile, createCollection, datasetTypes, deleteLibraryCollection, exportLibraryArchive,
+    importLibraryArchive, library, libraryAvailable, readLibraryArchiveFile,
+    libraryOpen, libraryPath, libraryStatus, locateFile, missingPaths, moveLibraryCollection, openLibraryFile, readLibraryNotes, refreshDatasetTypes,
+    recentFiles, refreshMissingPaths, removeFromCollection, renameLibraryCollection, revealFile, revealLibrary, setLibraryOpen,
+    showOpenFile,
+    pruneActiveTree, pruneDialog, pruneDraft, readDroppedFiles, redoEditor,
     removeRecentFile, replaceAllTipLabels, replaceDraft, replaceNextTipLabel, replacePopoverVisible,
     requestCloseTreeTab, rerootActiveTree, saveAs, saveCurrentFile, saveThenClose, savingTreeIds,
     scheduleCanvasAlertDismiss, selectDatasetForEditing, selected, selectedDataset, selectedLegendId, selectLegendForEditing,
@@ -256,6 +273,7 @@ export function App() {
       <GitHubDialog />
       <McpDialog />
       <UpdateDialog />
+      <LibraryDialog />
     </AppContext.Provider>
   );
 }

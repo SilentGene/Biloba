@@ -3,9 +3,11 @@ import { FileTabs } from "./FileTabs.jsx";
 import { CanvasAlert } from "./CanvasAlert.jsx";
 import { ReplacePopover } from "./ReplacePopover.jsx";
 import { TreeCanvasHost } from "./TreeCanvasHost.jsx";
+import { StartLibrary } from "./LibraryView.jsx";
 import { useAppContext } from "../AppContext.js";
 
-// File tabs and the canvas area with its alerts and the replace popover.
+// File tabs and the canvas area with its alerts and the replace popover; with no tree open, the
+// start page with the Library.
 export function Workspace() {
   const {
     activeTree,
@@ -34,6 +36,7 @@ export function Workspace() {
         <EmptyWorkspace
           onImportTree={openFiles}
           onOpenProject={() => openFilesAs("project")}
+          library={<StartLibrary />}
         />
       )}
     </section>
