@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 02:31+1000\n"
+"POT-Creation-Date: 2026-12-21 09:58+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -250,18 +250,18 @@ msgstr ""
 "仓库中的文件不做检查；打开一个已被删除的文件时会报错。"
 
 #: ../../user-guide/library.md:92
-msgid "Export and import"
-msgstr "导出与导入"
+msgid "Backup and import"
+msgstr "备份与导入"
 
 #: ../../user-guide/library.md:94
 msgid ""
-"**Export library**, at the bottom right of the Library window, puts your "
+"**Backup library**, at the bottom right of the Library window, puts your "
 "trees and collections in one zip file, to back them up or move them to "
-"another computer. Tick the collections to export; all are ticked at "
+"another computer. Tick the collections to back up; all are ticked at "
 "first. The zip file, named `Biloba_library_<date>.zip`, holds:"
 msgstr ""
-"Library 窗口右下角的 **Export library**（导出 Library）会把你的进化树和分类放进一个 zip "
-"文件，用于备份或迁移到另一台电脑。勾选要导出的分类，默认全部勾选。这个 zip 文件名为 "
+"Library 窗口右下角的 **Backup library**（备份 Library）会把你的进化树和分类放进一个 zip "
+"文件，用于备份或迁移到另一台电脑。勾选要备份的分类，默认全部勾选。这个 zip 文件名为 "
 "`Biloba_library_<日期>.zip`，其中包含："
 
 #: ../../user-guide/library.md:98
@@ -286,38 +286,85 @@ msgid ""
 "are signed out, is left out and keeps its old place in the list. After an"
 " import, every copied file is a file on your computer, including former "
 "examples and GitHub files."
-msgstr "示例也会被复制；GitHub 仓库中的文件会在已登录 GitHub 时下载并复制。无法读取的文件（例如已被移动或删除的文件，或未登录时 GitHub 上的文件）不会放入 zip，在列表中保留原来的路径。导入后，所有被复制的文件都是你电脑上的文件，包括原来的示例和 GitHub 文件。"
+msgstr ""
+"示例也会被复制；GitHub 仓库中的文件会在已登录 GitHub 时下载并复制。无法读取的文件（例如已被移动或删除的文件，或未登录时 "
+"GitHub 上的文件）不会放入 zip，在列表中保留原来的路径。导入后，所有被复制的文件都是你电脑上的文件，包括原来的示例和 GitHub "
+"文件。"
 
 #: ../../user-guide/library.md:108
+msgid "Automatic backups"
+msgstr "自动备份"
+
+#: ../../user-guide/library.md:110
+msgid ""
+"The same dialog can back up the library on a schedule. It is off until "
+"you switch on **Back up automatically**; the first time, Biloba asks for "
+"the folder the backups go into. Then choose:"
+msgstr ""
+"同一个对话框也可以定期备份 Library。默认关闭，打开 **Back up "
+"automatically**（自动备份）后才会备份；首次打开时，Biloba 会请你选择存放备份的文件夹。然后选择："
+
+#: ../../user-guide/library.md:113
+msgid ""
+"**How often**: every day, every 3 days, every week or every month. The "
+"first backup is made at once; later ones when one is due, at start or "
+"while Biloba is running (it checks every hour)."
+msgstr ""
+"**How often**（频率）：每天、每 3 天、每周或每月。第一次备份会立即进行；之后每当到期时，在启动时或 Biloba "
+"运行期间（每小时检查一次）进行备份。"
+
+#: ../../user-guide/library.md:115
+msgid ""
+"**Delete old backups**: after 3, 5, 10 or 30 cycles, or never. Biloba "
+"keeps that many of the newest automatic backups in the folder and deletes"
+" older ones."
+msgstr ""
+"**Delete old backups**（删除历史备份）：3、5、10 或 30 个周期后，或从不。Biloba "
+"会在文件夹中保留相应数量的最新自动备份，并删除更早的备份。"
+
+#: ../../user-guide/library.md:118
+msgid ""
+"An automatic backup holds the collections ticked in this dialog (a "
+"collection you make later is ticked) and is named "
+"`Biloba_library_backup_<date>.zip`. Only files with such names are ever "
+"deleted, so zip files you saved yourself and other files in the folder "
+"are left alone. If a backup fails, for example because the folder was "
+"removed, Biloba says so once and tries again at the next start."
+msgstr ""
+"自动备份包含在这个对话框中勾选的分类（之后新建的分类默认勾选），文件名为 `Biloba_library_backup_<日期>.zip`。Biloba "
+"只会删除这种文件名的文件，你自己保存的 zip 文件和文件夹中的其他文件都不会被改动。如果备份失败（例如文件夹已被删除），Biloba "
+"会提示一次，并在下次启动时重试。"
+
+#: ../../user-guide/library.md:124
 msgid ""
 "**Import library** reads such a zip file and asks what to do with its "
 "collections:"
 msgstr "**Import library**（导入 Library）读取这样的 zip 文件，并询问如何处理其中的分类："
 
-#: ../../user-guide/library.md:110
+#: ../../user-guide/library.md:126
 msgid ""
 "**Append** adds them after your collections; a collection whose name you "
 "already use gets a number, as `Paper (2)`."
 msgstr "**Append**（追加）：把它们加在你现有分类之后；与已有分类同名的会加上编号，如 `Paper (2)`。"
 
-#: ../../user-guide/library.md:112
+#: ../../user-guide/library.md:128
 msgid ""
 "**Overwrite** removes your current collections first. Only the lists go; "
 "the files on disk are not touched."
 msgstr "**Overwrite**（覆盖）：先移除你现有的分类。只移除列表，磁盘上的文件不会被改动。"
 
-#: ../../user-guide/library.md:115
+#: ../../user-guide/library.md:131
 msgid ""
 "Then pick a folder: the trees are put in a new folder inside it, named "
 "after the zip file, and the imported collections point at them there. "
 "Nothing already on disk is overwritten."
 msgstr "然后选择一个文件夹：进化树会放进其中新建的、以 zip 文件命名的文件夹里，导入的分类指向那里的文件。磁盘上已有的文件不会被覆盖。"
 
-#: ../../user-guide/library.md:118
+#: ../../user-guide/library.md:134
 msgid "Where collections are kept"
 msgstr "分类保存在哪里"
 
-#: ../../user-guide/library.md:120
+#: ../../user-guide/library.md:136
 msgid ""
 "The desktop app keeps collections in `library.json` in its settings "
 "folder. The path is shown at the bottom of the Library; click it to show "
@@ -328,39 +375,39 @@ msgstr ""
 "桌面版把分类保存在设置文件夹中的 `library.json` 里。路径显示在树库底部，点击即可在文件管理器中显示这个文件。它是普通的 JSON "
 "文件，可以备份或复制到另一台电脑；请在关闭 Biloba 之后再复制，因为每次改动后 Biloba 都会重写这个文件。"
 
-#: ../../user-guide/library.md:125
+#: ../../user-guide/library.md:141
 msgid "System"
 msgstr "系统"
 
-#: ../../user-guide/library.md:125
+#: ../../user-guide/library.md:141
 msgid "Folder"
 msgstr "文件夹"
 
-#: ../../user-guide/library.md:127
+#: ../../user-guide/library.md:141
 msgid "Windows"
 msgstr "Windows"
 
-#: ../../user-guide/library.md:127
+#: ../../user-guide/library.md:141
 msgid "`%APPDATA%\\com.biloba.desktop`"
 msgstr "`%APPDATA%\\com.biloba.desktop`"
 
-#: ../../user-guide/library.md:128
+#: ../../user-guide/library.md:143
 msgid "macOS"
 msgstr "macOS"
 
-#: ../../user-guide/library.md:128
+#: ../../user-guide/library.md:143
 msgid "`~/Library/Application Support/com.biloba.desktop`"
 msgstr "`~/Library/Application Support/com.biloba.desktop`"
 
-#: ../../user-guide/library.md:129
+#: ../../user-guide/library.md:144
 msgid "Linux"
 msgstr "Linux"
 
-#: ../../user-guide/library.md:129
+#: ../../user-guide/library.md:144
 msgid "`~/.config/com.biloba.desktop`"
 msgstr "`~/.config/com.biloba.desktop`"
 
-#: ../../user-guide/library.md:131
+#: ../../user-guide/library.md:147
 msgid ""
 "If the file cannot be read, for example after a hand edit that broke it, "
 "Biloba starts a new library, with only the Examples collection, and keeps"
@@ -369,7 +416,7 @@ msgstr ""
 "如果这个文件无法读取（比如手动编辑时改坏了），Biloba 会新建一个只有“示例”分类的树库，并把原文件改名为 `library-"
 "unreadable-<number>.json` 留在同一文件夹中。"
 
-#: ../../user-guide/library.md:135
+#: ../../user-guide/library.md:151
 msgid ""
 "Recent is stored separately and holds at most twenty files. The web "
 "version keeps no collections: it has Recent and the Examples collection "

@@ -5568,6 +5568,49 @@ textarea {
   padding: 6px 10px;
 }
 
+.library-backup-auto {
+  margin-top: 16px;
+  border-top: 1px solid #e3e8df;
+  padding-top: 12px;
+}
+
+.library-backup-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.library-backup-grid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 12px;
+}
+
+.library-backup-grid > span:nth-child(odd) {
+  color: #6b776c;
+}
+
+.library-backup-grid .ant-select {
+  width: 180px;
+}
+
+.library-backup-folder {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.library-backup-folder code {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .library-archive-list small {
   margin-left: 8px;
   color: #8a958b;

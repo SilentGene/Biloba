@@ -100,6 +100,7 @@ export function App() {
   const {
     addPickedFilesToCollection, addToCollection, canRevealFile, createCollection, datasetTypes, deleteLibraryCollection, exportLibraryArchive,
     importLibraryArchive, library, libraryAvailable, readLibraryArchiveFile,
+    autoBackupAvailable, backupSettings, changeBackupSettings, chooseBackupFolder, setAutoBackup,
     libraryOpen, libraryPath, libraryStatus, locateFile, missingPaths, moveLibraryCollection, readLibraryNotes, recentFiles, refreshDatasetTypes,
     refreshMissingPaths, rememberRecentFile, removeFromCollection, removeRecentFile, renameLibraryCollection,
     revealFile, revealLibrary, setLibraryOpen
@@ -224,6 +225,7 @@ export function App() {
     openFiles, openFilesAs, openMenu, openPruneDialog,
     addPickedFilesToCollection, addToCollection, canRevealFile, createCollection, datasetTypes, deleteLibraryCollection, exportLibraryArchive,
     importLibraryArchive, library, libraryAvailable, readLibraryArchiveFile,
+    autoBackupAvailable, backupSettings, changeBackupSettings, chooseBackupFolder, setAutoBackup,
     libraryOpen, libraryPath, libraryStatus, locateFile, missingPaths, moveLibraryCollection, openLibraryFile, readLibraryNotes, refreshDatasetTypes,
     recentFiles, refreshMissingPaths, removeFromCollection, renameLibraryCollection, revealFile, revealLibrary, setLibraryOpen,
     showOpenFile,

@@ -153,6 +153,9 @@ function libraryStorage() {
       await invoke("write_binary_file", { path, bytes: Array.from(bytes) });
       return path;
     },
+    // Writes an automatic backup zip `name` (Biloba_library_backup_<date>.zip) into `folder` and
+    // removes the oldest automatic backups there beyond `keep` (0: none); resolves to its path.
+    backup: (folder, name, bytes, keep) => invoke("library_backup", { folder, name, bytes: Array.from(bytes), keep }),
     // Picks a library zip and resolves to { path, bytes }, or null when cancelled.
     pickArchive: async () => {
       const [path] = normalizePaths(await open({

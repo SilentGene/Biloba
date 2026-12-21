@@ -89,10 +89,10 @@ When the Library is shown, it checks that its files still exist. A file that is 
 collection then use the new place. Files in a GitHub repository are not checked; opening one that
 was deleted reports an error.
 
-## Export and import
+## Backup and import
 
-**Export library**, at the bottom right of the Library window, puts your trees and collections in
-one zip file, to back them up or move them to another computer. Tick the collections to export;
+**Backup library**, at the bottom right of the Library window, puts your trees and collections in
+one zip file, to back them up or move them to another computer. Tick the collections to back up;
 all are ticked at first. The zip file, named `Biloba_library_<date>.zip`, holds:
 
 - a `library` folder with a copy of every tree and project file of those collections, each once,
@@ -104,6 +104,22 @@ Examples are copied too, and so are files in a GitHub repository, which are down
 are signed in to GitHub. A file that cannot be read, such as one that was moved or deleted, or a
 GitHub file while you are signed out, is left out and keeps its old place in the list. After an
 import, every copied file is a file on your computer, including former examples and GitHub files.
+
+### Automatic backups
+
+The same dialog can back up the library on a schedule. It is off until you switch on **Back up
+automatically**; the first time, Biloba asks for the folder the backups go into. Then choose:
+
+- **How often**: every day, every 3 days, every week or every month. The first backup is made at
+  once; later ones when one is due, at start or while Biloba is running (it checks every hour).
+- **Delete old backups**: after 3, 5, 10 or 30 cycles, or never. Biloba keeps that many of the
+  newest automatic backups in the folder and deletes older ones.
+
+An automatic backup holds the collections ticked in this dialog (a collection you make later is
+ticked) and is named `Biloba_library_backup_<date>.zip`. Only
+files with such names are ever deleted, so zip files you saved yourself and other files in the
+folder are left alone. If a backup fails, for example because the folder was removed, Biloba says
+so once and tries again at the next start.
 
 **Import library** reads such a zip file and asks what to do with its collections:
 

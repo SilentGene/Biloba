@@ -7,6 +7,14 @@ import { isProjectPath } from "../../io/librarySearch.js";
 import { projectDatasetTypes } from "../../io/projectDatasetTypes.js";
 import { readProjectNotes } from "../../io/projectFile.js";
 import {
+  backedUpCollections,
+  backupDue,
+  libraryBackupName,
+  normalizeBackupSettings,
+  readBackupSettings,
+  writeBackupSettings
+} from "../../io/libraryBackup.js";
+import {
   addCollection,
   addFilesToCollection,
   appendCollections,
@@ -245,47 +253,131 @@ export function useLibrary({ showCanvasError, showCanvasWarning, setStatus }) {
     storage.revealFile(path).catch((error) => showCanvasError(t("Could not show the file: {message}", { message: errorText(error) })));
   }
 
-  // Export: a zip of the collections with these ids (in list order) and a copy of each of their
-  // files (io/libraryArchive.js): local files, files on GitHub (needs the GitHub sign-in) and the
-  // examples. Resolves to whether the zip was saved.
+  // A zip of these collections (io/libraryArchive.js) with a copy of each of their files: local
+  // files, files on GitHub (needs the GitHub sign-in) and the examples.
+  // Resolves to { bytes, fileCount, unread, githubUnread }.
+  async function buildArchive(collections) {
+    const { archivedPaths, buildLibraryArchive } = await import("../../io/libraryArchive.js");
+    const current = { collections };
+    const paths = archivedPaths(current);
+    const reads = await Promise.allSettled(paths.map(async (path) => {
+      if (isExamplePath(path)) {
+        const example = findExample(path);
+        if (!example) throw new Error("Biloba no longer has this example");
+        return example.load();
+      }
+      return (await window.biloba.readFiles([path]))[0]?.content;
+    }));
+    const contents = new Map();
+    reads.forEach((read, index) => {
+      if (read.status === "fulfilled" && typeof read.value === "string") contents.set(filePathKey(paths[index]), read.value);
+    });
+    const { bytes, fileCount } = buildLibraryArchive(current, contents);
+    return {
+      bytes,
+      fileCount,
+      unread: paths.length - fileCount,
+      githubUnread: paths.some((path, index) => isGitHubPath(path) && reads[index].status === "rejected")
+    };
+  }
+
+  // Backup: a zip of the collections with these ids (in list order), saved where the user
+  // chooses. Resolves to whether the zip was saved.
   async function exportLibraryArchive(collectionIds) {
     if (!storage?.saveArchive || statusRef.current !== "ready") return false;
     try {
-      const { archivedPaths, buildLibraryArchive, libraryArchiveName } = await import("../../io/libraryArchive.js");
+      const { libraryArchiveName } = await import("../../io/libraryArchive.js");
       const chosen = new Set(collectionIds);
-      const current = { collections: libraryRef.current.collections.filter((collection) => chosen.has(collection.id)) };
-      const paths = archivedPaths(current);
-      const reads = await Promise.allSettled(paths.map(async (path) => {
-        if (isExamplePath(path)) {
-          const example = findExample(path);
-          if (!example) throw new Error("Biloba no longer has this example");
-          return example.load();
-        }
-        return (await window.biloba.readFiles([path]))[0]?.content;
-      }));
-      const contents = new Map();
-      reads.forEach((read, index) => {
-        if (read.status === "fulfilled" && typeof read.value === "string") contents.set(filePathKey(paths[index]), read.value);
-      });
-      const { bytes, fileCount } = buildLibraryArchive(current, contents);
+      const { bytes, fileCount, unread, githubUnread } = await buildArchive(
+        libraryRef.current.collections.filter((collection) => chosen.has(collection.id))
+      );
       const saved = await storage.saveArchive(bytes, libraryArchiveName());
       if (!saved) return false;
-      setStatus(t("Exported the library with {count} files to {path}", { count: fileCount, path: saved }));
-      const unread = paths.length - fileCount;
+      setStatus(t("Backed up the library with {count} files to {path}", { count: fileCount, path: saved }));
       if (unread) {
         showCanvasWarning(
           t("{count} files of the library could not be read and were left out of the zip file", { count: unread }),
-          paths.some((path, index) => isGitHubPath(path) && reads[index].status === "rejected")
+          githubUnread
             ? t("Their entries keep their paths. Files on GitHub can be copied only while you are signed in to GitHub.")
             : t("Their entries keep their paths.")
         );
       }
       return true;
     } catch (error) {
-      showCanvasError(t("Could not export the library: {message}", { message: errorText(error) }));
+      showCanvasError(t("Could not back up the library: {message}", { message: errorText(error) }));
       return false;
     }
   }
+
+  // Automatic backups (io/libraryBackup.js): off until the user switches them on and picks a
+  // folder. While on, a backup of the collections ticked in the Backup dialog is made at the start once one is due, and
+  // checked again every hour while Biloba runs. After a failure no more are tried until Biloba
+  // starts again, so a missing folder is reported once.
+  const [backupSettings, setBackupSettingsState] = useState(readBackupSettings);
+  const backupSettingsRef = useRef(backupSettings);
+  const backupRunningRef = useRef(false);
+  const backupFailedRef = useRef(false);
+
+  function changeBackupSettings(change) {
+    const next = normalizeBackupSettings({ ...backupSettingsRef.current, ...change });
+    backupSettingsRef.current = next;
+    setBackupSettingsState(next);
+    writeBackupSettings(next);
+    if ("enabled" in change || "folder" in change) backupFailedRef.current = false;
+    return next;
+  }
+
+  // Switching on asks for the folder first; cancelling leaves them off.
+  async function setAutoBackup(enabled) {
+    if (!enabled) {
+      changeBackupSettings({ enabled: false });
+      return;
+    }
+    const folder = backupSettingsRef.current.folder || await chooseBackupFolder();
+    if (!folder) return;
+    changeBackupSettings({ enabled: true, folder });
+    runDueBackup();
+  }
+
+  // Resolves to the picked folder (and keeps it), or "" when cancelled.
+  async function chooseBackupFolder() {
+    if (!storage?.pickFolder) return "";
+    const folder = await storage.pickFolder(t("Choose the folder for automatic backups")).catch(() => null);
+    if (!folder) return "";
+    changeBackupSettings({ folder, lastBackup: null });
+    return folder;
+  }
+
+  async function runDueBackup() {
+    const settings = backupSettingsRef.current;
+    if (!storage?.backup || statusRef.current !== "ready" || backupRunningRef.current || backupFailedRef.current) return;
+    const collections = backedUpCollections(libraryRef.current, settings);
+    if (!backupDue(settings) || !collections.length) return;
+    backupRunningRef.current = true;
+    try {
+      const { bytes, fileCount } = await buildArchive(collections);
+      const path = await storage.backup(settings.folder, libraryBackupName(), bytes, settings.keep);
+      changeBackupSettings({ lastBackup: new Date().toISOString() });
+      setStatus(t("Backed up the library with {count} files to {path}", { count: fileCount, path }));
+    } catch (error) {
+      backupFailedRef.current = true;
+      showCanvasWarning(
+        t("Could not back up the library: {message}", { message: errorText(error) }),
+        t("Automatic backups are tried again when Biloba starts. Check the folder in Library → Backup library.")
+      );
+    } finally {
+      backupRunningRef.current = false;
+    }
+  }
+
+  useEffect(() => {
+    if (!storage?.backup || libraryStatus !== "ready") return undefined;
+    runDueBackup();
+    const timer = setInterval(runDueBackup, 60 * 60 * 1000);
+    return () => clearInterval(timer);
+    // runDueBackup reads everything through refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [libraryStatus]);
 
   // Import, step 1: the user picks a library zip, which is read. Resolves to
   // { library, files, fileName } (readLibraryArchive), or null when cancelled or unreadable.
@@ -391,7 +483,11 @@ export function useLibrary({ showCanvasError, showCanvasWarning, setStatus }) {
   return {
     addPickedFilesToCollection,
     addToCollection,
+    autoBackupAvailable: Boolean(storage?.backup) && libraryStatus === "ready",
+    backupSettings,
     canRevealFile,
+    changeBackupSettings,
+    chooseBackupFolder,
     createCollection,
     datasetTypes,
     deleteLibraryCollection,
@@ -416,6 +512,7 @@ export function useLibrary({ showCanvasError, showCanvasWarning, setStatus }) {
     renameLibraryCollection,
     revealFile,
     revealLibrary,
+    setAutoBackup,
     setLibraryOpen
   };
 }

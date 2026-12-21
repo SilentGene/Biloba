@@ -135,6 +135,7 @@ pub fn run() {
       library::dataset_types,
       library::read_library_archive,
       library::library_unpack,
+      library::library_backup,
       mcp::mcp_start,
       mcp::mcp_stop,
       mcp::mcp_status,

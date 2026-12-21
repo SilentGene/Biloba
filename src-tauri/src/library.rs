@@ -1,7 +1,9 @@
 // The tree library (src/io/library.js): the user's collections, kept as library.json in the
 // app's config folder. The page reads and writes only this one file through these commands and
-// never names its path, so they cannot be used to write anywhere else. The one exception,
-// library_unpack, writes an imported library archive only into a new folder it makes.
+// never names its path, so they cannot be used to write anywhere else. The exceptions:
+// library_unpack writes an imported library archive only into a new folder it makes, and
+// library_backup writes an automatic backup zip (and removes older ones) in a folder the user
+// picked, touching only files named as automatic backups.
 
 use serde::{Deserialize, Serialize};
 use std::{
@@ -290,6 +292,68 @@ pub fn library_unpack(parent: String, folder: String, files: Vec<UnpackFile>) ->
   unpack_at(Path::new(&parent), &folder, &files)
 }
 
+const BACKUP_PREFIX: &str = "Biloba_library_backup_";
+
+// "Biloba_library_backup_YYYY-MM-DD.zip", or with " (n)" before ".zip": the only files that
+// library_backup writes or removes.
+fn is_backup_name(name: &str) -> bool {
+  let Some(rest) = name.strip_prefix(BACKUP_PREFIX).and_then(|rest| rest.strip_suffix(".zip")) else {
+    return false;
+  };
+  let (date, tail) = rest.split_at(rest.len().min(10));
+  let date_ok = date.len() == 10
+    && date.char_indices().all(|(index, c)| if index == 4 || index == 7 { c == '-' } else { c.is_ascii_digit() });
+  let tail_ok = tail.is_empty()
+    || tail.strip_prefix(" (").and_then(|tail| tail.strip_suffix(')')).is_some_and(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()));
+  date_ok && tail_ok
+}
+
+// Writes an automatic backup `name` into `folder` (numbered when that name is taken; nothing is
+// overwritten), then removes the oldest automatic backups there beyond `keep` (0: keeps all).
+// Resolves to the path written.
+fn backup_at(folder: &Path, name: &str, bytes: &[u8], keep: usize) -> Result<String, String> {
+  if !folder.is_absolute() || !folder.is_dir() {
+    return Err(format!("The backup folder does not exist: {}", folder.display()));
+  }
+  if !is_backup_name(name) {
+    return Err(format!("Not a backup file name: {name}"));
+  }
+  let mut path = folder.join(name);
+  let mut number = 2;
+  let mut output = loop {
+    match fs::OpenOptions::new().write(true).create_new(true).open(&path) {
+      Ok(output) => break output,
+      Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists && number < 1000 => {
+        path = folder.join(numbered(name, number));
+        number += 1;
+      }
+      Err(error) => return Err(format!("Could not write {}: {error}", path.display())),
+    }
+  };
+  std::io::Write::write_all(&mut output, bytes).map_err(|error| format!("Could not write {}: {error}", path.display()))?;
+  drop(output);
+  if keep > 0 {
+    let mut backups: Vec<(SystemTime, PathBuf)> = fs::read_dir(folder)
+      .map_err(|error| format!("Could not read {}: {error}", folder.display()))?
+      .filter_map(Result::ok)
+      .filter(|entry| entry.file_type().is_ok_and(|kind| kind.is_file()))
+      .filter(|entry| entry.file_name().to_str().is_some_and(is_backup_name))
+      .map(|entry| (entry.metadata().and_then(|meta| meta.modified()).unwrap_or(UNIX_EPOCH), entry.path()))
+      .collect();
+    // Newest first; the one just written is always kept.
+    backups.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| b.1.cmp(&a.1)));
+    for (_, old) in backups.into_iter().filter(|(_, other)| other != &path).skip(keep - 1) {
+      let _ = fs::remove_file(old);
+    }
+  }
+  Ok(path.to_string_lossy().into_owned())
+}
+
+#[tauri::command(async)]
+pub fn library_backup(folder: String, name: String, bytes: Vec<u8>, keep: usize) -> Result<String, String> {
+  backup_at(Path::new(&folder), &name, &bytes, keep)
+}
+
 #[cfg(test)]
 mod tests {
   use super::*;
@@ -312,6 +376,30 @@ mod tests {
     let bad = vec![UnpackFile { name: "../escape.nwk".into(), content: String::new() }];
     assert!(unpack_at(&dir, "other", &bad).is_err());
     assert!(unpack_at(Path::new("relative"), "x", &[]).is_err());
+    fs::remove_dir_all(&dir).unwrap();
+  }
+
+  #[test]
+  fn backs_up_and_removes_only_older_automatic_backups() {
+    let dir = temporary_dir("backup");
+    fs::create_dir_all(&dir).unwrap();
+    fs::write(dir.join("Biloba_library_2026-01-01.zip"), "manual").unwrap();
+    fs::write(dir.join("notes.zip"), "other").unwrap();
+    let name = "Biloba_library_backup_2026-12-21.zip";
+    let first = backup_at(&dir, name, b"one", 2).unwrap();
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    let second = backup_at(&dir, name, b"two", 2).unwrap();
+    assert!(second.ends_with("Biloba_library_backup_2026-12-21 (2).zip"));
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    let third = backup_at(&dir, name, b"three", 2).unwrap();
+    assert!(!Path::new(&first).exists(), "the oldest automatic backup is removed");
+    assert!(Path::new(&second).exists() && Path::new(&third).exists());
+    assert!(dir.join("Biloba_library_2026-01-01.zip").exists() && dir.join("notes.zip").exists());
+    assert!(backup_at(&dir, "../escape.zip", b"x", 0).is_err());
+    assert!(backup_at(&dir, "notes.zip", b"x", 0).is_err());
+    assert!(backup_at(Path::new("relative"), name, b"x", 0).is_err());
+    assert!(is_backup_name("Biloba_library_backup_2026-12-21 (12).zip"));
+    assert!(!is_backup_name("Biloba_library_backup_2026-12-21 (x).zip"));
     fs::remove_dir_all(&dir).unwrap();
   }
 

@@ -1,27 +1,104 @@
-import { Button, Checkbox, Modal } from "antd";
-import { Download, Upload } from "lucide-react";
+import { Button, Checkbox, Modal, Select, Switch } from "antd";
+import { DatabaseBackup, FolderOpen, Upload } from "lucide-react";
 import { useState } from "react";
+import { translateOptions } from "../../i18nCore.js";
+import { backupIntervals, backupKeepOptions, nextBackupTime } from "../../io/libraryBackup.js";
 import { useAppContext } from "../AppContext.js";
 
-// The Library window's Export and Import buttons (footer) and their dialogs: export writes the
-// chosen collections and a copy of their trees into one zip (io/libraryArchive.js); import reads
-// such a zip and adds its collections after the current ones or replaces them.
+// The Library window's Backup and Import buttons (footer) and their dialogs: a backup writes the
+// chosen collections and a copy of their trees into one zip (io/libraryArchive.js), now or, once
+// the user switches it on, automatically (io/libraryBackup.js); import reads such a zip and adds
+// its collections after the current ones or replaces them.
 
-function ExportDialog({ open, onClose }) {
-  const { exportLibraryArchive, library, t } = useAppContext();
-  const [chosen, setChosen] = useState(() => new Set(library.collections.map((collection) => collection.id)));
+function formatTime(iso) {
+  return iso ? new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
+}
+
+// Automatic backups of all collections into a folder; changes apply at once.
+function AutoBackupSettings() {
+  const { backupSettings, changeBackupSettings, chooseBackupFolder, setAutoBackup, t } = useAppContext();
   const [busy, setBusy] = useState(false);
+  const next = nextBackupTime(backupSettings);
+
+  async function toggle(enabled) {
+    setBusy(true);
+    await setAutoBackup(enabled);
+    setBusy(false);
+  }
+
+  return (
+    <section className="library-backup-auto">
+      <label className="library-backup-switch">
+        <Switch size="small" checked={backupSettings.enabled} loading={busy} onChange={toggle} />
+        <strong>{t("Back up automatically")}</strong>
+      </label>
+      <p className="library-archive-hint">
+        {t("All selected collections and a copy of their trees are saved as a zip file in a folder you choose.")}
+      </p>
+      {(backupSettings.enabled || backupSettings.folder) && (
+        <div className="library-backup-grid">
+          <span>{t("Folder")}</span>
+          <span className="library-backup-folder">
+            <code title={backupSettings.folder}>{backupSettings.folder || "—"}</code>
+            <Button size="small" icon={<FolderOpen size={13} />} onClick={chooseBackupFolder}>{t("Change")}</Button>
+          </span>
+          <span>{t("How often")}</span>
+          <Select
+            size="small"
+            value={backupSettings.interval}
+            options={translateOptions(backupIntervals, t)}
+            onChange={(interval) => changeBackupSettings({ interval })}
+          />
+          <span>{t("Delete old backups")}</span>
+          <Select
+            size="small"
+            value={backupSettings.keep}
+            options={translateOptions(backupKeepOptions, t)}
+            onChange={(keep) => changeBackupSettings({ keep })}
+          />
+          {backupSettings.lastBackup && (
+            <>
+              <span>{t("Last backup")}</span>
+              <span>{formatTime(backupSettings.lastBackup)}</span>
+            </>
+          )}
+          {next && (
+            <>
+              <span>{t("Next backup")}</span>
+              <span>{next.getTime() <= Date.now() ? t("When Biloba next checks (within an hour)") : formatTime(next.toISOString())}</span>
+            </>
+          )}
+        </div>
+      )}
+      {backupSettings.keep > 0 && (backupSettings.enabled || backupSettings.folder) && (
+        <p className="library-archive-hint">
+          {t("Biloba keeps the latest {count} automatic backups in that folder and deletes older ones. Other files there are never touched.", { count: backupSettings.keep })}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function BackupDialog({ open, onClose }) {
+  const { autoBackupAvailable, backupSettings, changeBackupSettings, exportLibraryArchive, library, t } = useAppContext();
   const ids = library.collections.map((collection) => collection.id);
+  // The ticks are kept (as the unticked ids) and used by automatic backups too, so a collection
+  // made later is ticked.
+  const [chosen, setChosenState] = useState(() => new Set(ids.filter((id) => !backupSettings.excluded.includes(id))));
+  const [busy, setBusy] = useState(false);
   const allChosen = ids.length > 0 && ids.every((id) => chosen.has(id));
   const someChosen = ids.some((id) => chosen.has(id));
 
+  function setChosen(next) {
+    setChosenState(next);
+    changeBackupSettings({ excluded: ids.filter((id) => !next.has(id)) });
+  }
+
   function toggle(id, checked) {
-    setChosen((current) => {
-      const next = new Set(current);
-      if (checked) next.add(id);
-      else next.delete(id);
-      return next;
-    });
+    const next = new Set(chosen);
+    if (checked) next.add(id);
+    else next.delete(id);
+    setChosen(next);
   }
 
   async function run() {
@@ -33,10 +110,10 @@ function ExportDialog({ open, onClose }) {
 
   return (
     <Modal
-      title={t("Export library")}
+      title={t("Backup library")}
       open={open}
       onCancel={onClose}
-      okText={t("Export")}
+      okText={t("Back up now")}
       cancelText={t("Cancel")}
       onOk={run}
       okButtonProps={{ disabled: !someChosen, loading: busy }}
@@ -61,6 +138,7 @@ function ExportDialog({ open, onClose }) {
           </Checkbox>
         ))}
       </div>
+      {autoBackupAvailable && <AutoBackupSettings />}
     </Modal>
   );
 }
@@ -113,7 +191,7 @@ function ImportDialog({ archive, onClose }) {
 
 export function LibraryArchiveButtons() {
   const { library, readLibraryArchiveFile, t } = useAppContext();
-  const [exporting, setExporting] = useState(false);
+  const [backingUp, setBackingUp] = useState(false);
   const [archive, setArchive] = useState(null);
 
   async function startImport() {
@@ -123,13 +201,13 @@ export function LibraryArchiveButtons() {
 
   return (
     <span className="library-footer-actions">
-      <Button size="small" type="text" icon={<Download size={13} />} disabled={!library.collections.length} onClick={() => setExporting(true)}>
-        {t("Export library")}
+      <Button size="small" type="text" icon={<DatabaseBackup size={13} />} disabled={!library.collections.length} onClick={() => setBackingUp(true)}>
+        {t("Backup library")}
       </Button>
       <Button size="small" type="text" icon={<Upload size={13} />} onClick={startImport}>
         {t("Import library")}
       </Button>
-      {exporting && <ExportDialog open={exporting} onClose={() => setExporting(false)} />}
+      {backingUp && <BackupDialog open={backingUp} onClose={() => setBackingUp(false)} />}
       <ImportDialog archive={archive} onClose={() => setArchive(null)} />
     </span>
   );
