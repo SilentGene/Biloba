@@ -4275,6 +4275,21 @@ textarea {
   gap: 6px;
 }
 
+.dataset-editor-toolbar-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dataset-sheet-preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #44523f;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
 .dataset-sheet-toolbar-gap {
   width: 6px;
 }

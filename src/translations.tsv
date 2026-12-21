@@ -1068,3 +1068,11 @@ Edit as text	以文本编辑	以文字編輯	テキストで編集	텍스트로 
 {count} errors	{count} 个错误	{count} 個錯誤	エラー {count} 件	오류 {count}개	{count} errores	{count} erreurs	{count} Fehler
 1 warning	1 个警告	1 個警告	警告 1 件	경고 1개	1 advertencia	1 avertissement	1 Warnung
 {count} warnings	{count} 个警告	{count} 個警告	警告 {count} 件	경고 {count}개	{count} advertencias	{count} avertissements	{count} Warnungen
+Add all tips	添加所有末端	新增所有末端	すべての末端を追加	모든 말단 추가	Añadir todas las hojas	Ajouter toutes les feuilles	Alle Blätter hinzufügen
+Add a row for every tip that has none	为每个还没有行的末端添加一行	為每個還沒有列的末端新增一列	行のない末端ごとに行を追加	행이 없는 말단마다 행 추가	Añade una fila por cada hoja que no tenga	Ajoute une ligne pour chaque feuille qui n’en a pas	Fügt für jedes Blatt ohne Zeile eine Zeile hinzu
+Added {count} rows	已添加 {count} 行	已新增 {count} 列	{count} 行を追加しました	{count}개 행을 추가했습니다	Se añadieron {count} filas	{count} lignes ajoutées	{count} Zeilen hinzugefügt
+Every tip has a row	每个末端都已有行	每個末端都已有列	すべての末端に行があります	모든 말단에 행이 있습니다	Todas las hojas tienen fila	Chaque feuille a une ligne	Jedes Blatt hat eine Zeile
+{matched}/{total} rows match the tree	{matched}/{total} 行与树匹配	{matched}/{total} 列與樹相符	{matched}/{total} 行がツリーに一致	{matched}/{total}개 행이 트리와 일치	{matched}/{total} filas coinciden con el árbol	{matched}/{total} lignes correspondent à l’arbre	{matched}/{total} Zeilen passen zum Baum
+Show on tree	在树上显示	在樹上顯示	ツリーに表示	트리에 표시	Mostrar en el árbol	Afficher sur l’arbre	Am Baum zeigen
+Draw the table on the tree as you edit, before applying it	编辑时即在树上画出表格内容（尚未应用）	編輯時即在樹上畫出表格內容（尚未套用）	編集中の表を適用前にツリーに描画します	편집하는 동안 적용 전에 표를 트리에 그립니다	Dibuja la tabla en el árbol mientras editas, antes de aplicarla	Dessine le tableau sur l’arbre pendant la modification, avant de l’appliquer	Zeichnet die Tabelle beim Bearbeiten schon vor dem Anwenden am Baum
+Off at first for trees with more than {count} tips	末端超过 {count} 个的树默认关闭	末端超過 {count} 個的樹預設關閉	末端が {count} を超えるツリーでは最初はオフ	말단이 {count}개를 넘는 트리에서는 처음에 꺼짐	Desactivado al principio en árboles con más de {count} hojas	Désactivé au départ pour les arbres de plus de {count} feuilles	Bei Bäumen mit mehr als {count} Blättern zunächst aus

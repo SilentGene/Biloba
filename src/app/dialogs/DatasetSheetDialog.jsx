@@ -29,7 +29,7 @@ export function DatasetSheetDialog() {
   }, [key, sheetDialog?.initialSheet]);
 
   const dataset = sheetDialog?.mode === "edit" ? datasets.find((item) => item.id === sheetDialog.datasetId) : null;
-  const decorations = useSheetDecorations(sheetDialog);
+  const decorations = useSheetDecorations(sheetDialog, tipNames);
   const changed = () => Boolean(sheetDialog && draftRef.current && !sheetsEqual(draftRef.current, sheetDialog.initialSheet));
 
   function cancel() {

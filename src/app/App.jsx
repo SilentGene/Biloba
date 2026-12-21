@@ -256,7 +256,8 @@ export function App() {
     checkForUpdates, checkOnStart, installUpdate, noticeHolder, setCheckOnStart, setUpdateDialogOpen, update,
     updateDialogOpen,
     applyDatasetSheet, closeDatasetSheet, datasetPreview, newDatasetOpen, openDatasetSheet, openNewDatasetSheet,
-    openSheetInTomlEditor, setDatasetPreview, setNewDatasetOpen, sheetDialog, sheetDialogStale, sheetDraftDataset
+    openSheetInTomlEditor, setDatasetPreview, setNewDatasetOpen, sheetDialog, sheetDialogStale, sheetDraftDataset,
+    summarizeDatasetMatches
   };
 
   return (
