@@ -4281,6 +4281,46 @@ textarea {
   gap: 14px;
 }
 
+.dataset-sheet-menu-anchor {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.dataset-sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dataset-sheet-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #44523f;
+  font-size: 13px;
+}
+
+.dataset-sheet-palette {
+  display: flex;
+  gap: 3px;
+  margin-top: 4px;
+}
+
+.dataset-sheet-palette span {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 4px;
+}
+
+.dataset-sheet-form-error {
+  margin-top: 6px;
+  color: #b03030;
+  font-size: 12px;
+}
+
 .dataset-sheet-preview-toggle {
   display: inline-flex;
   align-items: center;

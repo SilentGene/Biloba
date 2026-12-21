@@ -1076,3 +1076,25 @@ Every tip has a row	每个末端都已有行	每個末端都已有列	すべて�
 Show on tree	在树上显示	在樹上顯示	ツリーに表示	트리에 표시	Mostrar en el árbol	Afficher sur l’arbre	Am Baum zeigen
 Draw the table on the tree as you edit, before applying it	编辑时即在树上画出表格内容（尚未应用）	編輯時即在樹上畫出表格內容（尚未套用）	編集中の表を適用前にツリーに描画します	편집하는 동안 적용 전에 표를 트리에 그립니다	Dibuja la tabla en el árbol mientras editas, antes de aplicarla	Dessine le tableau sur l’arbre pendant la modification, avant de l’appliquer	Zeichnet die Tabelle beim Bearbeiten schon vor dem Anwenden am Baum
 Off at first for trees with more than {count} tips	末端超过 {count} 个的树默认关闭	末端超過 {count} 個的樹預設關閉	末端が {count} を超えるツリーでは最初はオフ	말단이 {count}개를 넘는 트리에서는 처음에 꺼짐	Desactivado al principio en árboles con más de {count} hojas	Désactivé au départ pour les arbres de plus de {count} feuilles	Bei Bäumen mit mehr als {count} Blättern zunächst aus
+Delete column	删除列	刪除欄	列を削除	열 삭제	Eliminar columna	Supprimer la colonne	Spalte löschen
+Add column	添加列	新增欄	列を追加	열 추가	Añadir columna	Ajouter une colonne	Spalte hinzufügen
+Add a data column	添加一个数据列	新增一個資料欄	データ列を追加	데이터 열 추가	Añadir una columna de datos	Ajouter une colonne de données	Datenspalte hinzufügen
+Give every distinct value of a column its own color	为某列的每个不同取值分配一种颜色	為某欄的每個不同值分配一種顏色	列の値ごとに別の色を付けます	열의 서로 다른 값마다 색을 지정합니다	Da a cada valor distinto de una columna su propio color	Donne à chaque valeur distincte d’une colonne sa propre couleur	Gibt jedem unterschiedlichen Wert einer Spalte eine eigene Farbe
+Color by value	按值配色	依值配色	値で色分け	값별 색상	Colorear por valor	Colorer par valeur	Nach Wert färben
+Color by value…	按值配色…	依值配色…	値で色分け…	값별 색상…	Colorear por valor…	Colorer par valeur…	Nach Wert färben…
+Colored {count} cells in {groups} groups	已为 {groups} 组共 {count} 个单元格配色	已為 {groups} 組共 {count} 個儲存格配色	{groups} グループの {count} セルに色を付けました	{groups}개 그룹의 셀 {count}개에 색을 지정했습니다	Se colorearon {count} celdas en {groups} grupos	{count} cellules colorées en {groups} groupes	{count} Zellen in {groups} Gruppen gefärbt
+Rows with the same value in	在此列中取值相同的行	在此欄中值相同的列	この列で値が同じ行は	이 열의 값이 같은 행은	Las filas con el mismo valor en	Les lignes ayant la même valeur dans	Zeilen mit demselben Wert in
+get the same color in	在此列中使用相同颜色	在此欄中使用相同顏色	この列で同じ色になります	이 열에서 같은 색을 받습니다	reciben el mismo color en	reçoivent la même couleur dans	erhalten dieselbe Farbe in
+Color-blind safe	色盲友好	色盲友善	色覚多様性に配慮	색각 이상 친화	Apto para daltonismo	Adapté au daltonisme	Farbenblind-freundlich
+Replace colors already in the table	替换表格中已有的颜色	取代表格中已有的顏色	表にある色も置き換える	표에 이미 있는 색도 바꾸기	Reemplazar los colores que ya hay en la tabla	Remplacer les couleurs déjà présentes dans le tableau	Bereits vorhandene Farben ersetzen
+Rename column	重命名列	重新命名欄	列名を変更	열 이름 바꾸기	Cambiar nombre de columna	Renommer la colonne	Spalte umbenennen
+Rename	重命名	重新命名	名前を変更	이름 바꾸기	Cambiar nombre	Renommer	Umbenennen
+Another column already has this name	已有列使用此名称	已有欄使用此名稱	この名前の列はすでにあります	이 이름의 열이 이미 있습니다	Otra columna ya tiene este nombre	Une autre colonne porte déjà ce nom	Eine andere Spalte hat bereits diesen Namen
+Insert row above	在上方插入一行	在上方插入一列	上に行を挿入	위에 행 삽입	Insertar fila encima	Insérer une ligne au-dessus	Zeile oberhalb einfügen
+Insert row below	在下方插入一行	在下方插入一列	下に行を挿入	아래에 행 삽입	Insertar fila debajo	Insérer une ligne en dessous	Zeile unterhalb einfügen
+Insert {count} rows above	在上方插入 {count} 行	在上方插入 {count} 列	上に {count} 行を挿入	위에 행 {count}개 삽입	Insertar {count} filas encima	Insérer {count} lignes au-dessus	{count} Zeilen oberhalb einfügen
+Insert {count} rows below	在下方插入 {count} 行	在下方插入 {count} 列	下に {count} 行を挿入	아래에 행 {count}개 삽입	Insertar {count} filas debajo	Insérer {count} lignes en dessous	{count} Zeilen unterhalb einfügen
+Clear cells	清空单元格	清除儲存格	セルをクリア	셀 지우기	Borrar celdas	Effacer les cellules	Zellen leeren
+Fill down	向下填充	向下填滿	下方向にコピー	아래로 채우기	Rellenar hacia abajo	Recopier vers le bas	Nach unten ausfüllen
+Use this color for every row with {column} {value}	{column} 为 {value} 的所有行都用此颜色	{column} 為 {value} 的所有列都用此顏色	{column} が {value} のすべての行にこの色を使う	{column}이(가) {value}인 모든 행에 이 색 사용	Usar este color en todas las filas con {column} {value}	Utiliser cette couleur pour toutes les lignes où {column} vaut {value}	Diese Farbe für alle Zeilen mit {column} {value} verwenden
+Delete {count} columns	删除 {count} 列	刪除 {count} 欄	{count} 列を削除	열 {count}개 삭제	Eliminar {count} columnas	Supprimer {count} colonnes	{count} Spalten löschen

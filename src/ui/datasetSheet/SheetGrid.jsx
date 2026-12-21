@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import { useLanguage } from "../../i18n.jsx";
 import { CellTextEditor } from "./CellEditor.jsx";
 import { formatClipboardCells, parseClipboardCells } from "../../datasets/sheetClipboard.js";
-import { cellValue, clearRange, fillDown, pasteCells, rangeCells, setCell, withCells } from "../../datasets/sheetEdits.js";
+import { autoFillBottom, cellValue, clearRange, fillDown, fillRange, pasteCells, rangeCells, setCell, withCells } from "../../datasets/sheetEdits.js";
 import {
   clampCell, columnOffsets, defaultColumnWidth, normalizeRange, scrollToShow, sheetHeaderHeight, sheetMinColumnWidth,
   sheetRowHeight, sheetRowNumberWidth, visibleColumns, visibleRows
@@ -94,12 +94,12 @@ const SheetRow = memo(function SheetRow({
  *   selection: { anchor: { row: number, column: number }, focus: { row: number, column: number } },
  *   setSelection: (selection: any) => void, onNotice?: (text: string, type?: string) => void,
  *   renderCell?: (value: string, column: number, row: number) => any, rowMarks?: any[], editorFor?: (props: any) => any,
- *   onFillHandle?: (event: any) => void, onContextMenu?: (event: any, cell: any) => void, columnTitle?: (name: string) => string,
+ *   onContextMenu?: (event: any, cell: any) => void, columnTitle?: (name: string) => string,
  *   gridRef?: any
  * }} props
  */
 export function SheetGrid({
-  sheet, commit, onUndo, onRedo, selection, setSelection, onNotice, renderCell, rowMarks, editorFor, onFillHandle,
+  sheet, commit, onUndo, onRedo, selection, setSelection, onNotice, renderCell, rowMarks, editorFor,
   onContextMenu, columnTitle, gridRef
 }) {
   const { t } = useLanguage();
@@ -121,6 +121,9 @@ export function SheetGrid({
   );
   const offsets = useMemo(() => columnOffsets(columnWidths), [columnWidths]);
   const range = normalizeRange(selection.anchor, selection.focus);
+  const rangeRef = useRef(range);
+  rangeRef.current = range;
+  const [fillTarget, setFillTarget] = useState(null);
   const rowsInView = visibleRows(viewport.top, viewport.height - sheetHeaderHeight, rowCount);
   const columnsInView = visibleColumns(offsets, viewport.left, viewport.width);
 
@@ -350,9 +353,43 @@ export function SheetGrid({
     focusGrid();
   }
 
+  // Dragging the fill handle: the selection is repeated down/up or across, whichever way the
+  // pointer went further.
+  const beginFill = useCallback((event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (editingRef.current) finishEditing(null);
+    const source = rangeRef.current;
+    dragRef.current = { kind: "fill", source, pointerId: event.pointerId };
+    scrollRef.current?.setPointerCapture(event.pointerId);
+    setFillTarget(source);
+  }, [finishEditing]);
+
+  function fillTargetFor(source, cell) {
+    const rowDistance = cell.row > source.bottom ? cell.row - source.bottom : cell.row < source.top ? source.top - cell.row : 0;
+    const column = Math.max(0, cell.column);
+    const columnDistance = column > source.right ? column - source.right : column < source.left ? source.left - column : 0;
+    if (!rowDistance && !columnDistance) return source;
+    return rowDistance >= columnDistance
+      ? { ...source, top: Math.min(source.top, cell.row), bottom: Math.max(source.bottom, cell.row) }
+      : { ...source, left: Math.min(source.left, column), right: Math.max(source.right, column) };
+  }
+
+  function applyFill(source, target) {
+    if (target.top === source.top && target.bottom === source.bottom && target.left === source.left && target.right === source.right) return;
+    commit((present) => fillRange(present, source, target));
+    select({ row: target.top, column: target.left }, { row: target.bottom, column: target.right }, false);
+  }
+
   function onPointerMove(event) {
     const drag = dragRef.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
+    if (drag.kind === "fill") {
+      const cell = cellFromPoint(event.clientX, event.clientY);
+      if (cell) setFillTarget(fillTargetFor(drag.source, cell));
+      return;
+    }
     if (drag.kind === "columns") {
       const header = document.elementFromPoint(event.clientX, event.clientY)?.closest?.("[data-header-column]");
       if (header) select(drag.anchor, { row: rowCount - 1, column: Number(header.dataset.headerColumn) }, false);
@@ -365,7 +402,13 @@ export function SheetGrid({
   }
 
   function onPointerUp(event) {
-    if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
+    const drag = dragRef.current;
+    if (drag?.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    if (drag.kind === "fill") {
+      if (fillTarget && event.type === "pointerup") applyFill(drag.source, fillTarget);
+      setFillTarget(null);
+    }
   }
 
   function onDoubleClick(event) {
@@ -373,8 +416,14 @@ export function SheetGrid({
     // The pointer is captured by the grid while pressed, so the event's target is the grid: the
     // cell is the one under the pointer.
     const under = document.elementFromPoint(event.clientX, event.clientY);
+    if (under?.closest(".dataset-sheet-fill-handle")) {
+      // Double-clicking the fill handle fills down as far as the column beside has values.
+      const bottom = autoFillBottom(sheet, range.bottom, range.left);
+      if (bottom > range.bottom) applyFill(range, { ...range, bottom });
+      return;
+    }
     const cell = cellOfElement(under);
-    if (!cell || cell.column < 0 || under?.closest(".dataset-sheet-fill-handle, .dataset-sheet-editor")) return;
+    if (!cell || cell.column < 0 || under?.closest(".dataset-sheet-editor")) return;
     select(cell, cell, false);
     startEditing(cell, cellValue(sheet, cell.row, cell.column), "edit");
   }
@@ -438,7 +487,7 @@ export function SheetGrid({
         editor={editing?.row === index ? { column: editing.column, node: editorNode } : null}
         renderCell={renderCell}
         rowMark={rowMarks?.[index] ?? null}
-        onHandle={onFillHandle}
+        onHandle={beginFill}
       />
     );
   }
@@ -490,6 +539,17 @@ export function SheetGrid({
         </div>
         <div className="dataset-sheet-body" style={{ height: rowCount * sheetRowHeight }}>
           {rows}
+          {fillTarget && (
+            <div
+              className="dataset-sheet-fill-target"
+              style={{
+                top: fillTarget.top * sheetRowHeight,
+                left: offsets[fillTarget.left],
+                width: offsets[fillTarget.right + 1] - offsets[fillTarget.left],
+                height: (fillTarget.bottom - fillTarget.top + 1) * sheetRowHeight
+              }}
+            />
+          )}
         </div>
       </div>
     </div>

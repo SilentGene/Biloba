@@ -8,6 +8,7 @@ import { normalizeRange } from "./sheetLayout.js";
 import { SheetGrid } from "./SheetGrid.jsx";
 import { useSheetHistory } from "./useSheetHistory.js";
 import { useCellKinds } from "./cellKinds.jsx";
+import { AddColumnButton, ColorByValueButton, ColorByValueDialog, RenameColumnDialog, useSheetContextMenu } from "./SheetMenus.jsx";
 
 const start = { row: 0, column: 0 };
 
@@ -92,6 +93,9 @@ export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolba
   }
 
   const api = { sheet, commit, selection, setSelection, range, showNotice, focusGrid };
+  const [colorOpen, setColorOpen] = useState(false);
+  const [renaming, setRenaming] = useState(null);
+  const { onContextMenu, menuNode } = useSheetContextMenu(api, { onColorByValue: () => setColorOpen(true), onRename: setRenaming });
   const rowsSelected = range.bottom - range.top + 1;
 
   return (
@@ -108,6 +112,9 @@ export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolba
           onClick={removeRows}
           disabled={range.top >= sheet.rows.length}
         />
+        <span className="dataset-sheet-toolbar-gap" />
+        <AddColumnButton api={api} />
+        <ColorByValueButton api={api} onOpen={() => setColorOpen(true)} />
         {tools?.(api)}
         <span className="dataset-sheet-toolbar-end">{toolbarEnd}</span>
       </div>
@@ -123,8 +130,12 @@ export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolba
         renderCell={cells.renderCell}
         editorFor={cells.editorFor}
         columnTitle={cells.columnTitle}
+        onContextMenu={onContextMenu}
         {...(typeof gridProps === "function" ? gridProps(api) : gridProps)}
       />
+      {menuNode}
+      <ColorByValueDialog open={colorOpen} api={api} onClose={() => setColorOpen(false)} />
+      <RenameColumnDialog column={renaming} api={api} onClose={() => setRenaming(null)} />
       <div className="dataset-sheet-status">
         <span>{t("{rows} rows × {columns} columns", { rows: rowsWithData, columns: sheet.columns.length })}</span>
         {cells.errors > 0 && (
