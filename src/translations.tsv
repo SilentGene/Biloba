@@ -1046,3 +1046,6 @@ After 5 cycles	5 个周期后	5 個週期後	5 周期後	5주기 후	Tras 5 cicl
 After 10 cycles	10 个周期后	10 個週期後	10 周期後	10주기 후	Tras 10 ciclos	Après 10 cycles	Nach 10 Zyklen
 After 30 cycles	30 个周期后	30 個週期後	30 周期後	30주기 후	Tras 30 ciclos	Après 30 cycles	Nach 30 Zyklen
 Never	从不	從不	しない	안 함	Nunca	Jamais	Nie
+This dataset type cannot be edited as a table	这种数据集类型不能用表格编辑	這種資料集類型不能用表格編輯	この種類のデータセットは表では編集できません	이 데이터셋 유형은 표로 편집할 수 없습니다	Este tipo de conjunto de datos no se puede editar como tabla	Ce type de jeu de données ne peut pas être modifié sous forme de tableau	Dieser Datensatztyp kann nicht als Tabelle bearbeitet werden
+{key} "{value}" for {id} must be a number from {min} to {max}	{id} 的 {key} "{value}" 必须是 {min} 到 {max} 之间的数	{id} 的 {key} "{value}" 必須是 {min} 到 {max} 之間的數	{id} の {key} "{value}" は {min} から {max} までの数にしてください	{id}의 {key} "{value}"은(는) {min}에서 {max} 사이의 수여야 합니다	{key} "{value}" de {id} debe ser un número entre {min} y {max}	{key} « {value} » pour {id} doit être un nombre entre {min} et {max}	{key} "{value}" für {id} muss eine Zahl von {min} bis {max} sein
+{key} "{value}" for {id} is not a color	{id} 的 {key} "{value}" 不是颜色	{id} 的 {key} "{value}" 不是顏色	{id} の {key} "{value}" は色ではありません	{id}의 {key} "{value}"은(는) 색이 아닙니다	{key} "{value}" de {id} no es un color	{key} « {value} » pour {id} n’est pas une couleur	{key} "{value}" für {id} ist keine Farbe
