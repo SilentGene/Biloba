@@ -27,7 +27,7 @@ export function PruneDialog() {
       destroyOnHidden
     >
       <div className="prune-dialog">
-        <p>{t("Current tree: {count} tips. At least 3 tips will be retained.", { count: treeStats.leaves.toLocaleString() })}</p>
+        <p>{t("Current tree: {count} leaves. At least 3 leaves will be retained.", { count: treeStats.leaves.toLocaleString() })}</p>
         {pruneDialog === "percent" ? (
           <label>
             <span>{t("Tree length to retain (%)")}</span>
@@ -42,7 +42,7 @@ export function PruneDialog() {
           </label>
         ) : (
           <label>
-            <span>{t("Keep tips")}</span>
+            <span>{t("Keep leaves")}</span>
             <InputNumber
               value={pruneDraft.tips}
               min={3}
@@ -63,7 +63,7 @@ export function PruneDialog() {
             onChange={(seed) => setPruneDraft((value) => ({ ...value, seed }))}
           />
         </label>
-        <p>{t("Treemmer drops one tip of each closest pair at random. Enter a seed to get the same result every time.")}</p>
+        <p>{t("Treemmer drops one leaf of each closest pair at random. Enter a seed to get the same result every time.")}</p>
       </div>
     </Modal>
   );

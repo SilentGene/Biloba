@@ -2,7 +2,7 @@
 
 A Biloba project (`.toml`) keeps a file's trees together with everything done to them: view settings, collapsed and rotated nodes, datasets, legends and notes. All of it applies to every tree of the file, so one project can hold several trees that share their annotations.
 
-Projects are plain [TOML](https://toml.io) text and can be read and edited by hand. Nodes are always named by their tips, never by internal numbers, so a project still fits its trees when they are written in another order or re-saved by another program.
+Projects are plain [TOML](https://toml.io) text and can be read and edited by hand. Nodes are always named by their leaves, never by internal numbers, so a project still fits its trees when they are written in another order or re-saved by another program.
 
 ## Using a project
 
@@ -148,9 +148,9 @@ The settings of the right-hand panel and where the tree was shown. Only settings
 | `board_rotation` | Rotation of the whole drawing in steps of 90 degrees. Default 0. |
 | `collapsed_style` | How a collapsed clade's triangle is drawn: normal or isosceles. Default normal. |
 | `use_branch_lengths` | false draws every branch the same length. Default true. |
-| `show_labels`, `label_font`, `label_size`, `label_color`, `label_shift` | Tip labels: shown or not, font, size, color and shift in pixels. Default true, Arial, 12, #000000, 0. |
-| `align_tips`, `guide_color`, `guide_width` | Align the tip labels, and the color and width of the dashed guide lines to them. Default true, #5b5b5b, 0.5. |
-| `sample_tip_labels` | Above 1,000 tips only every n-th tip label is drawn; false draws every label. Default true. |
+| `show_labels`, `label_font`, `label_size`, `label_color`, `label_shift` | Leaf labels: shown or not, font, size, color and shift in pixels. Default true, Arial, 12, #000000, 0. |
+| `align_tips`, `guide_color`, `guide_width` | Align the leaf labels, and the color and width of the dashed guide lines to them. Default true, #5b5b5b, 0.5. |
+| `sample_tip_labels` | Above 1,000 leaves only every n-th leaf label is drawn; false draws every label. Default true. |
 | `branch_color`, `branch_width` | Branch line color and width. Default #000000, 1. |
 | `leaf_sorting` | sorted, reverse-sorted or not-sorted. Default sorted. |
 | `ring_gap` | Gap between dataset tracks, in pixels. Default 13. |
@@ -163,16 +163,16 @@ The settings of the right-hand panel and where the tree was shown. Only settings
 | `node_label_min`, `node_label_max` | Only values in this range are shown. Default 0, 100. |
 | `node_label_color`, `node_label_size`, `node_label_position`, `node_label_offset` | Branch label text: color, size, position along the branch in percent, and shift across it in pixels. Default #000000, 10, 50, 0. |
 | `symbol_shape`, `symbol_fill_color`, `symbol_border_color`, `symbol_border_width`, `symbol_size` | The symbol of the symbol style: circle, triangle, star or rectangle, and its colors and sizes. Default circle, #A1A1A1, #000000, 1, 4. |
-| `show_leaf_symbol`, `leaf_symbol_shape`, `leaf_symbol_fill_color`, `leaf_symbol_border_color`, `leaf_symbol_border_width`, `leaf_symbol_size` | A symbol at every tip. Default true, circle, #000000, #000000, 0, 2. |
+| `show_leaf_symbol`, `leaf_symbol_shape`, `leaf_symbol_fill_color`, `leaf_symbol_border_color`, `leaf_symbol_border_width`, `leaf_symbol_size` | A symbol at every leaf. Default true, circle, #000000, #000000, 0, 2. |
 | `show_internal_symbol`, `internal_symbol_shape`, `internal_symbol_fill_color`, `internal_symbol_border_color`, `internal_symbol_border_width`, `internal_symbol_size` | A symbol at every internal node. Default false, circle, #000000, #000000, 0, 2. |
-| `branch_lengths_are_time` | Whether branch lengths are time: auto (when the tree has node age intervals such as BEAST's `height_95%_HPD` or MCMCTree's `95%`, or all tips are equally far from the root), yes or no. Node ages, and ages on the axis, are offered only for time trees; for other trees the axis measures distance from the root. Default auto. |
-| `time_scale_mode`, `time_scale_factor`, `time_root_age` | How node ages are shown: factor multiplies them by `time_scale_factor` (for example 100 when MCMCTree's time unit is 100 million years); root-age scales them so the root's age, counted from the youngest tip, is `time_root_age`. Default factor, 1, none. |
-| `time_direction`, `time_offset`, `time_unit` | age counts back from the youngest tip, which is `time_offset`; date counts forward, the youngest tip being `time_offset` (a year such as 2020.5). `time_unit` is the unit written on the axis, such as Ma. Default age, 0, empty. |
+| `branch_lengths_are_time` | Whether branch lengths are time: auto (when the tree has node age intervals such as BEAST's `height_95%_HPD` or MCMCTree's `95%`, or all leaves are equally far from the root), yes or no. Node ages, and ages on the axis, are offered only for time trees; for other trees the axis measures distance from the root. Default auto. |
+| `time_scale_mode`, `time_scale_factor`, `time_root_age` | How node ages are shown: factor multiplies them by `time_scale_factor` (for example 100 when MCMCTree's time unit is 100 million years); root-age scales them so the root's age, counted from the youngest leaf, is `time_root_age`. Default factor, 1, none. |
+| `time_direction`, `time_offset`, `time_unit` | age counts back from the youngest leaf, which is `time_offset`; date counts forward, the youngest leaf being `time_offset` (a year such as 2020.5). `time_unit` is the unit written on the axis, such as Ma. Default age, 0, empty. |
 | `show_time_axis`, `time_axis_position` | The axis along the branch length direction: node ages for time trees, distance from the root for other trees. Not drawn in the unrooted and slanted layouts or without branch lengths. In the rectangular layout it is below or above the tree; in the circular layout it runs along a radius in the circle's opening. Opening a tree file whose nodes have age intervals turns it on. Default false, below. |
 | `time_axis_interval`, `time_axis_minor_ticks`, `time_axis_decimals` | Distance between labelled ticks (default: chosen automatically), the number of unlabelled ticks between two of them, and the decimal places of their labels (default: up to 4 significant digits). Default none, 0, none. |
 | `time_axis_font_size`, `time_axis_color`, `time_axis_line_width`, `time_axis_title` | The axis's text size, color, line width and title (default: the time unit for time trees). Default 10, #000000, 1, empty. |
 | `show_time_grid`, `time_grid_style`, `time_grid_color`, `time_grid_width`, `time_grid_minor` | Lines across the tree at the axis's ticks (circles in the circular layout), drawn with the axis: style (`"solid"`, `"dashed"`, or `"bands"`: solid lines with every other interval between labelled ticks shaded in a light tint of the color), color, width, and also at the unlabelled ticks or not. Default true, "solid", #d9d9d9, 0.8, false. |
-| `show_node_bars`, `node_bar_source`, `node_bar_tips` | Node bars of time trees: each node's age interval drawn across the node. `node_bar_source` is the attribute holding the intervals (default: chosen from the tree, such as `height_95%_HPD` or `95%`); `node_bar_tips` draws them at tips too. Opening a tree file whose nodes have age intervals turns them on. Default false, none, false. |
+| `show_node_bars`, `node_bar_source`, `node_bar_tips` | Node bars of time trees: each node's age interval drawn across the node. `node_bar_source` is the attribute holding the intervals (default: chosen from the tree, such as `height_95%_HPD` or `95%`); `node_bar_tips` draws them at leaves too. Opening a tree file whose nodes have age intervals turns them on. Default false, none, false. |
 | `node_bar_style`, `node_bar_color`, `node_bar_opacity`, `node_bar_thickness`, `node_bar_border_color`, `node_bar_border_width` | bar draws a filled bar of `node_bar_thickness` pixels with an optional border; error-bar draws a line with end caps `node_bar_thickness` long, in the border color and width (at least 1). Default bar, #336633, 0.35, 8, #336633, 0. |
 | `background` | Canvas background color. Default #ffffff. |
 
@@ -222,7 +222,7 @@ The collapsed and rotated nodes, for every tree of the file. Optional, and so is
 | `collapsed` | Nodes whose clade is drawn as a triangle. |
 | `rotated` | Nodes whose children are drawn in reverse order. |
 
-Both are lists of nodes named by tips (see [How nodes are named](#how-nodes-are-named)). A node named by two tips counts in a tree only where that tree has the same clade, the one whose first and last tips they are; where the two tips span a larger clade (another topology), it is left out of that tree. Unlike dataset rows, which use the closest common ancestor of the two tips in every tree.
+Both are lists of nodes named by leaves (see [How nodes are named](#how-nodes-are-named)). A node named by two leaves counts in a tree only where that tree has the same clade, the one whose first and last leaves they are; where the two leaves span a larger clade (another topology), it is left out of that tree. Unlike dataset rows, which use the closest common ancestor of the two leaves in every tree.
 
 Clade names are not listed here: they are the internal node names in `[trees]`. How a name and a collapsed triangle look is set in datasets: a `node` dataset's `label_*` columns for the name, a `branch` dataset's `triangle_*` columns for the triangle (see {doc}`dataset/index`).
 
@@ -290,7 +290,7 @@ One table per dataset, exactly as in a dataset file (see {doc}`dataset/index`): 
 
 ![Datasets](../_static/project/datasets.svg)
 
-- Every style is a dataset. The node dialogs on the canvas write into `Manual leaf labels`, `Manual node symbols`, `Manual branch styles`, `Manual colored ranges` and `Manual colored strips`; the style rules of the toolbar are `Label style rules` and `Symbol style rules`. Their rows name nodes by tips, so they are matched to every tree as it is shown.
+- Every style is a dataset. The node dialogs on the canvas write into `Manual leaf labels`, `Manual node symbols`, `Manual branch styles`, `Manual colored ranges` and `Manual colored strips`; the style rules of the toolbar are `Label style rules` and `Symbol style rules`. Their rows name nodes by leaves, so they are matched to every tree as it is shown.
 - Only the rows that match one of the trees are kept, except in an `MSA`, which keeps every sequence (its consensus counts them all).
 - `enabled = false` hides a dataset.
 
@@ -335,12 +335,12 @@ Biloba reads these and also: `"double quoted"` labels, `:0.1[90]` (support after
 
 ### How nodes are named
 
-Nodes are named by the tips of the tree, so `[edits]` fit every tree of the file however it is written (child order, re-saved by another program):
+Nodes are named by the leaves of the tree, so `[edits]` fit every tree of the file however it is written (child order, re-saved by another program):
 
-- a tip by its name: `[ "Beta" ]`
-- an internal node by two tips whose closest common ancestor it is (Biloba writes the first and last tip below the node): `[ "Delta", "Epsilon" ]`
+- a leaf by its name: `[ "Beta" ]`
+- an internal node by two leaves whose closest common ancestor it is (Biloba writes the first and last leaf below the node): `[ "Delta", "Epsilon" ]`
 
-A node that tips cannot name — when a tip name is empty or appears twice, or a node has a single child — is written with Biloba's internal number for it, e.g. `"n-12"`. That only fits the exact same Newick text.
+A node that leaves cannot name — when a leaf name is empty or appears twice, or a node has a single child — is written with Biloba's internal number for it, e.g. `"n-12"`. That only fits the exact same Newick text.
 
 When a project is opened, nodes that name nothing in any of its trees are skipped, and Biloba says how many in the status bar.
 

@@ -50,7 +50,7 @@ export function useAutoCollapse({ collapsedNodeIds, setCollapsedNodeIds, setOpen
     if (!collapsePreview) return;
     setCollapseDialog(null);
     setCollapsedNodeIds(collapsePreview.nodeIds);
-    setStatus(t("Collapsed {count} clades; {shown} tips and clades shown", {
+    setStatus(t("Collapsed {count} clades; {shown} leaves and clades shown", {
       count: collapsePreview.nodeIds.size.toLocaleString(),
       shown: collapsePreview.shown.toLocaleString()
     }));

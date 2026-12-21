@@ -5,8 +5,8 @@ import { readNewick, writeNewick } from "phylojs";
 const EPSILON = 1e-12;
 
 export const rerootMethods = [
-  { id: "midpoint", label: "Midpoint (MP)", hint: "Longest tip-to-tip midpoint" },
-  { id: "minvar", label: "Minimum Variance (MinVAR)", hint: "Lowest root-to-tip variance" },
+  { id: "midpoint", label: "Midpoint (MP)", hint: "Longest leaf-to-leaf midpoint" },
+  { id: "minvar", label: "Minimum Variance (MinVAR)", hint: "Lowest root-to-leaf variance" },
   { id: "mad", label: "Minimal ancestor deviation (MAD)", hint: "Lowest ancestor deviation" }
 ];
 
@@ -43,7 +43,7 @@ export function rerootNewickByMethod(source, method, { onProgress } = {}) {
 function buildTreeGraph(tree) {
   const nodes = tree.nodeList;
   const leaves = tree.leafList;
-  if (leaves.length < 3) throw new Error("Automatic rerooting requires at least 3 tips");
+  if (leaves.length < 3) throw new Error("Automatic rerooting requires at least 3 leaves");
   if (tree.isNetwork?.()) throw new Error("Automatic rerooting is not available for networks");
 
   const adjacency = new Map(nodes.map((node) => [node.id, []]));
@@ -84,7 +84,7 @@ function findMidpointRoot(graph) {
   const a = farthestLeafFrom(graph, first).nodeId;
   const farthest = farthestLeafFrom(graph, a);
   const b = farthest.nodeId;
-  if (farthest.distance <= EPSILON) throw new Error("Could not find a positive tip-to-tip diameter");
+  if (farthest.distance <= EPSILON) throw new Error("Could not find a positive leaf-to-leaf diameter");
   const path = pathBetween(graph, a, b);
   return rootOnPath(graph, path, farthest.distance / 2, {
     score: farthest.distance,
@@ -114,7 +114,7 @@ function findMinvarRoot(graph, onProgress) {
 
 function findMadRoot(graph, onProgress) {
   const pairData = buildLeafDistanceData(graph);
-  if (pairData.pairs.length < 3) throw new Error("MAD rooting requires at least 3 informative tip pairs");
+  if (pairData.pairs.length < 3) throw new Error("MAD rooting requires at least 3 informative leaf pairs");
 
   let best = null;
   for (const [index, edge] of graph.edges.entries()) {

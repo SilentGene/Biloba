@@ -42,8 +42,8 @@ test("asking for at least as many tips as the tree has changes nothing", () => {
 });
 
 test("pruning rejects invalid requests", () => {
-  assert.throws(() => pruneNewickWithTreemmer("(A:1,B:1);", { targetTips: 2 }), /at least 3 tips/);
-  assert.throws(() => pruneNewickWithTreemmer("((A:1,B:1):1,C:1,D:1);", { targetTips: 2 }), /keeps at least 3 tips/);
+  assert.throws(() => pruneNewickWithTreemmer("(A:1,B:1);", { targetTips: 2 }), /at least 3 leaves/);
+  assert.throws(() => pruneNewickWithTreemmer("((A:1,B:1):1,C:1,D:1);", { targetTips: 2 }), /keeps at least 3 leaves/);
   assert.throws(() => pruneNewickWithTreemmer("((A:1,B:1):1,C:1,D:1);", { targetTips: 3.5 }), /integer/);
   assert.throws(() => pruneNewickWithTreemmer("((A:1,B:1):1,C:1,D:1);", { targetRelativeTreeLength: 1 }), /between 0 and 1/);
   assert.throws(() => pruneNewickWithTreemmer("((A:1,B:1):1,C:1,D:1);"), /Choose a Treemmer pruning target/);

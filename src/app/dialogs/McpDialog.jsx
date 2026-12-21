@@ -10,7 +10,7 @@ export function McpDialog() {
   const [copied, setCopied] = useState(null);
   const [showToken, setShowToken] = useState(false);
 
-  const claudeCommand = `claude mcp add --transport http biloba ${mcp.url} --header "Authorization: Bearer ${mcp.token}"`;
+  const claudeCommand = `claude mcp add --scope user --transport http biloba ${mcp.url} --header "Authorization: Bearer ${mcp.token}"`;
   const clientConfig = JSON.stringify({
     mcpServers: {
       biloba: { type: "http", url: mcp.url, headers: { Authorization: `Bearer ${mcp.token}` } }

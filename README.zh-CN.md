@@ -171,7 +171,7 @@ ASW-3	0	0.0147
 """
 ```
 
-每一行用 `id` 指定叶子：可以是叶子名，`TipA|TipB` 表示这两个叶子所跨的分支，也可以是 `CONTAINS==GCA` 这样的模式。`examples/datasets/` 里每种类型都有一个示例，应用中的“偏好设置 → 数据集使用说明”也逐一介绍了它们。
+每一行用 `id` 指定叶子：可以是叶子名，`LeafA|LeafB` 表示这两个叶子所跨的分支，也可以是 `CONTAINS==GCA` 这样的模式。`examples/datasets/` 里每种类型都有一个示例，应用中的“偏好设置 → 数据集使用说明”也逐一介绍了它们。
 
 ## 🤖 AI 助手 (MCP)
 
@@ -180,11 +180,11 @@ Biloba 把自己的操作提供给 AI 助手（Claude Code、Claude Desktop 和�
 - **实时连接桌面应用**：偏好设置 → **AI 连接** → 打开 **允许 AI 连接**。之后应用会监听 `http://127.0.0.1:52718/mcp`（只限本机，并需要令牌），对话框里会给出注册命令，例如：
 
   ```bash
-  claude mcp add --transport http biloba http://127.0.0.1:52718/mcp --header "Authorization: Bearer <token>"
+  claude mcp add --scope user --transport http biloba http://127.0.0.1:52718/mcp --header "Authorization: Bearer <token>"
   ```
 
   助手做的每一处改动你都能看到，按 Ctrl+Z 就能撤销。
-- **独立运行，不需要应用**：在源码目录中运行 `npm run mcp` 会启动一个 stdio 服务，例如 `claude mcp add biloba -- node /path/to/Biloba/mcp/server.js`。它把树保存在内存中，直到你保存为止。截图和导出图片时，它会在电脑上已安装的 Edge、Chrome 或 Chromium 无头模式中用应用自己的代码绘图。
+- **独立运行，不需要应用**：在源码目录中运行 `npm run mcp` 会启动一个 stdio 服务，例如 `claude mcp add --scope user biloba -- node /path/to/Biloba/mcp/server.js`。它把树保存在内存中，直到你保存为止。截图和导出图片时，它会在电脑上已安装的 Edge、Chrome 或 Chromium 无头模式中用应用自己的代码绘图。
 
 工具列表、指定节点的方式和安全规则见[连接 AI 助手](https://silentgene.github.io/Biloba/docs/zh_CN/development/mcp.html)。
 

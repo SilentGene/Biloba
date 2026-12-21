@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { plainLabelText } from "../../../model/labelMarkup.js";
 import { labelTextFromStyle, mergeDefinedStyleEntries } from "../../../model/styles.js";
 import { nodeLabelValue as nodeLabelValueFor } from "../../../model/tree.js";
 import { buildStyleIndex, stylesForNodes } from "../styleIndex.js";
@@ -31,7 +32,7 @@ export function useStyleLookup({ branchStyles, labelStyles, leaves, nodeMeta, no
   const maxLeafLabelWidth = settings.showLabels
     ? Math.max(0, ...leaves.filter((leaf) => !leaf.collapsed).map((leaf) => {
         const style = labelStyleForNode(leaf.id, "tip");
-        const label = labelTextFromStyle(style, leaf.name || leaf.id);
+        const label = plainLabelText(labelTextFromStyle(style, leaf.name || leaf.id));
         const size = style?.size ?? settings.labelSize * (style?.sizeFactor || 1);
         return Math.max(36, label.length * size * 0.58);
       }))

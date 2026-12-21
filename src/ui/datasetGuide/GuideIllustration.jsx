@@ -14,7 +14,7 @@ function BaseTree({ labels = true, labelStyle = () => ({}) }) {
       </g>
       {labels && tips.map((y, index) => (
         <text key={y} x={labelX} y={y + 4} fontSize="10" fill="#2a372f" {...labelStyle(index)}>
-          {`Tip ${String.fromCharCode(65 + index)}`}
+          {`Leaf ${String.fromCharCode(65 + index)}`}
         </text>
       ))}
     </g>

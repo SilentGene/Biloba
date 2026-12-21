@@ -34,7 +34,7 @@ export const automationTools = [
   // Reading
   {
     name: "get_session",
-    description: "What is open: files and their trees (the active one marked), the active file's datasets (with how many rows match no node), legends, collapsed/rotated node counts, view settings that differ from the defaults, the active tree's time_tree (whether it is shown as a time tree, its root age and unit, its age interval attributes, whether the geological time scale can be added), and whether undo/redo is possible. Start here.",
+    description: "What is open: files and their trees (the active one marked), the active file's datasets (with how many rows match no node), legends, collapsed/rotated node counts, view settings that differ from the defaults, the file's notes, the active tree's time_tree (whether it is shown as a time tree, its root age and unit, its age interval attributes, whether the geological time scale can be added), and whether undo/redo is possible. Start here.",
     inputSchema: object({})
   },
   {
@@ -141,7 +141,7 @@ export const automationTools = [
         bold: { type: "boolean" },
         italic: { type: "boolean" },
         size: { type: "number", description: "Font size in px." },
-        text: { type: "string", description: "A new label for a tip (the tree keeps the original name)." }
+        text: { type: "string", description: "A new label for a tip (the tree keeps the original name). Text wrapped in <i>…</i> is drawn in italics, e.g. \"CdhD <i>Methanosarcina</i>\"." }
       })),
       symbol: nullable(object({
         shape: { type: "string", enum: ["circle", "triangle", "star", "rectangle"] },
@@ -332,6 +332,15 @@ export const automationTools = [
     name: "set_view_settings",
     description: "Change view settings of the active file, e.g. { \"layout\": \"radial\", \"labelSize\": 10, \"showBootstrap\": false }. Keys, types and allowed values: resource biloba://schema/view-settings.",
     inputSchema: object({ settings: { type: "object" } }, ["settings"])
+  },
+  {
+    name: "set_notes",
+    description: "Write the active file's notes (free text saved with the project; get_session shows them). text replaces the notes (an empty text clears them); with append, it is added on a new line after them. show draws the notes in the canvas's bottom-left corner and in exports (true) or not (false); left out, that stays as it is.",
+    inputSchema: object({
+      text: { type: "string" },
+      append: { type: "boolean" },
+      show: { type: "boolean" }
+    }, ["text"])
   },
   {
     name: "undo",

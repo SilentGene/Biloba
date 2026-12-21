@@ -571,7 +571,7 @@ async function prune(present, args, ctx) {
   const outcome = ctx.runTreeTask
     ? await ctx.runTreeTask("prune", { newick: tab.newick, options })
     : pruneNewickWithTreemmer(tab.newick, { ...options, onProgress: ctx.onProgress });
-  return rebuildResult(present, args, outcome.newick, { source: `${tab.source || tab.name} (pruned: Treemmer ${outcome.remainingTips} tips)` }, {
+  return rebuildResult(present, args, outcome.newick, { source: `${tab.source || tab.name} (pruned: Treemmer ${outcome.remainingTips} leaves)` }, {
     pruned_tips: outcome.prunedTips,
     remaining_tips: outcome.remainingTips,
     ...(outcome.relativeTreeLength !== null && outcome.relativeTreeLength !== undefined ? { relative_tree_length: outcome.relativeTreeLength } : {})
@@ -1196,6 +1196,19 @@ function setViewSettings(present, args) {
   return setEdit((current) => ({ ...current, settings: { ...current.settings, ...patch } }), { changed: patch });
 }
 
+function setNotes(present, args) {
+  requireActiveTab(present);
+  if (typeof args.text !== "string") fail("text must be a string (an empty one clears the notes).");
+  const current = present.notes || "";
+  const notes = args.append && current.trim() ? `${current.replace(/\s+$/, "")}\n${args.text}` : args.text;
+  const show = args.show === undefined ? undefined : args.show === true;
+  return setEdit((editor) => ({
+    ...editor,
+    notes,
+    ...(show === undefined ? {} : { settings: { ...editor.settings, showNotes: show } })
+  }), { notes, ...(show === undefined ? {} : { shown_on_canvas: show }) });
+}
+
 function getViewSettings(present) {
   return { result: { settings: present.settings } };
 }
@@ -1231,5 +1244,6 @@ export const commands = {
   add_legend: { kind: "edit", run: addLegend },
   update_legend: { kind: "edit", run: updateLegend },
   remove_legend: { kind: "edit", run: removeLegend },
-  set_view_settings: { kind: "edit", run: setViewSettings }
+  set_view_settings: { kind: "edit", run: setViewSettings },
+  set_notes: { kind: "edit", run: setNotes }
 };

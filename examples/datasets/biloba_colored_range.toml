@@ -3,10 +3,10 @@ name = "Colored ranges"
 
 sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
 
-# The first column can be "node id", "tip node label", or pattern: 
+# The first column can be "node id", "leaf node label", or pattern: 
 # 1) leaf_label1|leaf_label9: find the most recent commen ancester node
-# 2) CONTAINS==GCA: find all the tip nodes with labels containing "GCA"
-# 3) NOT_CONTAINS==GCA: find all the tip nodes with labels not containing "GCA"
+# 2) CONTAINS==GCA: find all the leaf nodes with labels containing "GCA"
+# 3) NOT_CONTAINS==GCA: find all the leaf nodes with labels not containing "GCA"
 # scope: Label, Clade, or Full
 
 data = """

@@ -7,7 +7,7 @@ name = "Highlighted genomes"
 sep = "\\t"
 data = """
 id\tfont_size\tfont_style\tfont_color\tbackground_color\tnew_label
-GCA_001234\t\tBold\t#d62728\t\t
+GCA_001234\t\tBold\t#d62728\t\t<i>Escherichia coli</i> K-12
 GCA_005678\t14\tItalic\t\t#fff2cc\tStrain X
 CONTAINS==Methano\t\t\t#336633\t\t
 """

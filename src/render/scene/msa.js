@@ -16,6 +16,8 @@ import {
 } from "../../datasets/msa.js";
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
 
+// Residues are written a row at a time, so they need a monospace font to line up with the cells.
+// Ruler numbers and the consensus/conservation labels use the tree's label font.
 const msaFontFamily = "Courier New, Courier, monospace";
 
 // A multiple sequence alignment track (rectangular layout only): per tip one row of residue
@@ -24,7 +26,8 @@ const msaFontFamily = "Courier New, Courier, monospace";
 //
 // Cells of one color in one row become one compound path, and runs of equal cells one rectangle,
 // so large alignments stay a manageable number of items.
-export function createMsaDrawing({ addContent, isRectangular, leafGap, leaves, positions, rectDatasetStartX, rectPoint, scope }) {
+export function createMsaDrawing({ addContent, isRectangular, leafGap, leaves, positions, rectDatasetStartX, rectPoint, scope, settings }) {
+  const labelFontFamily = settings?.labelFont || "Arial";
   // Monospace fonts differ a little in width; scale the font so its characters are as wide as the
   // cells (measured once per font size).
   const fittedFontSizes = new Map();
@@ -77,7 +80,7 @@ export function createMsaDrawing({ addContent, isRectangular, leafGap, leaves, p
     addContent(new scope.PointText({
       point: [right, centerY + fontSize * 0.35],
       content: text,
-      fontFamily: msaFontFamily,
+      fontFamily: labelFontFamily,
       fontSize,
       fillColor: "#000000",
       justification: "right"
@@ -99,7 +102,7 @@ export function createMsaDrawing({ addContent, isRectangular, leafGap, leaves, p
       addContent(new scope.PointText({
         point: [x, lineY - labelSize * 0.7],
         content: String(position),
-        fontFamily: msaFontFamily,
+        fontFamily: labelFontFamily,
         fontSize: labelSize,
         fillColor: "#000000",
         justification: "center"

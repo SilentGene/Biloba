@@ -131,11 +131,11 @@ export function App() {
     datasets, selected, setSelectedDataset, setStatus, tree, updateEditor
   });
   const {
-    applyDatasetSheet, closeDatasetSheet, newDatasetOpen, openDatasetSheet, openNewDatasetSheet,
-    openSheetInTomlEditor, setNewDatasetOpen, sheetDialog, sheetDialogStale, sheetDraftDataset
+    applyDatasetSheet, applyDatasetTable, closeDatasetSheet, newDatasetOpen, openNewDatasetSheet, setNewDatasetOpen,
+    sheetDialog, sheetDialogStale, sheetDraftDataset
   } = useDatasetSheet({
-    activeFileId, datasets, openStyleRules, setDatasetEditor, setDatasetPreview, setDatasets, setSelectedDataset,
-    setStatus, summarizeDatasetMatches, tree, updateEditor
+    activeFileId, datasets, setDatasetPreview, setDatasets, setSelectedDataset, setStatus, summarizeDatasetMatches,
+    tree, updateEditor
   });
   const { importPayloads } = useImportFiles({
     addTreeTabs, datasets,
@@ -255,8 +255,8 @@ export function App() {
     updateDatasetConfig, updateEditor, updateLegend,
     checkForUpdates, checkOnStart, installUpdate, noticeHolder, setCheckOnStart, setUpdateDialogOpen, update,
     updateDialogOpen,
-    applyDatasetSheet, closeDatasetSheet, datasetPreview, newDatasetOpen, openDatasetSheet, openNewDatasetSheet,
-    openSheetInTomlEditor, setDatasetPreview, setNewDatasetOpen, sheetDialog, sheetDialogStale, sheetDraftDataset,
+    applyDatasetSheet, applyDatasetTable, closeDatasetSheet, datasetPreview, newDatasetOpen, openNewDatasetSheet,
+    setDatasetPreview, setNewDatasetOpen, sheetDialog, sheetDialogStale, sheetDraftDataset,
     summarizeDatasetMatches
   };
 

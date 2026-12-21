@@ -128,7 +128,7 @@ function SampleLabelsRow({ settings, tipCount, update }) {
   const sampling = applies ? tipLabelSamplingInfo(tipCount, settings.layout) : null;
   const shown = sampling && settings.sampleTipLabels !== false ? sampling.visibleCount : tipCount;
   return (
-    <Tooltip title={t("Trees with more than 1,000 tips show only some tip labels, to keep drawing fast. Turn off to show every label.")}>
+    <Tooltip title={t("Trees with more than 1,000 leaves show only some leaf labels, to keep drawing fast. Turn off to show every label.")}>
       <div className="sample-labels-row">
         <Checkbox
           checked={settings.sampleTipLabels !== false}
@@ -158,7 +158,7 @@ export function TipLabelControls({ settings, tipCount, update, updateColor }) {
         <PxInput value={settings.labelShift} onChange={(labelShift) => update({ labelShift })} />
       </AppearanceControlRow>
       <Checkbox checked={settings.alignTips} onChange={(event) => update({ alignTips: event.target.checked })}>
-        {t("Align tips")}
+        {t("Align leaves")}
       </Checkbox>
       {/* The dashed line drawn from each tip to its aligned label. */}
       <CompactRow label={t("Guide line")} disabled={!settings.alignTips}>

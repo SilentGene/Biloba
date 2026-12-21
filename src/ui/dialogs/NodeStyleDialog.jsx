@@ -21,7 +21,7 @@ export function NodeStyleDialog({ dialog, onCancel, onDraftChange, onApplyRange,
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   const scopeLabel = dialog?.scope === "clade" ? t("All nodes in this clade") : t("This node");
   const labelScopeLabel = dialog?.kind === "tip"
-    ? (dialog?.scope === "clade" ? t("All tips in this clade") : t("This tip"))
+    ? (dialog?.scope === "clade" ? t("All leaves in this clade") : t("This leaf"))
     : scopeLabel;
   const labelKind = dialog?.kind === "tip" ? (dialog?.scope === "clade" ? t("Leaf labels") : t("Leaf Label")) : t("Labels");
   const title = dialog?.type === "text-only"

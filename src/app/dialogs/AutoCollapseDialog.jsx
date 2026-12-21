@@ -13,7 +13,7 @@ export function AutoCollapseDialog() {
   const byDistance = collapseDialog === "distance";
   return (
     <Modal
-      title={byDistance ? t("Collapse by evolutionary distance") : t("Collapse to a tip count")}
+      title={byDistance ? t("Collapse by evolutionary distance") : t("Collapse to a leaf count")}
       open={Boolean(collapseDialog)}
       okText={t("Collapse")}
       cancelText={t("Cancel")}
@@ -23,7 +23,7 @@ export function AutoCollapseDialog() {
       destroyOnHidden
     >
       <div className="prune-dialog">
-        <p>{t("Current tree: {count} tips. The clades collapsed now are replaced.", { count: collapseTips.toLocaleString() })}</p>
+        <p>{t("Current tree: {count} leaves. The clades collapsed now are replaced.", { count: collapseTips.toLocaleString() })}</p>
         {byDistance ? (
           <label>
             <span>{t("Largest clade depth")}</span>
@@ -36,7 +36,7 @@ export function AutoCollapseDialog() {
           </label>
         ) : (
           <label>
-            <span>{t("Tips and clades to show")}</span>
+            <span>{t("Leaves and clades to show")}</span>
             <InputNumber
               value={collapseDraft.count}
               min={1}
@@ -48,14 +48,14 @@ export function AutoCollapseDialog() {
         )}
         <p>
           {byDistance
-            ? t("Collapses the largest clades whose depth (the longest path from the clade's node to one of its tips) is at most this distance.")
-            : t("Collapses the clades of smallest depth until no more than this number of tips and collapsed clades is shown.")}
+            ? t("Collapses the largest clades whose depth (the longest path from the clade's node to one of its leaves) is at most this distance.")
+            : t("Collapses the clades of smallest depth until no more than this number of leaves and collapsed clades is shown.")}
           {collapseTopological ? ` ${t("This tree has no branch lengths, so every branch counts as 1.")}` : ""}
         </p>
         {collapsePreview && (
           <p>
             <strong>
-              {t("Collapses {count} clades; {shown} tips and clades are shown.", {
+              {t("Collapses {count} clades; {shown} leaves and clades are shown.", {
                 count: collapsePreview.nodeIds.size.toLocaleString(),
                 shown: collapsePreview.shown.toLocaleString()
               })}

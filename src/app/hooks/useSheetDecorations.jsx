@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, Switch, Tooltip } from "antd";
-import { ListTree } from "lucide-react";
 import { useLanguage } from "../../i18n.jsx";
 import { addTipRows } from "../../datasets/sheetEdits.js";
+import { TipRowsIcon } from "../../ui/datasetSheet/sheetIcons.jsx";
 import { sheetDataBody } from "../../datasets/sheetModel.js";
 import { useAppContext } from "../AppContext.js";
 
@@ -30,8 +30,53 @@ export function useLivePreview({ on, draft, setDatasetPreview }) {
 }
 
 /**
- * What the table window adds to the editor for the dataset it edits: which rows match the tree,
- * the match count, "Add all tips" and the live preview on the tree.
+ * Each row's mark (matched / not matched / none for an empty row) from a dataset's match summary,
+ * when `sheet` holds that dataset's data.
+ * @param {any} sheet
+ * @param {any} match
+ */
+export function sheetMatchMarks(sheet, match) {
+  const unmatched = new Set((match.unmatchedRows || []).map((row) => row.lineNumber));
+  const { rowLines } = sheetDataBody(sheet);
+  return rowLines.map((line) => (line ? (unmatched.has(line) ? unmatchedMark : matchedMark) : null));
+}
+
+// "Add all leaves": a row for every tip that has none (only for types whose rows name tips).
+export function useAddTipsTool(namesTips, tipNames) {
+  const { t } = useLanguage();
+  return useCallback((api) => namesTips && tipNames.length > 0 && (
+    <Tooltip title={t("Add a row for every leaf that has none")} mouseEnterDelay={0.5}>
+      <Button
+        type="text"
+        size="small"
+        className="dataset-sheet-tool"
+        icon={<TipRowsIcon />}
+        onClick={() => {
+          const { sheet, count } = addTipRows(api.sheet, tipNames);
+          if (count) api.commit(sheet);
+          api.showNotice(count ? t("Added {count} rows", { count }) : t("Every leaf has a row"));
+          api.focusGrid();
+        }}
+      >
+        {t("Add all leaves")}
+      </Button>
+    </Tooltip>
+  ), [namesTips, t, tipNames]);
+}
+
+export function SheetMatchCount({ matched, total }) {
+  const { t } = useLanguage();
+  if (!total) return null;
+  return (
+    <span className={`dataset-sheet-match${matched < total ? " is-warning" : ""}`}>
+      {t("{matched}/{total} rows match the tree", { matched, total })}
+    </span>
+  );
+}
+
+/**
+ * What the "New dataset" table window adds to the editor: which rows match the tree, the match
+ * count, "Add all leaves" and the live preview on the tree.
  * @param {any} sheetDialog
  * @param {string[]} tipNames
  */
@@ -57,9 +102,7 @@ export function useSheetDecorations(sheetDialog, tipNames) {
       return;
     }
     const match = summarizeDatasetMatches(dataset);
-    const unmatched = new Set((match.unmatchedRows || []).map((row) => row.lineNumber));
-    const { rowLines } = sheetDataBody(sheet);
-    const marks = rowLines.map((line) => (line ? (unmatched.has(line) ? unmatchedMark : matchedMark) : null));
+    const marks = sheetMatchMarks(sheet, match);
     setState({ draft: dataset, error: "", marks, matched: match.matched, total: match.total });
   }, [sheetDialog, sheetDraftDataset, summarizeDatasetMatches]);
 
@@ -72,32 +115,13 @@ export function useSheetDecorations(sheetDialog, tipNames) {
   useLivePreview({ on: previewOn && !sheetDialogStale, draft: state.draft, setDatasetPreview });
 
   const namesTips = sheetDialog && sheetDialog.root !== "timescale";
-  const tools = useCallback((api) => namesTips && tipNames.length > 0 && (
-    <Tooltip title={t("Add a row for every tip that has none")} mouseEnterDelay={0.5}>
-      <Button
-        size="small"
-        icon={<ListTree size={14} />}
-        onClick={() => {
-          const { sheet, count } = addTipRows(api.sheet, tipNames);
-          if (count) api.commit(sheet);
-          api.showNotice(count ? t("Added {count} rows", { count }) : t("Every tip has a row"));
-          api.focusGrid();
-        }}
-      >
-        {t("Add all tips")}
-      </Button>
-    </Tooltip>
-  ), [namesTips, t, tipNames]);
+  const tools = useAddTipsTool(namesTips, tipNames);
 
   const toolbarEnd = sheetDialog && (
     <>
-      {state.total > 0 && namesTips && (
-        <span className={state.matched < state.total ? "dataset-sheet-status-warning" : undefined}>
-          {t("{matched}/{total} rows match the tree", { matched: state.matched, total: state.total })}
-        </span>
-      )}
+      {namesTips && <SheetMatchCount matched={state.matched} total={state.total} />}
       <Tooltip
-        title={tipNames.length > livePreviewTipLimit ? t("Off at first for trees with more than {count} tips", { count: livePreviewTipLimit }) : t("Draw the table on the tree as you edit, before applying it")}
+        title={tipNames.length > livePreviewTipLimit ? t("Off at first for trees with more than {count} leaves", { count: livePreviewTipLimit }) : t("Draw the table on the tree as you edit, before applying it")}
         mouseEnterDelay={0.5}
       >
         <label className="dataset-sheet-preview-toggle">

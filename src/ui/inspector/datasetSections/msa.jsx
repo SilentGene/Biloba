@@ -1,8 +1,7 @@
-import { Checkbox, Select } from "antd";
-import { AppearanceControlRow, CompactRow, FieldPair } from "../controls.jsx";
+import { Select } from "antd";
+import { AppearanceControlRow, CompactRow } from "../controls.jsx";
 import { msg, useLanguage } from "../../../i18n.jsx";
-import { DatasetNumberInput, DatasetSwatch } from "../datasetControls.jsx";
-import { parseDatasetBoolean } from "../../../datasets/config.js";
+import { DatasetNumberControl, DatasetNumberInput, DatasetSwatch, DatasetToggleRow } from "../datasetControls.jsx";
 import { msaAlignmentLength, msaReferenceIds, msaSchemeName, msaWindow } from "../../../datasets/msa.js";
 
 const schemeLabels = [
@@ -47,69 +46,63 @@ function ReferenceSelect({ dataset, onChange }) {
   );
 }
 
-// Settings sections for a multiple sequence alignment dataset.
-export function addMsaSections({ commonName, config, dataset, marginControl, sections, update, t }) {
+// Settings of a multiple sequence alignment dataset: where it goes, the alignment, the dotted
+// highlights and the consensus.
+export function addMsaSections({ config, dataset, flag, marginControl, sections, showToggle, update, t }) {
   if (dataset.type !== "MSA") return;
-  const flag = (section, key, fallback) => parseDatasetBoolean(config(section, key, fallback), fallback);
   const length = msaAlignmentLength(dataset);
   const window = msaWindow(dataset);
   const hasCustomColors = Boolean(dataset.config?.general?.custom_colors);
   const schemes = schemeLabels.filter(([key]) => key !== "custom" || hasCustomColors || msaSchemeName(dataset) === "custom");
   const highlight = String(config("highlight", "highlight", "none") || "none").toLowerCase();
+  const markReferences = flag("highlight", "mark_references", false);
   sections.push(
-    { key: "general", label: t("General"), children: <div className="appearance-form">{commonName}{marginControl}</div> },
+    { key: "general", label: t("General"), children: marginControl },
     {
       key: "alignment", label: t("Alignment"), children: (
-        <div className="appearance-form">
+        <>
           <AppearanceControlRow label={t("Color scheme")}>
             <TranslatedSelect value={String(config("general", "color_scheme", "auto")).toLowerCase()} options={schemes} onChange={(value) => update("general", "color_scheme", value === "auto" ? undefined : value)} />
           </AppearanceControlRow>
-          <FieldPair items={[
-            { label: t("Start position"), children: <DatasetNumberInput label={t("Start position")} value={window.start + 1} min={1} max={length} onChange={(value) => update("general", "start_position", value)} /> },
-            { label: t("End position"), children: <DatasetNumberInput label={t("End position")} value={window.end} min={1} max={length} onChange={(value) => update("general", "end_position", value)} /> }
-          ]} />
-          <AppearanceControlRow label={t("Font size factor")}>
-            <DatasetNumberInput label={t("Font size factor")} value={config("general", "size_factor", 1)} min={0.1} max={4} step={0.1} suffix="×" onChange={(value) => update("general", "size_factor", value)} />
-          </AppearanceControlRow>
-          <Checkbox checked={flag("general", "show_residues", true)} onChange={(event) => update("general", "show_residues", event.target.checked)}>{t("Show residue letters")}</Checkbox>
-          <Checkbox checked={flag("general", "inverse_gaps", false)} onChange={(event) => update("general", "inverse_gaps", event.target.checked)}>{t("Inverse gaps")}</Checkbox>
-          <Checkbox checked={flag("general", "show_ruler", true)} onChange={(event) => update("general", "show_ruler", event.target.checked)}>{t("Show position ruler")}</Checkbox>
-        </div>
+          <DatasetNumberControl label={t("Start position")} value={window.start + 1} min={1} max={length} onChange={(value) => update("general", "start_position", value)} />
+          <DatasetNumberControl label={t("End position")} value={window.end} min={1} max={length} onChange={(value) => update("general", "end_position", value)} />
+          <DatasetNumberControl label={t("Font size factor")} value={config("general", "size_factor", 1)} min={0.1} max={4} step={0.1} suffix="×" onChange={(value) => update("general", "size_factor", value)} />
+          <DatasetToggleRow label={t("Show residue letters")} checked={flag("general", "show_residues", true)} onChange={(checked) => update("general", "show_residues", checked)} />
+          <DatasetToggleRow label={t("Inverse gaps")} checked={flag("general", "inverse_gaps", false)} onChange={(checked) => update("general", "inverse_gaps", checked)} />
+          <DatasetToggleRow label={t("Show position ruler")} checked={flag("general", "show_ruler", true)} onChange={(checked) => update("general", "show_ruler", checked)} />
+        </>
       )
     },
     {
       key: "highlight", label: t("Dotted highlights"), children: (
-        <div className="appearance-form">
+        <>
           <AppearanceControlRow label={t("Compare with")}>
             <TranslatedSelect value={highlight} options={highlightLabels} onChange={(value) => update("highlight", "highlight", value === "none" ? undefined : value)} />
           </AppearanceControlRow>
           <AppearanceControlRow label={t("References")}>
             <ReferenceSelect dataset={dataset} onChange={(value) => update("highlight", "references", value)} />
           </AppearanceControlRow>
-          <Checkbox disabled={highlight === "none"} checked={flag("highlight", "highlight_disagreements", false)} onChange={(event) => update("highlight", "highlight_disagreements", event.target.checked)}>{t("Dot matching residues instead")}</Checkbox>
-          <Checkbox disabled={highlight === "none"} checked={flag("highlight", "colored_dots", true)} onChange={(event) => update("highlight", "colored_dots", event.target.checked)}>{t("Colored dots")}</Checkbox>
-          <Checkbox checked={flag("highlight", "mark_references", false)} onChange={(event) => update("highlight", "mark_references", event.target.checked)}>{t("Mark references with a box")}</Checkbox>
-          {flag("highlight", "mark_references", false) && (
+          <DatasetToggleRow label={t("Dot matching residues instead")} disabled={highlight === "none"} checked={flag("highlight", "highlight_disagreements", false)} onChange={(checked) => update("highlight", "highlight_disagreements", checked)} />
+          <DatasetToggleRow label={t("Colored dots")} disabled={highlight === "none"} checked={flag("highlight", "colored_dots", true)} onChange={(checked) => update("highlight", "colored_dots", checked)} />
+          <DatasetToggleRow label={t("Mark references with a box")} checked={markReferences} onChange={(checked) => update("highlight", "mark_references", checked)} />
+          {markReferences && (
             <CompactRow label={t("Box")}>
               <DatasetSwatch label={t("Fill color")} value={config("highlight", "reference_fill", "#ff0000")} fallback="#ff0000" onChange={(value) => update("highlight", "reference_fill", value)} />
               <DatasetSwatch label={t("Border color")} outline value={config("highlight", "reference_border_color", "#ff0000")} fallback="#ff0000" onChange={(value) => update("highlight", "reference_border_color", value)} />
               <DatasetNumberInput label={t("Border width")} value={config("highlight", "reference_border_width", 1)} min={0} step={0.5} suffix="px" onChange={(value) => update("highlight", "reference_border_width", value)} />
             </CompactRow>
           )}
-        </div>
+        </>
       )
     },
     {
-      key: "consensus", label: t("Consensus"), children: (
-        <div className="appearance-form">
-          <Checkbox checked={flag("consensus", "show_consensus", true)} onChange={(event) => update("consensus", "show_consensus", event.target.checked)}>{t("Show consensus")}</Checkbox>
-          <AppearanceControlRow label={t("Consensus threshold")}>
-            <DatasetNumberInput label={t("Consensus threshold")} value={config("consensus", "consensus_threshold", 50)} min={0} max={100} step={5} suffix="%" onChange={(value) => update("consensus", "consensus_threshold", value)} />
-          </AppearanceControlRow>
-          <Checkbox checked={flag("consensus", "ignore_gaps", false)} onChange={(event) => update("consensus", "ignore_gaps", event.target.checked)}>{t("Ignore gaps")}</Checkbox>
-          <Checkbox checked={flag("consensus", "show_conservation", true)} onChange={(event) => update("consensus", "show_conservation", event.target.checked)}>{t("Show conservation graph")}</Checkbox>
-          <Checkbox disabled={!flag("consensus", "show_conservation", true)} checked={flag("consensus", "conservation_colors", false)} onChange={(event) => update("consensus", "conservation_colors", event.target.checked)}>{t("Color graph by conservation")}</Checkbox>
-        </div>
+      key: "consensus", label: t("Consensus"), toggle: showToggle("consensus", "show_consensus", true, t("Show consensus")), children: (
+        <>
+          <DatasetNumberControl label={t("Consensus threshold")} value={config("consensus", "consensus_threshold", 50)} min={0} max={100} step={5} suffix="%" onChange={(value) => update("consensus", "consensus_threshold", value)} />
+          <DatasetToggleRow label={t("Ignore gaps")} checked={flag("consensus", "ignore_gaps", false)} onChange={(checked) => update("consensus", "ignore_gaps", checked)} />
+          <DatasetToggleRow label={t("Show conservation graph")} checked={flag("consensus", "show_conservation", true)} onChange={(checked) => update("consensus", "show_conservation", checked)} />
+          <DatasetToggleRow label={t("Color graph by conservation")} disabled={!flag("consensus", "show_conservation", true)} checked={flag("consensus", "conservation_colors", false)} onChange={(checked) => update("consensus", "conservation_colors", checked)} />
+        </>
       )
     }
   );

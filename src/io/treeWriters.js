@@ -1,6 +1,7 @@
 import { annotationsFromNewick, applyCladeAnnotations } from "../cladeAnnotations.js";
 import { nodeSupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
 import { t } from "../i18nCore.js";
+import { plainLabelText } from "../model/labelMarkup.js";
 
 export function quoteNexusName(value) {
   const name = String(value || "Biloba_tree").trim() || "Biloba_tree";
@@ -60,7 +61,7 @@ export function treeWithSaveableEdits(source, labelStyles = [], rotatedNodeIds =
     const candidates = style.scope === "clade" ? descendantNodes(target) : [target];
     candidates.forEach((node) => {
       const matchesKind = style.kind === "branch" ? node.children.length > 0 : node.children.length === 0;
-      if (matchesKind) node.label = style.text;
+      if (matchesKind) node.label = plainLabelText(style.text);
     });
   });
 

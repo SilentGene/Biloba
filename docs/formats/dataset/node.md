@@ -4,7 +4,7 @@
 
 `[[dataset.node]]`
 
-Draw a symbol on tips or internal nodes, for example to mark important genomes or well-supported clades.
+Draw a symbol on leaves or internal nodes, for example to mark important genomes or well-supported clades.
 
 ![Node symbol](../../_static/datasets/node.svg)
 

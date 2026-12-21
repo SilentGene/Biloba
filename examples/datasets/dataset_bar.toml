@@ -42,7 +42,7 @@ label_offset_y = 0  # Moves the label down, in pixels (circular layout: round th
 
 sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
 
-# The first column can be "tip node label" (i.e., leaf label), or pattern:
+# The first column can be "leaf node label" (i.e., leaf label), or pattern:
 data = """
 id	Completeness	Contamination
 AAMD-1	79.78	2.74

@@ -71,11 +71,11 @@ function RuleCard({ index, isFirst, isLast, leaves, rule, t, ruleActions }) {
   let matchText = "";
   if (error) matchText = t("Invalid regular expression");
   else if (!rule.text) matchText = t("Type the text to match");
-  else matchText = t("{count} matching tips", { count: count.toLocaleString() });
+  else matchText = t("{count} matching leaves", { count: count.toLocaleString() });
   return (
     <section className="style-rule" aria-label={t("Rule {number}", { number: index + 1 })}>
       <div className="style-rule-match">
-        <span className="style-rule-when">{t("Tip name")}</span>
+        <span className="style-rule-when">{t("Leaf name")}</span>
         <Select
           className="style-rule-operator"
           size="small"
@@ -282,7 +282,7 @@ export function StyleRulesWindow() {
         </button>
       </header>
       <p className="style-rules-help">
-        {t("Rules match the original tip names and update when the tree changes. Lower rules win over higher ones; styles set on a single tip win over rules.")}
+        {t("Rules match the original leaf names and update when the tree changes. Lower rules win over higher ones; styles set on a single leaf win over rules.")}
       </p>
       <div className="style-rules-list">
         {styleRules.map((rule, index) => (

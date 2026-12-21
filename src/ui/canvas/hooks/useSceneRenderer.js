@@ -209,7 +209,7 @@ export function useSceneRenderer({
     });
 
     const { drawMsaDataset } = createMsaDrawing({
-      addContent, isRectangular, leafGap, leaves, positions, rectDatasetStartX, rectPoint, scope
+      addContent, isRectangular, leafGap, leaves, positions, rectDatasetStartX, rectPoint, scope, settings
     });
 
     const datasetHits = createDatasetHitIndex(contentGroup);

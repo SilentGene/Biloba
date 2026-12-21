@@ -9,7 +9,7 @@ import { useAppContext } from "../AppContext.js";
 
 const groups = [
   { kind: "tree", label: msg("Tree styles") },
-  { kind: "track", label: msg("Tracks beside the tips") },
+  { kind: "track", label: msg("Tracks beside the leaves") },
   { kind: "time", label: msg("Time axis") }
 ];
 

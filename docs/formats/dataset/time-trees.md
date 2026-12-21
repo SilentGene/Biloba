@@ -9,13 +9,13 @@ scale. All of it is set in the **Time Tree** section of the right-hand panel (th
 
 When a tree is opened, Biloba checks two things:
 
-- whether all tips are equally far from the root (an ultrametric tree), and
+- whether all leaves are equally far from the root (an ultrametric tree), and
 - whether its nodes carry age intervals, such as BEAST's `height_95%_HPD` or MCMCTree's `95%`
   annotations.
 
 Either is enough. The note at the top of the Time Tree section says which one it found, or why
 the tree is not recognised. **Branch lengths are time** overrides the check: *Yes* for a dated tree
-whose tips were sampled at different times, *No* for a tree that only happens to be ultrametric.
+whose leaves were sampled at different times, *No* for a tree that only happens to be ultrametric.
 Time trees count as rooted.
 
 Opening a tree file whose nodes have age intervals turns the time axis and the node bars on.
@@ -25,14 +25,14 @@ values of the nodes (Branch Label section) when a node has no other support valu
 
 ## Ages
 
-The age of a node is how long before the youngest tip it lies: the youngest tip is 0 and ages grow
+The age of a node is how long before the youngest leaf it lies: the youngest leaf is 0 and ages grow
 towards the root.
 
 | Setting | Meaning |
 |---|---|
 | Scale | *Factor* multiplies the ages, for example by 100 when MCMCTree's time unit is 100 million years. *Root age* scales them so the root has the age you give. |
-| Count as | *Ages before present* count back from the youngest tip; *Dates* count forward, for trees of samples taken over time (the youngest tip is then a date such as 2020.5). |
-| Age of youngest tip / Date of youngest tip | Where the counting starts, for example 0, or the age of the youngest fossil. |
+| Count as | *Ages before present* count back from the youngest leaf; *Dates* count forward, for trees of samples taken over time (the youngest leaf is then a date such as 2020.5). |
+| Age of youngest leaf / Date of youngest leaf | Where the counting starts, for example 0, or the age of the youngest fossil. |
 | Unit | Written on the axis, for example Ma. |
 
 The ages are shown wherever a node is described: in the tooltip of a node, and as branch labels
@@ -45,7 +45,7 @@ along the time axis. They are drawn in the rectangular and circular layouts.
 
 - **Interval**: which annotation to use, when the tree has several. *Auto* picks the most likely
   one (`height_95%_HPD` before other ranges).
-- **At tips too**: also for tips that have an interval (tips sampled at different times).
+- **At leaves too**: also for leaves that have an interval (leaves sampled at different times).
 - **Style**: a semi-transparent *Bar*, or an *Error bar* with caps; with its fill, border and
   thickness.
 

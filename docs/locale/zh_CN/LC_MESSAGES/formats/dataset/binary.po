@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"POT-Creation-Date: 2026-12-22 00:43+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -29,8 +29,8 @@ msgstr "`[[dataset.binary]]`"
 
 #: ../../formats/dataset/binary.md:7
 msgid ""
-"One symbol per trait beside each tip: filled when present, outlined when "
-"absent, left out when unknown. Good for genes or traits."
+"One symbol per trait beside each leaf: filled when present, outlined when"
+" absent, left out when unknown. Good for genes or traits."
 msgstr "每个末端旁边每个性状画一个符号：有为实心，无为空心，未知则不画。适合基因或性状的有无。"
 
 #: ../../formats/dataset/binary.md:9
@@ -49,7 +49,7 @@ msgstr "设置项"
 msgid "Meaning"
 msgstr "含义"
 
-#: ../../formats/dataset/binary.md:13
+#: ../../formats/dataset/binary.md:15
 msgid "`margin_left`"
 msgstr "`margin_left`"
 
@@ -59,18 +59,18 @@ msgid ""
 " example 0.5). Default 0."
 msgstr "轨道前面留出的空白，以轨道间距为单位（例如 0.5）。默认 0。"
 
-#: ../../formats/dataset/binary.md:15
+#: ../../formats/dataset/binary.md:16
 msgid "`attach_to_labels`"
 msgstr "`attach_to_labels`"
 
 #: ../../formats/dataset/binary.md:16
 msgid ""
-"true draws the track right behind each tip label instead of in the "
+"true draws the track right behind each leaf label instead of in the "
 "aligned column after the longest label (rectangular layout only; no "
 "column names or background). Default false."
 msgstr "设为 true 时，轨道紧跟在每个末端标签后面，而不是排在最长标签之后的对齐列（仅直角布局；不显示列名和背景）。默认 false。"
 
-#: ../../formats/dataset/binary.md:16
+#: ../../formats/dataset/binary.md:17
 msgid "`shape`"
 msgstr "`shape`"
 
@@ -79,22 +79,22 @@ msgid ""
 "Symbol of each column, as a list used in turn: [\"circle\", \"star\"]. "
 "square, circle, star, triangle-up, triangle-down, triangle-left, "
 "triangle-right, checkmark, cross, arrow-up, arrow-down, arrow-left or "
-"arrow-right. In the circular layout each symbol turns with its tip, so "
+"arrow-right. In the circular layout each symbol turns with its leaf, so "
 "right means outward. Default square."
 msgstr ""
 "各列的符号，写成列表依次使用：[\"circle\", \"star\"]。可选 square、circle、star、triangle-up"
 "、triangle-down、triangle-left、triangle-right、checkmark、cross、arrow-up"
 "、arrow-down、arrow-left、arrow-right。圆形布局中符号随所在末端转动，right 即朝外。默认 square。"
 
-#: ../../formats/dataset/binary.md:17
+#: ../../formats/dataset/binary.md:18
 msgid "`size_factor`"
 msgstr "`size_factor`"
 
 #: ../../formats/dataset/binary.md:18
-msgid "Symbol size relative to the tip spacing. Default 1."
+msgid "Symbol size relative to the leaf spacing. Default 1."
 msgstr "符号大小相对于末端间距的倍数。默认 1。"
 
-#: ../../formats/dataset/binary.md:18
+#: ../../formats/dataset/binary.md:19
 msgid "`spacing_factor`"
 msgstr "`spacing_factor`"
 
@@ -102,7 +102,7 @@ msgstr "`spacing_factor`"
 msgid "Gap between symbols, relative to the symbol size. Default 0.2."
 msgstr "符号之间的间隙，相对于符号大小。默认 0.2。"
 
-#: ../../formats/dataset/binary.md:19
+#: ../../formats/dataset/binary.md:20
 msgid "`border_width`"
 msgstr "`border_width`"
 
@@ -110,7 +110,7 @@ msgstr "`border_width`"
 msgid "Symbol outline width in pixels. Default 1."
 msgstr "符号边框宽度（像素）。默认 1。"
 
-#: ../../formats/dataset/binary.md:20
+#: ../../formats/dataset/binary.md:21
 msgid "`color_palette`"
 msgstr "`color_palette`"
 
@@ -120,7 +120,7 @@ msgid ""
 "#39b600, #00bfc4."
 msgstr "各列依次使用的颜色列表。默认：#f8766d、#d89000、#39b600、#00bfc4。"
 
-#: ../../formats/dataset/binary.md:21
+#: ../../formats/dataset/binary.md:22
 msgid "`show_labels`"
 msgstr "`show_labels`"
 
@@ -128,7 +128,7 @@ msgstr "`show_labels`"
 msgid "true writes the column names above the track. Default true."
 msgstr "true 时在轨道上方写出列名。默认 true。"
 
-#: ../../formats/dataset/binary.md:22
+#: ../../formats/dataset/binary.md:23
 msgid "`label_font_size`"
 msgstr "`label_font_size`"
 
@@ -136,7 +136,7 @@ msgstr "`label_font_size`"
 msgid "Text size. Default 10."
 msgstr "文字大小。默认 10。"
 
-#: ../../formats/dataset/binary.md:23
+#: ../../formats/dataset/binary.md:24
 msgid "`label_color`"
 msgstr "`label_color`"
 
@@ -144,7 +144,7 @@ msgstr "`label_color`"
 msgid "Text color. Default #000000."
 msgstr "文字颜色。默认 #000000。"
 
-#: ../../formats/dataset/binary.md:24
+#: ../../formats/dataset/binary.md:25
 msgid "`label_rotation`"
 msgstr "`label_rotation`"
 
@@ -155,7 +155,7 @@ msgid ""
 "(circular layout); 90 lays it flat. Default 0."
 msgstr "文字顺时针旋转的角度：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"
 
-#: ../../formats/dataset/binary.md:25
+#: ../../formats/dataset/binary.md:26
 msgid "`label_offset_x`"
 msgstr "`label_offset_x`"
 
@@ -165,17 +165,17 @@ msgid ""
 "the radius); negative values go the other way. Default 0."
 msgstr "文字向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。"
 
-#: ../../formats/dataset/binary.md:26
+#: ../../formats/dataset/binary.md:27
 msgid "`label_offset_y`"
 msgstr "`label_offset_y`"
 
 #: ../../formats/dataset/binary.md:27
 msgid ""
 "Moves the text down, in pixels (in the circular layout: round the circle "
-"in the order of the tips); negative values go the other way. Default 0."
+"in the order of the leaves); negative values go the other way. Default 0."
 msgstr "文字向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。"
 
-#: ../../formats/dataset/binary.md:27
+#: ../../formats/dataset/binary.md:28
 msgid "`sep`"
 msgstr "`sep`"
 
@@ -197,15 +197,15 @@ msgstr "除 id 外，所有列都可以省略。"
 msgid "Column"
 msgstr "列"
 
-#: ../../formats/dataset/binary.md:34
+#: ../../formats/dataset/binary.md:36
 msgid "`id`"
 msgstr "`id`"
 
 #: ../../formats/dataset/binary.md:36
-msgid "Tip name."
+msgid "Leaf name."
 msgstr "末端名称。"
 
-#: ../../formats/dataset/binary.md:36
+#: ../../formats/dataset/binary.md:37
 msgid "*any other column*"
 msgstr "*其他任意列*"
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"POT-Creation-Date: 2026-12-22 00:43+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -51,20 +51,20 @@ msgstr "设置项"
 msgid "Meaning"
 msgstr "含义"
 
-#: ../../formats/dataset/colored-range.md:13
-#: ../../formats/dataset/colored-range.md:37
+#: ../../formats/dataset/colored-range.md:15
+#: ../../formats/dataset/colored-range.md:38
 msgid "`scope`"
 msgstr "`scope`"
 
 #: ../../formats/dataset/colored-range.md:15
 msgid ""
-"Where ranges are drawn: Label (behind the tip labels), Clade (the clade's"
-" branches and labels) or Full (out to the edge of the tracks). Default "
-"Clade."
+"Where ranges are drawn: Label (behind the leaf labels), Clade (the "
+"clade's branches and labels) or Full (out to the edge of the tracks). "
+"Default Clade."
 msgstr "色块画在哪里：Label（只在末端标签后面）、Clade（覆盖 clade 的分支和标签）或 Full（一直延伸到轨道外缘）。默认 Clade。"
 
-#: ../../formats/dataset/colored-range.md:15
-#: ../../formats/dataset/colored-range.md:38
+#: ../../formats/dataset/colored-range.md:16
+#: ../../formats/dataset/colored-range.md:39
 msgid "`color`"
 msgstr "`color`"
 
@@ -72,7 +72,7 @@ msgstr "`color`"
 msgid "Range color. Default #d79a27."
 msgstr "色块颜色。默认 #d79a27。"
 
-#: ../../formats/dataset/colored-range.md:16
+#: ../../formats/dataset/colored-range.md:17
 msgid "`fill_opacity`"
 msgstr "`fill_opacity`"
 
@@ -80,7 +80,7 @@ msgstr "`fill_opacity`"
 msgid "Opacity of the fill, 0 to 1. Default 0.16."
 msgstr "填充不透明度，0 到 1。默认 0.16。"
 
-#: ../../formats/dataset/colored-range.md:17
+#: ../../formats/dataset/colored-range.md:18
 msgid "`border_opacity`"
 msgstr "`border_opacity`"
 
@@ -88,8 +88,8 @@ msgstr "`border_opacity`"
 msgid "Opacity of the outline, 0 to 1. Default 0.42."
 msgstr "边框不透明度，0 到 1。默认 0.42。"
 
-#: ../../formats/dataset/colored-range.md:18
-#: ../../formats/dataset/colored-range.md:40
+#: ../../formats/dataset/colored-range.md:19
+#: ../../formats/dataset/colored-range.md:41
 msgid "`border_width`"
 msgstr "`border_width`"
 
@@ -97,7 +97,7 @@ msgstr "`border_width`"
 msgid "Outline width in pixels. Default 0.8."
 msgstr "边框宽度（像素）。默认 0.8。"
 
-#: ../../formats/dataset/colored-range.md:19
+#: ../../formats/dataset/colored-range.md:20
 msgid "`show_border`"
 msgstr "`show_border`"
 
@@ -105,7 +105,7 @@ msgstr "`show_border`"
 msgid "false draws no outline. Default true."
 msgstr "false 时不画边框。默认 true。"
 
-#: ../../formats/dataset/colored-range.md:20
+#: ../../formats/dataset/colored-range.md:21
 msgid "`border_color`"
 msgstr "`border_color`"
 
@@ -113,7 +113,7 @@ msgstr "`border_color`"
 msgid "Outline color. Default: the range's color."
 msgstr "边框颜色。默认与色块颜色相同。"
 
-#: ../../formats/dataset/colored-range.md:21
+#: ../../formats/dataset/colored-range.md:22
 msgid "`rounded_corner`"
 msgstr "`rounded_corner`"
 
@@ -121,7 +121,7 @@ msgstr "`rounded_corner`"
 msgid "true rounds the corners. Default true."
 msgstr "true 时使用圆角。默认 true。"
 
-#: ../../formats/dataset/colored-range.md:22
+#: ../../formats/dataset/colored-range.md:23
 msgid "`gradient`"
 msgstr "`gradient`"
 
@@ -129,10 +129,10 @@ msgstr "`gradient`"
 #, python-format
 msgid ""
 "true fades the fill from 10% of fill_opacity on the root side to all of "
-"it on the tip side. Default false."
+"it on the leaf side. Default false."
 msgstr "true 时填充色渐变：靠根一侧为 fill_opacity 的 10%，向末端逐渐增加到 fill_opacity。默认 false。"
 
-#: ../../formats/dataset/colored-range.md:23
+#: ../../formats/dataset/colored-range.md:24
 msgid "`show_label`"
 msgstr "`show_label`"
 
@@ -140,7 +140,7 @@ msgstr "`show_label`"
 msgid "true writes the range's name (range_label, else the id). Default true."
 msgstr "true 时写出色块名称（range_label，没有则用 id）。默认 true。"
 
-#: ../../formats/dataset/colored-range.md:24
+#: ../../formats/dataset/colored-range.md:25
 msgid "`label_font_size`"
 msgstr "`label_font_size`"
 
@@ -148,7 +148,7 @@ msgstr "`label_font_size`"
 msgid "Size of the name. Default 10."
 msgstr "名称的字号。默认 10。"
 
-#: ../../formats/dataset/colored-range.md:25
+#: ../../formats/dataset/colored-range.md:26
 msgid "`rotate_label`"
 msgstr "`rotate_label`"
 
@@ -158,7 +158,7 @@ msgid ""
 "it. Default false."
 msgstr "true 时名称沿色块外缘书写，而不是横穿色块。默认 false。"
 
-#: ../../formats/dataset/colored-range.md:26
+#: ../../formats/dataset/colored-range.md:27
 msgid "`label_offset_x`"
 msgstr "`label_offset_x`"
 
@@ -168,17 +168,17 @@ msgid ""
 "the radius); negative values go the other way. Default 0."
 msgstr "名称向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。"
 
-#: ../../formats/dataset/colored-range.md:27
+#: ../../formats/dataset/colored-range.md:28
 msgid "`label_offset_y`"
 msgstr "`label_offset_y`"
 
 #: ../../formats/dataset/colored-range.md:28
 msgid ""
 "Moves the name down, in pixels (in the circular layout: round the circle "
-"in the order of the tips); negative values go the other way. Default 0."
+"in the order of the leaves); negative values go the other way. Default 0."
 msgstr "名称向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。"
 
-#: ../../formats/dataset/colored-range.md:28
+#: ../../formats/dataset/colored-range.md:29
 msgid "`sep`"
 msgstr "`sep`"
 
@@ -200,7 +200,7 @@ msgstr "除 id 外，所有列都可以省略。"
 msgid "Column"
 msgstr "列"
 
-#: ../../formats/dataset/colored-range.md:35
+#: ../../formats/dataset/colored-range.md:37
 msgid "`range_label`"
 msgstr "`range_label`"
 
@@ -210,15 +210,15 @@ msgstr "写在色块上的名称（默认用 id）。"
 
 #: ../../formats/dataset/colored-range.md:38
 msgid ""
-"Label (behind the tip labels), Clade (the clade's branches and labels) or"
-" Full (out to the edge of the tracks)."
+"Label (behind the leaf labels), Clade (the clade's branches and labels) "
+"or Full (out to the edge of the tracks)."
 msgstr "Label（只在末端标签后面）、Clade（覆盖 clade 的分支和标签）或 Full（一直延伸到轨道外缘）。"
 
 #: ../../formats/dataset/colored-range.md:39
 msgid "Range color."
 msgstr "色块颜色。"
 
-#: ../../formats/dataset/colored-range.md:39
+#: ../../formats/dataset/colored-range.md:40
 msgid "`fill_opacity / border_opacity`"
 msgstr "`fill_opacity / border_opacity`"
 
@@ -230,7 +230,7 @@ msgstr "0 到 1。"
 msgid "Outline width."
 msgstr "边框宽度。"
 
-#: ../../formats/dataset/colored-range.md:41
+#: ../../formats/dataset/colored-range.md:42
 msgid "`show_border / border_color`"
 msgstr "`show_border / border_color`"
 
@@ -238,7 +238,7 @@ msgstr "`show_border / border_color`"
 msgid "Whether to draw the outline, and its color (default: the range's color)."
 msgstr "是否画边框，以及边框颜色（默认与色块颜色相同）。"
 
-#: ../../formats/dataset/colored-range.md:42
+#: ../../formats/dataset/colored-range.md:43
 msgid "`rounded_corner / gradient`"
 msgstr "`rounded_corner / gradient`"
 
@@ -246,7 +246,7 @@ msgstr "`rounded_corner / gradient`"
 msgid "TRUE or FALSE."
 msgstr "TRUE 或 FALSE。"
 
-#: ../../formats/dataset/colored-range.md:43
+#: ../../formats/dataset/colored-range.md:44
 msgid ""
 "`show_label / label_font_size / rotate_label / label_offset_x / "
 "label_offset_y`"
@@ -258,7 +258,7 @@ msgstr ""
 msgid "Whether and how the name is written."
 msgstr "是否显示名称以及名称的样式。"
 
-#: ../../formats/dataset/colored-range.md:44
+#: ../../formats/dataset/colored-range.md:45
 msgid "*empty cell*"
 msgstr "*空单元格*"
 

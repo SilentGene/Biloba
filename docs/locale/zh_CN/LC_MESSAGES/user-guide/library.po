@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 09:58+1000\n"
+"POT-Creation-Date: 2026-12-22 00:43+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -50,10 +50,10 @@ msgstr "文件列表"
 #: ../../user-guide/library.md:13
 msgid ""
 "In the Library window each file is a row with columns: its name with its "
-"folder under it, when it was last opened, its number of tips, the types "
-"of its datasets, and the collections it is in (in a collection, the other"
-" collections it is in). A narrow window leaves out the tips and the "
-"collections, and a very narrow one the date too."
+"folder under it, when it was last opened, its number of leaves, the types"
+" of its datasets, and the collections it is in (in a collection, the "
+"other collections it is in). A narrow window leaves out the leaves and "
+"the collections, and a very narrow one the date too."
 msgstr "在树库窗口中，每个文件占一行，分列显示：文件名及其下方的所在文件夹、上次打开的日期、末端数、数据集的类型，以及它所在的分类（在某个分类中则显示它所在的其他分类）。窗口较窄时不显示末端数和分类两列，更窄时日期也不显示。"
 
 #: ../../user-guide/library.md:18
@@ -74,8 +74,8 @@ msgstr "绿色：改变树本身的样式（`leaf_label`、`node`、`branch`、`
 
 #: ../../user-guide/library.md:23
 msgid ""
-"violet: tracks drawn beside the tips (`colored_strip`, `heatmap`, `bar`, "
-"`binary`, `MSA`);"
+"violet: tracks drawn beside the leaves (`colored_strip`, `heatmap`, "
+"`bar`, `binary`, `MSA`);"
 msgstr "紫色：画在末端旁边的轨道（`colored_strip`、`heatmap`、`bar`、`binary`、`MSA`）；"
 
 #: ../../user-guide/library.md:24
@@ -170,7 +170,7 @@ msgstr "**添加文件**，以下方式任选："
 #: ../../user-guide/library.md:59
 msgid ""
 "**Add files** above the list picks files on disk without opening them. "
-"Their number of tips shows once they have been opened."
+"Their number of leaves shows once they have been opened."
 msgstr "列表上方的 **添加文件** 直接从磁盘选择文件，不必先打开。文件打开过一次之后才会显示末端数。"
 
 #: ../../user-guide/library.md:61
@@ -199,8 +199,8 @@ msgstr "**移除文件**：点它在分类中那一行的 **×**。"
 #: ../../user-guide/library.md:69
 msgid ""
 "The collections column shows the other collections a file is in. Opening "
-"or saving a file updates its date and number of tips in every collection "
-"that holds it."
+"or saving a file updates its date and number of leaves in every "
+"collection that holds it."
 msgstr "“分类”一列显示文件还属于哪些其他分类。打开或保存一个文件时，所有包含它的分类都会更新它的日期和末端数。"
 
 #: ../../user-guide/library.md:72
@@ -331,9 +331,9 @@ msgid ""
 "are left alone. If a backup fails, for example because the folder was "
 "removed, Biloba says so once and tries again at the next start."
 msgstr ""
-"自动备份包含在这个对话框中勾选的分类（之后新建的分类默认勾选），文件名为 `Biloba_library_backup_<日期>.zip`。Biloba "
-"只会删除这种文件名的文件，你自己保存的 zip 文件和文件夹中的其他文件都不会被改动。如果备份失败（例如文件夹已被删除），Biloba "
-"会提示一次，并在下次启动时重试。"
+"自动备份包含在这个对话框中勾选的分类（之后新建的分类默认勾选），文件名为 "
+"`Biloba_library_backup_<日期>.zip`。Biloba 只会删除这种文件名的文件，你自己保存的 zip "
+"文件和文件夹中的其他文件都不会被改动。如果备份失败（例如文件夹已被删除），Biloba 会提示一次，并在下次启动时重试。"
 
 #: ../../user-guide/library.md:124
 msgid ""
@@ -383,27 +383,27 @@ msgstr "系统"
 msgid "Folder"
 msgstr "文件夹"
 
-#: ../../user-guide/library.md:141
+#: ../../user-guide/library.md:143
 msgid "Windows"
 msgstr "Windows"
 
-#: ../../user-guide/library.md:141
+#: ../../user-guide/library.md:143
 msgid "`%APPDATA%\\com.biloba.desktop`"
 msgstr "`%APPDATA%\\com.biloba.desktop`"
 
-#: ../../user-guide/library.md:143
+#: ../../user-guide/library.md:144
 msgid "macOS"
 msgstr "macOS"
 
-#: ../../user-guide/library.md:143
+#: ../../user-guide/library.md:144
 msgid "`~/Library/Application Support/com.biloba.desktop`"
 msgstr "`~/Library/Application Support/com.biloba.desktop`"
 
-#: ../../user-guide/library.md:144
+#: ../../user-guide/library.md:145
 msgid "Linux"
 msgstr "Linux"
 
-#: ../../user-guide/library.md:144
+#: ../../user-guide/library.md:145
 msgid "`~/.config/com.biloba.desktop`"
 msgstr "`~/.config/com.biloba.desktop`"
 

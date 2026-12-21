@@ -1,8 +1,8 @@
 # Biloba dataset files
 
-A dataset adds information to the open tree: it colors or renames tip labels, marks nodes with symbols, shades clades, or draws tracks of data beside the tips (strips, heatmaps, bar charts, presence/absence symbols).
+A dataset adds information to the open tree: it colors or renames leaf labels, marks nodes with symbols, shades clades, or draws tracks of data beside the leaves (strips, heatmaps, bar charts, presence/absence symbols).
 
-Dataset files are [TOML](https://toml.io) text files (`.toml`) and can be written by hand or with any spreadsheet plus a text editor. Each dataset's rows name tips or clades of the tree; Biloba matches them by tip name and draws the dataset. Rows that match nothing are listed after loading, so you can see what did not fit. `examples/datasets/` has one example for every type.
+Dataset files are [TOML](https://toml.io) text files (`.toml`) and can be written by hand or with any spreadsheet plus a text editor. Each dataset's rows name leaves or clades of the tree; Biloba matches them by leaf name and draws the dataset. Rows that match nothing are listed after loading, so you can see what did not fit. `examples/datasets/` has one example for every type.
 
 The same explanations are in the app under Preferences → Dataset guide.
 
@@ -11,22 +11,22 @@ The same explanations are in the app under Preferences → Dataset guide.
 1. Open a tree first.
 2. Drag a dataset file onto the window, or click + next to Datasets in the left sidebar and choose "Import dataset file…"; "New dataset…" there starts an empty dataset of the type you pick.
 3. The dataset appears in the Datasets list. Click it to open a window with its settings, hide it with its eye button, or drag to reorder the tracks.
-4. To change the rows, choose "Edit in table" in the dataset's window: a table like a spreadsheet, which takes rows pasted from Excel and marks values Biloba cannot read. To change the file itself, choose "Edit Dataset TOML manually"; errors point at the line to fix.
+4. To change the rows, edit the table below the settings in the dataset's window: a table like a spreadsheet, whose edits show on the tree at once, which takes rows pasted from Excel and marks values Biloba cannot read. To change the file itself, choose "Edit Dataset TOML manually"; errors point at the line to fix.
 5. Datasets are saved inside the project file, so they come back when you open the project.
 
 ## Supported datasets
 
 | Looks like | Dataset | What it does |
 |---|---|---|
-| ![Leaf label](../../_static/datasets/leaf_label.svg) | [Leaf label](leaf-label.md) | Change how tip labels look: color, background, size, bold/italic, or replace the text. |
-| ![Node symbol](../../_static/datasets/node.svg) | [Node symbol](node.md) | Draw a symbol on tips or internal nodes, for example to mark important genomes or well-supported clades. |
+| ![Leaf label](../../_static/datasets/leaf_label.svg) | [Leaf label](leaf-label.md) | Change how leaf labels look: color, background, size, bold/italic, or replace the text. |
+| ![Node symbol](../../_static/datasets/node.svg) | [Node symbol](node.md) | Draw a symbol on leaves or internal nodes, for example to mark important genomes or well-supported clades. |
 | ![Branch style](../../_static/datasets/branch.svg) | [Branch style](branch.md) | Color, dash or thicken branches, for example to mark a lineage. Also sets how a collapsed clade's triangle looks. |
 | ![Colored range](../../_static/datasets/colored_range.svg) | [Colored range](colored-range.md) | Shade the area behind a clade and optionally write its name, to show groups such as orders or families. |
-| ![Colored strip](../../_static/datasets/colored_strip.svg) | [Colored strip](colored-strip.md) | A strip, line or bracket beside the tip labels marking groups of tips (habitat, taxonomy, cluster), with optional text. |
-| ![Heatmap](../../_static/datasets/heatmap.svg) | [Heatmap](heatmap.md) | A grid of colored cells beside the tips, one column per sample or variable, colored by value. |
-| ![Bar chart](../../_static/datasets/bar.svg) | [Bar chart](bar.md) | Bars beside the tips, one bar (or bar segment) per column, for values such as genome size or quality. |
-| ![Binary (presence/absence)](../../_static/datasets/binary.svg) | [Binary (presence/absence)](binary.md) | One symbol per trait beside each tip: filled when present, outlined when absent, left out when unknown. Good for genes or traits. |
-| ![Sequence alignment](../../_static/datasets/MSA.svg) | [Sequence alignment](msa.md) | A multiple sequence alignment beside the tips, residues colored by scheme, with a consensus row, a conservation graph and a position ruler (rectangular layout only). |
+| ![Colored strip](../../_static/datasets/colored_strip.svg) | [Colored strip](colored-strip.md) | A strip, line or bracket beside the leaf labels marking groups of leaves (habitat, taxonomy, cluster), with optional text. |
+| ![Heatmap](../../_static/datasets/heatmap.svg) | [Heatmap](heatmap.md) | A grid of colored cells beside the leaves, one column per sample or variable, colored by value. |
+| ![Bar chart](../../_static/datasets/bar.svg) | [Bar chart](bar.md) | Bars beside the leaves, one bar (or bar segment) per column, for values such as genome size or quality. |
+| ![Binary (presence/absence)](../../_static/datasets/binary.svg) | [Binary (presence/absence)](binary.md) | One symbol per trait beside each leaf: filled when present, outlined when absent, left out when unknown. Good for genes or traits. |
+| ![Sequence alignment](../../_static/datasets/MSA.svg) | [Sequence alignment](msa.md) | A multiple sequence alignment beside the leaves, residues colored by scheme, with a consensus row, a conservation graph and a position ruler (rectangular layout only). |
 | ![Timescale](../../_static/datasets/timescale.svg) | [Timescale](timescale.md) | Named intervals of the time axis, such as geological periods, drawn as colored bands beside the axis or behind the tree. Drawn only while the time axis is shown (Time Tree section), and not in the unrooted layout. |
 
 ## File format
@@ -62,32 +62,32 @@ One file may hold several datasets, of the same or different types, one `[[datas
 
 The file must be valid TOML. Text values go in quotes (`name = "Nodes"`, not `name = Nodes`); numbers and `true`/`false` do not. Inside `"""..."""` a backslash starts an escape as in any TOML text (`\t` is a tab, `\\` is one backslash). If the table holds backslashes that should stay as they are, such as Windows paths, write it between `'''` and `'''` instead: nothing inside is changed. Biloba does this itself when it saves such a table.
 
-## How rows find tips
+## How rows find leaves
 
-The id column says which tips or nodes a row is about. What it may contain depends on the dataset type:
+The id column says which leaves or nodes a row is about. What it may contain depends on the dataset type:
 
 | id | Means | Used by |
 |---|---|---|
-| `GCA_001234` | The tip with this name (upper/lower case does not matter for heatmap, bar and binary). | All types but timescale |
-| `TipA\|TipB` | The clade whose closest common ancestor joins the two tips. Leaf label and colored strip use all tips in it; node, branch and colored range use the ancestor node. | Leaf label, node, branch, colored range, colored strip |
-| `CONTAINS==GCA` | Every tip whose name contains GCA. | Leaf label, node, branch, colored range, colored strip |
-| `NOT_CONTAINS==GCA` | Every tip whose name does not contain GCA. | Leaf label, node, branch, colored range, colored strip |
-| `STARTS_WITH==GCA / ENDS_WITH==_ref` | Every tip whose name starts / ends with the text. | Leaf label, node, branch, colored range, colored strip |
-| `EQUALS==GCA_001234` | The tip named exactly so. | Leaf label, node, branch, colored range, colored strip |
-| `REGEX==^GC[AF]_[0-9]+` | Every tip whose name matches the regular expression (JavaScript syntax). | Leaf label, node, branch, colored range, colored strip |
+| `GCA_001234` | The leaf with this name (upper/lower case does not matter for heatmap, bar and binary). | All types but timescale |
+| `LeafA\|LeafB` | The clade whose closest common ancestor joins the two leaves. Leaf label and colored strip use all leaves in it; node, branch and colored range use the ancestor node. | Leaf label, node, branch, colored range, colored strip |
+| `CONTAINS==GCA` | Every leaf whose name contains GCA. | Leaf label, node, branch, colored range, colored strip |
+| `NOT_CONTAINS==GCA` | Every leaf whose name does not contain GCA. | Leaf label, node, branch, colored range, colored strip |
+| `STARTS_WITH==GCA / ENDS_WITH==_ref` | Every leaf whose name starts / ends with the text. | Leaf label, node, branch, colored range, colored strip |
+| `EQUALS==GCA_001234` | The leaf named exactly so. | Leaf label, node, branch, colored range, colored strip |
+| `REGEX==^GC[AF]_[0-9]+` | Every leaf whose name matches the regular expression (JavaScript syntax). | Leaf label, node, branch, colored range, colored strip |
 | `CONTAINS_I==ref` | _I before == ignores upper/lower case (works with every pattern above). Patterns compare with the names in the tree file, not with changed labels. | Leaf label, node, branch, colored range, colored strip |
-| `n-150` | Biloba's own number for a node (leaf label and colored strip use the tips below it). Only fits the exact same tree text; prefer TipA\|TipB. | Leaf label, node, branch, colored range, colored strip |
+| `n-150` | Biloba's own number for a node (leaf label and colored strip use the leaves below it). Only fits the exact same tree text; prefer LeafA\|LeafB. | Leaf label, node, branch, colored range, colored strip |
 
-Heatmap, bar, binary and sequence alignment rows must name a single tip exactly. Timescale rows name intervals of the time axis, not tips.
+Heatmap, bar, binary and sequence alignment rows must name a single leaf exactly. Timescale rows name intervals of the time axis, not leaves.
 
-Patterns (`CONTAINS==` to `REGEX==`) compare with the tip names in the tree file, not with labels changed by `new_label`. An empty pattern text or an invalid regular expression matches nothing. Leaf labels and strips use every tip in a clade; node symbols, branch styles and ranges use the clade's node.
+Patterns (`CONTAINS==` to `REGEX==`) compare with the leaf names in the tree file, not with labels changed by `new_label`. An empty pattern text or an invalid regular expression matches nothing. Leaf labels and strips use every leaf in a clade; node symbols, branch styles and ranges use the clade's node.
 
 (style-rules)=
 ## Style rules
 
-The Style Editor button at the right end of the toolbar edits rules such as "every tip whose name contains `Ref`: bold, red, star symbol". They are kept as two ordinary datasets, saved with the project: the label styles as a `leaf_label` dataset named `Label style rules`, the symbols as a `node` dataset named `Symbol style rules`, one row per rule with the rule's pattern as `id`. Like all datasets they are matched again whenever the tree changes (other trees of the file, rerooting, pruning), and a rule matching no tip is kept.
+The Style Editor button at the right end of the toolbar edits rules such as "every leaf whose name contains `Ref`: bold, red, star symbol". They are kept as two ordinary datasets, saved with the project: the label styles as a `leaf_label` dataset named `Label style rules`, the symbols as a `node` dataset named `Symbol style rules`, one row per rule with the rule's pattern as `id`. Like all datasets they are matched again whenever the tree changes (other trees of the file, rerooting, pruning), and a rule matching no leaf is kept.
 
-Lower rows win over higher ones. Styles set on one tip by hand win over rules, and rules win over other datasets.
+Lower rows win over higher ones. Styles set on one leaf by hand win over rules, and rules win over other datasets.
 
 ## Errors
 

@@ -825,6 +825,8 @@ textarea {
   white-space: nowrap;
   text-overflow: ellipsis;
   font-size: 12px;
+  /* Tall enough that overflow: hidden does not clip underscores below the baseline. */
+  line-height: 1.5;
   font-weight: 650;
   text-align: left;
 }
@@ -3159,38 +3161,241 @@ textarea {
   width: 100%;
 }
 
+/* One dataset's settings (DatasetEditorPanel): a head row (name; for style types where changes
+   go), then the settings in cards. */
 .dataset-panel-editor {
   display: grid;
   gap: 10px;
   min-width: 0;
 }
 
-.dataset-panel-editor .ant-alert {
-  padding: 8px 10px;
+/* The head row stays in view while the cards scroll under it. */
+.dataset-panel-head {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding-bottom: 2px;
+  background: #fff;
 }
 
-.dataset-panel-editor .ant-alert-message {
+.dataset-panel-name {
+  flex: 0 1 380px;
+  min-width: 220px;
+}
+
+.dataset-panel-name .appearance-control-row {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+}
+
+.dataset-panel-name .appearance-control-row > span {
+  color: #44523f;
+  font-weight: 600;
+}
+
+.dataset-element-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: #5d685e;
   font-size: 12px;
-  font-weight: 700;
 }
 
-.dataset-panel-editor .ant-alert-description {
-  font-size: 11px;
-  line-height: 1.45;
+/* The two choices of the help tooltip, one per bullet. */
+.dataset-element-mode-help {
+  margin: 0;
+  padding-left: 16px;
+  list-style: disc;
 }
 
-.dataset-panel-editor .dataset-element-mode {
+.dataset-element-mode-help li + li {
+  margin-top: 4px;
+}
+
+.dataset-element-mode-info {
+  flex: none;
+  color: #97a297;
+  cursor: help;
+}
+
+.dataset-cards {
   display: grid;
-  gap: 5px;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  align-items: stretch;
+  gap: 10px;
 }
 
-.dataset-panel-editor .dataset-element-mode .ant-radio-wrapper {
-  margin-inline-end: 0;
-  font-size: 11px;
+.dataset-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e1e7dd;
+  border-radius: 8px;
+  background: #fff;
 }
 
-.dataset-panel-editor .ant-collapse-content-box > .appearance-form {
-  padding-top: 2px;
+.dataset-card-head {
+  display: flex;
+  height: 32px;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border-bottom: 1px solid #edf1ea;
+  background: #f6f8f4;
+  color: var(--brand-green);
+}
+
+.dataset-card-head h4 {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  color: #2f3d33;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataset-card-body.appearance-form {
+  align-content: start;
+  gap: 7px;
+  padding: 10px;
+}
+
+/* A card whose "Show …" switch is off: its settings are dimmed but stay editable. */
+.dataset-card.is-off .dataset-card-body {
+  opacity: 0.5;
+  transition: opacity 120ms;
+}
+
+.dataset-card.is-off .dataset-card-body:hover,
+.dataset-card.is-off .dataset-card-body:focus-within {
+  opacity: 0.8;
+}
+
+.dataset-card .appearance-control-row {
+  grid-template-columns: minmax(76px, 42%) minmax(0, 1fr);
+}
+
+.dataset-toggle-row {
+  display: flex;
+  min-height: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #5d685e;
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.dataset-toggle-row.is-disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.dataset-pair-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dataset-pair-inputs .compact-prefix {
+  min-width: 22px;
+  font-weight: 600;
+}
+
+.dataset-pair-inputs .compact-prefix + .ant-input-number {
+  width: auto;
+  min-width: 0;
+  flex: 1;
+}
+
+.dataset-optional-control {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.dataset-optional-value {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+}
+
+.dataset-optional-value .ant-input-number,
+.dataset-optional-value .ant-color-picker-trigger {
+  width: 100%;
+}
+
+.dataset-optional-hint {
+  color: #8a958b;
+  font-size: 12px;
+}
+
+/* Bar and binary datasets: the color (and shape) of each data column, by name. */
+.dataset-column-styles {
+  display: grid;
+  max-height: 188px;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 4px 10px;
+  margin: -2px -4px;
+  padding: 2px 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dataset-column-styles.has-shapes {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dataset-column-style {
+  display: flex;
+  min-width: 0;
+  height: 26px;
+  align-items: center;
+  gap: 7px;
+}
+
+.dataset-column-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  color: #3d4b40;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataset-column-style .ant-select {
+  width: 112px;
+  flex: none;
+}
+
+/* Heatmap colors: minimum and maximum around a preview of the scale. */
+.dataset-color-scale {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.dataset-color-scale-bar {
+  height: 14px;
+  min-width: 24px;
+  flex: 1;
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 4px;
 }
 
 .dataset-list-editor {
@@ -3826,20 +4031,6 @@ textarea {
   margin-left: auto;
 }
 
-.dataset-subsections {
-  display: grid;
-  gap: 4px;
-}
-
-.dataset-subsection > h4 {
-  margin: 10px 0 6px;
-  color: #6b7568;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 /* Preferences → Dataset guide */
 .dataset-guide {
   display: grid;
@@ -4259,20 +4450,102 @@ textarea {
 }
 
 /* Dataset table editor (ui/datasetSheet/) */
+/* The toolbar, the grid and the status line in one frame. */
 .dataset-sheet {
   display: flex;
   height: 100%;
   min-height: 0;
   flex-direction: column;
-  gap: 8px;
+  overflow: hidden;
+  border: 1px solid #dfe5da;
+  border-radius: 8px;
+  background: #fff;
 }
 
 .dataset-sheet-toolbar {
   display: flex;
+  min-height: 38px;
   flex: 0 0 auto;
   flex-wrap: wrap;
   align-items: center;
+  gap: 2px;
+  padding: 4px 8px 4px 6px;
+  border-bottom: 1px solid #e3e8df;
+  background: #f6f8f4;
+}
+
+.dataset-sheet-tool.ant-btn {
+  height: 28px;
   gap: 6px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: #3d4b40;
+  font-size: 12px;
+}
+
+.dataset-sheet-tool.ant-btn.ant-btn-icon-only {
+  width: 28px;
+  padding: 0;
+}
+
+.dataset-sheet-tool.ant-btn .ant-btn-icon {
+  display: inline-flex;
+}
+
+.dataset-sheet-tool.ant-btn:not(:disabled):hover {
+  background: #e6eee3;
+  color: var(--brand-green);
+}
+
+.dataset-sheet-tool.ant-btn:not(:disabled):active {
+  background: #dae6d6;
+}
+
+.dataset-sheet-tool--danger.ant-btn:not(:disabled):hover {
+  background: #fbeceb;
+  color: #b03030;
+}
+
+.dataset-sheet-tool.ant-btn:disabled {
+  color: #b9c1b6;
+}
+
+.dataset-sheet-toolbar-divider {
+  width: 1px;
+  height: 18px;
+  flex: none;
+  margin: 0 6px;
+  background: #d9e0d4;
+}
+
+/* How many rows match the tree: green while all do, amber when some do not. */
+.dataset-sheet-match {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px 2px 8px;
+  border-radius: 999px;
+  background: #e8f0e5;
+  color: #3f6b3a;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.dataset-sheet-match::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6f9b69;
+  content: "";
+}
+
+.dataset-sheet-match.is-warning {
+  background: #fbf1df;
+  color: #9a6210;
+}
+
+.dataset-sheet-match.is-warning::before {
+  background: #e0a04a;
 }
 
 .dataset-editor-toolbar-end {
@@ -4348,8 +4621,6 @@ textarea {
   min-height: 0;
   flex: 1 1 auto;
   overflow: auto;
-  border: 1px solid #e3e8e0;
-  border-radius: 8px;
   outline: none;
   background: #fff;
   font-family: "Cascadia Code", Consolas, monospace;
@@ -4358,7 +4629,7 @@ textarea {
 }
 
 .dataset-sheet-grid:focus-visible {
-  border-color: var(--brand-green-border);
+  box-shadow: inset 0 0 0 1px var(--brand-green-border);
 }
 
 .dataset-sheet-canvas {
@@ -4601,7 +4872,10 @@ textarea {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  min-height: 20px;
+  min-height: 28px;
+  padding: 3px 10px;
+  border-top: 1px solid #edf1ea;
+  background: #fafbf9;
   color: #8a9488;
   font-size: 12px;
 }
@@ -4976,6 +5250,83 @@ textarea {
 
 .dataset-settings-body {
   padding-right: 2px;
+}
+
+/* With the table (DatasetTablePane): the settings above it, scrolling on their own when they need
+   more than about half of the window (or the height the splitter was dragged to), and the table
+   filling the rest. */
+.dataset-settings-modal--table .ant-modal-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dataset-settings-modal--table .dataset-settings-body {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  padding-right: 0;
+}
+
+.dataset-settings-modal--table .dataset-settings-options {
+  flex: 0 0 auto;
+  max-height: 48%;
+  min-height: 40px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px 2px 0;
+}
+
+.dataset-settings-modal--table .dataset-settings-options.is-sized {
+  max-height: none;
+}
+
+/* The bar between the settings and the table: drag it, or use the arrow keys, to share the height
+   between them; double-click gives the settings their own height again. */
+.dataset-settings-splitter {
+  position: relative;
+  height: 14px;
+  flex: none;
+  cursor: row-resize;
+  outline: none;
+  touch-action: none;
+}
+
+.dataset-settings-splitter::before {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: #e3e8df;
+  content: "";
+}
+
+.dataset-settings-splitter::after {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d3dbcf;
+  content: "";
+  transform: translateX(-50%);
+  transition: background 120ms;
+}
+
+.dataset-settings-splitter:hover::after,
+.dataset-settings-splitter:focus-visible::after,
+.dataset-settings-splitter.is-dragging::after {
+  background: #8fae89;
+}
+
+.dataset-settings-table {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 200px;
+  flex-direction: column;
 }
 
 /* Four buttons do not fit the window's default width: the row wraps, Delete and Close staying at

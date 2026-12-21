@@ -1,26 +1,40 @@
-import { AppearanceControlRow, FieldPair } from "../controls.jsx";
-import { DatasetNumberControl, DatasetNumberInput, DatasetPaletteEditor, DatasetShapeEditor } from "../datasetControls.jsx";
+import { AppearanceControlRow } from "../controls.jsx";
+import { DatasetColumnStyles, DatasetNumberControl, DatasetPaletteEditor, DatasetShapeEditor } from "../datasetControls.jsx";
 import { binaryColorPalette, binarySymbolShapes } from "../../../datasets/config.js";
 
-// Settings sections for a binary (presence/absence) dataset.
-export function addBinarySections({ commonName, config, dataset, labelControls, marginControl, sections, update, t }) {
-  if (dataset.type === "BINARY") {
-    sections.push(
-      { key: "general", label: t("General"), children: <div className="appearance-form">{commonName}{marginControl}</div> },
-      {
-        key: "symbol", label: t("Symbols"), children: (
-          <div className="appearance-form">
-            <AppearanceControlRow label={t("Shapes")}><DatasetShapeEditor values={binarySymbolShapes(dataset.config?.symbol)} onChange={(value) => update("symbol", "shape", value)} /></AppearanceControlRow>
-            <FieldPair items={[
-              { label: t("Size factor"), children: <DatasetNumberInput label={t("Size factor")} value={config("symbol", "size_factor", 1)} min={0.05} step={0.05} onChange={(value) => update("symbol", "size_factor", value)} /> },
-              { label: t("Spacing factor"), children: <DatasetNumberInput label={t("Spacing factor")} value={config("symbol", "spacing_factor", 0.2)} min={0} step={0.05} onChange={(value) => update("symbol", "spacing_factor", value)} /> }
-            ]} />
-            <DatasetNumberControl label={t("Border width")} value={config("symbol", "border_width", 1)} min={0} step={0.5} suffix="px" onChange={(value) => update("symbol", "border_width", value)} />
-            <AppearanceControlRow label={t("Color palette")}><DatasetPaletteEditor values={config("symbol", "color_palette", binaryColorPalette())} onChange={(value) => update("symbol", "color_palette", value)} /></AppearanceControlRow>
-          </div>
-        )
-      },
-      { key: "label", label: t("Labels"), children: labelControls() }
-    );
-  }
+// Settings of a binary (presence/absence) dataset: where it goes, the symbols, the shape and color
+// of each column, and the labels.
+export function addBinarySections({ config, dataset, labelSection, marginControl, sections, update, t }) {
+  if (dataset.type !== "BINARY") return;
+  const shapes = binarySymbolShapes(dataset.config?.symbol);
+  const palette = binaryColorPalette(dataset.config?.symbol);
+  sections.push(
+    { key: "general", label: t("General"), children: marginControl },
+    {
+      key: "symbol", label: t("Symbols"), children: (
+        <>
+          <DatasetNumberControl label={t("Size factor")} value={config("symbol", "size_factor", 1)} min={0.05} step={0.05} onChange={(value) => update("symbol", "size_factor", value)} />
+          <DatasetNumberControl label={t("Spacing factor")} value={config("symbol", "spacing_factor", 0.2)} min={0} step={0.05} onChange={(value) => update("symbol", "spacing_factor", value)} />
+          <DatasetNumberControl label={t("Border width")} value={config("symbol", "border_width", 1)} min={0} step={0.5} suffix="px" onChange={(value) => update("symbol", "border_width", value)} />
+        </>
+      )
+    },
+    {
+      key: "columns", label: t("Columns"), children: dataset.columns?.length ? (
+        <DatasetColumnStyles
+          columns={dataset.columns}
+          palette={palette}
+          onPaletteChange={(value) => update("symbol", "color_palette", value)}
+          shapes={shapes.length ? shapes : ["square"]}
+          onShapesChange={(value) => update("symbol", "shape", value)}
+        />
+      ) : (
+        <>
+          <AppearanceControlRow label={t("Shapes")}><DatasetShapeEditor values={shapes} onChange={(value) => update("symbol", "shape", value)} /></AppearanceControlRow>
+          <DatasetPaletteEditor values={palette} onChange={(value) => update("symbol", "color_palette", value)} />
+        </>
+      )
+    },
+    labelSection()
+  );
 }

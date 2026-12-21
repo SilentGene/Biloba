@@ -33,7 +33,7 @@ The id, start and end columns are required; the others are optional.
 
 | Column | Meaning |
 |---|---|
-| `id` | Name of the interval, such as Cretaceous. Rows name intervals, not tips. |
+| `id` | Name of the interval, such as Cretaceous. Rows name intervals, not leaves. |
 | `start` | Where the interval begins, in the units of the time axis as shown (for example Ma after the Time Tree section's scale). |
 | `end` | Where it ends. Either of start and end may be the older one. |
 | `color` | Band color. Default #d9d9d9. |

@@ -1,26 +1,29 @@
 # Editing datasets in a table
 
 The rows of a dataset can be edited in a table, as in a spreadsheet: type into cells, paste
-rows from Excel or another spreadsheet, fill a column, and see on the tree what the rows do
-before keeping them. The table edits the dataset's rows only; its settings stay in the dataset's
-window, and the file format is described in [Datasets](../formats/dataset/index.md).
+rows from Excel or another spreadsheet, fill a column, and see on the tree what the rows do.
+The table edits the dataset's rows only; its settings are above it in the dataset's window, and
+the file format is described in [Datasets](../formats/dataset/index.md).
 
 ## Opening the table
 
-- **A dataset you have**: open its window from the Datasets list and choose **Edit in table**.
-  The window **Edit Dataset TOML manually** switches between the table and the text with
-  **Edit in table** and **Edit as text**; edits made in one show in the other.
+- **A dataset you have**: click it in the Datasets list. Its window shows the settings at the
+  top and the table below them. (**Edit Dataset TOML manually** edits the same dataset as text.)
 - **A new dataset**: click **+** beside *Datasets* and choose **New dataset…**. Pick a type
-  (they are grouped as tree styles, tracks beside the tips and the time axis) and give it a
+  (they are grouped as tree styles, tracks beside the leaves and the time axis) and give it a
   name; the table opens with the type's columns and no rows.
 
 MSA datasets, whose data is an alignment rather than rows, have no table. The label and symbol
 style rules open the **Style Editor** window instead.
 
-Nothing changes in the project until you choose **Apply changes** (**Add dataset** for a new
-one), which is one step of the app's undo. **Cancel** or the window's **×** asks before
-leaving edits that were not applied. If you switch to another file while the table is open, it
-can be applied only once you switch back.
+In a dataset's window, edits to the table are applied as you make them, like its settings: a
+moment after each edit the tree is drawn again, and each such step can be undone with the app's
+undo (Ctrl+Z outside the table). When the rows change elsewhere (a setting that is applied to
+all rows, undo, or **Edit Dataset TOML manually**), the table shows them.
+
+A new dataset is added only when you choose **Add dataset**. **Cancel** or the window's **×**
+asks before leaving rows that were not added. If you switch to another file while that table is
+open, it can be added only once you switch back.
 
 ## Moving and editing
 
@@ -77,7 +80,7 @@ be deleted.
 
 Cells show their values the way Biloba reads them: color cells with a swatch, columns with a
 fixed set of values (font styles, shapes, `true`/`false`) with a list to choose from. In the `id`
-column, typing suggests the tip names of the shown tree.
+column, typing suggests the leaf names of the shown tree.
 
 A value that Biloba would refuse, so that the dataset cannot be applied, is marked as an error;
 a value that would be ignored is marked as a warning. Point at a marked cell to see why. The
@@ -86,11 +89,11 @@ and read what is wrong with it.
 
 ## The table and the tree
 
-A dot before a row's number shows whether the row matches a tip or clade of the shown tree, and
-the toolbar counts the rows that match. **Add all tips** adds a row for every tip that has none
+A dot before a row's number shows whether the row matches a leaf or clade of the shown tree, and
+the toolbar counts the rows that match. **Add all leaves** adds a row for every leaf that has none
 yet, in the order of the tree, so that only the other columns are left to fill.
 
-While **Show on tree** is on, the tree is drawn with the table as it is, a moment after each
-edit, before anything is applied; switch it off to see the tree as it was. For trees with more
-than 5,000 tips it starts off, as drawing them again after each edit can be slow. The window
-**Edit Dataset TOML manually** has the same switch.
+In the table of a new dataset, while **Show on tree** is on, the tree is drawn with the table
+as it is, a moment after each edit, before the dataset is added; switch it off to see the tree
+as it was. For trees with more than 5,000 leaves it starts off, as drawing them again after each
+edit can be slow. The window **Edit Dataset TOML manually** has the same switch.

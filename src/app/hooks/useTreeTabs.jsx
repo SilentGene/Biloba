@@ -39,7 +39,7 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
 
     const content = sampledTrees.length === 1
       ? t(
-          "This tree contains {total} tip labels. Biloba is showing about {shown} labels in the current layout to keep rendering responsive. You can try showing all labels, but rendering may be slower. All tips and branches are still present.",
+          "This tree contains {total} leaf labels. Biloba is showing about {shown} labels in the current layout to keep rendering responsive. You can try showing all labels, but rendering may be slower. All leaves and branches are still present.",
           {
             total: sampledTrees[0].sampling.leafCount.toLocaleString(),
             shown: sampledTrees[0].sampling.visibleCount.toLocaleString()
@@ -47,11 +47,11 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
         )
       : (
           <div>
-            <p>{t("Some loaded trees contain many tip labels. Biloba is sampling labels to keep rendering responsive. You can try showing all labels, but rendering may be slower. All tips and branches are still present.")}</p>
+            <p>{t("Some loaded trees contain many leaf labels. Biloba is sampling labels to keep rendering responsive. You can try showing all labels, but rendering may be slower. All leaves and branches are still present.")}</p>
             <ul>
               {sampledTrees.map((tab, index) => (
                 <li key={`${tab.name}-${index}`}>
-                  {tab.name}: {t("{count} tips", { count: tab.sampling.leafCount.toLocaleString() })}, {t("about {value} labels shown", { value: tab.sampling.visibleCount.toLocaleString() })}
+                  {tab.name}: {t("{count} leaves", { count: tab.sampling.leafCount.toLocaleString() })}, {t("about {value} labels shown", { value: tab.sampling.visibleCount.toLocaleString() })}
                 </li>
               ))}
             </ul>
@@ -59,14 +59,14 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
         );
 
     Modal.confirm({
-      title: t("Tip labels are being sampled"),
+      title: t("Leaf labels are being sampled"),
       content: (
         <>
           {content}
           <p>{t("You can switch this at any time with Sample labels under Leaf Text.")}</p>
         </>
       ),
-      okText: t("Show all tip labels"),
+      okText: t("Show all leaf labels"),
       cancelText: t("Keep sampled labels"),
       // The opened file is the active one now; its view settings remember the choice.
       onOk: () => updateEditor((present) => ({
@@ -84,10 +84,10 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
     if (!trees.length) return;
     const shownNames = 8;
     Modal.warning({
-      title: t("Some tips have the same name"),
+      title: t("Some leaves have the same name"),
       content: (
         <>
-          <p>{t("A dataset row that names one of these tips styles only one of them, and edits to them are saved by node number. Give each tip its own name in the tree file to style them separately.")}</p>
+          <p>{t("A dataset row that names one of these leaves styles only one of them, and edits to them are saved by node number. Give each leaf its own name in the tree file to style them separately.")}</p>
           <ul>
             {trees.map((tab, index) => (
               <li key={`${tab.name}-${index}`}>

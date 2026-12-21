@@ -75,7 +75,7 @@ test("MinVAR and MAD root positions stay where they are today", () => {
 });
 
 test("rerooting rejects trees it cannot handle", () => {
-  assert.throws(() => rerootNewickByMethod("(A:1,B:1);", "midpoint"), /at least 3 tips/);
+  assert.throws(() => rerootNewickByMethod("(A:1,B:1);", "midpoint"), /at least 3 leaves/);
   assert.throws(() => rerootNewickByMethod("(A,B,C);", "midpoint"), /branch lengths/);
   assert.throws(() => rerootNewickByMethod(tree, "nope"), /Unknown rerooting method/);
 });

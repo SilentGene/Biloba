@@ -1,6 +1,7 @@
 import { Button, Checkbox, Form, Input, InputNumber, Select } from "antd";
 import { useState } from "react";
 import { AppearanceControlRow, CheckboxRow, CompactRow, FieldPair, PtInput, PxInput, SwatchPicker } from "./controls.jsx";
+import { DatasetToggleRow } from "./datasetControls.jsx";
 import { timeAxisProblem } from "../../model/timeAxis.js";
 import { formatTimeValue, shownAgeRange } from "../../model/timeTree.js";
 import { icsChartVersion } from "../../datasets/icsChart.js";
@@ -65,8 +66,8 @@ function Note({ children, warning = false }) {
 function detectionText(info, t) {
   if (!info || !(info.height > 0)) return t("This tree has no branch lengths.");
   if (info.reason === "intervals") return t("Recognised as a time tree: its nodes have age intervals ({key}).", { key: info.ageIntervalKey });
-  if (info.reason === "ultrametric") return t("Recognised as a time tree: all tips are equally far from the root.");
-  return t("Not recognised as a time tree: the tips are at different distances from the root.");
+  if (info.reason === "ultrametric") return t("Recognised as a time tree: all leaves are equally far from the root.");
+  return t("Not recognised as a time tree: the leaves are at different distances from the root.");
 }
 
 // Nullable number input: empty means "automatic".
@@ -109,7 +110,7 @@ function NodeBarControls({ settings, timeTree, update, updateColor }) {
       <Subheading>{t("Node bars")}</Subheading>
       <CheckboxRow>
         <Checkbox checked={settings.showNodeBars} onChange={(event) => update({ showNodeBars: event.target.checked })}>{t("Show node bars")}</Checkbox>
-        <Checkbox disabled={disabled} checked={settings.nodeBarTips} onChange={(event) => update({ nodeBarTips: event.target.checked })}>{t("At tips too")}</Checkbox>
+        <Checkbox disabled={disabled} checked={settings.nodeBarTips} onChange={(event) => update({ nodeBarTips: event.target.checked })}>{t("At leaves too")}</Checkbox>
       </CheckboxRow>
       {settings.showNodeBars && problem && <Note warning>{t("Node bars are drawn only in the rectangular and circular layouts, with branch lengths.")}</Note>}
       <AppearanceControlRow label={t("Interval")}>
@@ -219,7 +220,7 @@ export function TimeTreeControls({ settings, timeTree, update, updateColor, onAd
           </AppearanceControlRow>
           <FieldPair items={[
             {
-              label: settings.timeDirection === "date" ? t("Date of youngest tip") : t("Age of youngest tip"),
+              label: settings.timeDirection === "date" ? t("Date of youngest leaf") : t("Age of youngest leaf"),
               children: <InputNumber value={settings.timeOffset} onChange={(timeOffset) => update({ timeOffset: timeOffset ?? 0 })} />
             },
             {
@@ -271,14 +272,17 @@ export function TimeTreeControls({ settings, timeTree, update, updateColor, onAd
 }
 
 // The grid of the time axis: in the Time Tree section and again in a timescale dataset's settings,
-// both editing the same view settings.
-export function TimeGridControls({ settings, update, updateColor }) {
+// both editing the same view settings. In the dataset's settings (`inCard`) the grid is switched on
+// and off in the card's title, and its options are switches.
+export function TimeGridControls({ settings, update, updateColor, inCard = false }) {
   const { t } = useLanguage();
   return (
     <>
-      <Checkbox checked={settings.showTimeGrid} onChange={(event) => update({ showTimeGrid: event.target.checked })}>
-        {t("Show grid with the axis")}
-      </Checkbox>
+      {!inCard && (
+        <Checkbox checked={settings.showTimeGrid} onChange={(event) => update({ showTimeGrid: event.target.checked })}>
+          {t("Show grid with the axis")}
+        </Checkbox>
+      )}
       <AppearanceControlRow label={t("Style")}>
         <Select disabled={!settings.showTimeGrid} value={settings.timeGridStyle} options={translateOptions(gridStyleOptions, t)} onChange={(timeGridStyle) => update({ timeGridStyle })} />
       </AppearanceControlRow>
@@ -286,7 +290,9 @@ export function TimeGridControls({ settings, update, updateColor }) {
         <SwatchPicker label={t("Grid color")} value={settings.timeGridColor} disabled={!settings.showTimeGrid} onChange={updateColor("timeGridColor")} />
         <PxInput value={settings.timeGridWidth} min={0.1} step={0.1} onChange={(timeGridWidth) => update({ timeGridWidth })} />
       </CompactRow>
-      <Checkbox disabled={!settings.showTimeGrid} checked={settings.timeGridMinor} onChange={(event) => update({ timeGridMinor: event.target.checked })}>{t("At minor ticks")}</Checkbox>
+      {inCard
+        ? <DatasetToggleRow label={t("At minor ticks")} disabled={!settings.showTimeGrid} checked={settings.timeGridMinor} onChange={(timeGridMinor) => update({ timeGridMinor })} />
+        : <Checkbox disabled={!settings.showTimeGrid} checked={settings.timeGridMinor} onChange={(event) => update({ timeGridMinor: event.target.checked })}>{t("At minor ticks")}</Checkbox>}
     </>
   );
 }

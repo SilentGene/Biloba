@@ -30,10 +30,10 @@ line_width = 2  # The width of the line, in pixels.
 
 sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
 
-# The first column can be "tip node label" (i.e., leaf label), or patterns:
+# The first column can be "leaf node label" (i.e., leaf label), or patterns:
 # 1) leaf_label1|leaf_label9: find all leaves under their most recent common ancestor
-# 2) CONTAINS==GCA: find all the tip nodes with labels containing "GCA"
-# 3) NOT_CONTAINS==GCA: find all the tip nodes with labels not containing "GCA"
+# 2) CONTAINS==GCA: find all the leaf nodes with labels containing "GCA"
+# 3) NOT_CONTAINS==GCA: find all the leaf nodes with labels not containing "GCA"
 # colors indicated in the color column will be used for filling the box style strip, or for coloring the line and bracket styles. Colors can be specified in hex format (e.g., "#ff0000" for red) or rgb format (e.g., "rgb(255,0,0)" for red)
 data = """
 id	strip_label	color

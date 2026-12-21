@@ -7,7 +7,7 @@ color_scheme = "clustal"
 # Positions shown (1-based, inclusive); without end_position up to 1000 positions are shown
 start_position = 1
 # end_position = 60
-# Font size relative to the tip spacing; it also sets the column width
+# Font size relative to the leaf spacing; it also sets the column width
 size_factor = 1
 show_residues = true
 show_ruler = true
@@ -33,7 +33,7 @@ ignore_gaps = false
 show_conservation = true
 conservation_colors = true
 
-# Aligned sequences in FASTA form; names must match tip names
+# Aligned sequences in FASTA form; names must match leaf names
 data = """
 >AAMD-1
 MADKLFINALKKKFEESPEEKYTKFYTFGGWKQSERKTEFVNAGKEIAAKRGIPAYNPDIGTPLG

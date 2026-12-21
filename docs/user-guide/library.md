@@ -11,8 +11,8 @@ opened last (**Show all** lists the rest of a collection; Recent shows five). Co
 ## The file list
 
 In the Library window each file is a row with columns: its name with its folder under it, when it
-was last opened, its number of tips, the types of its datasets, and the collections it is in (in a
-collection, the other collections it is in). A narrow window leaves out the tips and the
+was last opened, its number of leaves, the types of its datasets, and the collections it is in (in a
+collection, the other collections it is in). A narrow window leaves out the leaves and the
 collections, and a very narrow one the date too.
 
 For a Biloba project (`.toml`), the datasets column has a small symbol for each type of dataset in
@@ -20,7 +20,7 @@ it, with a number when there are several of one type; point at a symbol to see i
 color says what the datasets do:
 
 - green: they style the tree itself (`leaf_label`, `node`, `branch`, `colored_range`);
-- violet: tracks drawn beside the tips (`colored_strip`, `heatmap`, `bar`, `binary`, `MSA`);
+- violet: tracks drawn beside the leaves (`colored_strip`, `heatmap`, `bar`, `binary`, `MSA`);
 - amber: the time axis (`timescale`).
 
 Hand-made styles and style rules are datasets too, so they show as well. The desktop app reads
@@ -56,7 +56,7 @@ cannot change it; making and changing collections needs the desktop app.
 - **Rename**: double-click the collection, or use the pencil button above its files.
 - **Delete**: the bin button above its files. Only the list goes; the files stay on disk.
 - **Add files**, in any of these ways:
-  - **Add files** above the list picks files on disk without opening them. Their number of tips
+  - **Add files** above the list picks files on disk without opening them. Their number of leaves
     shows once they have been opened.
   - **Add to collection** (the folder with a +) of a file in Recent or in another collection lists
     every collection with a checkbox, and has a field to make a new one.
@@ -67,7 +67,7 @@ cannot change it; making and changing collections needs the desktop app.
 - **Remove a file**: the **×** of its row in the collection.
 
 The collections column shows the other collections a file is in. Opening or saving a file updates
-its date and number of tips in every collection that holds it.
+its date and number of leaves in every collection that holds it.
 
 ## Search
 

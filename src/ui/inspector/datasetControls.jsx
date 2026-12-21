@@ -4,6 +4,7 @@ import {
   InputNumber,
   Select,
   Space,
+  Switch,
   Tooltip
 } from "antd";
 import { Plus } from "lucide-react";
@@ -134,11 +135,95 @@ export function DatasetSwatch({ label, value, onChange, fallback = "#000000", ou
   );
 }
 
+// An on/off setting: its name at the left, a switch at the right end of the row.
+export function DatasetToggleRow({ label, checked, onChange, disabled = false }) {
+  return (
+    <label className={`dataset-toggle-row${disabled ? " is-disabled" : ""}`}>
+      <span>{label}</span>
+      <Switch size="small" checked={checked} disabled={disabled} onChange={onChange} />
+    </label>
+  );
+}
+
+// Offset X and Y in one row.
+export function DatasetOffsetRow({ x, y, onChangeX, onChangeY, step = 0.5 }) {
+  const { t } = useLanguage();
+  const field = (axis, label, value, onChange) => (
+    <Space.Compact block>
+      <span className="compact-prefix">{axis}</span>
+      <InputNumber aria-label={label} value={value} step={step} onChange={(next) => onChange(next === null ? undefined : next)} />
+    </Space.Compact>
+  );
+  return (
+    <AppearanceControlRow label={t("Offset")}>
+      <div className="dataset-pair-inputs">
+        {field("X", t("Offset X"), x, onChangeX)}
+        {field("Y", t("Offset Y"), y, onChangeY)}
+      </div>
+    </AppearanceControlRow>
+  );
+}
+
+// A setting that can be left out: a switch, and its value next to it while it is on.
+export function DatasetOptionalRow({ label, checked, onChange, children }) {
+  return (
+    <AppearanceControlRow label={label}>
+      <div className="dataset-optional-control">
+        <Switch size="small" checked={checked} onChange={onChange} aria-label={typeof label === "string" ? label : undefined} />
+        <div className="dataset-optional-value">{children}</div>
+      </div>
+    </AppearanceControlRow>
+  );
+}
+
 export function DatasetColorControl({ label, value, onChange, fallback = "#000000" }) {
   return (
     <AppearanceControlRow label={label}>
       <FloatingStyleColorPicker value={value || fallback} showText onChangeComplete={(color) => onChange(colorToHex(color, fallback))} />
     </AppearanceControlRow>
+  );
+}
+
+// Each value of a list (colors, shapes) for every data column, where the list repeats from its
+// start when it is shorter than the columns.
+function perColumn(values, count, fallback) {
+  const list = Array.isArray(values) && values.length ? values : [fallback];
+  return Array.from({ length: count }, (_, index) => list[index % list.length]);
+}
+
+/**
+ * The color (and, for binary datasets, the shape) of each data column, named by the column. A
+ * change writes the list out for every column, so the other columns keep how they look.
+ * @param {{ columns: string[], palette: string[], onPaletteChange: (palette: string[]) => void,
+ *   shapes?: string[], onShapesChange?: (shapes: string[]) => void }} props
+ */
+export function DatasetColumnStyles({ columns, palette, onPaletteChange, shapes, onShapesChange }) {
+  const { t } = useLanguage();
+  const colors = perColumn(palette, columns.length, "#1f77b4");
+  const columnShapes = shapes ? perColumn(shapes, columns.length, "square") : null;
+  const shapeOptions = translateOptions(binaryShapeOptions, t);
+  return (
+    <div className={`dataset-column-styles${columnShapes ? " has-shapes" : ""}`}>
+      {columns.map((column, index) => (
+        <div className="dataset-column-style" key={index}>
+          <DatasetSwatch
+            label={column}
+            value={colors[index]}
+            onChange={(color) => onPaletteChange(colors.map((value, itemIndex) => itemIndex === index ? color : value))}
+          />
+          <span className="dataset-column-name" title={column}>{column}</span>
+          {columnShapes && (
+            <Select
+              aria-label={column}
+              value={columnShapes[index]}
+              options={shapeOptions}
+              popupMatchSelectWidth={false}
+              onChange={(shape) => onShapesChange(columnShapes.map((value, itemIndex) => itemIndex === index ? shape : value))}
+            />
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
 

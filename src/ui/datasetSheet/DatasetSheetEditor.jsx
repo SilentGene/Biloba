@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, Tooltip } from "antd";
-import { ListPlus, Redo2, Rows3, Trash2, Undo2 } from "lucide-react";
+import { Redo2, Undo2 } from "lucide-react";
 import { useLanguage } from "../../i18n.jsx";
 import { deleteRows, insertRows } from "../../datasets/sheetEdits.js";
 import { rowIsEmpty } from "../../datasets/sheetModel.js";
@@ -9,18 +9,30 @@ import { SheetGrid } from "./SheetGrid.jsx";
 import { useSheetHistory } from "./useSheetHistory.js";
 import { useCellKinds } from "./cellKinds.jsx";
 import { AddColumnButton, ColorByValueButton, ColorByValueDialog, RenameColumnDialog, useSheetContextMenu } from "./SheetMenus.jsx";
+import { RowAppendIcon, RowDeleteIcon, RowInsertAboveIcon } from "./sheetIcons.jsx";
 
 const start = { row: 0, column: 0 };
 
-function ToolButton({ icon: Icon, label, onClick, disabled, children }) {
+// A toolbar button: an icon, with its name beside it when `showLabel`, else in its tooltip.
+function ToolButton({ icon, label, onClick, disabled, showLabel = false, danger = false }) {
   return (
     <Tooltip title={label} mouseEnterDelay={0.5}>
-      <Button size="small" icon={<Icon size={14} />} onClick={onClick} disabled={disabled} aria-label={label}>
-        {children}
+      <Button
+        type="text"
+        size="small"
+        className={`dataset-sheet-tool${danger ? " dataset-sheet-tool--danger" : ""}`}
+        icon={icon}
+        onClick={onClick}
+        disabled={disabled}
+        aria-label={label}
+      >
+        {showLabel ? label : null}
       </Button>
     </Tooltip>
   );
 }
+
+const ToolDivider = () => <span className="dataset-sheet-toolbar-divider" aria-hidden="true" />;
 
 // Keys the app would take (undo, open, find, duplicate) stay in the table while it has the focus.
 function keepTableKeys(event) {
@@ -100,19 +112,20 @@ export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolba
 
   return (
     <div className="dataset-sheet" onKeyDown={keepTableKeys}>
-      <div className="dataset-sheet-toolbar">
-        <ToolButton icon={Undo2} label={t("Undo")} onClick={() => { undo(); focusGrid(); }} disabled={!canUndo} />
-        <ToolButton icon={Redo2} label={t("Redo")} onClick={() => { redo(); focusGrid(); }} disabled={!canRedo} />
-        <span className="dataset-sheet-toolbar-gap" />
-        <ToolButton icon={ListPlus} label={t("Add row")} onClick={addRow}>{t("Add row")}</ToolButton>
-        <ToolButton icon={Rows3} label={t("Insert rows above")} onClick={insertAbove} />
+      <div className="dataset-sheet-toolbar" role="toolbar">
+        <ToolButton icon={<Undo2 size={16} strokeWidth={1.8} />} label={t("Undo")} onClick={() => { undo(); focusGrid(); }} disabled={!canUndo} />
+        <ToolButton icon={<Redo2 size={16} strokeWidth={1.8} />} label={t("Redo")} onClick={() => { redo(); focusGrid(); }} disabled={!canRedo} />
+        <ToolDivider />
+        <ToolButton icon={<RowAppendIcon />} label={t("Add row")} showLabel onClick={addRow} />
+        <ToolButton icon={<RowInsertAboveIcon />} label={t("Insert rows above")} onClick={insertAbove} />
         <ToolButton
-          icon={Trash2}
+          icon={<RowDeleteIcon />}
           label={rowsSelected > 1 ? t("Delete {count} rows", { count: rowsSelected }) : t("Delete row")}
           onClick={removeRows}
           disabled={range.top >= sheet.rows.length}
+          danger
         />
-        <span className="dataset-sheet-toolbar-gap" />
+        <ToolDivider />
         <AddColumnButton api={api} />
         <ColorByValueButton api={api} onOpen={() => setColorOpen(true)} />
         {tools?.(api)}

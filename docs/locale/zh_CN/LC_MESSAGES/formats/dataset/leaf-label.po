@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"POT-Creation-Date: 2026-12-22 00:43+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -29,7 +29,7 @@ msgstr "`[[dataset.leaf_label]]`"
 
 #: ../../formats/dataset/leaf-label.md:7
 msgid ""
-"Change how tip labels look: color, background, size, bold/italic, or "
+"Change how leaf labels look: color, background, size, bold/italic, or "
 "replace the text."
 msgstr "改变末端标签的样子：颜色、背景、大小、粗体/斜体，或者替换文字。"
 
@@ -50,7 +50,7 @@ msgstr "设置项"
 msgid "Meaning"
 msgstr "含义"
 
-#: ../../formats/dataset/leaf-label.md:13
+#: ../../formats/dataset/leaf-label.md:15
 msgid "`sep`"
 msgstr "`sep`"
 
@@ -72,7 +72,7 @@ msgstr "除 id 外，所有列都可以省略。"
 msgid "Column"
 msgstr "列"
 
-#: ../../formats/dataset/leaf-label.md:21
+#: ../../formats/dataset/leaf-label.md:23
 msgid "`font_size`"
 msgstr "`font_size`"
 
@@ -80,7 +80,7 @@ msgstr "`font_size`"
 msgid "Label size, a number above 0."
 msgstr "标签大小，大于 0 的数字。"
 
-#: ../../formats/dataset/leaf-label.md:23
+#: ../../formats/dataset/leaf-label.md:24
 msgid "`font_style`"
 msgstr "`font_style`"
 
@@ -88,7 +88,7 @@ msgstr "`font_style`"
 msgid "Normal, Bold, Italic or Bold-Italic."
 msgstr "Normal、Bold、Italic 或 Bold-Italic。"
 
-#: ../../formats/dataset/leaf-label.md:24
+#: ../../formats/dataset/leaf-label.md:25
 msgid "`font_color`"
 msgstr "`font_color`"
 
@@ -96,7 +96,7 @@ msgstr "`font_color`"
 msgid "Text color, e.g. #d62728."
 msgstr "文字颜色，例如 #d62728。"
 
-#: ../../formats/dataset/leaf-label.md:25
+#: ../../formats/dataset/leaf-label.md:26
 msgid "`background_color`"
 msgstr "`background_color`"
 
@@ -104,13 +104,15 @@ msgstr "`background_color`"
 msgid "Color behind the label."
 msgstr "标签背景色。"
 
-#: ../../formats/dataset/leaf-label.md:26
+#: ../../formats/dataset/leaf-label.md:27
 msgid "`new_label`"
 msgstr "`new_label`"
 
 #: ../../formats/dataset/leaf-label.md:27
-msgid "Text shown instead of the tip name."
-msgstr "用来代替末端名称显示的文字。"
+msgid ""
+"Text shown instead of the leaf name. Text wrapped in `<i>…</i>` is drawn "
+"in italics, e.g. CdhD `<i>Methanosarcina</i>`."
+msgstr "用来代替末端名称显示的文字。用 `<i>…</i>` 包住的文字显示为斜体，例如 CdhD `<i>Methanosarcina</i>`。"
 
 #: ../../formats/dataset/leaf-label.md:29
 msgid "Example file `leaf_label.toml`"

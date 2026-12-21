@@ -27,7 +27,7 @@ export const coloredStripStyleOptions = [
 
 export const coloredStripStartOptions = [
   { value: "outside", label: msg("Outside leaf label rows") },
-  { value: "middle", label: msg("Aligned with tip centers") }
+  { value: "middle", label: msg("Aligned with leaf centers") }
 ];
 
 export const coloredStripLabelPositionOptions = [

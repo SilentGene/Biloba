@@ -20,11 +20,11 @@ export function pruneNewickWithTreemmer(source, options = {}) {
     ? null
     : Number(options.targetRelativeTreeLength);
 
-  if (originalTips < MIN_TIPS) throw new Error(msg("Treemmer pruning requires at least 3 tips"));
+  if (originalTips < MIN_TIPS) throw new Error(msg("Treemmer pruning requires at least 3 leaves"));
   if (requestedTips === null && targetRelativeTreeLength === null) throw new Error(msg("Choose a Treemmer pruning target"));
   if (requestedTips !== null) {
-    if (!Number.isInteger(requestedTips)) throw new Error(msg("Target tips must be an integer"));
-    if (requestedTips < MIN_TIPS) throw new Error(msg("Treemmer keeps at least 3 tips"));
+    if (!Number.isInteger(requestedTips)) throw new Error(msg("Target leaf count must be an integer"));
+    if (requestedTips < MIN_TIPS) throw new Error(msg("Treemmer keeps at least 3 leaves"));
     if (requestedTips >= originalTips) {
       return resultForTree(tree, originalTips, originalTreeLength);
     }
@@ -47,7 +47,7 @@ export function pruneNewickWithTreemmer(source, options = {}) {
         : (1 - totalTreeLength(tree) / originalTreeLength) / (1 - targetRelativeTreeLength));
     }
     const pair = findClosestTreemmerPair(tree.leafList);
-    if (!pair) throw new Error(msg("Treemmer could not find a neighboring tip pair"));
+    if (!pair) throw new Error(msg("Treemmer could not find a neighboring leaf pair"));
     pruneLeaf(tree, pickLeafToPrune(pair, random));
     tree.clearCaches();
   }

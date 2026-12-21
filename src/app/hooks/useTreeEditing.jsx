@@ -140,11 +140,11 @@ export function useTreeEditing({
     }
     const targetTips = Math.round(Number(pruneDraft.tips));
     if (pruneDialog === "tips" && (!Number.isFinite(targetTips) || targetTips < 3)) {
-      setStatus(t("Treemmer pruning needs a target of at least 3 tips"));
+      setStatus(t("Treemmer pruning needs a target of at least 3 leaves"));
       return;
     }
     if (pruneDialog === "tips" && targetTips >= treeStats.leaves) {
-      setStatus(t("Choose a pruning target smaller than the current tip count"));
+      setStatus(t("Choose a pruning target smaller than the current leaf count"));
       return;
     }
     try {
@@ -161,12 +161,12 @@ export function useTreeEditing({
         setStatus(t("Reducing cancelled"));
         return;
       }
-      if (!(await updateActiveTreeNewick(result.newick, `${treeSource} (pruned: Treemmer ${result.remainingTips} tips)`))) {
+      if (!(await updateActiveTreeNewick(result.newick, `${treeSource} (pruned: Treemmer ${result.remainingTips} leaves)`))) {
         setStatus(t("Reducing cancelled"));
         return;
       }
       const rtl = result.relativeTreeLength === null ? "" : `, RTL ${(result.relativeTreeLength * 100).toFixed(1)}%`;
-      setStatus(t("Treemmer pruned {pruned} tips; {remaining} tips remain{rtl}", { pruned: result.prunedTips.toLocaleString(), remaining: result.remainingTips.toLocaleString(), rtl }));
+      setStatus(t("Treemmer pruned {pruned} leaves; {remaining} leaves remain{rtl}", { pruned: result.prunedTips.toLocaleString(), remaining: result.remainingTips.toLocaleString(), rtl }));
     } catch (error) {
       setStatus(t("Could not prune with Treemmer: {message}", { message: t(error.message) }));
     }

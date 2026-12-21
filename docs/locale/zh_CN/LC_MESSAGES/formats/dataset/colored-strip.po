@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"POT-Creation-Date: 2026-12-22 00:43+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -30,7 +30,7 @@ msgstr "`[[dataset.colored_strip]]`"
 
 #: ../../formats/dataset/colored-strip.md:7
 msgid ""
-"A strip, line or bracket beside the tip labels marking groups of tips "
+"A strip, line or bracket beside the leaf labels marking groups of leaves "
 "(habitat, taxonomy, cluster), with optional text."
 msgstr "在末端标签旁边画色带、线条或括号，标出一组末端（生境、分类、聚类），可附文字。"
 
@@ -51,7 +51,7 @@ msgstr "设置项"
 msgid "Meaning"
 msgstr "含义"
 
-#: ../../formats/dataset/colored-strip.md:13
+#: ../../formats/dataset/colored-strip.md:15
 msgid "`strip_style`"
 msgstr "`strip_style`"
 
@@ -61,18 +61,18 @@ msgid ""
 "bracket. Default box."
 msgstr "形状：box、line、square bracket、extended square bracket 或 curly bracket。默认 box。"
 
-#: ../../formats/dataset/colored-strip.md:15
+#: ../../formats/dataset/colored-strip.md:16
 msgid "`start_position`"
 msgstr "`start_position`"
 
 #: ../../formats/dataset/colored-strip.md:16
 msgid ""
-"outside: a strip covers the whole rows of its first and last tips; "
-"middle: it runs from the center of the first tip to the center of the "
+"outside: a strip covers the whole rows of its first and last leaves; "
+"middle: it runs from the center of the first leaf to the center of the "
 "last. Default outside."
 msgstr "outside：色带覆盖首尾末端所在的整行；middle：色带从第一个末端的中心画到最后一个末端的中心。默认 outside。"
 
-#: ../../formats/dataset/colored-strip.md:16
+#: ../../formats/dataset/colored-strip.md:17
 msgid "`margin_left`"
 msgstr "`margin_left`"
 
@@ -82,7 +82,7 @@ msgid ""
 " example 0.5). Default 0."
 msgstr "轨道前面留出的空白，以轨道间距为单位（例如 0.5）。默认 0。"
 
-#: ../../formats/dataset/colored-strip.md:17
+#: ../../formats/dataset/colored-strip.md:18
 msgid "`strip_width`"
 msgstr "`strip_width`"
 
@@ -90,7 +90,7 @@ msgstr "`strip_width`"
 msgid "Width of the strip in pixels. Default 15."
 msgstr "色带宽度（像素）。默认 15。"
 
-#: ../../formats/dataset/colored-strip.md:18
+#: ../../formats/dataset/colored-strip.md:19
 msgid "`box_border_width`"
 msgstr "`box_border_width`"
 
@@ -98,7 +98,7 @@ msgstr "`box_border_width`"
 msgid "Outline width of the box style, in pixels. Default 1."
 msgstr "box 样式的边框宽度（像素）。默认 1。"
 
-#: ../../formats/dataset/colored-strip.md:19
+#: ../../formats/dataset/colored-strip.md:20
 msgid "`box_border_color`"
 msgstr "`box_border_color`"
 
@@ -106,7 +106,7 @@ msgstr "`box_border_color`"
 msgid "Outline color of the box style. Default #000000."
 msgstr "box 样式的边框颜色。默认 #000000。"
 
-#: ../../formats/dataset/colored-strip.md:20
+#: ../../formats/dataset/colored-strip.md:21
 msgid "`line_width`"
 msgstr "`line_width`"
 
@@ -114,7 +114,7 @@ msgstr "`line_width`"
 msgid "Line width of the line and bracket styles, in pixels. Default 2."
 msgstr "line 和括号样式的线宽（像素）。默认 2。"
 
-#: ../../formats/dataset/colored-strip.md:21
+#: ../../formats/dataset/colored-strip.md:22
 msgid "`show_labels`"
 msgstr "`show_labels`"
 
@@ -122,7 +122,7 @@ msgstr "`show_labels`"
 msgid "true writes each row's strip_label. Default true."
 msgstr "true 时写出每行的 strip_label。默认 true。"
 
-#: ../../formats/dataset/colored-strip.md:22
+#: ../../formats/dataset/colored-strip.md:23
 msgid "`label_font_size`"
 msgstr "`label_font_size`"
 
@@ -130,7 +130,7 @@ msgstr "`label_font_size`"
 msgid "Text size. Default 10."
 msgstr "文字大小。默认 10。"
 
-#: ../../formats/dataset/colored-strip.md:23
+#: ../../formats/dataset/colored-strip.md:24
 msgid "`label_color`"
 msgstr "`label_color`"
 
@@ -138,7 +138,7 @@ msgstr "`label_color`"
 msgid "Text color. Default #000000."
 msgstr "文字颜色。默认 #000000。"
 
-#: ../../formats/dataset/colored-strip.md:24
+#: ../../formats/dataset/colored-strip.md:25
 msgid "`label_color_auto`"
 msgstr "`label_color_auto`"
 
@@ -148,7 +148,7 @@ msgid ""
 "(inside labels only). Default false."
 msgstr "true 时根据色带颜色自动选用黑色或白色文字（仅 inside 标签）。默认 false。"
 
-#: ../../formats/dataset/colored-strip.md:25
+#: ../../formats/dataset/colored-strip.md:26
 msgid "`label_position`"
 msgstr "`label_position`"
 
@@ -156,7 +156,7 @@ msgstr "`label_position`"
 msgid "inside (on the strip) or outside (beyond it). Default inside."
 msgstr "inside（写在色带上）或 outside（写在色带外侧）。默认 inside。"
 
-#: ../../formats/dataset/colored-strip.md:26
+#: ../../formats/dataset/colored-strip.md:27
 msgid "`label_rotation`"
 msgstr "`label_rotation`"
 
@@ -164,7 +164,7 @@ msgstr "`label_rotation`"
 msgid "Rotation in degrees. Default 90."
 msgstr "旋转角度（度）。默认 90。"
 
-#: ../../formats/dataset/colored-strip.md:27
+#: ../../formats/dataset/colored-strip.md:28
 msgid "`label_offset_x`"
 msgstr "`label_offset_x`"
 
@@ -174,27 +174,27 @@ msgid ""
 "the radius); negative values go the other way. Default 0."
 msgstr "文字向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。"
 
-#: ../../formats/dataset/colored-strip.md:28
+#: ../../formats/dataset/colored-strip.md:29
 msgid "`label_offset_y`"
 msgstr "`label_offset_y`"
 
 #: ../../formats/dataset/colored-strip.md:29
 msgid ""
 "Moves the text down, in pixels (in the circular layout: round the circle "
-"in the order of the tips); negative values go the other way. Default 0."
+"in the order of the leaves); negative values go the other way. Default 0."
 msgstr "文字向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。"
 
-#: ../../formats/dataset/colored-strip.md:29
+#: ../../formats/dataset/colored-strip.md:30
 msgid "`show_name`"
 msgstr "`show_name`"
 
 #: ../../formats/dataset/colored-strip.md:30
 msgid ""
-"true writes the dataset's name before the first tip, like a bar chart's "
+"true writes the dataset's name before the first leaf, like a bar chart's "
 "name. Default false."
 msgstr "true 时在第一个末端之前写出数据集名称，与柱状图的名称相同。默认 false。"
 
-#: ../../formats/dataset/colored-strip.md:30
+#: ../../formats/dataset/colored-strip.md:31
 msgid "`name_font_size`"
 msgstr "`name_font_size`"
 
@@ -202,7 +202,7 @@ msgstr "`name_font_size`"
 msgid "Size of the name. Default 10."
 msgstr "名称的字号。默认 10。"
 
-#: ../../formats/dataset/colored-strip.md:31
+#: ../../formats/dataset/colored-strip.md:32
 msgid "`name_color`"
 msgstr "`name_color`"
 
@@ -210,7 +210,7 @@ msgstr "`name_color`"
 msgid "Color of the name. Default #000000."
 msgstr "名称的颜色。默认 #000000。"
 
-#: ../../formats/dataset/colored-strip.md:32
+#: ../../formats/dataset/colored-strip.md:33
 msgid "`name_rotation`"
 msgstr "`name_rotation`"
 
@@ -221,7 +221,7 @@ msgid ""
 "(circular layout); 90 lays it flat. Default 0."
 msgstr "文字顺时针旋转的角度：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"
 
-#: ../../formats/dataset/colored-strip.md:33
+#: ../../formats/dataset/colored-strip.md:34
 msgid "`name_offset_x`"
 msgstr "`name_offset_x`"
 
@@ -231,17 +231,17 @@ msgid ""
 "the radius); negative values go the other way. Default 0."
 msgstr "名称向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。"
 
-#: ../../formats/dataset/colored-strip.md:34
+#: ../../formats/dataset/colored-strip.md:35
 msgid "`name_offset_y`"
 msgstr "`name_offset_y`"
 
 #: ../../formats/dataset/colored-strip.md:35
 msgid ""
 "Moves the name down, in pixels (in the circular layout: round the circle "
-"in the order of the tips); negative values go the other way. Default 0."
+"in the order of the leaves); negative values go the other way. Default 0."
 msgstr "名称向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。"
 
-#: ../../formats/dataset/colored-strip.md:35
+#: ../../formats/dataset/colored-strip.md:36
 msgid "`sep`"
 msgstr "`sep`"
 
@@ -263,7 +263,7 @@ msgstr "除 id 外，所有列都可以省略。"
 msgid "Column"
 msgstr "列"
 
-#: ../../formats/dataset/colored-strip.md:42
+#: ../../formats/dataset/colored-strip.md:44
 msgid "`strip_label`"
 msgstr "`strip_label`"
 
@@ -271,7 +271,7 @@ msgstr "`strip_label`"
 msgid "Text written by the strip."
 msgstr "写在色带旁的文字。"
 
-#: ../../formats/dataset/colored-strip.md:44
+#: ../../formats/dataset/colored-strip.md:45
 msgid "`color`"
 msgstr "`color`"
 
@@ -279,7 +279,7 @@ msgstr "`color`"
 msgid "Strip color."
 msgstr "色带颜色。"
 
-#: ../../formats/dataset/colored-strip.md:45
+#: ../../formats/dataset/colored-strip.md:46
 msgid "`strip_style, strip_width, …`"
 msgstr "`strip_style, strip_width, …`"
 

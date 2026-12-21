@@ -12,7 +12,7 @@ There are two ways to connect:
 | Undo | Ctrl+Z in the app, or the `undo` tool | The `undo` tool |
 | Changes on disk | Only through `save` and `export_image` | The same; save before the server stops |
 
-Both offer the same 33 tools and the same resources.
+Both offer the same 34 tools and the same resources.
 
 ## Live connection
 
@@ -21,8 +21,10 @@ Both offer the same 33 tools and the same resources.
 3. Register Biloba with the assistant. For Claude Code, click **Copy** beside the command the dialog shows and run it in a terminal:
 
    ```powershell
-   claude mcp add --transport http biloba http://127.0.0.1:52718/mcp --header "Authorization: Bearer <token>"
+   claude mcp add --scope user --transport http biloba http://127.0.0.1:52718/mcp --header "Authorization: Bearer <token>"
    ```
+
+   `--scope user` registers Biloba for every folder you open Claude Code in, not only the current one. Claude Code loads it when a session starts, so start a new session afterwards. After **New token**, remove the old registration with `claude mcp remove biloba --scope user` and run the new command.
 
    For other clients that connect to MCP servers over HTTP, the dialog shows a configuration to copy:
 
@@ -61,7 +63,7 @@ npm run mcp
 Usually the assistant starts it. For Claude Code:
 
 ```powershell
-claude mcp add biloba -- node D:/Biloba/mcp/server.js
+claude mcp add --scope user biloba -- node D:/Biloba/mcp/server.js
 ```
 
 For Claude Desktop and other clients that start servers themselves, add to their configuration (with the path to your copy of Biloba):
@@ -84,8 +86,8 @@ The server keeps its trees in memory for as long as it runs. Ask the assistant t
 
 | Tool | What it does |
 |---|---|
-| `get_session` | Open files and trees, the active file's datasets (with ids that match no node), legends, collapsed and rotated nodes, and whether the active tree is shown as a time tree (its root age, unit and age intervals) |
-| `get_tree` | A tree as a summary, an indented outline with a ref for every node (and its age in a time tree), a list of tips, or Newick; paged for large trees |
+| `get_session` | Open files and trees, the active file's datasets (with ids that match no node), legends, collapsed and rotated nodes, notes, and whether the active tree is shown as a time tree (its root age, unit and age intervals) |
+| `get_tree` | A tree as a summary, an indented outline with a ref for every node (and its age in a time tree), a list of leaves, or Newick; paged for large trees |
 | `find_nodes` | Nodes by name, pattern, kind or support value |
 | `get_dataset` | A dataset's full text and the ids that match no node |
 | `get_style_rules`, `get_view_settings` | The style rules and all view settings |
@@ -111,12 +113,13 @@ The server keeps its trees in memory for as long as it runs. Ask the assistant t
 | `set_clade_name` | Name a clade and set how the name and the collapsed triangle look |
 | `collapse`, `rotate` | Collapse or expand clades; swap the order of children |
 | `add_colored_range`, `add_colored_strip` | A colored box behind a clade, or a strip beside it |
-| `replace_tip_labels` | Find and replace in the shown tip labels (the tree keeps the original names) |
-| `set_style_rules` | Styles for every tip whose name matches a pattern |
+| `replace_tip_labels` | Find and replace in the shown leaf labels (the tree keeps the original names) |
+| `set_style_rules` | Styles for every leaf whose name matches a pattern |
 | `add_dataset`, `update_dataset`, `remove_dataset` | Datasets of any type, from TOML text or a file; rename, change settings, add or change rows, show or hide |
 | `add_geological_timescale` | The geological time scale (ICS) for a time tree's ages, as a timescale dataset |
 | `add_legend`, `update_legend`, `remove_legend` | Legends, written by hand or inferred from a dataset |
 | `set_view_settings` | Layout, label sizes, colors and the other view settings |
+| `set_notes` | Write or add to the project's notes, and show them on the canvas or not |
 | `undo`, `redo` | Undo or redo edits of the active file |
 | `run_commands` | Several tools in one call and one undo step; if one fails, nothing changes |
 
@@ -126,10 +129,10 @@ Every edit applies to the active tree's file. Styles, ranges and strips are stor
 
 Tools that take nodes accept the same forms as dataset ids (see [Dataset files](../formats/dataset/index.md)):
 
-- a tip name: `Escherichia_coli`;
-- two tips, for their closest common ancestor: `"A|B"` or `["A", "B"]`;
+- a leaf name: `Escherichia_coli`;
+- two leaves, for their closest common ancestor: `"A|B"` or `["A", "B"]`;
 - a clade name;
-- a tip name pattern, such as `CONTAINS==GCA` or `REGEX==^Seq[0-9]+$` (every matching tip);
+- a leaf name pattern, such as `CONTAINS==GCA` or `REGEX==^Seq[0-9]+$` (every matching leaf);
 - an internal id such as `n-12`, as a last resort. `get_tree` with the outline format shows a ref for every node that the assistant can use.
 
 Rerooting and pruning renumber the internal ids. Dataset rows that name nodes by such an id are rewritten to fit the new tree, and the reply says which ones were rewritten (`dataset_ids: "abort"` refuses the change instead).
@@ -153,7 +156,7 @@ Things to ask the assistant once Biloba is connected:
 - "Open `D:/data/16S.nwk`, reroot it with MAD and collapse every clade with support below 50."
 - "Color the branches of the clade of `Bacillus_subtilis` and `Bacillus_cereus` red and label it *Bacillus*."
 - "Add a heatmap from `D:/data/abundance.tsv`, show a legend for it, and take a screenshot."
-- "Make the tips whose names start with `GCA_` bold and blue, then save the project to `D:/data/16S.toml` and export a PDF next to it."
+- "Make the leaves whose names start with `GCA_` bold and blue, then save the project to `D:/data/16S.toml` and export a PDF next to it."
 
 ## For developers
 
@@ -171,7 +174,7 @@ Things to ask the assistant once Biloba is connected:
 | `mcp/server.js` | The standalone server (MCP SDK, stdio): file access, resources |
 | `mcp/renderer.js` | Drawing for the standalone server: serves the app page with Vite and opens it in a headless browser |
 
-The commands work on the editor state the app uses, with the same reducers and helpers as the app's own hooks, so the assistant's edits follow the same rules as the user's: datasets are matched live, nodes are saved by tip names, and the undo history is the app's.
+The commands work on the editor state the app uses, with the same reducers and helpers as the app's own hooks, so the assistant's edits follow the same rules as the user's: datasets are matched live, nodes are saved by leaf names, and the undo history is the app's.
 
 To add a tool: add a command to `commands.js` (kind `read`, `file` or `edit`), its definition to `tools.js`, and a test to `tests/automation.test.js`; both servers pick it up. `tests/mcpProtocol.test.js` covers the protocol and `tests/imageCommands.test.js` the image tools. The test that draws with a real browser runs only when asked:
 

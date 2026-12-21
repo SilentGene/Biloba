@@ -25,7 +25,8 @@ export function datasetDocs() {
   const zh = datasetGuideText("zh-CN");
   const map = {};
   const tr = (e, z) => { if (e && z) map[e] = z; return e; };
-  const cell = (s) => s.replace(/\|/g, "\\|");
+  // <i>…</i> (italic markup in new_label) is shown as code, not read as HTML by Markdown.
+  const cell = (s) => s.replace(/\|/g, "\\|").replace(/<i>[^<]*<\/i>|<\/?i>/g, (tag) => "`" + tag + "`");
   const code = (s) => "`" + s + "`";
   const anchors = {
     leaf_label: "dataset-leaf-label", node: "dataset-node", branch: "dataset-branch",
@@ -61,7 +62,7 @@ export function datasetDocs() {
   page("index");
   h(1, "Biloba dataset files", "Biloba 数据集文件");
   p(en.overview.paragraphs[0], zh.overview.paragraphs[0]);
-  p("Dataset files are [TOML](https://toml.io) text files (`.toml`) and can be written by hand or with any spreadsheet plus a text editor. Each dataset's rows name tips or clades of the tree; Biloba matches them by tip name and draws the dataset. Rows that match nothing are listed after loading, so you can see what did not fit. `examples/datasets/` has one example for every type.",
+  p("Dataset files are [TOML](https://toml.io) text files (`.toml`) and can be written by hand or with any spreadsheet plus a text editor. Each dataset's rows name leaves or clades of the tree; Biloba matches them by leaf name and draws the dataset. Rows that match nothing are listed after loading, so you can see what did not fit. `examples/datasets/` has one example for every type.",
     "数据集文件是 [TOML](https://toml.io) 文本文件（`.toml`），可以手写，也可以用任意电子表格加文本编辑器来写。数据集的每一行指向树上的末端或 clade，Biloba 按末端名称匹配后画出来。没有匹配上的行会在载入后列出来，方便检查。`examples/datasets/` 里每种类型都有一个示例。");
   p("The same explanations are in the app under Preferences → Dataset guide.",
     "应用里的“偏好设置 → 数据集使用说明”中也有同样的说明。");
@@ -112,7 +113,7 @@ export function datasetDocs() {
   p(en.ids.paragraphs[0], zh.ids.paragraphs[0]);
   out.push(table(en.ids.head, zh.ids.head, en.ids.rows, zh.ids.rows), "");
   p(en.ids.note, zh.ids.note);
-  p("Patterns (`CONTAINS==` to `REGEX==`) compare with the tip names in the tree file, not with labels changed by `new_label`. An empty pattern text or an invalid regular expression matches nothing. Leaf labels and strips use every tip in a clade; node symbols, branch styles and ranges use the clade's node.",
+  p("Patterns (`CONTAINS==` to `REGEX==`) compare with the leaf names in the tree file, not with labels changed by `new_label`. An empty pattern text or an invalid regular expression matches nothing. Leaf labels and strips use every leaf in a clade; node symbols, branch styles and ranges use the clade's node.",
     "模式（`CONTAINS==` 到 `REGEX==`）比较的是树文件里的末端名称，不是被 `new_label` 改过的标签。模式文字为空或正则表达式无效时不匹配任何末端。末端标签和色带作用于 clade 里的每个末端；节点符号、分支样式和色块作用于 clade 的节点。");
 
   const styleRules = out;
@@ -134,10 +135,10 @@ export function datasetDocs() {
       "“时间树”分区可以用国际地层委员会（ICS）的国际年代地层表（CC BY 4.0）生成这样的数据集：选择层级（宙、代、纪、世、期）后点“添加为数据集”。年龄必须是以 Ma 为单位的距今年龄（把“单位”设为 Ma）。它只保留与树的年龄范围有交集的区间，颜色用年代表的颜色，`short_label` 用年代表的代号，最粗的层级离树最远。",
     ]],
     MSA: [[
-      "`data` holds aligned sequences in FASTA form instead of a table, so there is no `sep`. A line starting with `>` names a sequence (a tip name); the lines up to the next `>` are its residues, spaces dropped. `-`, `.` and `~` are gaps. Lines starting with `#` are ignored. All sequences must be equally long, and a name may appear once.",
+      "`data` holds aligned sequences in FASTA form instead of a table, so there is no `sep`. A line starting with `>` names a sequence (a leaf name); the lines up to the next `>` are its residues, spaces dropped. `-`, `.` and `~` are gaps. Lines starting with `#` are ignored. All sequences must be equally long, and a name may appear once.",
       "`data` 里是 FASTA 格式的比对序列而不是表格，所以没有 `sep`。以 `>` 开头的行给出序列名（末端名称），到下一个 `>` 之前的行是它的残基，空格会被去掉。`-`、`.` 和 `~` 表示空位。以 `#` 开头的行会被忽略。所有序列必须等长，每个名称只能出现一次。",
     ], [
-      "Drawn only in the rectangular layout. The consensus and conservation count every sequence of the dataset, whether a tip matches it or not; a project keeps them all.",
+      "Drawn only in the rectangular layout. The consensus and conservation count every sequence of the dataset, whether a leaf matches it or not; a project keeps them all.",
       "只在矩形布局中绘制。一致序列和保守性统计数据集里的所有序列，不论是否匹配到末端；项目会把它们全部保存。",
     ]],
   };
@@ -167,9 +168,9 @@ export function datasetDocs() {
   out = styleRules;
   out.push("(style-rules)=");
   h(2, "Style rules", "样式规则");
-  p("The Style Editor button at the right end of the toolbar edits rules such as \"every tip whose name contains `Ref`: bold, red, star symbol\". They are kept as two ordinary datasets, saved with the project: the label styles as a `leaf_label` dataset named `Label style rules`, the symbols as a `node` dataset named `Symbol style rules`, one row per rule with the rule's pattern as `id`. Like all datasets they are matched again whenever the tree changes (other trees of the file, rerooting, pruning), and a rule matching no tip is kept.",
+  p("The Style Editor button at the right end of the toolbar edits rules such as \"every leaf whose name contains `Ref`: bold, red, star symbol\". They are kept as two ordinary datasets, saved with the project: the label styles as a `leaf_label` dataset named `Label style rules`, the symbols as a `node` dataset named `Symbol style rules`, one row per rule with the rule's pattern as `id`. Like all datasets they are matched again whenever the tree changes (other trees of the file, rerooting, pruning), and a rule matching no leaf is kept.",
     "工具栏右端的样式编辑器按钮用来编辑这样的规则：“名称包含 `Ref` 的所有末端：粗体、红色、星形符号”。它们保存为两个普通数据集，随项目一起保存：标签样式是名为 `Label style rules` 的 `leaf_label` 数据集，符号是名为 `Symbol style rules` 的 `node` 数据集，每条规则一行，规则的模式写在 `id` 里。和所有数据集一样，树改变时（文件中的其他树、重新定根、修剪）会重新匹配，没有匹配到末端的规则也会保留。");
-  p("Lower rows win over higher ones. Styles set on one tip by hand win over rules, and rules win over other datasets.",
+  p("Lower rows win over higher ones. Styles set on one leaf by hand win over rules, and rules win over other datasets.",
     "下面的行优先于上面的行。手动设置在单个末端上的样式优先于规则，规则优先于其他数据集。");
 
   h(2, "Errors", "错误");

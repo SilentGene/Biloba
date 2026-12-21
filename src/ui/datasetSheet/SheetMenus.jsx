@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { Button, Checkbox, Dropdown, Input, Modal, Radio, Select, Tooltip } from "antd";
-import { Columns3, Palette } from "lucide-react";
 import { useLanguage } from "../../i18n.jsx";
 import { sheetColumn, sheetSchema } from "../../datasets/columnSchema.js";
+import { ColorByValueIcon, ColumnAppendIcon } from "./sheetIcons.jsx";
 import {
   addColumn, categoryPalettes, clearRange, colorByValue, colorGroup, deleteColumns, deleteRows, fillDown,
   idColumnIndex, insertRows, renameColumn
@@ -52,7 +52,7 @@ export function AddColumnButton({ api }) {
     api.focusGrid();
   };
   const button = (
-    <Button size="small" icon={<Columns3 size={14} />} onClick={matrix ? () => add() : undefined} disabled={!matrix && !missing.length}>
+    <Button type="text" size="small" className="dataset-sheet-tool" icon={<ColumnAppendIcon />} onClick={matrix ? () => add() : undefined} disabled={!matrix && !missing.length}>
       {t("Add column")}
     </Button>
   );
@@ -69,7 +69,7 @@ export function ColorByValueButton({ api, onOpen }) {
   if (!colorColumns(api.sheet).length) return null;
   return (
     <Tooltip title={t("Give every distinct value of a column its own color")} mouseEnterDelay={0.5}>
-      <Button size="small" icon={<Palette size={14} />} onClick={onOpen}>{t("Color by value")}</Button>
+      <Button type="text" size="small" className="dataset-sheet-tool" icon={<ColorByValueIcon />} onClick={onOpen}>{t("Color by value")}</Button>
     </Tooltip>
   );
 }

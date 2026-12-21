@@ -68,6 +68,34 @@ export function createDrawingPrimitives({
     return text;
   }
 
+  // A label with italic runs (<i>…</i> markup, model/labelMarkup.js): one text item per run, set
+  // side by side and grouped, so the label moves, rotates and is exported as one piece.
+  function buildRunsText(runs, point, options) {
+    const [x0, y0] = Array.isArray(point) ? point : [point.x, point.y];
+    let advance = 0;
+    const items = runs.filter((run) => run.text).map((run) => {
+      const item = buildText(run.text, [x0 + advance, y0], {
+        ...options,
+        justification: "left",
+        fontStyle: run.italic ? "italic" : options.fontStyle
+      });
+      advance += item.bounds.width;
+      return item;
+    });
+    const justification = options.justification || "left";
+    const shift = justification === "right" ? -advance : justification === "center" ? -advance / 2 : 0;
+    if (shift) items.forEach((item) => item.translate(new scope.Point(shift, 0)));
+    const group = new scope.Group({ insert: false });
+    group.addChildren(items);
+    return group;
+  }
+
+  function buildLabelText(content, point, options) {
+    return options.runs?.some((run) => run.italic)
+      ? buildRunsText(options.runs, point, options)
+      : buildText(content, point, options);
+  }
+
   function createText(content, point, options = {}) {
     return insertIntoActiveLayer(buildText(content, point, options));
   }
@@ -92,7 +120,8 @@ export function createDrawingPrimitives({
       fontStyle: labelStyle?.italic ? "italic" : "normal",
       justification: target.justification,
       rotation: (target.rotation || 0) + (target.flip ? 180 : 0),
-      rotationCenter: new scope.Point(target.guideTo)
+      rotationCenter: new scope.Point(target.guideTo),
+      runs: target.runs
     };
   }
 
@@ -101,7 +130,7 @@ export function createDrawingPrimitives({
     if (cached) return cached;
     const target = leafLabelGeometry(leaf);
     const options = leafTextOptions(target);
-    const text = buildText(target.label, target.textPoint, options);
+    const text = buildLabelText(target.label, target.textPoint, options);
     if (options.rotation) text.rotate(options.rotation, options.rotationCenter);
     const bounds = {
       left: text.bounds.left,
@@ -115,7 +144,7 @@ export function createDrawingPrimitives({
   }
 
   function drawText(content, point, options = {}) {
-    const text = buildText(content, point, options);
+    const text = buildLabelText(content, point, options);
     let group = null;
     if (options.background) {
       const bounds = text.bounds.expand(5, 3);

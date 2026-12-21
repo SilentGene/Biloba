@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Alert, Button, Modal } from "antd";
-import { EditOutlined } from "@ant-design/icons";
 import { useLanguage } from "../../i18n.jsx";
 import { DraggableModalFrame } from "../../ui/DraggableModalFrame.jsx";
 import { DatasetTypeSymbol } from "../../ui/DatasetTypeSymbols.jsx";
@@ -11,12 +10,13 @@ import { useSheetDecorations } from "../hooks/useSheetDecorations.jsx";
 
 const DatasetSheetEditor = lazy(() => import("../../ui/datasetSheet/DatasetSheetEditor.jsx"));
 
-// The table editor window for one dataset (or a new one). It does not cover the canvas, so the
-// tree stays in view while editing; nothing changes until "Apply changes".
+// The table window of a new dataset ("New dataset"). It does not cover the canvas, so the tree
+// stays in view while editing; nothing is added until "Add dataset". (A dataset that is there
+// already is edited in its settings window, DatasetSettingsDialog.)
 export function DatasetSheetDialog() {
   const { t } = useLanguage();
   const {
-    applyDatasetSheet, closeDatasetSheet, datasets, fileTabs, openSheetInTomlEditor, sheetDialog, sheetDialogStale, tree
+    applyDatasetSheet, closeDatasetSheet, fileTabs, sheetDialog, sheetDialogStale, tree
   } = useAppContext();
   const tipNames = useTipNames(tree);
   const [error, setError] = useState("");
@@ -28,7 +28,6 @@ export function DatasetSheetDialog() {
     setError("");
   }, [key, sheetDialog?.initialSheet]);
 
-  const dataset = sheetDialog?.mode === "edit" ? datasets.find((item) => item.id === sheetDialog.datasetId) : null;
   const decorations = useSheetDecorations(sheetDialog, tipNames);
   const changed = () => Boolean(sheetDialog && draftRef.current && !sheetsEqual(draftRef.current, sheetDialog.initialSheet));
 
@@ -60,11 +59,9 @@ export function DatasetSheetDialog() {
       wrapClassName="dataset-settings-modal-wrap"
       title={sheetDialog ? (
         <span className="dataset-settings-title">
-          {dataset
-            ? <span className="dataset-settings-title-swatch" style={{ background: dataset.color }} aria-hidden="true" />
-            : <DatasetTypeSymbol type={type} />}
-          <strong>{dataset?.name || sheetDialog.name}</strong>
-          <small>{sheetDialog.mode === "new" ? t("New dataset") : dataset?.type}</small>
+          <DatasetTypeSymbol type={type} />
+          <strong>{sheetDialog.name}</strong>
+          <small>{t("New dataset")}</small>
         </span>
       ) : null}
       open={Boolean(sheetDialog)}
@@ -73,15 +70,11 @@ export function DatasetSheetDialog() {
       onCancel={cancel}
       footer={sheetDialog ? (
         <div className="dataset-settings-footer">
-          {sheetDialog.mode === "edit" ? (
-            <Button icon={<EditOutlined />} disabled={sheetDialogStale} onClick={() => openSheetInTomlEditor(draftRef.current)}>
-              {t("Edit Dataset TOML manually")}
-            </Button>
-          ) : <span />}
+          <span />
           <span className="dataset-settings-footer-end">
             <Button onClick={cancel}>{t("Cancel")}</Button>
             <Button type="primary" disabled={sheetDialogStale} onClick={apply}>
-              {sheetDialog.mode === "new" ? t("Add dataset") : t("Apply changes")}
+              {t("Add dataset")}
             </Button>
           </span>
         </div>

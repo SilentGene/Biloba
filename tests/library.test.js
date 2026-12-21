@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   addCollection,
   addFilesToCollection,
@@ -18,6 +19,9 @@ import {
   sortedCollectionFiles
 } from "../src/io/library.js";
 import { exampleFiles, exampleLibraryFiles, findExample, isExamplePath } from "../src/examples.js";
+import { cachedNewickTree } from "../src/io/newick.js";
+import { readProjectToml } from "../src/io/projectFile.js";
+import { countLeaves } from "../src/model/tree.js";
 import {
   libraryRecentLength, maxRecentFiles, normalizeRecentFiles, shownRecentFiles, startRecentLength
 } from "../src/io/recentFiles.js";
@@ -169,6 +173,14 @@ test("the Examples collection names each example by a path that finds it again",
   assert.deepEqual(parseLibrary(serializeLibrary(library)), library);
   assert.equal(findExample("example:no-longer-there"), null);
   assert.equal(findExample("D:/trees/example:showcase"), null);
+});
+
+test("each example's leafCount, shown in the Library, is the tips of all its trees", () => {
+  for (const example of exampleFiles) {
+    const text = readFileSync(new URL(`../examples/showcase/${example.fileName}`, import.meta.url), "utf8");
+    const tips = readProjectToml(text).trees.reduce((sum, tree) => sum + countLeaves(cachedNewickTree(tree.newick)), 0);
+    assert.equal(example.leafCount, tips, example.id);
+  }
 });
 
 test("Recent keeps the files opened last, without repeats", () => {

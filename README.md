@@ -57,13 +57,13 @@ Installers for Windows, macOS and Linux are on the [Releases page](https://githu
 - **Tree formats**: Newick, Nexus, phyloXML, NeXML and phyJSON; several trees per file, each in its own tab.
 - **Layouts**: rectangular, circular and unrooted.
 - **Tree editing**: collapse, rotate, prune (Treemmer) and reroot (by hand, or midpoint, MinVAR or MAD), with full undo.
-- **Node styling**: label, symbol and branch styles for single nodes or whole clades, clade names, and style rules by tip name pattern.
+- **Node styling**: label, symbol and branch styles for single nodes or whole clades, clade names, and style rules by leaf name pattern.
 - **Time trees**: dated trees from BEAST, MCMCTree and others are recognised; node ages and age intervals as labels, node bars for the uncertainty, a time axis with grid, and the geological time scale (ICS) in one click (see [Time trees](https://silentgene.github.io/Biloba/docs/formats/dataset/time-trees.html)).
 - **Datasets**: many types, from label styles to heatmaps and sequence alignments (see [Supported datasets](#-supported-datasets)). They follow the tree through rerooting and pruning.
 - **Legends and scale bar**: written by hand or inferred from a dataset, placed anywhere on the canvas.
-- **Large trees**: trees with tens of thousands of tips; rerooting and pruning run in the background with progress and cancel.
+- **Large trees**: trees with tens of thousands of leaves; rerooting and pruning run in the background with progress and cancel.
 - **Export**: SVG, PNG, JPG and PDF.
-- **Projects**: everything in one readable `.toml` file (or Nexus with the project embedded), with nodes saved by tip names.
+- **Projects**: everything in one readable `.toml` file (or Nexus with the project embedded), with nodes saved by leaf names.
 - **GitHub storage**: sign in once, then open and save files in your own repositories; Ctrl+S commits (desktop app).
 - **AI assistants (MCP)**: dozens of tools for Claude, Codex, Gemini and other MCP clients, live in the running app or as a standalone server (see [below](#-ai-assistants-mcp)).
 - **Desktop and web**: Windows, macOS and Linux desktop app built with Tauri, plus a web version on GitHub Pages; both do all the work on your own computer.
@@ -96,7 +96,7 @@ D	87.21
 """
 ```
 
-Nodes are saved by tip names, never by internal ids, so a project still fits its trees if they are re-written in another order. Every block and setting is described in [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html).
+Nodes are saved by leaf names, never by internal ids, so a project still fits its trees if they are re-written in another order. Every block and setting is described in [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html).
 
 ## 🧬 Supported datasets
 
@@ -107,12 +107,12 @@ A dataset adds information to the tree. Click a type for its columns and setting
     <td align="center" width="33%">
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/leaf-label.html"><img src="docs/_static/datasets/leaf_label.svg" alt="Leaf label dataset" width="230"></a><br>
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/leaf-label.html"><b>Leaf labels</b></a> <code>leaf_label</code><br>
-      <sub>Color, background, size, bold or italic tip labels, or replace their text.</sub>
+      <sub>Color, background, size, bold or italic leaf labels, or replace their text.</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/node.html"><img src="docs/_static/datasets/node.svg" alt="Node symbol dataset" width="230"></a><br>
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/node.html"><b>Node symbols</b></a> <code>node</code><br>
-      <sub>Symbols on tips or internal nodes, e.g. to mark key genomes or well-supported clades.</sub>
+      <sub>Symbols on leaves or internal nodes, e.g. to mark key genomes or well-supported clades.</sub>
     </td>
     <td align="center" width="33%">
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/branch.html"><img src="docs/_static/datasets/branch.svg" alt="Branch style dataset" width="230"></a><br>
@@ -129,19 +129,19 @@ A dataset adds information to the tree. Click a type for its columns and setting
     <td align="center">
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/colored-strip.html"><img src="docs/_static/datasets/colored_strip.svg" alt="Colored strip dataset" width="230"></a><br>
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/colored-strip.html"><b>Colored strips</b></a> <code>colored_strip</code><br>
-      <sub>A strip, line or bracket beside the labels marking groups of tips, with optional text.</sub>
+      <sub>A strip, line or bracket beside the labels marking groups of leaves, with optional text.</sub>
     </td>
     <td align="center">
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/heatmap.html"><img src="docs/_static/datasets/heatmap.svg" alt="Heatmap dataset" width="230"></a><br>
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/heatmap.html"><b>Heatmaps</b></a> <code>heatmap</code><br>
-      <sub>A grid of cells beside the tips, one column per sample or variable, colored by value.</sub>
+      <sub>A grid of cells beside the leaves, one column per sample or variable, colored by value.</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/bar.html"><img src="docs/_static/datasets/bar.svg" alt="Bar chart dataset" width="230"></a><br>
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/bar.html"><b>Bar charts</b></a> <code>bar</code><br>
-      <sub>Bars beside the tips for values such as genome size or quality, single or stacked.</sub>
+      <sub>Bars beside the leaves for values such as genome size or quality, single or stacked.</sub>
     </td>
     <td align="center">
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/binary.html"><img src="docs/_static/datasets/binary.svg" alt="Binary trait dataset" width="230"></a><br>
@@ -151,7 +151,7 @@ A dataset adds information to the tree. Click a type for its columns and setting
     <td align="center">
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/msa.html"><img src="docs/_static/datasets/MSA.svg" alt="Sequence alignment dataset" width="230"></a><br>
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/msa.html"><b>Sequence alignments</b></a> <code>MSA</code><br>
-      <sub>An alignment beside the tips, colored by residue, with consensus and conservation.</sub>
+      <sub>An alignment beside the leaves, colored by residue, with consensus and conservation.</sub>
     </td>
   </tr>
   <tr>
@@ -181,7 +181,7 @@ ASW-3	0	0.0147
 """
 ```
 
-Rows name tips by `id`: a tip name, `TipA|TipB` for the clade the two tips span, or a pattern such as `CONTAINS==GCA`. `examples/datasets/` has an example of every type, and the app explains them all under Preferences → Dataset guide.
+Rows name leaves by `id`: a leaf name, `LeafA|LeafB` for the clade the two leaves span, or a pattern such as `CONTAINS==GCA`. `examples/datasets/` has an example of every type, and the app explains them all under Preferences → Dataset guide.
 
 ## 🤖 AI assistants (MCP)
 
@@ -190,11 +190,11 @@ Biloba offers its operations to AI assistants (Claude Code, Claude Desktop and o
 - **Live, in the desktop app**: Preferences → **AI connection** → switch on **Allow AI connections**. The app then listens on `http://127.0.0.1:52718/mcp` (only on this computer, with a token), and the dialog shows the command to register it, for example:
 
   ```bash
-  claude mcp add --transport http biloba http://127.0.0.1:52718/mcp --header "Authorization: Bearer <token>"
+  claude mcp add --scope user --transport http biloba http://127.0.0.1:52718/mcp --header "Authorization: Bearer <token>"
   ```
 
   You see every change the assistant makes, and Ctrl+Z undoes it.
-- **Standalone, without the app**: `npm run mcp` starts a stdio server from this source folder, for example `claude mcp add biloba -- node /path/to/Biloba/mcp/server.js`. It keeps its trees in memory until they are saved. For screenshots and image export it draws with the app's own code in a headless Edge, Chrome or Chromium already installed on the computer.
+- **Standalone, without the app**: `npm run mcp` starts a stdio server from this source folder, for example `claude mcp add --scope user biloba -- node /path/to/Biloba/mcp/server.js`. It keeps its trees in memory until they are saved. For screenshots and image export it draws with the app's own code in a headless Edge, Chrome or Chromium already installed on the computer.
 
 The tools, the ways to name nodes and the security rules are described in [Connecting AI assistants](https://silentgene.github.io/Biloba/docs/development/mcp.html).
 

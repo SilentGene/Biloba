@@ -47,7 +47,7 @@ export function TreeList() {
     return (
       <span className="sidebar-row-copy">
         <strong>{tab.name || t("Tree {number}", { number: index + 1 })}</strong>
-        <small>{t("{count} tips", { count: summary.leaves.toLocaleString() })} · Newick</small>
+        <small>{t("{count} leaves", { count: summary.leaves.toLocaleString() })} · Newick</small>
       </span>
     );
   };

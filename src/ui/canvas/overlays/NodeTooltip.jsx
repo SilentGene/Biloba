@@ -1,3 +1,4 @@
+import { plainLabelText } from "../../../model/labelMarkup.js";
 import { labelTextFromStyle } from "../../../model/styles.js";
 import { formatTimeValue, nodeInterval } from "../../../model/timeTree.js";
 import { useCanvasContext } from "../CanvasContext.js";
@@ -21,7 +22,7 @@ export function NodeTooltip() {
   // A leaf shows the label as drawn (after Replace, Edit text or a dataset's new label), with the original below it.
   const originalTipLabel = tooltipIsTip ? tooltipTitle : "";
   const shownTipLabel = tooltipIsTip
-    ? labelTextFromStyle(labelStyleForNode(tooltipMeta.node.id, "tip"), originalTipLabel)
+    ? plainLabelText(labelTextFromStyle(labelStyleForNode(tooltipMeta.node.id, "tip"), originalTipLabel))
     : "";
   const tipLabelChanged = tooltipIsTip && shownTipLabel !== originalTipLabel;
   // A time tree's node age, and its age interval, in the units shown on the time axis.

@@ -149,7 +149,7 @@ export function checkedNewick(treeSource, label) {
   } catch (error) {
     throw new Error(t("{label} is not a valid Newick tree: {message}", { label, message: error.message }));
   }
-  if (tipCount < 2) throw new Error(t("{label} has fewer than 2 tips", { label }));
+  if (tipCount < 2) throw new Error(t("{label} has fewer than 2 leaves", { label }));
   return treeSource;
 }
 
@@ -268,7 +268,7 @@ export function pruneNewickAtNodeId(source, normalizedNodeId) {
   if (!targetNode) throw new Error(t("Node not found"));
   if (!targetNode.parent) throw new Error(t("Cannot prune the root node"));
   const prunedTipCount = targetNode.applyPreOrder((node) => (node.isLeaf() ? 1 : 0)).reduce((sum, value) => sum + value, 0);
-  if (phyloTree.leafList.length - prunedTipCount < 2) throw new Error(t("Cannot prune below 2 remaining tips"));
+  if (phyloTree.leafList.length - prunedTipCount < 2) throw new Error(t("Cannot prune below 2 remaining leaves"));
 
   let cursor = targetNode.parent;
   cursor.removeChild(targetNode);

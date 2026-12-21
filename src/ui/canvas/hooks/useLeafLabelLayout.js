@@ -1,3 +1,4 @@
+import { labelRuns } from "../../../model/labelMarkup.js";
 import { labelTextFromStyle } from "../../../model/styles.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
 
@@ -10,7 +11,9 @@ export function useLeafLabelLayout({
 }) {
   function leafLabelGeometry(leaf) {
     const labelStyle = labelStyleForNode(leaf.id, "tip");
-    const label = labelTextFromStyle(labelStyle, leaf.name || leaf.id);
+    // `label` is the text as read; `runs` splits it where <i>…</i> markup switches to italics.
+    const runs = labelRuns(labelTextFromStyle(labelStyle, leaf.name || leaf.id));
+    const label = runs.map((run) => run.text).join("");
     const labelSize = labelStyle?.size ?? settings.labelSize * (labelStyle?.sizeFactor || 1);
     const width = Math.max(36, label.length * labelSize * 0.58);
     const pos = positions.get(leaf.id);
@@ -25,6 +28,7 @@ export function useLeafLabelLayout({
       return {
         leaf,
         label,
+        runs,
         labelSize,
         textPoint: [labelX, y + labelSize / 3],
         guideFrom: [x + (settings.invertTree ? -guideOffset : guideOffset), y],
@@ -54,6 +58,7 @@ export function useLeafLabelLayout({
       return {
         leaf,
         label,
+        runs,
         labelSize,
         textPoint: [x, y + labelSize / 3],
         guideFrom: [tipX + dirX * guideOffset, tipY + dirY * guideOffset],
@@ -77,6 +82,7 @@ export function useLeafLabelLayout({
     return {
       leaf,
       label,
+      runs,
       labelSize,
       textPoint: [x, y + labelSize / 3],
       guideFrom: [tipX + dirX * guideOffset, tipY + dirY * guideOffset],

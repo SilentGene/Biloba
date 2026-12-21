@@ -4,7 +4,7 @@
 
 `[[dataset.leaf_label]]`
 
-Change how tip labels look: color, background, size, bold/italic, or replace the text.
+Change how leaf labels look: color, background, size, bold/italic, or replace the text.
 
 ![Leaf label](../../_static/datasets/leaf_label.svg)
 
@@ -24,7 +24,7 @@ All columns are optional except id.
 | `font_style` | Normal, Bold, Italic or Bold-Italic. |
 | `font_color` | Text color, e.g. #d62728. |
 | `background_color` | Color behind the label. |
-| `new_label` | Text shown instead of the tip name. |
+| `new_label` | Text shown instead of the leaf name. Text wrapped in `<i>…</i>` is drawn in italics, e.g. CdhD `<i>Methanosarcina</i>`. |
 
 ## Example file `leaf_label.toml`
 
@@ -34,7 +34,7 @@ name = "Highlighted genomes"
 sep = "\t"
 data = """
 id	font_size	font_style	font_color	background_color	new_label
-GCA_001234		Bold	#d62728		
+GCA_001234		Bold	#d62728		<i>Escherichia coli</i> K-12
 GCA_005678	14	Italic		#fff2cc	Strain X
 CONTAINS==Methano			#336633		
 """

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"POT-Creation-Date: 2026-12-22 00:43+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -45,7 +45,9 @@ msgid "When a tree is opened, Biloba checks two things:"
 msgstr "打开一棵树时，Biloba 会检查两点："
 
 #: ../../formats/dataset/time-trees.md:12
-msgid "whether all tips are equally far from the root (an ultrametric tree), and"
+msgid ""
+"whether all leaves are equally far from the root (an ultrametric tree), "
+"and"
 msgstr "是否所有末端到根的距离都相等（超度量树）；"
 
 #: ../../formats/dataset/time-trees.md:13
@@ -58,7 +60,7 @@ msgstr "节点上是否带有年龄区间，例如 BEAST 的 `height_95%_HPD` �
 msgid ""
 "Either is enough. The note at the top of the Time Tree section says which"
 " one it found, or why the tree is not recognised. **Branch lengths are "
-"time** overrides the check: *Yes* for a dated tree whose tips were "
+"time** overrides the check: *Yes* for a dated tree whose leaves were "
 "sampled at different times, *No* for a tree that only happens to be "
 "ultrametric. Time trees count as rooted."
 msgstr ""
@@ -86,8 +88,8 @@ msgstr "年龄"
 
 #: ../../formats/dataset/time-trees.md:28
 msgid ""
-"The age of a node is how long before the youngest tip it lies: the "
-"youngest tip is 0 and ages grow towards the root."
+"The age of a node is how long before the youngest leaf it lies: the "
+"youngest leaf is 0 and ages grow towards the root."
 msgstr "节点的年龄是它比最年轻的末端早多久：最年轻的末端为 0，越靠近根年龄越大。"
 
 #: ../../formats/dataset/time-trees.md:31
@@ -98,43 +100,43 @@ msgstr "设置"
 msgid "Meaning"
 msgstr "含义"
 
-#: ../../formats/dataset/time-trees.md:31
+#: ../../formats/dataset/time-trees.md:33
 msgid "Scale"
 msgstr "换算"
 
-#: ../../formats/dataset/time-trees.md:31
+#: ../../formats/dataset/time-trees.md:33
 msgid ""
 "*Factor* multiplies the ages, for example by 100 when MCMCTree's time "
 "unit is 100 million years. *Root age* scales them so the root has the age"
 " you give."
 msgstr "*系数* 把年龄乘以一个数，例如 MCMCTree 的时间单位是一亿年时乘以 100。*根年龄* 按比例换算，使根的年龄等于你给定的值。"
 
-#: ../../formats/dataset/time-trees.md:33
+#: ../../formats/dataset/time-trees.md:34
 msgid "Count as"
 msgstr "表示为"
 
-#: ../../formats/dataset/time-trees.md:33
+#: ../../formats/dataset/time-trees.md:34
 msgid ""
-"*Ages before present* count back from the youngest tip; *Dates* count "
-"forward, for trees of samples taken over time (the youngest tip is then a"
-" date such as 2020.5)."
+"*Ages before present* count back from the youngest leaf; *Dates* count "
+"forward, for trees of samples taken over time (the youngest leaf is then "
+"a date such as 2020.5)."
 msgstr "*距今年龄* 从最年轻的末端往前数；*日期* 往后数，用于不同时间采集的样本构成的树（此时最年轻的末端是一个日期，例如 2020.5）。"
 
-#: ../../formats/dataset/time-trees.md:34
-msgid "Age of youngest tip / Date of youngest tip"
+#: ../../formats/dataset/time-trees.md:35
+msgid "Age of youngest leaf / Date of youngest leaf"
 msgstr "最年轻末端的年龄 / 最年轻末端的日期"
 
-#: ../../formats/dataset/time-trees.md:34
+#: ../../formats/dataset/time-trees.md:35
 msgid ""
 "Where the counting starts, for example 0, or the age of the youngest "
 "fossil."
 msgstr "计数的起点，例如 0，或最年轻化石的年龄。"
 
-#: ../../formats/dataset/time-trees.md:34
+#: ../../formats/dataset/time-trees.md:36
 msgid "Unit"
 msgstr "单位"
 
-#: ../../formats/dataset/time-trees.md:34
+#: ../../formats/dataset/time-trees.md:36
 msgid "Written on the axis, for example Ma."
 msgstr "写在坐标轴上，例如 Ma。"
 
@@ -165,8 +167,8 @@ msgstr "**区间**：树上有多种注释时选用哪一种。*自动* 会挑�
 
 #: ../../formats/dataset/time-trees.md:48
 msgid ""
-"**At tips too**: also for tips that have an interval (tips sampled at "
-"different times)."
+"**At leaves too**: also for leaves that have an interval (leaves sampled "
+"at different times)."
 msgstr "**末端也显示**：带有区间的末端也画出误差条（末端采样时间不同时）。"
 
 #: ../../formats/dataset/time-trees.md:49

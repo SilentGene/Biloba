@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"POT-Creation-Date: 2026-12-22 00:43+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -29,7 +29,7 @@ msgstr "`[[dataset.node]]`"
 
 #: ../../formats/dataset/node.md:7
 msgid ""
-"Draw a symbol on tips or internal nodes, for example to mark important "
+"Draw a symbol on leaves or internal nodes, for example to mark important "
 "genomes or well-supported clades."
 msgstr "在末端或内部节点上画符号，例如标出重要的基因组或支持率高的 clade。"
 
@@ -59,7 +59,7 @@ msgstr "设置项"
 msgid "Meaning"
 msgstr "含义"
 
-#: ../../formats/dataset/node.md:15 ../../formats/dataset/node.md:29
+#: ../../formats/dataset/node.md:17 ../../formats/dataset/node.md:31
 msgid "`node_size`"
 msgstr "`node_size`"
 
@@ -69,7 +69,7 @@ msgid ""
 "empty."
 msgstr "符号大小，大于 0 的数字。所有没有写这一列的行都用它。"
 
-#: ../../formats/dataset/node.md:17 ../../formats/dataset/node.md:31
+#: ../../formats/dataset/node.md:18 ../../formats/dataset/node.md:32
 msgid "`shape`"
 msgstr "`shape`"
 
@@ -79,7 +79,7 @@ msgid ""
 "own empty."
 msgstr "Circle、Triangle、Star 或 Rectangle。所有没有写这一列的行都用它。"
 
-#: ../../formats/dataset/node.md:18 ../../formats/dataset/node.md:32
+#: ../../formats/dataset/node.md:19 ../../formats/dataset/node.md:33
 msgid "`fill`"
 msgstr "`fill`"
 
@@ -87,7 +87,7 @@ msgstr "`fill`"
 msgid "Fill color. Used by every row that leaves its own empty."
 msgstr "填充色。所有没有写这一列的行都用它。"
 
-#: ../../formats/dataset/node.md:19 ../../formats/dataset/node.md:33
+#: ../../formats/dataset/node.md:20 ../../formats/dataset/node.md:34
 msgid "`border_color`"
 msgstr "`border_color`"
 
@@ -95,7 +95,7 @@ msgstr "`border_color`"
 msgid "Border color. Used by every row that leaves its own empty."
 msgstr "边框颜色。所有没有写这一列的行都用它。"
 
-#: ../../formats/dataset/node.md:20 ../../formats/dataset/node.md:34
+#: ../../formats/dataset/node.md:21 ../../formats/dataset/node.md:35
 msgid "`border_width`"
 msgstr "`border_width`"
 
@@ -103,7 +103,7 @@ msgstr "`border_width`"
 msgid "Border width, 0 or more. Used by every row that leaves its own empty."
 msgstr "边框宽度，0 或以上。所有没有写这一列的行都用它。"
 
-#: ../../formats/dataset/node.md:21 ../../formats/dataset/node.md:35
+#: ../../formats/dataset/node.md:22 ../../formats/dataset/node.md:36
 msgid "`scope`"
 msgstr "`scope`"
 
@@ -113,7 +113,7 @@ msgid ""
 "by every row that leaves its own empty. Default node."
 msgstr "node（只有这个节点）或 clade（这个节点及其下所有节点）。所有没有写这一列的行都用它。默认 node。"
 
-#: ../../formats/dataset/node.md:22
+#: ../../formats/dataset/node.md:23
 msgid "`sep`"
 msgstr "`sep`"
 
@@ -159,7 +159,7 @@ msgstr "边框宽度，0 或以上。"
 msgid "node (only this node) or clade (this node and every node below it)."
 msgstr "node（只有这个节点）或 clade（这个节点及其下所有节点）。"
 
-#: ../../formats/dataset/node.md:36
+#: ../../formats/dataset/node.md:37
 msgid "`label_font_size`"
 msgstr "`label_font_size`"
 
@@ -169,7 +169,7 @@ msgid ""
 " beside its triangle when the clade is collapsed."
 msgstr "节点名称的大小。内部节点的名称就是它的 clade 名，clade 折叠时显示在三角形旁。"
 
-#: ../../formats/dataset/node.md:37
+#: ../../formats/dataset/node.md:38
 msgid "`label_color`"
 msgstr "`label_color`"
 
@@ -177,7 +177,7 @@ msgstr "`label_color`"
 msgid "Color of the name."
 msgstr "名称颜色。"
 
-#: ../../formats/dataset/node.md:38
+#: ../../formats/dataset/node.md:39
 msgid "`label_font_style`"
 msgstr "`label_font_style`"
 
@@ -185,7 +185,7 @@ msgstr "`label_font_style`"
 msgid "Normal, Bold, Italic or Bold-Italic."
 msgstr "Normal、Bold、Italic 或 Bold-Italic。"
 
-#: ../../formats/dataset/node.md:39
+#: ../../formats/dataset/node.md:40
 msgid "`label_offset_x / label_offset_y`"
 msgstr "`label_offset_x / label_offset_y`"
 

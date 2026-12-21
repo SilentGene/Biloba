@@ -1,6 +1,5 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Alert, Button, Modal, Switch } from "antd";
-import { sheetFromText, sheetToText } from "../../datasets/sheetModel.js";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { Modal, Switch } from "antd";
 import { datasetWithEditedText } from "../../datasets/editing.js";
 import { useLanguage } from "../../i18n.jsx";
 import { DraggableModalFrame } from "../../ui/DraggableModalFrame.jsx";
@@ -9,19 +8,8 @@ import { useTipNames } from "../hooks/useDatasetSheet.js";
 import { livePreviewTipLimit, useLivePreview } from "../hooks/useSheetDecorations.jsx";
 
 const DatasetTomlCodeEditor = lazy(() => import("./DatasetTomlCodeEditor.jsx"));
-const DatasetSheetEditor = lazy(() => import("../../ui/datasetSheet/DatasetSheetEditor.jsx"));
 
-// The TOML as a table, for "Edit in table".
-function tableOf(text) {
-  try {
-    return { text, sheet: sheetFromText(text), key: crypto.randomUUID() };
-  } catch (error) {
-    return { error: error.message, key: crypto.randomUUID() };
-  }
-}
-
-// Edit a dataset's TOML by hand; "Edit in table" shows its data as a table in the same window,
-// whose edits are written straight into the text, and "Edit as text" goes back.
+// Edit a dataset's TOML by hand. (Its rows are edited as a table in the dataset's settings window.)
 export function DatasetSourceDialog() {
   const { applyDatasetEditor, datasetEditor, datasets, setDatasetEditor, setDatasetPreview, tree } = useAppContext();
   const tipNames = useTipNames(tree);
@@ -48,27 +36,13 @@ export function DatasetSourceDialog() {
   useLivePreview({ on: previewOn && Boolean(datasetEditor), draft, setDatasetPreview });
   const { t } = useLanguage();
   const [showWhitespace, setShowWhitespace] = useState(false);
-  const [table, setTable] = useState(null);
-  const tableTextRef = useRef("");
   const editorId = datasetEditor?.id;
   useEffect(() => {
-    setTable(null);
     setDraft(null);
     setPreviewOn(tipNames.length <= livePreviewTipLimit);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- once per opened dataset
   }, [editorId]);
-  const previewSwitch = (
-    <label className="dataset-sheet-preview-toggle">
-      <Switch size="small" checked={previewOn} onChange={setPreviewOn} />
-      {t("Show on tree")}
-    </label>
-  );
   const updateText = (text) => setDatasetEditor((value) => value ? { ...value, text, error: "" } : value);
-  const openTable = () => {
-    const next = tableOf(datasetEditor?.text || "");
-    tableTextRef.current = next.text || "";
-    setTable(next);
-  };
   return (
     <Modal
       className="dataset-editor-modal"
@@ -83,48 +57,25 @@ export function DatasetSourceDialog() {
       destroyOnHidden
     >
       <div className="dataset-editor-content dataset-sheet-content">
-        {!table?.sheet && (
-          <div className="dataset-editor-toolbar">
-            {table ? <span /> : (
-              <label className="dataset-editor-whitespace-toggle">
-                <Switch size="small" checked={showWhitespace} onChange={setShowWhitespace} />
-                {t("Show whitespace")}
-              </label>
-            )}
-            <span className="dataset-editor-toolbar-end">
-              {previewSwitch}
-              {table
-                ? <Button size="small" onClick={() => setTable(null)}>{t("Edit as text")}</Button>
-                : <Button size="small" onClick={openTable}>{t("Edit in table")}</Button>}
-            </span>
-          </div>
-        )}
-        {table?.error && <Alert type="error" showIcon message={table.error} />}
-        {table?.sheet ? (
-          <Suspense fallback={<div className="dataset-sheet" />}>
-            <DatasetSheetEditor
-              tipNames={tipNames}
-              key={table.key}
-              initialSheet={table.sheet}
-              toolbarEnd={<>{previewSwitch}<Button size="small" onClick={() => setTable(null)}>{t("Edit as text")}</Button></>}
-              onSheetChange={(sheet) => {
-                try {
-                  updateText(sheetToText(sheet, tableTextRef.current));
-                } catch {
-                  // The table always writes a dataset; text that cannot be written stays as it was.
-                }
-              }}
-            />
-          </Suspense>
-        ) : !table && (
-          <Suspense fallback={<div className="dataset-source-editor" />}>
-            <DatasetTomlCodeEditor
-              showWhitespace={showWhitespace}
-              value={datasetEditor?.text || ""}
-              onChange={updateText}
-            />
-          </Suspense>
-        )}
+        <div className="dataset-editor-toolbar">
+          <label className="dataset-editor-whitespace-toggle">
+            <Switch size="small" checked={showWhitespace} onChange={setShowWhitespace} />
+            {t("Show whitespace")}
+          </label>
+          <span className="dataset-editor-toolbar-end">
+            <label className="dataset-sheet-preview-toggle">
+              <Switch size="small" checked={previewOn} onChange={setPreviewOn} />
+              {t("Show on tree")}
+            </label>
+          </span>
+        </div>
+        <Suspense fallback={<div className="dataset-source-editor" />}>
+          <DatasetTomlCodeEditor
+            showWhitespace={showWhitespace}
+            value={datasetEditor?.text || ""}
+            onChange={updateText}
+          />
+        </Suspense>
         {datasetEditor?.error && <div className="dataset-editor-error" role="alert">{datasetEditor.error}</div>}
       </div>
     </Modal>

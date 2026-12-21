@@ -248,6 +248,8 @@ function FileRow({ file, sectionId, isOpen, isMissing, onDragStart, compact = fa
   const folder = isExamplePath(file.path) ? "" : recentFileFolderPath(file.path);
   const inRecent = sectionId === "recent";
   const name = example ? t(example.title) : file.name;
+  // Examples open without a path, so the Library never records their size: examples.js gives it.
+  const leafCount = Number.isFinite(file.leafCount) ? file.leafCount : example?.leafCount;
   const opened = file.openedAt ? formatRecentOpenedDate(file.openedAt) : "";
   const rowProps = {
     role: "button",
@@ -292,7 +294,7 @@ function FileRow({ file, sectionId, isOpen, isMissing, onDragStart, compact = fa
   if (compact) {
     const details = [
       opened || t("Not opened yet"),
-      Number.isFinite(file.leafCount) ? formatLeafCount(file.leafCount) : null
+      Number.isFinite(leafCount) ? formatLeafCount(leafCount) : null
     ].filter(Boolean).join(" · ");
     return (
       <div {...rowProps} className={`library-file-row ${isMissing ? "is-missing" : ""}`}>
@@ -341,7 +343,7 @@ function FileRow({ file, sectionId, isOpen, isMissing, onDragStart, compact = fa
         </span>
       </span>
       <span className="library-cell-date" title={opened ? undefined : t("Not opened yet")}>{opened || "–"}</span>
-      <span className="library-cell-leaves">{Number.isFinite(file.leafCount) ? file.leafCount.toLocaleString() : "–"}</span>
+      <span className="library-cell-leaves">{Number.isFinite(leafCount) ? leafCount.toLocaleString() : "–"}</span>
       <span className="library-cell-datasets">{types?.length ? <DatasetTypeSymbols types={types} /> : null}</span>
       <span className="library-cell-collections">
         {others.map((collection) => <span key={collection.id} className="library-chip" title={collection.name}>{collection.name}</span>)}

@@ -209,6 +209,18 @@ test("style rules, legends, view settings and tip label replacement", async () =
   await assert.rejects(session.run("set_view_settings", { settings: { layout: "round" } }), /layout must be one of/);
   await assert.rejects(session.run("set_view_settings", { settings: { nope: 1 } }), /Unknown view setting/);
 
+  await session.run("set_notes", { text: "Sampled in 2024." });
+  await session.run("set_notes", { text: "Second line.", append: true, show: true });
+  assert.equal(session.present.notes, "Sampled in 2024.\nSecond line.");
+  assert.equal(session.present.settings.showNotes, true);
+  assert.equal((await session.run("get_session")).notes, "Sampled in 2024.\nSecond line.");
+  await session.run("undo");
+  assert.equal(session.present.notes, "Sampled in 2024.");
+  assert.equal(session.present.settings.showNotes, false);
+  await session.run("set_notes", { text: "" });
+  assert.equal(session.present.notes, "");
+  await assert.rejects(session.run("set_notes", {}), /text must be a string/);
+
   const replaced = await session.run("replace_tip_labels", { find: "^([A-C])$", replace: "Tip $1", regex: true });
   assert.equal(replaced.replaced, 3);
   assert.deepEqual(replaced.examples[0], { from: "A", to: "Tip A" });
