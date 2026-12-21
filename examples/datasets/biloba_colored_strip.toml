@@ -14,7 +14,8 @@ label_color = "#000000"
 label_color_auto = true  # If set to true, the label color will be automatically determined based on the darkness of the strip color, regardless of the label_color setting. Only effective when label_position is set to "inside".
 label_position = "outside"  # Position of the label, can be "inside" or "outside"
 label_rotation = 90  # Rotation of the label, in degree. 0 means horizontal, and positive values mean rotating counter-clockwise.
-label_shift = 0  # Shift the label position, in pixels. Positive values mean shifting away from the strip, and negative values mean shifting towards the strip.
+label_offset_x = 0  # Moves the label right, in pixels (circular layout: outward along the radius)
+label_offset_y = 0  # Moves the label down, in pixels (circular layout: round the circle in tip order)
 
 
 # Strips

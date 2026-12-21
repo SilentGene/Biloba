@@ -130,10 +130,11 @@ export function addHeatmapSections({ commonName, config, dataset, marginControl,
             <AppearanceControlRow label={t("Position")}><Select value={config("colname", "colname_position", "top")} options={[{ value: "top", label: t("Top") }, { value: "bottom", label: t("Bottom") }]} onChange={(value) => update("colname", "colname_position", value)} /></AppearanceControlRow>
             <FieldPair items={[
               { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config("colname", "colname_rotation", 0)} min={-360} max={360} suffix="°" onChange={(value) => update("colname", "colname_rotation", value)} /> },
-              { label: t("Shift"), children: <DatasetNumberInput label={t("Shift")} value={config("colname", "colname_shift", 0)} step={0.5} suffix="px" onChange={(value) => update("colname", "colname_shift", value)} /> }
+              { label: t("Distance"), children: <DatasetNumberInput label={t("Distance")} value={config("colname", "colname_distance", 8)} step={0.5} suffix="px" onChange={(value) => update("colname", "colname_distance", value)} /> }
             ]} />
             <FieldPair items={[
-              { label: t("Distance"), children: <DatasetNumberInput label={t("Distance")} value={config("colname", "colname_distance", 8)} step={0.5} suffix="px" onChange={(value) => update("colname", "colname_distance", value)} /> }
+              { label: t("Offset X"), children: <DatasetNumberInput label={t("Offset X")} value={config("colname", "colname_offset_x", 0)} step={0.5} suffix="px" onChange={(value) => update("colname", "colname_offset_x", value)} /> },
+              { label: t("Offset Y"), children: <DatasetNumberInput label={t("Offset Y")} value={config("colname", "colname_offset_y", 0)} step={0.5} suffix="px" onChange={(value) => update("colname", "colname_offset_y", value)} /> }
             ]} />
           </div>
         )

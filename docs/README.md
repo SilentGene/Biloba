@@ -39,11 +39,13 @@ publishes them with the home page (`site/`) and the web version (`app/`):
 2. Run `docs/.venv/Scripts/python docs/build.py --update`. This re-extracts the English text and
    updates every `.po` file: new paragraphs get an empty `msgstr`, changed ones are marked
    `#, fuzzy`.
-   It first rewrites `formats/dataset.md` from the in-app dataset guide
-   (`node scripts/dataset-docs.js`) and fills that page's Chinese from the guide's Simplified
-   Chinese text (the sections written in the script carry their Chinese there too), so the
-   dataset page needs no hand translation. Do not edit `formats/dataset.md` by hand: change
-   `src/ui/datasetGuide/` or the script instead.
+   It first rewrites the dataset pages `formats/dataset/*.md` (an overview, `index.md`, and one
+   page per type, so the sidebar lists the types) from the in-app dataset guide
+   (`node scripts/dataset-docs.js`) and fills their Chinese from the guide's Simplified
+   Chinese text (the sections written in the script carry their Chinese there too), so these
+   pages need no hand translation. Do not edit them by hand: change `src/ui/datasetGuide/` or
+   the script instead. Only `formats/dataset/time-trees.md` there is written (and translated) by
+   hand.
 3. Fill in the empty `msgstr` entries, update the fuzzy ones and remove their `#, fuzzy` line
    (fuzzy entries are not used). Keep inline code, links and `**bold**` as they are; in Chinese
    text put the closing `**` before a full-width punctuation mark, not after it, or the bold is

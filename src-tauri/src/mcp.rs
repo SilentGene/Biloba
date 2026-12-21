@@ -11,6 +11,7 @@ use serde::Serialize;
 use std::{
   collections::HashMap,
   io::Read,
+  net::TcpListener,
   sync::{
     atomic::{AtomicU64, Ordering},
     mpsc, Arc, Mutex,
@@ -159,6 +160,38 @@ fn handle(mut request: Request, app: AppHandle, pending: Pending, next_id: Arc<A
   };
 }
 
+/// Listens on the port. On a restart the previous server's thread may still hold the port for a
+/// moment after unblock(), so a failure is retried for up to a second before it is reported.
+fn bind(port: u16) -> Result<Server, Box<dyn std::error::Error + Send + Sync>> {
+  let mut attempt = 0;
+  loop {
+    match Server::http(("127.0.0.1", port)) {
+      Ok(server) => return Ok(server),
+      Err(error) if attempt >= 10 => return Err(error),
+      Err(_) => {
+        attempt += 1;
+        thread::sleep(Duration::from_millis(100));
+      }
+    }
+  }
+}
+
+fn port_is_free(port: u16) -> bool {
+  TcpListener::bind(("127.0.0.1", port)).is_ok()
+}
+
+/// After a failed start: None if the port can be listened on (the failure had another cause),
+/// else the first free port after it (wrapping within 1024–65535), checked by listening briefly.
+#[tauri::command]
+pub fn mcp_free_port(port: u16) -> Option<u16> {
+  if port_is_free(port) {
+    return None;
+  }
+  (1..=200u32)
+    .map(|offset| (1024 + (u32::from(port.max(1024)) - 1024 + offset) % (65536 - 1024)) as u16)
+    .find(|&candidate| port_is_free(candidate))
+}
+
 /// Starts (or restarts) the endpoint at http://127.0.0.1:<port>/mcp.
 #[tauri::command]
 pub fn mcp_start(app: AppHandle, state: State<McpState>, port: u16, token: String) -> Result<McpStatus, String> {
@@ -166,7 +199,7 @@ pub fn mcp_start(app: AppHandle, state: State<McpState>, port: u16, token: Strin
     return Err("The token is too short".into());
   }
   stop_server(&state);
-  let server = Arc::new(Server::http(("127.0.0.1", port)).map_err(|error| format!("Could not listen on 127.0.0.1:{port}: {error}"))?);
+  let server = Arc::new(bind(port).map_err(|error| format!("Could not listen on 127.0.0.1:{port}: {error}"))?);
   let actual_port = server.server_addr().to_ip().map(|address| address.port()).unwrap_or(port);
   let accepting = Arc::clone(&server);
   let pending = Arc::clone(&state.pending);

@@ -135,12 +135,22 @@ export function ColoredStripForm() {
               <span className="compact-suffix">{t("deg")}</span>
             </Space.Compact>
           </Form.Item>
-          <Form.Item label={t("Label shift")}>
+          <Form.Item label={t("Label offset X")}>
             <Space.Compact block>
               <InputNumber
                 step={1}
-                value={coerceNumber(draft.labelShift, 0)}
-                onChange={(labelShift) => onDraftChange({ labelShift: coerceNumber(labelShift, draft.labelShift) })}
+                value={coerceNumber(draft.labelOffsetX, 0)}
+                onChange={(labelOffsetX) => onDraftChange({ labelOffsetX: coerceNumber(labelOffsetX, draft.labelOffsetX) })}
+              />
+              <span className="compact-suffix">{t("px")}</span>
+            </Space.Compact>
+          </Form.Item>
+          <Form.Item label={t("Label offset Y")}>
+            <Space.Compact block>
+              <InputNumber
+                step={1}
+                value={coerceNumber(draft.labelOffsetY, 0)}
+                onChange={(labelOffsetY) => onDraftChange({ labelOffsetY: coerceNumber(labelOffsetY, draft.labelOffsetY) })}
               />
               <span className="compact-suffix">{t("px")}</span>
             </Space.Compact>

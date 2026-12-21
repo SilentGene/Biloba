@@ -9,12 +9,17 @@
 // datasets/tracks.js, datasets/msa.js, render/scene/, datasets/effects.js).
 const enAttach = ["attach_to_labels", "true draws the track right behind each tip label instead of in the aligned column after the longest label (rectangular layout only; no column names or background). Default false."];
 const enMargin = ["margin_left", "Empty space before the track, in multiples of the gap between tracks (for example 0.5). Default 0."];
+// <prefix>_offset_x / _y of a text label (render/scene/labelOffset.js).
+const enOffsets = (prefix, what) => [
+  [`${prefix}_offset_x`, `Moves ${what} right, in pixels (in the circular layout: outward along the radius); negative values go the other way. Default 0.`],
+  [`${prefix}_offset_y`, `Moves ${what} down, in pixels (in the circular layout: round the circle in the order of the tips); negative values go the other way. Default 0.`],
+];
 const enColumnLabels = (what) => [
   ["show_labels", `true writes ${what} above the track. Default true.`],
   ["label_font_size", "Text size. Default 10."],
   ["label_color", "Text color. Default #000000."],
-  ["label_rotation", "Degrees the text is turned clockwise, as iTOL's LABEL_ROTATION: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0."],
-  ["label_shift", "Moves the text away from the track, in pixels. Default 0."],
+  ["label_rotation", "Degrees the text is turned clockwise: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0."],
+  ...enOffsets("label", "the text"),
 ];
 const enSettings = {
   leaf_label: [],
@@ -45,6 +50,7 @@ const enSettings = {
     ["show_label", "true writes the range's name (range_label, else the id). Default true."],
     ["label_font_size", "Size of the name. Default 10."],
     ["rotate_label", "true writes the name along the outer edge of the range instead of across it. Default false."],
+    ...enOffsets("label", "the name"),
   ],
   colored_strip: [
     ["strip_style", "Shape: box, line, square bracket, extended square bracket or curly bracket. Default box."],
@@ -60,12 +66,12 @@ const enSettings = {
     ["label_color_auto", "true picks black or white text so it stands out on the strip color (inside labels only). Default false."],
     ["label_position", "inside (on the strip) or outside (beyond it). Default inside."],
     ["label_rotation", "Rotation in degrees. Default 90."],
-    ["label_shift", "Moves the text outward, in pixels. Default 0."],
+    ...enOffsets("label", "the text"),
     ["show_name", "true writes the dataset's name before the first tip, like a bar chart's name. Default false."],
     ["name_font_size", "Size of the name. Default 10."],
     ["name_color", "Color of the name. Default #000000."],
-    ["name_rotation", "Degrees the text is turned clockwise, as iTOL's LABEL_ROTATION: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0."],
-    ["name_shift", "Moves the name away from the track, in pixels. Default 0."],
+    ["name_rotation", "Degrees the text is turned clockwise: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0."],
+    ...enOffsets("name", "the name"),
   ],
   heatmap: [
     enMargin,
@@ -90,9 +96,9 @@ const enSettings = {
     ["colname_size", "Size of the column names. Default 10."],
     ["colname_color", "Color of the column names. Default #000000."],
     ["colname_position", "top (above the first tip) or bottom (below the last tip). Default top."],
-    ["colname_rotation", "Degrees the text is turned clockwise, as iTOL's LABEL_ROTATION: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0."],
+    ["colname_rotation", "Degrees the text is turned clockwise: at 0 it stands upright along the column reading upwards (rectangular layout) or runs along the ring (circular layout); 90 lays it flat. Default 0."],
     ["colname_distance", "Space between the names and the heatmap, in pixels. Default 8."],
-    ["colname_shift", "Moves the names along the heatmap edge, in pixels: sideways in the rectangular layout, outward along the radius in the circular layout. Default 0."],
+    ...enOffsets("colname", "the names"),
   ],
   bar: [
     ["bar_style", "How the columns are combined: stacked (one bar of segments), grouped (thinner bars side by side), percent-stacked (segments as shares of the row's total) or faceted (one chart per column, next to each other). Default stacked."],
@@ -104,6 +110,7 @@ const enSettings = {
     ["border_color", "Bar outline color, also used for the baseline. Default #000000."],
     ["show_baseline", "true draws a light line along the base of the bars. Default true."],
     ["show_y_axis", "true draws the value axis in black below the last tip (in the circular layout, along the radius after the last tip), with short ticks at round values and the values beside them (in percent for percent-stacked; one axis per chart when faceted). The numbers use label_font_size. Default false."],
+    ["y_axis_position", "Where show_y_axis draws the axis: bottom (below the last tip; in the circular layout, after the last tip) or top (above the first tip, under the chart's title; in the circular layout, before the first tip, and the title moves to the other side of the gap). Default bottom."],
     ["show_grid", "true draws gray grid lines across the chart at the axis ticks: straight lines in the rectangular layout, arcs (rings when the tips go all around) in the circular layout. Default false."],
     ["color_palette", "Colors of the columns, in order, as a list: [\"#1f77b4\", \"#ff7f0e\"]. Default: blue, orange, green, red."],
     ["show_values", "true writes each value on its bar. Default false."],
@@ -112,7 +119,7 @@ const enSettings = {
     ["value_color_auto", "true picks black or white text so it stands out on the bar. Default true."],
     ["value_position", "inside-top, inside-center, inside-bottom, outside-top or outside-bottom (top is the end of the bar, bottom its base). Default inside-center."],
     ["value_rotation", "Rotation of the values in degrees. Default 0."],
-    ["value_shift", "Moves the values along the bar, in pixels. Default 0."],
+    ...enOffsets("value", "the values"),
     ["round_values", "Number of decimals shown. Default: not rounded."],
     ...enColumnLabels("the chart's title (the dataset name, or each column name when faceted)"),
   ],
@@ -165,12 +172,16 @@ const enSettings = {
 
 const zhCNAttach = ["attach_to_labels", "设为 true 时，轨道紧跟在每个末端标签后面，而不是排在最长标签之后的对齐列（仅直角布局；不显示列名和背景）。默认 false。"];
 const zhCNMargin = ["margin_left", "轨道前面留出的空白，以轨道间距为单位（例如 0.5）。默认 0。"];
+const zhCNOffsets = (prefix, what) => [
+  [`${prefix}_offset_x`, `${what}向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。`],
+  [`${prefix}_offset_y`, `${what}向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。`],
+];
 const zhCNColumnLabels = (what) => [
   ["show_labels", `true 时在轨道上方写出${what}。默认 true。`],
   ["label_font_size", "文字大小。默认 10。"],
   ["label_color", "文字颜色。默认 #000000。"],
-  ["label_rotation", "文字顺时针旋转的角度，与 iTOL 的 LABEL_ROTATION 相同：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"],
-  ["label_shift", "让文字远离轨道的距离（像素）。默认 0。"],
+  ["label_rotation", "文字顺时针旋转的角度：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"],
+  ...zhCNOffsets("label", "文字"),
 ];
 const zhCNSettings = {
   leaf_label: [],
@@ -201,6 +212,7 @@ const zhCNSettings = {
     ["show_label", "true 时写出色块名称（range_label，没有则用 id）。默认 true。"],
     ["label_font_size", "名称的字号。默认 10。"],
     ["rotate_label", "true 时名称沿色块外缘书写，而不是横穿色块。默认 false。"],
+    ...zhCNOffsets("label", "名称"),
   ],
   colored_strip: [
     ["strip_style", "形状：box、line、square bracket、extended square bracket 或 curly bracket。默认 box。"],
@@ -216,12 +228,12 @@ const zhCNSettings = {
     ["label_color_auto", "true 时根据色带颜色自动选用黑色或白色文字（仅 inside 标签）。默认 false。"],
     ["label_position", "inside（写在色带上）或 outside（写在色带外侧）。默认 inside。"],
     ["label_rotation", "旋转角度（度）。默认 90。"],
-    ["label_shift", "文字向外移动的距离（像素）。默认 0。"],
+    ...zhCNOffsets("label", "文字"),
     ["show_name", "true 时在第一个末端之前写出数据集名称，与柱状图的名称相同。默认 false。"],
     ["name_font_size", "名称的字号。默认 10。"],
     ["name_color", "名称的颜色。默认 #000000。"],
-    ["name_rotation", "文字顺时针旋转的角度，与 iTOL 的 LABEL_ROTATION 相同：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"],
-    ["name_shift", "让名称远离轨道的距离（像素）。默认 0。"],
+    ["name_rotation", "文字顺时针旋转的角度：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"],
+    ...zhCNOffsets("name", "名称"),
   ],
   heatmap: [
     zhCNMargin,
@@ -246,9 +258,9 @@ const zhCNSettings = {
     ["colname_size", "列名字号。默认 10。"],
     ["colname_color", "列名颜色。默认 #000000。"],
     ["colname_position", "top（第一个末端上方）或 bottom（最后一个末端下方）。默认 top。"],
-    ["colname_rotation", "文字顺时针旋转的角度，与 iTOL 的 LABEL_ROTATION 相同：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"],
+    ["colname_rotation", "文字顺时针旋转的角度：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"],
     ["colname_distance", "列名与热图之间的距离（像素）。默认 8。"],
-    ["colname_shift", "列名沿热图边缘移动的距离（像素）：矩形布局中为横向，环形布局中为沿半径向外。默认 0。"],
+    ...zhCNOffsets("colname", "列名"),
   ],
   bar: [
     ["bar_style", "多列如何组合：stacked（一根柱分成几段）、grouped（几根较细的柱并排）、percent-stacked（每段表示占该行总和的比例）或 faceted（每列一个柱状图，并排放置）。默认 stacked。"],
@@ -260,6 +272,7 @@ const zhCNSettings = {
     ["border_color", "柱子边框颜色，基线也用这个颜色。默认 #000000。"],
     ["show_baseline", "true 时沿柱子底部画一条浅色基线。默认 true。"],
     ["show_y_axis", "true 时在最后一个末端下方（环形布局中在最后一个末端之后，沿半径方向）画出黑色的数值轴，在整齐的数值处画短刻度并标出数值（percent-stacked 时为百分比；faceted 时每个图各有一条轴）。数字大小同 label_font_size。默认 false。"],
+    ["y_axis_position", "show_y_axis 画轴的位置：bottom（最后一个末端下方；环形布局中在最后一个末端之后）或 top（第一个末端上方、图名之下；环形布局中在第一个末端之前，图名移到缺口的另一侧）。默认 bottom。"],
     ["show_grid", "true 时在坐标轴刻度处画出横跨整个图的灰色网格线：矩形布局中是直线，环形布局中是圆弧（末端排满一圈时为整圆）。默认 false。"],
     ["color_palette", "各列依次使用的颜色列表：[\"#1f77b4\", \"#ff7f0e\"]。默认：蓝、橙、绿、红。"],
     ["show_values", "true 时在柱子上写出数值。默认 false。"],
@@ -268,7 +281,7 @@ const zhCNSettings = {
     ["value_color_auto", "true 时根据柱子颜色自动选用黑色或白色文字。默认 true。"],
     ["value_position", "inside-top、inside-center、inside-bottom、outside-top 或 outside-bottom（top 指柱子末端，bottom 指柱子底部）。默认 inside-center。"],
     ["value_rotation", "数值的旋转角度（度）。默认 0。"],
-    ["value_shift", "数值沿柱子移动的距离（像素）。默认 0。"],
+    ...zhCNOffsets("value", "数值"),
     ["round_values", "显示的小数位数。默认：不取整。"],
     ...zhCNColumnLabels("图的标题（数据集名称；faceted 时为每列的列名）"),
   ],
@@ -321,12 +334,16 @@ const zhCNSettings = {
 
 const zhTWAttach = ["attach_to_labels", "設為 true 時，軌道緊跟在每個末端標籤後面，而不是排在最長標籤之後的對齊列（僅直角佈局；不顯示欄名和背景）。預設 false。"];
 const zhTWMargin = ["margin_left", "軌道前面留出的空白，以軌道間距為單位（例如 0.5）。預設 0。"];
+const zhTWOffsets = (prefix, what) => [
+  [`${prefix}_offset_x`, `${what}向右移動的距離（像素；環形佈局中為沿半徑向外），負數向反方向移動。預設 0。`],
+  [`${prefix}_offset_y`, `${what}向下移動的距離（像素；環形佈局中為沿圓周、順著末端排列的方向），負數向反方向移動。預設 0。`],
+];
 const zhTWColumnLabels = (what) => [
   ["show_labels", `true 時在軌道上方寫出${what}。預設 true。`],
   ["label_font_size", "文字大小。預設 10。"],
   ["label_color", "文字顏色。預設 #000000。"],
-  ["label_rotation", "文字順時針旋轉的角度，與 iTOL 的 LABEL_ROTATION 相同：0 時在矩形佈局中沿欄豎立、由下而上書寫，在環形佈局中沿圓弧書寫；90 時橫放。預設 0。"],
-  ["label_shift", "讓文字遠離軌道的距離（像素）。預設 0。"],
+  ["label_rotation", "文字順時針旋轉的角度：0 時在矩形佈局中沿欄豎立、由下而上書寫，在環形佈局中沿圓弧書寫；90 時橫放。預設 0。"],
+  ...zhTWOffsets("label", "文字"),
 ];
 const zhTWSettings = {
   leaf_label: [],
@@ -357,6 +374,7 @@ const zhTWSettings = {
     ["show_label", "true 時寫出色塊名稱（range_label，沒有則用 id）。預設 true。"],
     ["label_font_size", "名稱的字級。預設 10。"],
     ["rotate_label", "true 時名稱沿色塊外緣書寫，而不是橫穿色塊。預設 false。"],
+    ...zhTWOffsets("label", "名稱"),
   ],
   colored_strip: [
     ["strip_style", "形狀：box、line、square bracket、extended square bracket 或 curly bracket。預設 box。"],
@@ -372,12 +390,12 @@ const zhTWSettings = {
     ["label_color_auto", "true 時依色帶顏色自動選用黑色或白色文字（僅 inside 標籤）。預設 false。"],
     ["label_position", "inside（寫在色帶上）或 outside（寫在色帶外側）。預設 inside。"],
     ["label_rotation", "旋轉角度（度）。預設 90。"],
-    ["label_shift", "文字向外移動的距離（像素）。預設 0。"],
+    ...zhTWOffsets("label", "文字"),
     ["show_name", "true 時在第一個末端之前寫出資料集名稱，與長條圖的名稱相同。預設 false。"],
     ["name_font_size", "名稱的字號。預設 10。"],
     ["name_color", "名稱的顏色。預設 #000000。"],
-    ["name_rotation", "文字順時針旋轉的角度，與 iTOL 的 LABEL_ROTATION 相同：0 時在矩形佈局中沿欄豎立、由下而上書寫，在環形佈局中沿圓弧書寫；90 時橫放。預設 0。"],
-    ["name_shift", "讓名稱遠離軌道的距離（像素）。預設 0。"],
+    ["name_rotation", "文字順時針旋轉的角度：0 時在矩形佈局中沿欄豎立、由下而上書寫，在環形佈局中沿圓弧書寫；90 時橫放。預設 0。"],
+    ...zhTWOffsets("name", "名稱"),
   ],
   heatmap: [
     zhTWMargin,
@@ -402,9 +420,9 @@ const zhTWSettings = {
     ["colname_size", "欄名字級。預設 10。"],
     ["colname_color", "欄名顏色。預設 #000000。"],
     ["colname_position", "top（第一個末端上方）或 bottom（最後一個末端下方）。預設 top。"],
-    ["colname_rotation", "文字順時針旋轉的角度，與 iTOL 的 LABEL_ROTATION 相同：0 時在矩形佈局中沿欄豎立、由下而上書寫，在環形佈局中沿圓弧書寫；90 時橫放。預設 0。"],
+    ["colname_rotation", "文字順時針旋轉的角度：0 時在矩形佈局中沿欄豎立、由下而上書寫，在環形佈局中沿圓弧書寫；90 時橫放。預設 0。"],
     ["colname_distance", "欄名與熱圖之間的距離（像素）。預設 8。"],
-    ["colname_shift", "欄名沿熱圖邊緣移動的距離（像素）：矩形佈局中為橫向，環形佈局中為沿半徑向外。預設 0。"],
+    ...zhTWOffsets("colname", "欄名"),
   ],
   bar: [
     ["bar_style", "多欄如何組合：stacked（一根長條分成幾段）、grouped（幾根較細的長條並排）、percent-stacked（每段表示占該列總和的比例）或 faceted（每欄一個長條圖，並排放置）。預設 stacked。"],
@@ -416,6 +434,7 @@ const zhTWSettings = {
     ["border_color", "長條框線顏色，基線也用這個顏色。預設 #000000。"],
     ["show_baseline", "true 時沿長條底部畫一條淺色基線。預設 true。"],
     ["show_y_axis", "true 時在最後一個末端下方（環形佈局中在最後一個末端之後，沿半徑方向）畫出黑色的數值軸，在整齊的數值處畫短刻度並標出數值（percent-stacked 時為百分比；faceted 時每個圖各有一條軸）。數字大小同 label_font_size。預設 false。"],
+    ["y_axis_position", "show_y_axis 畫軸的位置：bottom（最後一個末端下方；環形佈局中在最後一個末端之後）或 top（第一個末端上方、圖名之下；環形佈局中在第一個末端之前，圖名移到缺口的另一側）。預設 bottom。"],
     ["show_grid", "true 時在座標軸刻度處畫出橫跨整個圖的灰色格線：矩形佈局中是直線，環形佈局中是圓弧（末端排滿一圈時為整圓）。預設 false。"],
     ["color_palette", "各欄依序使用的顏色清單：[\"#1f77b4\", \"#ff7f0e\"]。預設：藍、橙、綠、紅。"],
     ["show_values", "true 時在長條上寫出數值。預設 false。"],
@@ -424,7 +443,7 @@ const zhTWSettings = {
     ["value_color_auto", "true 時依長條顏色自動選用黑色或白色文字。預設 true。"],
     ["value_position", "inside-top、inside-center、inside-bottom、outside-top 或 outside-bottom（top 指長條末端，bottom 指長條底部）。預設 inside-center。"],
     ["value_rotation", "數值的旋轉角度（度）。預設 0。"],
-    ["value_shift", "數值沿長條移動的距離（像素）。預設 0。"],
+    ...zhTWOffsets("value", "數值"),
     ["round_values", "顯示的小數位數。預設：不四捨五入。"],
     ...zhTWColumnLabels("圖的標題（資料集名稱；faceted 時為每欄的欄名）"),
   ],
@@ -580,7 +599,7 @@ const en = {
         ["border_width", "Outline width."],
         ["show_border / border_color", "Whether to draw the outline, and its color (default: the range's color)."],
         ["rounded_corner / gradient", "TRUE or FALSE."],
-        ["show_label / label_font_size / rotate_label", "Whether and how the name is written."],
+        ["show_label / label_font_size / rotate_label / label_offset_x / label_offset_y", "Whether and how the name is written."],
         ["empty cell", "Uses the setting of the same name above (or its default)."],
       ],
       settings: enSettings.colored_range,
@@ -757,7 +776,7 @@ const zhCN = {
         ["border_width", "边框宽度。"],
         ["show_border / border_color", "是否画边框，以及边框颜色（默认与色块颜色相同）。"],
         ["rounded_corner / gradient", "TRUE 或 FALSE。"],
-        ["show_label / label_font_size / rotate_label", "是否显示名称以及名称的样式。"],
+        ["show_label / label_font_size / rotate_label / label_offset_x / label_offset_y", "是否显示名称以及名称的样式。"],
         ["空单元格", "使用上面同名设置的值（没写则用默认值）。"],
       ],
       settings: zhCNSettings.colored_range,
@@ -885,7 +904,7 @@ const zhTW = {
     leaf_label: { ...zhCN.types.leaf_label, settings: zhTWSettings.leaf_label, name: "末端標籤", summary: "改變末端標籤的樣子：顏色、背景、大小、粗體/斜體，或替換文字。", columns: [["font_size", "標籤大小，大於 0 的數字。"], ["font_style", "Normal、Bold、Italic 或 Bold-Italic。"], ["font_color", "文字顏色，例如 #d62728。"], ["background_color", "標籤背景色。"], ["new_label", "用來取代末端名稱顯示的文字。"]] },
     node: { ...zhCN.types.node, settings: zhTWSettings.node, name: "節點符號", summary: "在末端或內部節點上畫符號，例如標出重要的基因組或支持度高的 clade。", columns: [["node_size", "符號大小，大於 0 的數字。"], ["shape", "Circle、Triangle、Star 或 Rectangle。"], ["fill", "填色。"], ["border_color", "框線顏色。"], ["border_width", "框線寬度，0 或以上。"], ["scope", "node（只有這個節點）或 clade（這個節點及其下所有節點）。"], ["label_font_size", "節點名稱的大小。內部節點的名稱就是它的 clade 名，clade 摺疊時顯示在三角形旁。"], ["label_color", "名稱顏色。"], ["label_font_style", "Normal、Bold、Italic 或 Bold-Italic。"], ["label_offset_x / label_offset_y", "名稱的水平 / 垂直位移（像素）。"]] },
     branch: { ...zhCN.types.branch, settings: zhTWSettings.branch, name: "分支樣式", summary: "為分支換顏色、改成虛線或加粗，例如標出一個譜系；也設定摺疊 clade 的三角形樣式。", columns: [["color", "分支顏色。"], ["line_style", "solid、dashed 或 dotted。"], ["width", "線寬，是樹的分支寬度的倍數。"], ["scope", "node（只有通向這個節點的分支）或 clade（這條分支及其下所有分支）。"], ["triangle_fill", "這個 clade 摺疊時所畫三角形的填色。"], ["triangle_border_color", "三角形的框線顏色。"], ["triangle_border_width", "三角形的框線寬度（像素），0 或以上。"]] },
-    colored_range: { ...zhCN.types.colored_range, settings: zhTWSettings.colored_range, name: "色塊", summary: "為 clade 的區域加底色，並可寫上名稱，用來標出目、科等分組。", columns: [["range_label", "寫在色塊上的名稱（預設用 id）。"], ["scope", "Label（只在末端標籤後方）、Clade（涵蓋 clade 的分支和標籤）或 Full（一直延伸到軌道外緣）。"], ["color", "色塊顏色。"], ["fill_opacity / border_opacity", "0 到 1。"], ["border_width", "框線寬度。"], ["show_border / border_color", "是否畫框線，以及框線顏色（預設與色塊顏色相同）。"], ["rounded_corner / gradient", "TRUE 或 FALSE。"], ["show_label / label_font_size / rotate_label", "是否顯示名稱以及名稱的樣式。"], ["空白儲存格", "使用上面同名設定的值（沒寫則用預設值）。"]] },
+    colored_range: { ...zhCN.types.colored_range, settings: zhTWSettings.colored_range, name: "色塊", summary: "為 clade 的區域加底色，並可寫上名稱，用來標出目、科等分組。", columns: [["range_label", "寫在色塊上的名稱（預設用 id）。"], ["scope", "Label（只在末端標籤後方）、Clade（涵蓋 clade 的分支和標籤）或 Full（一直延伸到軌道外緣）。"], ["color", "色塊顏色。"], ["fill_opacity / border_opacity", "0 到 1。"], ["border_width", "框線寬度。"], ["show_border / border_color", "是否畫框線，以及框線顏色（預設與色塊顏色相同）。"], ["rounded_corner / gradient", "TRUE 或 FALSE。"], ["show_label / label_font_size / rotate_label / label_offset_x / label_offset_y", "是否顯示名稱以及名稱的樣式。"], ["空白儲存格", "使用上面同名設定的值（沒寫則用預設值）。"]] },
     colored_strip: { ...zhCN.types.colored_strip, settings: zhTWSettings.colored_strip, name: "色帶", summary: "在末端標籤旁畫色帶、線條或括號，標出一組末端（棲地、分類、群集），可附文字。", columns: [["strip_label", "寫在色帶旁的文字。"], ["color", "色帶顏色。"], ["strip_style, strip_width, …", "上面的設定項也可以作為欄，逐列單獨指定。"]] },
     heatmap: { ...zhCN.types.heatmap, settings: zhTWSettings.heatmap, name: "熱圖", summary: "在末端旁畫一排彩色格子，每欄是一個樣本或變數，顏色表示數值大小。", columns: [["id", "末端名稱。"], ["其他任意欄", "熱圖的一欄；儲存格是數字。不是數字的內容（空白、NA）畫成缺失值。"]] },
     bar: {

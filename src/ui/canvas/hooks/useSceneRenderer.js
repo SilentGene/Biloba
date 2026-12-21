@@ -29,6 +29,7 @@ import { drawNotes } from "../../../render/scene/notes.js";
 import { createScenePainter } from "../../../render/scene/painter.js";
 import { createNodeBarDrawing } from "../../../render/scene/nodeBars.js";
 import { createTimeAxisDrawing } from "../../../render/scene/timeAxis.js";
+import { createLabelOffsetter } from "../../../render/scene/labelOffset.js";
 
 const noHover = { highlightedIds: null, highlightedLeafIds: new Set(), hoveredNodeId: null, hoveredTriangleMeta: null };
 const noSearch = new Set();
@@ -116,10 +117,12 @@ export function useSceneRenderer({
       settings, transformAroundCenter
     });
 
+    const offsetLabelPoint = createLabelOffsetter({ cx, cy, radial: !isRectangular && !isUnrooted, settings });
+
     const {
       drawColoredRangeLabel, drawRadialColoredRangeLabel, drawRadialRangeSector,
       drawUnrootedCladeRange
-    } = createColoredRangeDrawing({ addContent, createText, cx, cy, drawText, isRectangular, links, radialTrackPoint, scope });
+    } = createColoredRangeDrawing({ addContent, createText, cx, cy, drawText, isRectangular, links, offsetLabelPoint, radialTrackPoint, scope });
 
     const { drawCollapsedMarker, drawCollapsedTriangle } = createCollapsedMarkerDrawing({
       addContent, cladeAnnotations, collapsedDescriptionGeometry, collapsedMarkerPoints, drawText,
@@ -133,8 +136,8 @@ export function useSceneRenderer({
     });
 
     const { drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, radialHeatmapBoundaryAngle } = createHeatmapLabelDrawing({
-      addContent, createText, drawText, leaves, positions, radialLayoutScale, radialLeafAngularGap,
-      radialTrackPoint, scope, settings
+      addContent, createText, drawText, leaves, offsetLabelPoint, positions, radialLayoutScale,
+      radialLeafAngularGap, radialTrackPoint, scope, settings
     });
 
     // Where a tip's attached dataset starts: right behind that tip's own label, measured from the
@@ -169,7 +172,7 @@ export function useSceneRenderer({
     });
 
     const { drawBarColumnLabel, drawBarValueLabel, drawTrackTitle } = createBarLabelDrawing({
-      drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular,
+      drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular, offsetLabelPoint,
       radialHeatmapBoundaryAngle, radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX,
       rectTop, settings
     });
@@ -177,7 +180,7 @@ export function useSceneRenderer({
     const {
       drawColoredStripLabel, drawRadialColoredStripSector, drawRadialStrokeArc,
       drawRectangularColoredStripShape
-    } = createColoredStripShapes({ addContent, drawLine, drawText, isRectangular, radialTrackPoint, scope, settings });
+    } = createColoredStripShapes({ addContent, drawLine, drawText, isRectangular, offsetLabelPoint, radialTrackPoint, scope, settings });
 
     const { drawColoredStripDataset } = createColoredStripDrawing({
       addContent, coloredStripEntries, cx, cy, drawColoredStripLabel, drawRadialColoredStripSector, drawTrackTitle,

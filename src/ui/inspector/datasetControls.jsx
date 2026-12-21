@@ -36,6 +36,11 @@ export const barValuePositionOptions = [
   { value: "outside-bottom", label: msg("Outside Bottom") }
 ];
 
+export const barAxisPositionOptions = [
+  { value: "bottom", label: msg("Bottom") },
+  { value: "top", label: msg("Top") }
+];
+
 export const binaryShapeOptions = [
   { value: "square", label: msg("Square") },
   { value: "circle", label: msg("Circle") },
@@ -151,7 +156,9 @@ export function DatasetPaletteEditor({ values, onChange }) {
   return (
     <div className="dataset-list-editor">
       {palette.map((color, index) => (
-        <div className="dataset-list-row" key={`${index}-${color}`}>
+        // Keyed by position only: a key holding the color remounted the picker on every pick,
+        // which closed its popup after one click.
+        <div className="dataset-list-row" key={index}>
           <FloatingStyleColorPicker value={color} onChange={(next) => updateAt(index, colorToHex(next, color))} />
           <Button size="small" disabled={index === 0} onClick={() => move(index, -1)} aria-label={t("Move color {number} up", { number: index + 1 })}>↑</Button>
           <Button size="small" disabled={index === palette.length - 1} onClick={() => move(index, 1)} aria-label={t("Move color {number} down", { number: index + 1 })}>↓</Button>

@@ -33,6 +33,9 @@ function AntConfig({ children }) {
         token: {
           colorPrimary: "#336633",
           colorInfo: "#336633",
+          // Ant Design derives a dark grey-green from colorInfo for info alerts; use a light green instead.
+          colorInfoBg: "#f1f6ee",
+          colorInfoBorder: "#d3e2cb",
           colorText: "#223029",
           colorBorder: "#d5dbd0",
           borderRadius: 6,

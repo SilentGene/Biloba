@@ -6,7 +6,7 @@ import {
   heatmapConfigValue
 } from "../../datasets/config.js";
 import { barDatasetTrackWidth, barMaxHeight } from "../../datasets/tracks.js";
-import { barAxisFontSize, barAxisPanels, barAxisTicks, barScaleMax } from "../../datasets/barAxis.js";
+import { barAxisFontSize, barAxisPanels, barAxisPosition, barAxisTicks, barScaleMax } from "../../datasets/barAxis.js";
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
 
 // The value axis (black, with short ticks) and the grid lines at its ticks (gray), in both layouts.
@@ -18,6 +18,13 @@ export const BAR_TICK_LENGTH = 4;
 // Space kept between the axis numbers and the ends of their chart, so that those of charts next to
 // each other stay apart.
 export const BAR_AXIS_LABEL_INSET = 2;
+// Gap between the rows of the tips and the axis line, in the rectangular layout.
+export const BAR_AXIS_GAP = 4;
+
+/** How far the rectangular layout's axis reaches from the rows of the tips: gap, ticks and numbers. */
+export function rectangularBarAxisExtent(fontSize) {
+  return BAR_AXIS_GAP + BAR_TICK_LENGTH + 2 + fontSize;
+}
 
 // Bar chart tracks in rectangular layouts.
 export function createBarDrawing({
@@ -71,18 +78,23 @@ export function createBarDrawing({
     });
   }
 
-  // Below the last tip: a line along the bars from 0 to the full scale, ticks pointing down and
-  // their values under them, kept within the chart's width (faceted charts are close together).
-  function drawRectangularBarAxis(panels, trackWidth, fontSize, extent) {
-    const y = extent.bottom + 4;
+  // Below the last tip (or above the first, `position` "top"): a line along the bars from 0 to the
+  // full scale, ticks pointing away from the tips and their values beyond them, kept within the
+  // chart's width (faceted charts are close together).
+  function drawRectangularBarAxis(panels, trackWidth, fontSize, extent, position) {
+    const top = position === "top";
+    const outward = top ? -1 : 1;
+    const y = top ? extent.top - BAR_AXIS_GAP : extent.bottom + BAR_AXIS_GAP;
+    // Baseline of the numbers: under the ticks, or above them with room for the descenders.
+    const textY = top ? y - BAR_TICK_LENGTH - 2 - fontSize * 0.25 : y + BAR_TICK_LENGTH + 2 + fontSize * 0.8;
     const lineOptions = { strokeColor: BAR_AXIS_COLOR, strokeWidth: BAR_AXIS_WIDTH, opacity: 1, strokeCap: "square" };
     panels.forEach((panel) => {
       const startX = rectDatasetStartX + panel.start;
       drawLine([startX, y], [startX + trackWidth, y], lineOptions);
       rectangularPanelTicks(panel, trackWidth, fontSize).forEach((tick) => {
         const x = startX + tick.fraction * trackWidth;
-        drawLine([x, y], [x, y + BAR_TICK_LENGTH], lineOptions);
-        const text = drawText(tick.label, [x, y + BAR_TICK_LENGTH + 2 + fontSize * 0.8], {
+        drawLine([x, y], [x, y + outward * BAR_TICK_LENGTH], lineOptions);
+        const text = drawText(tick.label, [x, textY], {
           fillColor: BAR_AXIS_COLOR,
           fontSize,
           fontFamily: settings.labelFont,
@@ -123,6 +135,11 @@ export function createBarDrawing({
     const panels = barAxisPanels(dataset, stats, trackStart, trackWidth, facetGap);
     const axisFontSize = barAxisFontSize(dataset);
     const rowsExtent = showAxis || showGrid ? rectangularBarRowsExtent() : null;
+    const axisPosition = barAxisPosition(dataset);
+    // A title above a top axis keeps clear of its numbers.
+    const titlePlacement = showAxis && rowsExtent && axisPosition === "top"
+      ? { clearance: Math.max(0, rectTop - 8 - (rowsExtent.top - rectangularBarAxisExtent(axisFontSize) - 4)) }
+      : {};
     drawHeatmapBackground(dataset, trackStart, trackSpan);
     if (showGrid && rowsExtent) drawRectangularBarGrid(panels, trackWidth, axisFontSize, rowsExtent, showBaseline ? trackStart : null);
     if (showBaseline) drawLine([rectDatasetStartX + trackStart, rectTop], [rectDatasetStartX + trackStart, rectTop + rectHeight], {
@@ -132,9 +149,9 @@ export function createBarDrawing({
       strokeCap: "square"
     });
     columns.forEach((column, columnIndex) => {
-      if (style === "faceted") drawBarColumnLabel(dataset, column, trackStart + columnIndex * (trackWidth + facetGap), trackWidth);
+      if (style === "faceted") drawBarColumnLabel(dataset, column, trackStart + columnIndex * (trackWidth + facetGap), trackWidth, 0, titlePlacement);
     });
-    if (style !== "faceted") drawBarColumnLabel(dataset, dataset.name || columns.join(" / "), trackStart, trackWidth);
+    if (style !== "faceted") drawBarColumnLabel(dataset, dataset.name || columns.join(" / "), trackStart, trackWidth, 0, titlePlacement);
     leaves.forEach((leaf) => {
       if (leaf.collapsed) return;
       const row = heatmapRowForLeaf(leaf, rowMap);
@@ -185,7 +202,7 @@ export function createBarDrawing({
         x += width;
       });
     });
-    if (showAxis && rowsExtent) drawRectangularBarAxis(panels, trackWidth, axisFontSize, rowsExtent);
+    if (showAxis && rowsExtent) drawRectangularBarAxis(panels, trackWidth, axisFontSize, rowsExtent, axisPosition);
   }
 
   return { drawRadialBarSegment, drawRectangularBarDataset };

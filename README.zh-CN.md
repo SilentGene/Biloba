@@ -104,52 +104,52 @@ D	87.21
 <table>
   <tr>
     <td align="center" width="33%">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-leaf-label"><img src="docs/_static/datasets/leaf_label.svg" alt="标签样式数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-leaf-label"><b>标签样式</b></a> <code>leaf_label</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/leaf-label.html"><img src="docs/_static/datasets/leaf_label.svg" alt="标签样式数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/leaf-label.html"><b>标签样式</b></a> <code>leaf_label</code><br>
       <sub>给叶子标签设置颜色、背景、大小、粗体或斜体，或者替换标签文字。</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-node"><img src="docs/_static/datasets/node.svg" alt="节点符号数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-node"><b>节点符号</b></a> <code>node</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/node.html"><img src="docs/_static/datasets/node.svg" alt="节点符号数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/node.html"><b>节点符号</b></a> <code>node</code><br>
       <sub>在叶子或内部节点上画符号，例如标出关键基因组或支持度高的分支。</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-branch"><img src="docs/_static/datasets/branch.svg" alt="分支样式数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-branch"><b>分支样式</b></a> <code>branch</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/branch.html"><img src="docs/_static/datasets/branch.svg" alt="分支样式数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/branch.html"><b>分支样式</b></a> <code>branch</code><br>
       <sub>给分支着色、画虚线或加粗以标出一个谱系；也决定折叠分支的外观。</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-colored-range"><img src="docs/_static/datasets/colored_range.svg" alt="彩色范围数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-colored-range"><b>彩色范围</b></a> <code>colored_range</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/colored-range.html"><img src="docs/_static/datasets/colored_range.svg" alt="彩色范围数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/colored-range.html"><b>彩色范围</b></a> <code>colored_range</code><br>
       <sub>给分支背后的区域着色并命名，用来表示目、科或其他类群。</sub>
     </td>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-colored-strip"><img src="docs/_static/datasets/colored_strip.svg" alt="彩色条带数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-colored-strip"><b>彩色条带</b></a> <code>colored_strip</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/colored-strip.html"><img src="docs/_static/datasets/colored_strip.svg" alt="彩色条带数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/colored-strip.html"><b>彩色条带</b></a> <code>colored_strip</code><br>
       <sub>在标签旁用条带、线条或括号标出一组叶子，可以附加文字。</sub>
     </td>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-heatmap"><img src="docs/_static/datasets/heatmap.svg" alt="热图数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-heatmap"><b>热图</b></a> <code>heatmap</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/heatmap.html"><img src="docs/_static/datasets/heatmap.svg" alt="热图数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/heatmap.html"><b>热图</b></a> <code>heatmap</code><br>
       <sub>叶子旁的一格格单元，每个样本或变量一列，按数值着色。</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-bar"><img src="docs/_static/datasets/bar.svg" alt="柱状图数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-bar"><b>柱状图</b></a> <code>bar</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/bar.html"><img src="docs/_static/datasets/bar.svg" alt="柱状图数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/bar.html"><b>柱状图</b></a> <code>bar</code><br>
       <sub>叶子旁的柱子，表示基因组大小或质量等数值，可以是单个或堆叠的。</sub>
     </td>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-binary"><img src="docs/_static/datasets/binary.svg" alt="二元性状数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-binary"><b>二元性状</b></a> <code>binary</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/binary.html"><img src="docs/_static/datasets/binary.svg" alt="二元性状数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/binary.html"><b>二元性状</b></a> <code>binary</code><br>
       <sub>每个性状一个符号：存在时实心，不存在时空心。适合表示基因或性状。</sub>
     </td>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-msa"><img src="docs/_static/datasets/MSA.svg" alt="序列比对数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html#dataset-msa"><b>序列比对</b></a> <code>MSA</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/msa.html"><img src="docs/_static/datasets/MSA.svg" alt="序列比对数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/msa.html"><b>序列比对</b></a> <code>MSA</code><br>
       <sub>叶子旁的序列比对，按残基着色，并显示一致序列和保守性。</sub>
     </td>
   </tr>
@@ -192,7 +192,7 @@ Biloba 把自己的操作提供给 AI 助手（Claude Code、Claude Desktop 和�
 
 **[阅读文档](https://silentgene.github.io/Biloba/docs/zh_CN/)**（[English](https://silentgene.github.io/Biloba/docs/)），内容包括：
 
-- [数据集文件](https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset.html)：每种数据集类型、每一列和每个设置。
+- [数据集文件](https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/index.html)：每种数据集类型、每一列和每个设置。
 - [项目文件](https://silentgene.github.io/Biloba/docs/zh_CN/formats/project.html)：项目保存了什么，以及它是怎么写的。
 - [连接 AI 助手（MCP）](https://silentgene.github.io/Biloba/docs/zh_CN/development/mcp.html)：实时连接、独立服务和所有工具。
 - [在 GitHub 中存储项目](https://silentgene.github.io/Biloba/docs/zh_CN/development/github-storage.html)：登录并保存到你自己的仓库。

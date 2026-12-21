@@ -10,7 +10,7 @@ import { t } from "../i18nCore.js";
 //   :length      branch length
 //   [&k=v,...]   BEAST / MrBayes / FigTree attributes; values may be "quoted" or {lists}
 //   [&&NHX:k=v]  NHX attributes; name= becomes the label of an unlabelled node, B= the support
-//   [90] [80/95] a support value (iTOL, ClustalW)
+//   [90] [80/95] a support value (after the branch length; ClustalW)
 // Several [...] on one node are merged; other comments are skipped.
 //
 // Written (writeNewickTree): every internal node's support goes in its label when no internal

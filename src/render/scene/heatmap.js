@@ -8,6 +8,7 @@ import {
 } from "../../datasets/tracks.js";
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../datasets/config.js";
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
+import { labelOffsetFromConfig } from "./labelOffset.js";
 
 // A whole heatmap dataset track.
 export function createHeatmapDrawing({
@@ -50,29 +51,31 @@ export function createHeatmapDrawing({
     const colnameConfig = dataset.config?.colname || {};
     if (!heatmapConfigBoolean(colnameConfig, "show_colname", true)) return;
     const fontSize = Math.max(1, heatmapConfigNumber(colnameConfig, "colname_size", 10));
-    const shift = heatmapConfigNumber(colnameConfig, "colname_shift", 0);
+    const offset = labelOffsetFromConfig(colnameConfig, "colname");
     const rotation = heatmapConfigNumber(colnameConfig, "colname_rotation", 0);
     const position = String(heatmapConfigValue(colnameConfig, "colname_position", "top")).toLowerCase() === "bottom" ? "bottom" : "top";
     const fillColor = heatmapConfigValue(colnameConfig, "colname_color", "#000000");
     const distance = heatmapConfigNumber(colnameConfig, "colname_distance", 8);
     const centerOffset = trackOffset + trackWidth / 2;
     if (isRectangular) {
-      const x = rectDatasetStartX + centerOffset + shift;
+      const x = rectDatasetStartX + centerOffset;
       const boundaryY = position === "bottom"
         ? rectTop + rectHeight + distance
         : rectTop - distance;
       drawAlignedHeatmapColumnName(column, x, boundaryY, position, {
         fillColor,
         fontSize,
+        offset,
         rotation
       });
       return;
     }
-    const radius = radialTrackRadiusAtOffset(centerOffset, 0) + shift;
+    const radius = radialTrackRadiusAtOffset(centerOffset, 0);
     drawRadialHeatmapColumnName(column, radius, radialHeatmapBoundaryAngle(position), position, {
       distance,
       fillColor,
       fontSize,
+      offset,
       rotation
     });
   }

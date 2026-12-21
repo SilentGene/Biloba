@@ -4,7 +4,7 @@
 // never-changed object per Newick text).
 //
 // Age of a node = (distance of the farthest tip from the root) − (its own distance from the root):
-// the youngest tip is 0 and ages grow towards the root, as iTOL's "Display as age". That is time
+// the youngest tip is 0 and ages grow towards the root. That is time
 // only when branch lengths are time: a dated tree (BEAST, MCMCTree, LSD2, chronos), possibly with
 // tips sampled at different times. For a tree in substitutions per site the numbers mean nothing,
 // so ages are offered only for trees recognised (or declared) as time trees.

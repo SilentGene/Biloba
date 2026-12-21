@@ -1,0 +1,300 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/msa.md:3 ../../formats/dataset/msa.md:9
+msgid "Sequence alignment"
+msgstr "序列比对"
+
+#: ../../formats/dataset/msa.md:5
+msgid "`[[dataset.MSA]]`"
+msgstr "`[[dataset.MSA]]`"
+
+#: ../../formats/dataset/msa.md:7
+msgid ""
+"A multiple sequence alignment beside the tips, residues colored by "
+"scheme, with a consensus row, a conservation graph and a position ruler "
+"(rectangular layout only)."
+msgstr "在末端旁画多序列比对，残基按配色方案着色，下方有一致序列和保守性柱状图，上方有位置标尺（仅矩形布局）。"
+
+#: ../../formats/dataset/msa.md:9
+msgid "![Sequence alignment](../../_static/datasets/MSA.svg)"
+msgstr "![Sequence alignment](../../_static/datasets/MSA.svg)"
+
+#: ../../formats/dataset/msa.md:11
+msgid ""
+"`data` holds aligned sequences in FASTA form instead of a table, so there"
+" is no `sep`. A line starting with `>` names a sequence (a tip name); the"
+" lines up to the next `>` are its residues, spaces dropped. `-`, `.` and "
+"`~` are gaps. Lines starting with `#` are ignored. All sequences must be "
+"equally long, and a name may appear once."
+msgstr ""
+"`data` 里是 FASTA 格式的比对序列而不是表格，所以没有 `sep`。以 `>` 开头的行给出序列名（末端名称），到下一个 `>` "
+"之前的行是它的残基，空格会被去掉。`-`、`.` 和 `~` 表示空位。以 `#` 开头的行会被忽略。所有序列必须等长，每个名称只能出现一次。"
+
+#: ../../formats/dataset/msa.md:13
+msgid ""
+"Drawn only in the rectangular layout. The consensus and conservation "
+"count every sequence of the dataset, whether a tip matches it or not; a "
+"project keeps them all."
+msgstr "只在矩形布局中绘制。一致序列和保守性统计数据集里的所有序列，不论是否匹配到末端；项目会把它们全部保存。"
+
+#: ../../formats/dataset/msa.md:15
+msgid "Settings"
+msgstr "设置"
+
+#: ../../formats/dataset/msa.md:17
+msgid "Setting"
+msgstr "设置项"
+
+#: ../../formats/dataset/msa.md:17 ../../formats/dataset/msa.md:44
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/msa.md:17
+msgid "`margin_left`"
+msgstr "`margin_left`"
+
+#: ../../formats/dataset/msa.md:19
+msgid ""
+"Empty space before the track, in multiples of the gap between tracks (for"
+" example 0.5). Default 0."
+msgstr "轨道前面留出的空白，以轨道间距为单位（例如 0.5）。默认 0。"
+
+#: ../../formats/dataset/msa.md:19
+msgid "`color_scheme`"
+msgstr "`color_scheme`"
+
+#: ../../formats/dataset/msa.md:20
+msgid ""
+"Residue colors: auto (nucleotide for DNA/RNA, else clustal), none, "
+"clustal, zappo, taylor, hydrophobicity, helix, strand, turn, buried, "
+"nucleotide or custom. Default auto."
+msgstr ""
+"残基配色：auto（DNA/RNA 用 nucleotide，其他用 "
+"clustal）、none、clustal、zappo、taylor、hydrophobicity、helix、strand、turn、buried、nucleotide"
+" 或 custom。默认 auto。"
+
+#: ../../formats/dataset/msa.md:20
+msgid "`custom_colors`"
+msgstr "`custom_colors`"
+
+#: ../../formats/dataset/msa.md:21
+#, python-brace-format
+msgid ""
+"Colors for color_scheme = \"custom\", as an inline table: { A = "
+"\"#d2d0c9\", G = \"#746f69\" }."
+msgstr ""
+"color_scheme = \"custom\" 时使用的颜色，写成内联表：{ A = \"#d2d0c9\", G = \"#746f69\""
+" }。"
+
+#: ../../formats/dataset/msa.md:21
+msgid "`start_position`"
+msgstr "`start_position`"
+
+#: ../../formats/dataset/msa.md:22
+msgid "First position shown, counting from 1. Default 1."
+msgstr "显示的第一个位置，从 1 开始计数。默认 1。"
+
+#: ../../formats/dataset/msa.md:22
+msgid "`end_position`"
+msgstr "`end_position`"
+
+#: ../../formats/dataset/msa.md:23
+msgid "Last position shown. Default: at most 1000 positions."
+msgstr "显示的最后一个位置。默认：最多显示 1000 个位置。"
+
+#: ../../formats/dataset/msa.md:23
+msgid "`size_factor`"
+msgstr "`size_factor`"
+
+#: ../../formats/dataset/msa.md:24
+msgid ""
+"Letter size relative to the tip spacing (0.1 to 4); also sets the column "
+"width. Default 1."
+msgstr "字母大小相对于末端间距的倍数（0.1 到 4），同时决定列宽。默认 1。"
+
+#: ../../formats/dataset/msa.md:24
+msgid "`show_residues`"
+msgstr "`show_residues`"
+
+#: ../../formats/dataset/msa.md:25
+msgid "true writes the residue letters. Default true."
+msgstr "true 时写出残基字母。默认 true。"
+
+#: ../../formats/dataset/msa.md:25
+msgid "`show_ruler`"
+msgstr "`show_ruler`"
+
+#: ../../formats/dataset/msa.md:26
+msgid "true draws a position ruler above the tips. Default true."
+msgstr "true 时在末端上方画位置标尺。默认 true。"
+
+#: ../../formats/dataset/msa.md:26
+msgid "`inverse_gaps`"
+msgstr "`inverse_gaps`"
+
+#: ../../formats/dataset/msa.md:27
+msgid "true draws gaps as dark cells. Default false."
+msgstr "true 时把空位画成深色格子。默认 false。"
+
+#: ../../formats/dataset/msa.md:27
+msgid "`highlight`"
+msgstr "`highlight`"
+
+#: ../../formats/dataset/msa.md:28
+msgid ""
+"none, consensus or reference: residues that differ from the consensus, or"
+" from the closest reference sequence above them, are shown as dots. "
+"Default none."
+msgstr "none、consensus 或 reference：与一致序列（或上方最近的参考序列）不同的残基显示为点。默认 none。"
+
+#: ../../formats/dataset/msa.md:28
+msgid "`references`"
+msgstr "`references`"
+
+#: ../../formats/dataset/msa.md:29
+msgid "Names of the reference sequences, as a list: [\"GCA_001234\"]."
+msgstr "参考序列名称列表：[\"GCA_001234\"]。"
+
+#: ../../formats/dataset/msa.md:29
+msgid "`highlight_disagreements`"
+msgstr "`highlight_disagreements`"
+
+#: ../../formats/dataset/msa.md:30
+msgid "true dots the residues that agree instead. Default false."
+msgstr "true 时反过来，把相同的残基显示为点。默认 false。"
+
+#: ../../formats/dataset/msa.md:30
+msgid "`colored_dots`"
+msgstr "`colored_dots`"
+
+#: ../../formats/dataset/msa.md:31
+msgid "true keeps the residue color behind dots. Default true."
+msgstr "true 时点的背后保留残基颜色。默认 true。"
+
+#: ../../formats/dataset/msa.md:31
+msgid "`mark_references`"
+msgstr "`mark_references`"
+
+#: ../../formats/dataset/msa.md:32
+msgid "true draws a box around reference rows. Default false."
+msgstr "true 时给参考序列所在的行加框。默认 false。"
+
+#: ../../formats/dataset/msa.md:32
+msgid "`reference_fill`"
+msgstr "`reference_fill`"
+
+#: ../../formats/dataset/msa.md:33
+msgid "Fill color of that box. Default #ff0000."
+msgstr "该框的填充色。默认 #ff0000。"
+
+#: ../../formats/dataset/msa.md:33
+msgid "`reference_border_color`"
+msgstr "`reference_border_color`"
+
+#: ../../formats/dataset/msa.md:34
+msgid "Outline color of that box. Default #ff0000."
+msgstr "该框的边框颜色。默认 #ff0000。"
+
+#: ../../formats/dataset/msa.md:34
+msgid "`reference_border_width`"
+msgstr "`reference_border_width`"
+
+#: ../../formats/dataset/msa.md:35
+msgid "Outline width of that box, in pixels. Default 1."
+msgstr "该框的边框宽度（像素）。默认 1。"
+
+#: ../../formats/dataset/msa.md:35
+msgid "`show_consensus`"
+msgstr "`show_consensus`"
+
+#: ../../formats/dataset/msa.md:36
+msgid "true draws a consensus row below the tips. Default true."
+msgstr "true 时在末端下方画一致序列行。默认 true。"
+
+#: ../../formats/dataset/msa.md:36
+msgid "`consensus_threshold`"
+msgstr "`consensus_threshold`"
+
+#: ../../formats/dataset/msa.md:37
+msgid ""
+"Percent of sequences that must share a column's most common residue for "
+"it to be the consensus (else -). Default 50."
+msgstr "某列最常见的残基至少要占多少百分比的序列，才算作一致序列（否则为 -）。默认 50。"
+
+#: ../../formats/dataset/msa.md:37
+msgid "`ignore_gaps`"
+msgstr "`ignore_gaps`"
+
+#: ../../formats/dataset/msa.md:38
+msgid "true counts only sequences without a gap in that column. Default false."
+msgstr "true 时只统计该列没有空位的序列。默认 false。"
+
+#: ../../formats/dataset/msa.md:38
+msgid "`show_conservation`"
+msgstr "`show_conservation`"
+
+#: ../../formats/dataset/msa.md:39
+msgid "true draws a graph of that share per column. Default true."
+msgstr "true 时画出每列这一比例的柱状图。默认 true。"
+
+#: ../../formats/dataset/msa.md:39
+msgid "`conservation_colors`"
+msgstr "`conservation_colors`"
+
+#: ../../formats/dataset/msa.md:40
+msgid ""
+"true colors the graph: green above 95 %, orange above 30 %, red below. "
+"Default false."
+msgstr "true 时给柱状图上色：高于 95 % 绿色，高于 30 % 橙色，其余红色。默认 false。"
+
+#: ../../formats/dataset/msa.md:42
+msgid "Data format"
+msgstr "数据格式"
+
+#: ../../formats/dataset/msa.md:44
+msgid "Column"
+msgstr "列"
+
+#: ../../formats/dataset/msa.md:44
+msgid "`>name`"
+msgstr "`>name`"
+
+#: ../../formats/dataset/msa.md:46
+msgid ""
+"Starts a sequence; the name is a tip name (upper/lower case does not "
+"matter, and a name with spaces also matches by its first word)."
+msgstr "开始一条序列；name 是末端名称（不区分大小写；带空格的名称也可用第一个词匹配）。"
+
+#: ../../formats/dataset/msa.md:46
+msgid "*residue lines*"
+msgstr "*残基行*"
+
+#: ../../formats/dataset/msa.md:47
+msgid ""
+"The aligned sequence, on as many lines as needed; spaces are dropped, - "
+"and . are gaps. All sequences must be equally long."
+msgstr "比对后的序列，可分多行写；空格会被去掉，- 和 . 表示空位。所有序列必须等长。"
+
+#: ../../formats/dataset/msa.md:49
+msgid "Example file `MSA.toml`"
+msgstr "示例文件 `MSA.toml`"
+

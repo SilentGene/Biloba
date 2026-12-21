@@ -1,7 +1,7 @@
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../../datasets/config.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
 import { msaExtraExtent } from "../../../datasets/msa.js";
-import { barAxisFontSize } from "../../../datasets/barAxis.js";
+import { barAxisFontSize, barAxisPosition } from "../../../datasets/barAxis.js";
 
 // The area the drawing covers, including labels and dataset tracks.
 export function useContentBounds({
@@ -18,7 +18,9 @@ export function useContentBounds({
       const configuredPosition = String(heatmapConfigValue(colnameConfig, "colname_position", "top")).toLowerCase() === "bottom" ? "bottom" : "top";
       if (configuredPosition !== position) return max;
       const fontSize = Math.max(1, heatmapConfigNumber(colnameConfig, "colname_size", 10));
-      const shift = Math.max(0, heatmapConfigNumber(colnameConfig, "colname_distance", 8) - 8);
+      // A larger distance, or colname_offset_y away from the tips, needs more room.
+      const offsetY = heatmapConfigNumber(colnameConfig, "colname_offset_y", 0);
+      const shift = Math.max(0, heatmapConfigNumber(colnameConfig, "colname_distance", 8) - 8 + (position === "bottom" ? offsetY : -offsetY));
       // Drawn upright at rotation 0 (see drawAlignedHeatmapColumnName).
       const radians = ((heatmapConfigNumber(colnameConfig, "colname_rotation", 0) - 90) * Math.PI) / 180;
       const columns = dataset.columns?.length ? dataset.columns : ["value"];
@@ -30,10 +32,14 @@ export function useContentBounds({
     }, 0);
   }
 
-  // Bar charts' value axes sit below the last tip, with their numbers under the ticks.
-  function barAxisBoundsPadding() {
+  // Bar charts' value axes sit below the last tip (or above the first), with their numbers beyond
+  // the ticks; a chart's title moves up over a top axis.
+  function barAxisBoundsPadding(side) {
     return datasets.reduce((max, dataset) => {
       if (dataset.type !== "BAR" || !heatmapConfigBoolean(dataset.config?.bar || {}, "show_y_axis", false)) return max;
+      if (barAxisPosition(dataset) !== side) return max;
+      // Above, the title's own room (the 52 px kept for titles) moves up by the axis.
+      if (side === "top") return Math.max(max, barAxisFontSize(dataset) * 1.2 + 16);
       return Math.max(max, leafGap / 2 + barAxisFontSize(dataset) * 1.2 + 12);
     }, 0);
   }
@@ -149,9 +155,9 @@ export function useContentBounds({
     if (isRectangular) {
       addBox(
         rectLeft - 12,
-        rectTop - 52 - Math.max(heatmapColnameBoundsPadding("top"), msaBoundsPadding("top")),
+        rectTop - 52 - Math.max(heatmapColnameBoundsPadding("top"), msaBoundsPadding("top"), barAxisBoundsPadding("top")),
         rectDatasetStartX + datasetTrackSpan + 64,
-        rectTop + rectHeight + 24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"), barAxisBoundsPadding())
+        rectTop + rectHeight + 24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"), barAxisBoundsPadding("bottom"))
       );
     } else if (isUnrooted) {
       nodes.forEach((node) => addBox(node.x - 16, node.y - 16, node.x + 16, node.y + 16));

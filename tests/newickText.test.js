@@ -18,7 +18,7 @@ test("support values without internal names are written as labels", () => {
   assert.equal(roundTrip("((A,B)[&support=90]:0.1,C);"), "((A,B)90:0.1,C);");
 });
 
-test("with internal names, support values become attributes (iTOL, FigTree)", () => {
+test("with internal names, support values become attributes (readable by other tree viewers)", () => {
   assert.equal(
     roundTrip("(A:0.1,(B:0.1,C:0.1)INT1:0.1[90])INT2:0.3[98];"),
     "(A:0.1,(B:0.1,C:0.1)INT1[&support=90]:0.1)INT2[&support=98]:0.3;"

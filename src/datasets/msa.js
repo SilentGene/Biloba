@@ -173,7 +173,7 @@ export function msaShowsRuler(dataset) {
 }
 
 // Height of the conservation graph, in rows.
-export const msaConservationRows = 4;
+export const msaConservationRows = 2;
 
 /** How far the rows drawn above and below the tips reach past the first and last tip. */
 export function msaExtraExtent(dataset, leafGap) {

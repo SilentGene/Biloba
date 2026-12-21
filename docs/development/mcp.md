@@ -1,6 +1,6 @@
 # Connecting AI assistants (MCP)
 
-Biloba can be operated by an AI assistant such as Claude Code or Claude Desktop through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). The assistant gets the same operations as the app: open trees, find nodes, reroot and prune, style nodes, add colored ranges, strips, datasets and legends, change view settings, take a screenshot, export images and save projects.
+Biloba can be operated by an AI assistant such as Claude Code, Claude Desktop, Codex, or Gemini through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). The assistant gets the same operations as the app: open trees, find nodes, reroot and prune, style nodes, add colored ranges, strips, datasets and legends, change view settings, take a screenshot, export images and save projects.
 
 There are two ways to connect:
 
@@ -124,7 +124,7 @@ Every edit applies to the active tree's file. Styles, ranges and strips are stor
 
 ### Naming nodes
 
-Tools that take nodes accept the same forms as dataset ids (see [Dataset files](../formats/dataset.md)):
+Tools that take nodes accept the same forms as dataset ids (see [Dataset files](../formats/dataset/index.md)):
 
 - a tip name: `Escherichia_coli`;
 - two tips, for their closest common ancestor: `"A|B"` or `["A", "B"]`;

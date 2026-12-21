@@ -4635,15 +4635,12 @@ textarea {
 }
 
 .mcp-dialog-snippet {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+  position: relative;
 }
 
 .mcp-dialog-snippet pre {
-  flex: 1;
   margin: 0;
-  padding: 8px;
+  padding: 8px 40px 8px 8px;
   border-radius: 6px;
   background: #f2f4f1;
   font-size: 12px;
@@ -4651,6 +4648,15 @@ textarea {
   word-break: break-all;
   max-height: 160px;
   overflow: auto;
+}
+
+/* Clear of the snippet's scrollbar. */
+.mcp-dialog-snippet-copy.ant-btn {
+  position: absolute;
+  top: 6px;
+  right: 14px;
+  color: #6b776c;
+  background: #f2f4f1;
 }
 
 /* Dataset settings dialog (DatasetSettingsDialog): one dataset, opened from the sidebar list. */

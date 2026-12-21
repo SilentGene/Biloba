@@ -1,0 +1,272 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/colored-range.md:3
+#: ../../formats/dataset/colored-range.md:9
+msgid "Colored range"
+msgstr "色块"
+
+#: ../../formats/dataset/colored-range.md:5
+msgid "`[[dataset.colored_range]]`"
+msgstr "`[[dataset.colored_range]]`"
+
+#: ../../formats/dataset/colored-range.md:7
+msgid ""
+"Shade the area behind a clade and optionally write its name, to show "
+"groups such as orders or families."
+msgstr "给 clade 的区域加底色，并可写上名称，用来标出目、科等分组。"
+
+#: ../../formats/dataset/colored-range.md:9
+msgid "![Colored range](../../_static/datasets/colored_range.svg)"
+msgstr "![Colored range](../../_static/datasets/colored_range.svg)"
+
+#: ../../formats/dataset/colored-range.md:11
+msgid "Settings"
+msgstr "设置"
+
+#: ../../formats/dataset/colored-range.md:13
+msgid "Setting"
+msgstr "设置项"
+
+#: ../../formats/dataset/colored-range.md:13
+#: ../../formats/dataset/colored-range.md:35
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/colored-range.md:13
+#: ../../formats/dataset/colored-range.md:37
+msgid "`scope`"
+msgstr "`scope`"
+
+#: ../../formats/dataset/colored-range.md:15
+msgid ""
+"Where ranges are drawn: Label (behind the tip labels), Clade (the clade's"
+" branches and labels) or Full (out to the edge of the tracks). Default "
+"Clade."
+msgstr "色块画在哪里：Label（只在末端标签后面）、Clade（覆盖 clade 的分支和标签）或 Full（一直延伸到轨道外缘）。默认 Clade。"
+
+#: ../../formats/dataset/colored-range.md:15
+#: ../../formats/dataset/colored-range.md:38
+msgid "`color`"
+msgstr "`color`"
+
+#: ../../formats/dataset/colored-range.md:16
+msgid "Range color. Default #d79a27."
+msgstr "色块颜色。默认 #d79a27。"
+
+#: ../../formats/dataset/colored-range.md:16
+msgid "`fill_opacity`"
+msgstr "`fill_opacity`"
+
+#: ../../formats/dataset/colored-range.md:17
+msgid "Opacity of the fill, 0 to 1. Default 0.16."
+msgstr "填充不透明度，0 到 1。默认 0.16。"
+
+#: ../../formats/dataset/colored-range.md:17
+msgid "`border_opacity`"
+msgstr "`border_opacity`"
+
+#: ../../formats/dataset/colored-range.md:18
+msgid "Opacity of the outline, 0 to 1. Default 0.42."
+msgstr "边框不透明度，0 到 1。默认 0.42。"
+
+#: ../../formats/dataset/colored-range.md:18
+#: ../../formats/dataset/colored-range.md:40
+msgid "`border_width`"
+msgstr "`border_width`"
+
+#: ../../formats/dataset/colored-range.md:19
+msgid "Outline width in pixels. Default 0.8."
+msgstr "边框宽度（像素）。默认 0.8。"
+
+#: ../../formats/dataset/colored-range.md:19
+msgid "`show_border`"
+msgstr "`show_border`"
+
+#: ../../formats/dataset/colored-range.md:20
+msgid "false draws no outline. Default true."
+msgstr "false 时不画边框。默认 true。"
+
+#: ../../formats/dataset/colored-range.md:20
+msgid "`border_color`"
+msgstr "`border_color`"
+
+#: ../../formats/dataset/colored-range.md:21
+msgid "Outline color. Default: the range's color."
+msgstr "边框颜色。默认与色块颜色相同。"
+
+#: ../../formats/dataset/colored-range.md:21
+msgid "`rounded_corner`"
+msgstr "`rounded_corner`"
+
+#: ../../formats/dataset/colored-range.md:22
+msgid "true rounds the corners. Default true."
+msgstr "true 时使用圆角。默认 true。"
+
+#: ../../formats/dataset/colored-range.md:22
+msgid "`gradient`"
+msgstr "`gradient`"
+
+#: ../../formats/dataset/colored-range.md:23
+#, python-format
+msgid ""
+"true fades the fill from 10% of fill_opacity on the root side to all of "
+"it on the tip side. Default false."
+msgstr "true 时填充色渐变：靠根一侧为 fill_opacity 的 10%，向末端逐渐增加到 fill_opacity。默认 false。"
+
+#: ../../formats/dataset/colored-range.md:23
+msgid "`show_label`"
+msgstr "`show_label`"
+
+#: ../../formats/dataset/colored-range.md:24
+msgid "true writes the range's name (range_label, else the id). Default true."
+msgstr "true 时写出色块名称（range_label，没有则用 id）。默认 true。"
+
+#: ../../formats/dataset/colored-range.md:24
+msgid "`label_font_size`"
+msgstr "`label_font_size`"
+
+#: ../../formats/dataset/colored-range.md:25
+msgid "Size of the name. Default 10."
+msgstr "名称的字号。默认 10。"
+
+#: ../../formats/dataset/colored-range.md:25
+msgid "`rotate_label`"
+msgstr "`rotate_label`"
+
+#: ../../formats/dataset/colored-range.md:26
+msgid ""
+"true writes the name along the outer edge of the range instead of across "
+"it. Default false."
+msgstr "true 时名称沿色块外缘书写，而不是横穿色块。默认 false。"
+
+#: ../../formats/dataset/colored-range.md:26
+msgid "`label_offset_x`"
+msgstr "`label_offset_x`"
+
+#: ../../formats/dataset/colored-range.md:27
+msgid ""
+"Moves the name right, in pixels (in the circular layout: outward along "
+"the radius); negative values go the other way. Default 0."
+msgstr "名称向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/colored-range.md:27
+msgid "`label_offset_y`"
+msgstr "`label_offset_y`"
+
+#: ../../formats/dataset/colored-range.md:28
+msgid ""
+"Moves the name down, in pixels (in the circular layout: round the circle "
+"in the order of the tips); negative values go the other way. Default 0."
+msgstr "名称向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/colored-range.md:28
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset/colored-range.md:29
+msgid ""
+"Column separator: '\\s' (any spaces and tabs), \"\\t\", \",\" or \";\". "
+"Default '\\s'."
+msgstr "列分隔符：'\\s'（任意空格和制表符）、\"\\t\"、\",\" 或 \";\"。默认 '\\s'。"
+
+#: ../../formats/dataset/colored-range.md:31
+msgid "Data format"
+msgstr "数据格式"
+
+#: ../../formats/dataset/colored-range.md:33
+msgid "All columns are optional except id."
+msgstr "除 id 外，所有列都可以省略。"
+
+#: ../../formats/dataset/colored-range.md:35
+msgid "Column"
+msgstr "列"
+
+#: ../../formats/dataset/colored-range.md:35
+msgid "`range_label`"
+msgstr "`range_label`"
+
+#: ../../formats/dataset/colored-range.md:37
+msgid "Name written on the range (defaults to the id)."
+msgstr "写在色块上的名称（默认用 id）。"
+
+#: ../../formats/dataset/colored-range.md:38
+msgid ""
+"Label (behind the tip labels), Clade (the clade's branches and labels) or"
+" Full (out to the edge of the tracks)."
+msgstr "Label（只在末端标签后面）、Clade（覆盖 clade 的分支和标签）或 Full（一直延伸到轨道外缘）。"
+
+#: ../../formats/dataset/colored-range.md:39
+msgid "Range color."
+msgstr "色块颜色。"
+
+#: ../../formats/dataset/colored-range.md:39
+msgid "`fill_opacity / border_opacity`"
+msgstr "`fill_opacity / border_opacity`"
+
+#: ../../formats/dataset/colored-range.md:40
+msgid "0 to 1."
+msgstr "0 到 1。"
+
+#: ../../formats/dataset/colored-range.md:41
+msgid "Outline width."
+msgstr "边框宽度。"
+
+#: ../../formats/dataset/colored-range.md:41
+msgid "`show_border / border_color`"
+msgstr "`show_border / border_color`"
+
+#: ../../formats/dataset/colored-range.md:42
+msgid "Whether to draw the outline, and its color (default: the range's color)."
+msgstr "是否画边框，以及边框颜色（默认与色块颜色相同）。"
+
+#: ../../formats/dataset/colored-range.md:42
+msgid "`rounded_corner / gradient`"
+msgstr "`rounded_corner / gradient`"
+
+#: ../../formats/dataset/colored-range.md:43
+msgid "TRUE or FALSE."
+msgstr "TRUE 或 FALSE。"
+
+#: ../../formats/dataset/colored-range.md:43
+msgid ""
+"`show_label / label_font_size / rotate_label / label_offset_x / "
+"label_offset_y`"
+msgstr ""
+"`show_label / label_font_size / rotate_label / label_offset_x / "
+"label_offset_y`"
+
+#: ../../formats/dataset/colored-range.md:44
+msgid "Whether and how the name is written."
+msgstr "是否显示名称以及名称的样式。"
+
+#: ../../formats/dataset/colored-range.md:44
+msgid "*empty cell*"
+msgstr "*空单元格*"
+
+#: ../../formats/dataset/colored-range.md:45
+msgid "Uses the setting of the same name above (or its default)."
+msgstr "使用上面同名设置的值（没写则用默认值）。"
+
+#: ../../formats/dataset/colored-range.md:47
+msgid "Example file `colored_range.toml`"
+msgstr "示例文件 `colored_range.toml`"
+

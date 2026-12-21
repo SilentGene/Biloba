@@ -48,6 +48,8 @@ export function coloredRangeFromRow(row, nodeIds, datasetId, config = {}) {
     showLabel: row.showLabel ?? parseDatasetBoolean(labelDefaults.show_label, true),
     edgeAlignedLabel: row.edgeAlignedLabel ?? parseDatasetBoolean(labelDefaults.rotate_label, false),
     labelFontSize: clampNumber(row.labelFontSize ?? labelDefaults.label_font_size, 1, 200, defaultColoredRangeLabelFontSize),
+    labelOffsetX: clampNumber(row.labelOffsetX ?? labelDefaults.label_offset_x, -10000, 10000, 0),
+    labelOffsetY: clampNumber(row.labelOffsetY ?? labelDefaults.label_offset_y, -10000, 10000, 0),
     rangeScope: row.rangeScope ?? parseRangeScope(rangeDefaults.scope),
     nodeIds,
     sourceDatasetId: datasetId,

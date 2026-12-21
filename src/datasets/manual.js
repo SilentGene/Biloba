@@ -61,6 +61,8 @@ export function coloredRangeDatasetRow(range, targetId = range?.nodeIds?.[0]) {
     showLabel: range.showLabel,
     edgeAlignedLabel: range.edgeAlignedLabel,
     labelFontSize: range.labelFontSize,
+    labelOffsetX: range.labelOffsetX,
+    labelOffsetY: range.labelOffsetY,
     rangeScope: range.rangeScope
   };
 }
@@ -134,7 +136,8 @@ export function coloredStripConfigFromDraft(draft = {}) {
       label_color_auto: draft.labelColorAuto === true,
       label_position: draft.labelPosition === "inside" ? "inside" : "outside",
       label_rotation: coerceNumber(draft.labelRotation, 90),
-      label_shift: coerceNumber(draft.labelShift, 0)
+      label_offset_x: coerceNumber(draft.labelOffsetX, 0),
+      label_offset_y: coerceNumber(draft.labelOffsetY, 0)
     },
     strip: {
       strip_width: Math.max(1, coerceNumber(draft.stripWidth ?? draft.boxWidth, defaultColoredStripWidth)),

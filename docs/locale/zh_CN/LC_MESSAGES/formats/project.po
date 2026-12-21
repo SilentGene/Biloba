@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 14:31+1000\n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -831,10 +831,10 @@ msgid ""
 "Clade names are not listed here: they are the internal node names in "
 "`[trees]`. How a name and a collapsed triangle look is set in datasets: a"
 " `node` dataset's `label_*` columns for the name, a `branch` dataset's "
-"`triangle_*` columns for the triangle (see {doc}`dataset`)."
+"`triangle_*` columns for the triangle (see {doc}`dataset/index`)."
 msgstr ""
 "clade 名称不在这里列出：它们是 `[trees]` 中的内部节点名。名称和折叠三角形的样式在数据集中设置：名称用 `node` 数据集的 "
-"`label_*` 列，三角形用 `branch` 数据集的 `triangle_*` 列（见 {doc}`dataset`）。"
+"`label_*` 列，三角形用 `branch` 数据集的 `triangle_*` 列（见 {doc}`dataset/index`）。"
 
 #: ../../formats/project.md:238
 msgid "Legends `[[legends]]`"
@@ -865,9 +865,8 @@ msgid ""
 msgstr "是否在条目上方显示标题。隐藏的标题不占空间，下面也不画分隔线。默认 true。"
 
 #: ../../formats/project.md:249
-#, fuzzy
 msgid "`enabled`"
-msgstr "`name`"
+msgstr "`enabled`"
 
 #: ../../formats/project.md:250
 msgid ""
@@ -992,12 +991,12 @@ msgstr "数据集 `[[dataset.<type>]]`"
 #: ../../formats/project.md:289
 #, python-brace-format
 msgid ""
-"One table per dataset, exactly as in a dataset file (see {doc}`dataset`):"
-" `name`, the settings, `sep` and `data`. They are written last, in "
-"drawing order, and read in the order they appear in the file (also when "
-"datasets of different types alternate)."
+"One table per dataset, exactly as in a dataset file (see "
+"{doc}`dataset/index`): `name`, the settings, `sep` and `data`. They are "
+"written last, in drawing order, and read in the order they appear in the "
+"file (also when datasets of different types alternate)."
 msgstr ""
-"每个数据集一张表，写法与数据集文件完全相同（见 {doc}`dataset`）：`name`、各项设置、`sep` 和 "
+"每个数据集一张表，写法与数据集文件完全相同（见 {doc}`dataset/index`）：`name`、各项设置、`sep` 和 "
 "`data`。它们写在最后，按绘制顺序排列，读取时按在文件中出现的顺序（不同类型的数据集交替出现时也是如此）。"
 
 #: ../../formats/project.md:293
@@ -1043,11 +1042,11 @@ msgstr "Biloba 写出的 Newick"
 #: ../../formats/project.md:326
 msgid ""
 "The same rules apply to exported Newick files, to Nexus trees and to the "
-"`[trees]` lines of a project, so iTOL and FigTree read branch lengths, "
-"support values and internal node names:"
+"`[trees]` lines of a project, so other tree viewers such as FigTree read "
+"branch lengths, support values and internal node names:"
 msgstr ""
-"导出的 Newick 文件、Nexus 里的树和项目的 `[trees]` 行都遵循相同的规则，这样 iTOL 和 FigTree "
-"能读出分支长度、支持值和内部节点名称："
+"导出的 Newick 文件、Nexus 里的树和项目的 `[trees]` 行都遵循相同的规则，这样 FigTree "
+"等其他树查看器能读出分支长度、支持值和内部节点名称："
 
 #: ../../formats/project.md:328
 msgid ""
@@ -1093,13 +1092,13 @@ msgstr ""
 #: ../../formats/project.md:334
 msgid ""
 "Biloba reads these and also: `\"double quoted\"` labels, `:0.1[90]` "
-"(iTOL's support after the branch length), NHX `[&&NHX:name=INT1:B=90]` "
-"(`name` as the node name, `B` as support), and several `[...]` on one "
-"node (MrBayes), which are merged."
+"(support after the branch length), NHX `[&&NHX:name=INT1:B=90]` (`name` "
+"as the node name, `B` as support), and several `[...]` on one node "
+"(MrBayes), which are merged."
 msgstr ""
-"Biloba 能读取上面这些，还能读取：`\"double quoted\"` 标签、`:0.1[90]`（iTOL "
-"写在分支长度后面的支持值）、NHX `[&&NHX:name=INT1:B=90]`（`name` 作为节点名，`B` "
-"作为支持值），以及同一节点上的多个 `[...]`（MrBayes），它们会被合并。"
+"Biloba 能读取上面这些，还能读取：`\"double quoted\"` 标签、`:0.1[90]`（写在分支长度后面的支持值）、NHX "
+"`[&&NHX:name=INT1:B=90]`（`name` 作为节点名，`B` 作为支持值），以及同一节点上的多个 "
+"`[...]`（MrBayes），它们会被合并。"
 
 #: ../../formats/project.md:336
 msgid "How nodes are named"

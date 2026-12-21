@@ -38,7 +38,9 @@ export const coloredRangeElementSettings = {
   label: {
     show_label: ["showLabel", msg("show labels")],
     label_font_size: ["labelFontSize", msg("label font size")],
-    rotate_label: ["edgeAlignedLabel", msg("label alignment")]
+    rotate_label: ["edgeAlignedLabel", msg("label alignment")],
+    label_offset_x: ["labelOffsetX", msg("label offset x")],
+    label_offset_y: ["labelOffsetY", msg("label offset y")]
   }
 };
 
@@ -57,7 +59,8 @@ export const coloredStripElementSettings = {
     label_color_auto: msg("automatic label color"),
     label_position: msg("label position"),
     label_rotation: msg("label rotation"),
-    label_shift: msg("label shift")
+    label_offset_x: msg("label offset x"),
+    label_offset_y: msg("label offset y")
   }
 };
 

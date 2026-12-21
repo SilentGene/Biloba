@@ -60,7 +60,7 @@ export function useAutomationBridge({ appVersion, dispatchEditor, editorState, s
   const api = typeof window !== "undefined" ? window.biloba : null;
   const available = Boolean(api?.mcp);
   const [settings, setSettings] = useState(readSettings);
-  const [server, setServer] = useState({ running: false, port: null, error: "" });
+  const [server, setServer] = useState({ running: false, port: null, error: "", freePort: null });
   const [mcpDialogOpen, setMcpDialogOpen] = useState(false);
 
   // The editor state as the commands see it: updated at once by their own edits.
@@ -159,10 +159,17 @@ export function useAutomationBridge({ appVersion, dispatchEditor, editorState, s
     const request = settings.enabled ? api.mcp.start(settings.port, settings.token) : api.mcp.stop();
     request
       .then((status) => {
-        if (!stale) setServer({ running: status.running, port: status.port ?? null, error: "" });
+        if (!stale) setServer({ running: status.running, port: status.port ?? null, error: "", freePort: null });
       })
-      .catch((error) => {
-        if (!stale) setServer({ running: false, port: null, error: String(error?.message || error) });
+      .catch(async (error) => {
+        // When the port is taken, find a free one the dialog can offer instead.
+        let freePort = null;
+        if (settings.enabled) {
+          try {
+            freePort = (await api.mcp.freePort(settings.port)) ?? null;
+          } catch {}
+        }
+        if (!stale) setServer({ running: false, port: null, error: String(error?.message || error), freePort });
       });
     return () => {
       stale = true;

@@ -1,0 +1,749 @@
+# Biloba project file
+
+[trees]
+"158HgcA+3CdhD.faa.linsi_LG+C40+F+G" = '[&R] ((((((M649-652cm_MAG50-Nitrospirota:0.6759064948,M49-52cm_1176028_1-Bacteria:1.4930587884)100:0.5838864693,M108-111cm_6254_4_Spirochaetales:0.9665209181)99:0.1874598086,((M108-111cm_MAG33-Planctomycetes:0.6967072431000001,M49-52cm_MAG59-Deltaproteobacteria:1.0227897048999999)98:0.2057129932,M99-102cm_368326_1_Spirochaetales:1.0170918513)99:0.3942748088)100:1.769514689,(M18-21cm_MAG33-Nitrospirae:2.9752772757000003,((M18-21cm_806589_1_Deltaproteobacteria:1.5176749579,M4-6cm_1051854_1_Bacteria:1.8751962865)86:0.2162396382,M749-752cm_3279_6_Deltaproteobacteria:1.4287653588)87:0.7926482627)100:0.6447249844)98:1.056999155,((((M12-15cm_MAG50-Desulfobacteraceae:0.7794332599,((((((((((((M120-123cm_MAG61-Planctomycetes:0.7655768462,(M300-303cm_MAG55-Planctomycetes:0.4044573416,M28-31cm_1490271_1_Bacillota:0.9158343745)74:0.0436503281)66:0.0519411156,M149-152cm_2490186_1_Selenomonadales:0.4961879703)81:0.0326405756,((M108-111cm_1554383_1_Planctomycetota:0.7970265879,M49-52cm_2211158_1_Planctomycetota:0.4946345439)83:0.0581636624,M99-102cm_559276_1_Verrucomicrobiota:0.7076668746)67:0.0529382272)60:0.0549933244,M78-81cm_MAG20-Phycisphaerae:0.4318684311)67:0.0757913121,(((M749-752cm_649083_1_Planctomycetota:0.5244533654,M4-6cm_442444_2_Bacteria:0.7238177508)86:0.0575362371,M649-652cm_511423_1_Chlorobiota:0.5761261742)81:0.0968618495,M300-303cm_MAG29-Planctomycetes:0.491022074)78:0.044903951)81:0.1821738123,M749-752cm_259478_1_Acidobacteriota:0.6781521629)40:0.000002694,(M149-152cm_2167959_1_Actinomycetes:0.6731916517,M749-752cm_859091_1_Bacteria:0.5902781113)55:0.0791919631)77:0.0866957704,M78-81cm_MAG26-Hydrogenedentes:0.3947634205)63:0.0381811206,(M149-152cm_179608_3_Planctomycetota:0.6403491476000001,(M149-152cm_1854414_1_Elusimicrobiota:0.9375915781,M129-131cm_2844474_1_Planctomycetota:0.4663668801)15:0.2215556549)7:0.0000027035)14:0.0388255678,(M749-752cm_459206_1_Planctomycetota:0.6350694333,M28-31cm_128445_2_Planctomycetota:0.7000345934)34:0.0825730547)44:0.0123247793,M12-15cm_2597034_1_Acidobacteriota:0.5367118178)69:0.1309146965,((M129-131cm_103018_3_Myxococcales:0.4798454391,M108-111cm_2226224_1_Verrucomicrobiota:0.786113032)93:0.1319109937,M28-31cm_2348223_1_Bacteria:0.5022474654)72:0.0683035579)83:0.1590470354)82:0.0914768502,((((M300-303cm_MAG46-Spirochaetes:0.6086592187,((M649-652cm_511197_1_Chlorobiota:1.1988186888,M4-6cm_942611_1_Chlorobiota:0.3260766426)85:0.21987168,M149-152cm_1186780_1_Bacteria:0.6720148159)66:0.101556819)84:0.1389157308,M300-303cm_826256_1_Bacteria:0.4739877172)49:0.0000025143,M649-652cm_1637926_1_Planctomycetota:0.7042187775)84:0.0885731725,M300-303cm_883679_1_Myxococcales:0.5178501432)75:0.0271824628)77:0.0390452395,M49-52cm_2539264_1_Bacteria:0.4283329302)95:0.5212023296,(M4-6cm_MAG29-Anaerolineae:0.5409528391,((M649-652cm_MAG59-Aerophobetes:0.7408983526999999,M149-152cm_72164_2_Anaerolineaceae:0.4555761472)81:0.0904533032,M28-31cm_1549827_1_Methanomicrobiales:2.4772383646)54:0.0000023146)97:0.4760876925)95:0.4769146515)100:4.9999990115,(Q8PRQ5.1-Methanosarcina-Arc-CdhD:1.0747113733,AAW40003.1-Dehalococcoides-Bac-CdhD:1.8812648064)98:4.9999990115);'
+
+[view]
+label_size = 11
+label_font = "Inter"
+branch_color = "#3e4c59"
+branch_width = 1.2
+guide_color = "#c3cbd3"
+ring_gap = 10
+node_label_style = "different-symbols"
+show_leaf_symbol = false
+
+[view.branch_label]
+source = "bootstrap"
+
+[view.branch_label.rules.1]
+min = 95
+max = 100
+shape = "circle"
+fill_color = "#1f2933"
+border_color = "#1f2933"
+border_width = 0.8
+size = 4
+
+[view.branch_label.rules.2]
+min = 80
+max = 94.99
+shape = "circle"
+fill_color = "#ffffff"
+border_color = "#1f2933"
+border_width = 1
+size = 4
+
+[[legends]]
+name = "Phylum"
+show_name = true
+x = 49.999969482421875
+y = 263.33331298828125
+show_border = false
+show_divider = false
+background_color = "#ffffff"
+border_color = "#6b756b"
+border_width = 1
+title_color = "#1f2933"
+text_color = "#3e4c59"
+title_size = 12
+text_size = 10
+symbol_size = 9
+category_gap = 3
+sep = "\t"
+data = """
+label	shape	fill_color	stroke_color	stroke_width
+Acidobacteriota	square	#3aa8a0	#4a554b	1
+Actinomycetota	square	#264653	#4a554b	1
+Aerophobetes	square	#d9658f	#4a554b	1
+Bacillota	square	#7fb3e0	#4a554b	1
+Chlorobiota	square	#4f8f4a	#4a554b	1
+Chloroflexota	square	#9cc47a	#4a554b	1
+Deltaproteobacteria	square	#b8453f	#4a554b	1
+Elusimicrobiota	square	#f0c75e	#4a554b	1
+Euryarchaeota	square	#9a8c00	#4a554b	1
+Hydrogenedentes	square	#d4a5d9	#4a554b	1
+Myxococcota	square	#7a3b2e	#4a554b	1
+Nitrospirota	square	#e8892b	#4a554b	1
+Planctomycetota	square	#3b6ea8	#4a554b	1
+Spirochaetota	square	#8e6bbf	#4a554b	1
+Thermodesulfobacteriota	square	#e07b6a	#4a554b	1
+Verrucomicrobiota	square	#9c6644	#4a554b	1
+Unclassified bacteria	square	#a3a3a3	#4a554b	1
+"""
+
+[[legends]]
+name = "Tips and support"
+show_name = true
+x = 49.999969482421875
+y = 526
+show_border = false
+show_divider = false
+background_color = "#ffffff"
+border_color = "#6b756b"
+border_width = 1
+title_color = "#1f2933"
+text_color = "#3e4c59"
+title_size = 12
+text_size = 10
+symbol_size = 9
+category_gap = 3
+sep = "\t"
+data = """
+label	shape	fill_color	stroke_color	stroke_width
+MAG	circle	#a3a3a3	#1f2933	1
+Unbinned contig	circle	#a3a3a3	#ffffff	0.6
+CdhD outgroup	square	#d0d0d0	#8a8a8a	0.8
+Support ≥ 95	circle	#1f2933	#1f2933	0.8
+Support 80–94	circle	#ffffff	#1f2933	1
+"""
+
+[[dataset.leaf_label]]
+name = "Tip labels: taxon, MAG or contig, depth"
+sep = "\t"
+data = """
+id	font_size	font_style	font_color	background_color	new_label
+Q8PRQ5.1-Methanosarcina-Arc-CdhD		Italic	#8a8a8a		CdhD Methanosarcina (Q8PRQ5.1)
+AAW40003.1-Dehalococcoides-Bac-CdhD		Italic	#8a8a8a		CdhD Dehalococcoides (AAW40003.1)
+M18-21cm_MAG33-Nitrospirae		Bold	#1f2933		Nitrospirae MAG33 (18–21 cm)
+M749-752cm_3279_6_Deltaproteobacteria			#3e4c59		Deltaproteobacteria 3279_6 (749–752 cm)
+M18-21cm_806589_1_Deltaproteobacteria			#3e4c59		Deltaproteobacteria 806589_1 (18–21 cm)
+M4-6cm_1051854_1_Bacteria			#3e4c59		Bacteria 1051854_1 (4–6 cm)
+M108-111cm_6254_4_Spirochaetales			#3e4c59		Spirochaetales 6254_4 (108–111 cm)
+M649-652cm_MAG50-Nitrospirota		Bold	#1f2933		Nitrospirota MAG50 (649–652 cm)
+M49-52cm_1176028_1-Bacteria			#3e4c59		Bacteria 1176028_1 (49–52 cm)
+M99-102cm_368326_1_Spirochaetales			#3e4c59		Spirochaetales 368326_1 (99–102 cm)
+M108-111cm_MAG33-Planctomycetes		Bold	#1f2933		Planctomycetes MAG33 (108–111 cm)
+M49-52cm_MAG59-Deltaproteobacteria		Bold	#1f2933		Deltaproteobacteria MAG59 (49–52 cm)
+M4-6cm_MAG29-Anaerolineae		Bold	#1f2933		Anaerolineae MAG29 (4–6 cm)
+M28-31cm_1549827_1_Methanomicrobiales			#3e4c59		Methanomicrobiales 1549827_1 (28–31 cm)
+M649-652cm_MAG59-Aerophobetes		Bold	#1f2933		Aerophobetes MAG59 (649–652 cm)
+M149-152cm_72164_2_Anaerolineaceae			#3e4c59		Anaerolineaceae 72164_2 (149–152 cm)
+M49-52cm_2539264_1_Bacteria			#3e4c59		Bacteria 2539264_1 (49–52 cm)
+M300-303cm_883679_1_Myxococcales			#3e4c59		Myxococcales 883679_1 (300–303 cm)
+M649-652cm_1637926_1_Planctomycetota			#3e4c59		Planctomycetota 1637926_1 (649–652 cm)
+M300-303cm_826256_1_Bacteria			#3e4c59		Bacteria 826256_1 (300–303 cm)
+M300-303cm_MAG46-Spirochaetes		Bold	#1f2933		Spirochaetes MAG46 (300–303 cm)
+M149-152cm_1186780_1_Bacteria			#3e4c59		Bacteria 1186780_1 (149–152 cm)
+M649-652cm_511197_1_Chlorobiota			#3e4c59		Chlorobiota 511197_1 (649–652 cm)
+M4-6cm_942611_1_Chlorobiota			#3e4c59		Chlorobiota 942611_1 (4–6 cm)
+M12-15cm_MAG50-Desulfobacteraceae		Bold	#1f2933		Desulfobacteraceae MAG50 (12–15 cm)
+M28-31cm_2348223_1_Bacteria			#3e4c59		Bacteria 2348223_1 (28–31 cm)
+M129-131cm_103018_3_Myxococcales			#3e4c59		Myxococcales 103018_3 (129–131 cm)
+M108-111cm_2226224_1_Verrucomicrobiota			#3e4c59		Verrucomicrobiota 2226224_1 (108–111 cm)
+M12-15cm_2597034_1_Acidobacteriota			#3e4c59		Acidobacteriota 2597034_1 (12–15 cm)
+M749-752cm_459206_1_Planctomycetota			#3e4c59		Planctomycetota 459206_1 (749–752 cm)
+M28-31cm_128445_2_Planctomycetota			#3e4c59		Planctomycetota 128445_2 (28–31 cm)
+M149-152cm_179608_3_Planctomycetota			#3e4c59		Planctomycetota 179608_3 (149–152 cm)
+M149-152cm_1854414_1_Elusimicrobiota			#3e4c59		Elusimicrobiota 1854414_1 (149–152 cm)
+M129-131cm_2844474_1_Planctomycetota			#3e4c59		Planctomycetota 2844474_1 (129–131 cm)
+M78-81cm_MAG26-Hydrogenedentes		Bold	#1f2933		Hydrogenedentes MAG26 (78–81 cm)
+M149-152cm_2167959_1_Actinomycetes			#3e4c59		Actinomycetes 2167959_1 (149–152 cm)
+M749-752cm_859091_1_Bacteria			#3e4c59		Bacteria 859091_1 (749–752 cm)
+M749-752cm_259478_1_Acidobacteriota			#3e4c59		Acidobacteriota 259478_1 (749–752 cm)
+M300-303cm_MAG29-Planctomycetes		Bold	#1f2933		Planctomycetes MAG29 (300–303 cm)
+M649-652cm_511423_1_Chlorobiota			#3e4c59		Chlorobiota 511423_1 (649–652 cm)
+M749-752cm_649083_1_Planctomycetota			#3e4c59		Planctomycetota 649083_1 (749–752 cm)
+M4-6cm_442444_2_Bacteria			#3e4c59		Bacteria 442444_2 (4–6 cm)
+M78-81cm_MAG20-Phycisphaerae		Bold	#1f2933		Phycisphaerae MAG20 (78–81 cm)
+M99-102cm_559276_1_Verrucomicrobiota			#3e4c59		Verrucomicrobiota 559276_1 (99–102 cm)
+M108-111cm_1554383_1_Planctomycetota			#3e4c59		Planctomycetota 1554383_1 (108–111 cm)
+M49-52cm_2211158_1_Planctomycetota			#3e4c59		Planctomycetota 2211158_1 (49–52 cm)
+M149-152cm_2490186_1_Selenomonadales			#3e4c59		Selenomonadales 2490186_1 (149–152 cm)
+M120-123cm_MAG61-Planctomycetes		Bold	#1f2933		Planctomycetes MAG61 (120–123 cm)
+M300-303cm_MAG55-Planctomycetes		Bold	#1f2933		Planctomycetes MAG55 (300–303 cm)
+M28-31cm_1490271_1_Bacillota			#3e4c59		Bacillota 1490271_1 (28–31 cm)
+"""
+
+[[dataset.node]]
+name = "Tip symbols by phylum"
+sep = "\t"
+data = """
+id	node_size	shape	fill	border_color	border_width	scope
+Q8PRQ5.1-Methanosarcina-Arc-CdhD	3.5	rectangle	#d0d0d0	#8a8a8a	0.8	
+AAW40003.1-Dehalococcoides-Bac-CdhD	3.5	rectangle	#d0d0d0	#8a8a8a	0.8	
+M18-21cm_MAG33-Nitrospirae	5	circle	#e8892b	#1f2933	1	
+M749-752cm_3279_6_Deltaproteobacteria	3.5	circle	#b8453f	#ffffff	0.6	
+M18-21cm_806589_1_Deltaproteobacteria	3.5	circle	#b8453f	#ffffff	0.6	
+M4-6cm_1051854_1_Bacteria	3.5	circle	#a3a3a3	#ffffff	0.6	
+M108-111cm_6254_4_Spirochaetales	3.5	circle	#8e6bbf	#ffffff	0.6	
+M649-652cm_MAG50-Nitrospirota	5	circle	#e8892b	#1f2933	1	
+M49-52cm_1176028_1-Bacteria	3.5	circle	#a3a3a3	#ffffff	0.6	
+M99-102cm_368326_1_Spirochaetales	3.5	circle	#8e6bbf	#ffffff	0.6	
+M108-111cm_MAG33-Planctomycetes	5	circle	#3b6ea8	#1f2933	1	
+M49-52cm_MAG59-Deltaproteobacteria	5	circle	#b8453f	#1f2933	1	
+M4-6cm_MAG29-Anaerolineae	5	circle	#9cc47a	#1f2933	1	
+M28-31cm_1549827_1_Methanomicrobiales	3.5	circle	#9a8c00	#ffffff	0.6	
+M649-652cm_MAG59-Aerophobetes	5	circle	#d9658f	#1f2933	1	
+M149-152cm_72164_2_Anaerolineaceae	3.5	circle	#9cc47a	#ffffff	0.6	
+M49-52cm_2539264_1_Bacteria	3.5	circle	#a3a3a3	#ffffff	0.6	
+M300-303cm_883679_1_Myxococcales	3.5	circle	#7a3b2e	#ffffff	0.6	
+M649-652cm_1637926_1_Planctomycetota	3.5	circle	#3b6ea8	#ffffff	0.6	
+M300-303cm_826256_1_Bacteria	3.5	circle	#a3a3a3	#ffffff	0.6	
+M300-303cm_MAG46-Spirochaetes	5	circle	#8e6bbf	#1f2933	1	
+M149-152cm_1186780_1_Bacteria	3.5	circle	#a3a3a3	#ffffff	0.6	
+M649-652cm_511197_1_Chlorobiota	3.5	circle	#4f8f4a	#ffffff	0.6	
+M4-6cm_942611_1_Chlorobiota	3.5	circle	#4f8f4a	#ffffff	0.6	
+M12-15cm_MAG50-Desulfobacteraceae	5	circle	#e07b6a	#1f2933	1	
+M28-31cm_2348223_1_Bacteria	3.5	circle	#a3a3a3	#ffffff	0.6	
+M129-131cm_103018_3_Myxococcales	3.5	circle	#7a3b2e	#ffffff	0.6	
+M108-111cm_2226224_1_Verrucomicrobiota	3.5	circle	#9c6644	#ffffff	0.6	
+M12-15cm_2597034_1_Acidobacteriota	3.5	circle	#3aa8a0	#ffffff	0.6	
+M749-752cm_459206_1_Planctomycetota	3.5	circle	#3b6ea8	#ffffff	0.6	
+M28-31cm_128445_2_Planctomycetota	3.5	circle	#3b6ea8	#ffffff	0.6	
+M149-152cm_179608_3_Planctomycetota	3.5	circle	#3b6ea8	#ffffff	0.6	
+M149-152cm_1854414_1_Elusimicrobiota	3.5	circle	#f0c75e	#ffffff	0.6	
+M129-131cm_2844474_1_Planctomycetota	3.5	circle	#3b6ea8	#ffffff	0.6	
+M78-81cm_MAG26-Hydrogenedentes	5	circle	#d4a5d9	#1f2933	1	
+M149-152cm_2167959_1_Actinomycetes	3.5	circle	#264653	#ffffff	0.6	
+M749-752cm_859091_1_Bacteria	3.5	circle	#a3a3a3	#ffffff	0.6	
+M749-752cm_259478_1_Acidobacteriota	3.5	circle	#3aa8a0	#ffffff	0.6	
+M300-303cm_MAG29-Planctomycetes	5	circle	#3b6ea8	#1f2933	1	
+M649-652cm_511423_1_Chlorobiota	3.5	circle	#4f8f4a	#ffffff	0.6	
+M749-752cm_649083_1_Planctomycetota	3.5	circle	#3b6ea8	#ffffff	0.6	
+M4-6cm_442444_2_Bacteria	3.5	circle	#a3a3a3	#ffffff	0.6	
+M78-81cm_MAG20-Phycisphaerae	5	circle	#3b6ea8	#1f2933	1	
+M99-102cm_559276_1_Verrucomicrobiota	3.5	circle	#9c6644	#ffffff	0.6	
+M108-111cm_1554383_1_Planctomycetota	3.5	circle	#3b6ea8	#ffffff	0.6	
+M49-52cm_2211158_1_Planctomycetota	3.5	circle	#3b6ea8	#ffffff	0.6	
+M149-152cm_2490186_1_Selenomonadales	3.5	circle	#7fb3e0	#ffffff	0.6	
+M120-123cm_MAG61-Planctomycetes	5	circle	#3b6ea8	#1f2933	1	
+M300-303cm_MAG55-Planctomycetes	5	circle	#3b6ea8	#1f2933	1	
+M28-31cm_1490271_1_Bacillota	3.5	circle	#7fb3e0	#ffffff	0.6	
+"""
+
+[[dataset.colored_range]]
+name = "Outgroup"
+scope = "Clade"
+color = "#8a8a8a"
+fill_opacity = 0.12
+border_opacity = 0.35
+label_font_size = 10
+show_label = false
+sep = "\t"
+data = """
+id	range_label	rounded_corner	gradient	scope	color	fill_opacity	border_opacity	border_width	show_border	border_color	show_label	label_font_size	rotate_label	label_offset_x	label_offset_y
+Q8PRQ5.1-Methanosarcina-Arc-CdhD|AAW40003.1-Dehalococcoides-Bac-CdhD	CdhD outgroup														
+"""
+
+[[dataset.colored_strip]]
+name = "Phylum"
+show_labels = false
+strip_width = 12
+box_border_width = 0
+show_name = true
+name_font_size = 10
+sep = "\t"
+data = """
+id	strip_label	color	strip_style	start_position	margin_left	show_labels	label_font_size	label_color	label_color_auto	label_position	label_rotation	label_offset_x	label_offset_y	strip_width	box_border_width	box_border_color	line_width
+Q8PRQ5.1-Methanosarcina-Arc-CdhD	CdhD	#d0d0d0															
+AAW40003.1-Dehalococcoides-Bac-CdhD	CdhD	#d0d0d0															
+M18-21cm_MAG33-Nitrospirae	Nitrospirota	#e8892b															
+M749-752cm_3279_6_Deltaproteobacteria	Deltaproteobacteria	#b8453f															
+M18-21cm_806589_1_Deltaproteobacteria	Deltaproteobacteria	#b8453f															
+M4-6cm_1051854_1_Bacteria	Bacteria	#a3a3a3															
+M108-111cm_6254_4_Spirochaetales	Spirochaetota	#8e6bbf															
+M649-652cm_MAG50-Nitrospirota	Nitrospirota	#e8892b															
+M49-52cm_1176028_1-Bacteria	Bacteria	#a3a3a3															
+M99-102cm_368326_1_Spirochaetales	Spirochaetota	#8e6bbf															
+M108-111cm_MAG33-Planctomycetes	Planctomycetota	#3b6ea8															
+M49-52cm_MAG59-Deltaproteobacteria	Deltaproteobacteria	#b8453f															
+M4-6cm_MAG29-Anaerolineae	Chloroflexota	#9cc47a															
+M28-31cm_1549827_1_Methanomicrobiales	Euryarchaeota	#9a8c00															
+M649-652cm_MAG59-Aerophobetes	Aerophobetes	#d9658f															
+M149-152cm_72164_2_Anaerolineaceae	Chloroflexota	#9cc47a															
+M49-52cm_2539264_1_Bacteria	Bacteria	#a3a3a3															
+M300-303cm_883679_1_Myxococcales	Myxococcota	#7a3b2e															
+M649-652cm_1637926_1_Planctomycetota	Planctomycetota	#3b6ea8															
+M300-303cm_826256_1_Bacteria	Bacteria	#a3a3a3															
+M300-303cm_MAG46-Spirochaetes	Spirochaetota	#8e6bbf															
+M149-152cm_1186780_1_Bacteria	Bacteria	#a3a3a3															
+M649-652cm_511197_1_Chlorobiota	Chlorobiota	#4f8f4a															
+M4-6cm_942611_1_Chlorobiota	Chlorobiota	#4f8f4a															
+M12-15cm_MAG50-Desulfobacteraceae	Thermodesulfobacteriota	#e07b6a															
+M28-31cm_2348223_1_Bacteria	Bacteria	#a3a3a3															
+M129-131cm_103018_3_Myxococcales	Myxococcota	#7a3b2e															
+M108-111cm_2226224_1_Verrucomicrobiota	Verrucomicrobiota	#9c6644															
+M12-15cm_2597034_1_Acidobacteriota	Acidobacteriota	#3aa8a0															
+M749-752cm_459206_1_Planctomycetota	Planctomycetota	#3b6ea8															
+M28-31cm_128445_2_Planctomycetota	Planctomycetota	#3b6ea8															
+M149-152cm_179608_3_Planctomycetota	Planctomycetota	#3b6ea8															
+M149-152cm_1854414_1_Elusimicrobiota	Elusimicrobiota	#f0c75e															
+M129-131cm_2844474_1_Planctomycetota	Planctomycetota	#3b6ea8															
+M78-81cm_MAG26-Hydrogenedentes	Hydrogenedentes	#d4a5d9															
+M149-152cm_2167959_1_Actinomycetes	Actinomycetota	#264653															
+M749-752cm_859091_1_Bacteria	Bacteria	#a3a3a3															
+M749-752cm_259478_1_Acidobacteriota	Acidobacteriota	#3aa8a0															
+M300-303cm_MAG29-Planctomycetes	Planctomycetota	#3b6ea8															
+M649-652cm_511423_1_Chlorobiota	Chlorobiota	#4f8f4a															
+M749-752cm_649083_1_Planctomycetota	Planctomycetota	#3b6ea8															
+M4-6cm_442444_2_Bacteria	Bacteria	#a3a3a3															
+M78-81cm_MAG20-Phycisphaerae	Planctomycetota	#3b6ea8															
+M99-102cm_559276_1_Verrucomicrobiota	Verrucomicrobiota	#9c6644															
+M108-111cm_1554383_1_Planctomycetota	Planctomycetota	#3b6ea8															
+M49-52cm_2211158_1_Planctomycetota	Planctomycetota	#3b6ea8															
+M149-152cm_2490186_1_Selenomonadales	Bacillota	#7fb3e0															
+M120-123cm_MAG61-Planctomycetes	Planctomycetota	#3b6ea8															
+M300-303cm_MAG55-Planctomycetes	Planctomycetota	#3b6ea8															
+M28-31cm_1490271_1_Bacillota	Bacillota	#7fb3e0															
+"""
+
+[[dataset.binary]]
+name = "Binned in a MAG"
+margin_left = 0.25
+shape = ["circle"]
+color_palette = ["#d62728"]
+size_factor = 0.7
+border_width = 0.8
+label_font_size = 10
+sep = "\t"
+data = """
+id	MAG
+M18-21cm_MAG33-Nitrospirae	1
+M749-752cm_3279_6_Deltaproteobacteria	0
+M18-21cm_806589_1_Deltaproteobacteria	0
+M4-6cm_1051854_1_Bacteria	0
+M108-111cm_6254_4_Spirochaetales	0
+M649-652cm_MAG50-Nitrospirota	1
+M49-52cm_1176028_1-Bacteria	0
+M99-102cm_368326_1_Spirochaetales	0
+M108-111cm_MAG33-Planctomycetes	1
+M49-52cm_MAG59-Deltaproteobacteria	1
+M4-6cm_MAG29-Anaerolineae	1
+M28-31cm_1549827_1_Methanomicrobiales	0
+M649-652cm_MAG59-Aerophobetes	1
+M149-152cm_72164_2_Anaerolineaceae	0
+M49-52cm_2539264_1_Bacteria	0
+M300-303cm_883679_1_Myxococcales	0
+M649-652cm_1637926_1_Planctomycetota	0
+M300-303cm_826256_1_Bacteria	0
+M300-303cm_MAG46-Spirochaetes	1
+M149-152cm_1186780_1_Bacteria	0
+M649-652cm_511197_1_Chlorobiota	0
+M4-6cm_942611_1_Chlorobiota	0
+M12-15cm_MAG50-Desulfobacteraceae	1
+M28-31cm_2348223_1_Bacteria	0
+M129-131cm_103018_3_Myxococcales	0
+M108-111cm_2226224_1_Verrucomicrobiota	0
+M12-15cm_2597034_1_Acidobacteriota	0
+M749-752cm_459206_1_Planctomycetota	0
+M28-31cm_128445_2_Planctomycetota	0
+M149-152cm_179608_3_Planctomycetota	0
+M149-152cm_1854414_1_Elusimicrobiota	0
+M129-131cm_2844474_1_Planctomycetota	0
+M78-81cm_MAG26-Hydrogenedentes	1
+M149-152cm_2167959_1_Actinomycetes	0
+M749-752cm_859091_1_Bacteria	0
+M749-752cm_259478_1_Acidobacteriota	0
+M300-303cm_MAG29-Planctomycetes	1
+M649-652cm_511423_1_Chlorobiota	0
+M749-752cm_649083_1_Planctomycetota	0
+M4-6cm_442444_2_Bacteria	0
+M78-81cm_MAG20-Phycisphaerae	1
+M99-102cm_559276_1_Verrucomicrobiota	0
+M108-111cm_1554383_1_Planctomycetota	0
+M49-52cm_2211158_1_Planctomycetota	0
+M149-152cm_2490186_1_Selenomonadales	0
+M120-123cm_MAG61-Planctomycetes	1
+M300-303cm_MAG55-Planctomycetes	1
+M28-31cm_1490271_1_Bacillota	0
+"""
+
+[[dataset.bar]]
+name = "Mean abundance (%)"
+margin_left = 0.3
+value_rotation = 0
+show_values = true
+round_values = 1
+value_position = "outside-top"
+value_color = "#000000"
+color_palette = ["#ff7f0e"]
+width_factor = 0.7
+height_factor = 1.6
+show_y_axis = true
+show_grid = false
+label_font_size = 9
+sep = "\t"
+data = """
+id	Mean abundance (%)
+M18-21cm_MAG33-Nitrospirae	0.0259
+M749-752cm_3279_6_Deltaproteobacteria	0.0199
+M18-21cm_806589_1_Deltaproteobacteria	0.0064
+M4-6cm_1051854_1_Bacteria	0.0079
+M108-111cm_6254_4_Spirochaetales	0.0594
+M649-652cm_MAG50-Nitrospirota	0.3685
+M49-52cm_1176028_1-Bacteria	0.0178
+M99-102cm_368326_1_Spirochaetales	0.0211
+M108-111cm_MAG33-Planctomycetes	0.0921
+M49-52cm_MAG59-Deltaproteobacteria	0.0498
+M4-6cm_MAG29-Anaerolineae	0.0783
+M28-31cm_1549827_1_Methanomicrobiales	0.0163
+M649-652cm_MAG59-Aerophobetes	0.5021
+M149-152cm_72164_2_Anaerolineaceae	0.0825
+M49-52cm_2539264_1_Bacteria	0.0185
+M300-303cm_883679_1_Myxococcales	0.0137
+M649-652cm_1637926_1_Planctomycetota	0.0027
+M300-303cm_826256_1_Bacteria	0.0043
+M300-303cm_MAG46-Spirochaetes	0.0159
+M149-152cm_1186780_1_Bacteria	0.0093
+M649-652cm_511197_1_Chlorobiota	0.0084
+M4-6cm_942611_1_Chlorobiota	0.019
+M12-15cm_MAG50-Desulfobacteraceae	0.2036
+M28-31cm_2348223_1_Bacteria	0.0103
+M129-131cm_103018_3_Myxococcales	0.0658
+M108-111cm_2226224_1_Verrucomicrobiota	0.0112
+M12-15cm_2597034_1_Acidobacteriota	0.008
+M749-752cm_459206_1_Planctomycetota	0.0201
+M28-31cm_128445_2_Planctomycetota	0.0349
+M149-152cm_179608_3_Planctomycetota	0.0133
+M149-152cm_1854414_1_Elusimicrobiota	0.0048
+M129-131cm_2844474_1_Planctomycetota	0.0055
+M78-81cm_MAG26-Hydrogenedentes	0.0201
+M149-152cm_2167959_1_Actinomycetes	0.0095
+M749-752cm_859091_1_Bacteria	0.0042
+M749-752cm_259478_1_Acidobacteriota	0.0237
+M300-303cm_MAG29-Planctomycetes	0.0156
+M649-652cm_511423_1_Chlorobiota	0.0132
+M749-752cm_649083_1_Planctomycetota	0.0105
+M4-6cm_442444_2_Bacteria	0.0176
+M78-81cm_MAG20-Phycisphaerae	0.0468
+M99-102cm_559276_1_Verrucomicrobiota	0.0098
+M108-111cm_1554383_1_Planctomycetota	0.0049
+M49-52cm_2211158_1_Planctomycetota	0.0077
+M149-152cm_2490186_1_Selenomonadales	0.0075
+M120-123cm_MAG61-Planctomycetes	0.2063
+M300-303cm_MAG55-Planctomycetes	0.1514
+M28-31cm_1490271_1_Bacillota	0.0055
+"""
+
+[[dataset.MSA]]
+name = "HgcA core motif (21 aa, 158 sequences)"
+show_residues = true
+show_ruler = true
+color_scheme = "clustal"
+size_factor = 0.9
+inverse_gaps = false
+margin_left = 2.2
+highlight = "consensus"
+colored_dots = true
+show_consensus = true
+show_conservation = true
+conservation_colors = true
+data = """
+>M649-652cm_MAG50-Nitrospirota
+IVNTNGINVWCAAGEDKFSAA
+>M12-15cm_MAG50-Desulfobacteraceae
+VLDTKGINVWCAAGKGTFGTE
+>M120-123cm_MAG61-Planctomycetes
+VIDTNGINVWCAAGKGTFGTE
+>M108-111cm_MAG75-Planctomycetia
+VLDTDGINVWCAAGKGTFGTE
+>M4-6cm_MAG29-Anaerolineae
+VLDTQGVNVWCAAGKSTFGTD
+>M649-652cm_MAG35-Planctomycetes
+VIDTKGINVWCAAGKGTFGTD
+>M200-203cm_MAG27-Planctomycetes
+VVDTDGINVWCAAGKGTFSND
+>M539-542cm_MAG42-Planctomycetaceae
+ALDTRGINVWCAAGKGTFGTD
+>M49-52cm_MAG59-Deltaproteobacteria
+VIDTEGINVWCAAGKGKFGNE
+>M78-81cm_MAG17-Planctomycetes
+VLDTNGINVWCAAAGGHFSTD
+>M300-303cm_MAG55-Planctomycetes
+VIDTKGINVWCSAGKGTFCAE
+>M108-111cm_MAG59-Planctomycetes
+VLDTKGINVWCAAGK------
+>M18-21cm_MAG33-Nitrospirae
+VVNTQGTNVWCAAAEGIFTAD
+>M0-1cm_MAG71-Phycisphaerae
+VLDTKGINVWCAAGKGTFGTE
+>M539-542cm_MAG30-Planctomycetes
+VLDTKGINVWCAAAGGHFSTD
+>M649-652cm_MAG47-Planctomycetes
+VVDTDSINVWCAAGKGTFCND
+>M749-752cm_MAG15-Planctomycetes
+VLDTKGINVWCAAGKGTFGTD
+>M78-81cm_MAG20-Phycisphaerae
+ALDTQGINVWCAAGKGTFGTE
+>M49-52cm_MAG57-Planctomycetes
+VLDTKGINVWCAAGKGTFGTA
+>M78-81cm_MAG26-Hydrogenedentes
+VLDTDGINVWCAAGKGTFGTD
+>M300-303cm_MAG46-Spirochaetes
+VLDTKGINVWCAAGKGTFSTD
+>M300-303cm_MAG29-Planctomycetes
+VLDTKGINVWCAAGKGTFGTD
+>M300-303cm_181793_1_Spirochaetales
+VVDTDGINVWCAAGKGTFSND
+>M21-24cm_MAG5-Nitrospirae
+VVNTKGTNVWCAAAEGIFTTE
+>M649-652cm_357006_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M749-752cm_259478_1_Acidobacteriota
+VLNTSAINVWCAAGKGTFGTD
+>M275-278cm_MAG17-Phycisphaerales
+VLDTKGINVWCAAGKGTFGTD
+>M300-303cm_MAG59-Planctomycetes
+VIDTDGINVWCAAGKGRFSNS
+>M200-203cm_MAG37-Planctomycetes
+VLDTDGINVWCAAGKGTFGTA
+>M99-102cm_52091_3_Verrucomicrobiota
+VLDTKGVNVWCAAGKGTFGTD
+>M275-278cm_674724_1_Verrucomicrobiota
+ELDTKGINVWCAAGKGTFGTD
+>M129-131cm_MAG7-Planctomycetes
+VLDTKGINVWCAAGKGTFGTA
+>M149-152cm_2673145_1_Planctomycetota
+VLDTHGINVWCAAGKGTFGTD
+>M649-652cm_511197_1_Chlorobiota
+ILETYGINVWCAAGKGTFG--
+>M10-12cm_3325259_1_Dehalococcoidia
+VLDTKGINVWCPAGKGTFGTE
+>M28-31cm_592666_1_Terrabacteria
+VIDTKGINVWCAAG-------
+>M108-111cm_2317970_1_Bacillota
+VLDTKGINVWCAGGKGTFGTD
+>M28-31cm_2348223_1_Bacteria
+VLDTKGINVWCAAGKRTFGTT
+>M149-152cm_2167959_1_Actinomycetes
+VLDTRGINVWCAAGKGTFGSE
+>M129-131cm_2703020_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTE
+>M129-131cm_2631291_1_Planctomycetota
+VLDTKGINVWCAAGKGTFSTE
+>M108-111cm_2312837_1_Verrucomicrobiota
+---TKGINVWCAAGKGTFGTD
+>M12-15cm_2597034_1_Acidobacteriota
+VLDTHGINVWCAAGKGTFGTD
+>M108-111cm_1554383_1_Planctomycetota
+VPDTQEINVWCAAGKGTFGTD
+>M10-12cm_2468829_1_Lentisphaerota
+VLDTKGVNVWCAAGKGTFGTA
+>M99-102cm_2209199_1_Bacteria
+VLDTKGINVWCAAGKGTFGTQ
+>M149-152cm_MAG24-Planctomycetes
+VLDLHCINIWCTCAR------
+>M108-111cm_2226224_1_Verrucomicrobiota
+VLDTKNINVWCAAGKGTF---
+>M49-52cm_2211158_1_Planctomycetota
+VLDTKGVNVWCAAGKGTFGTG
+>M149-152cm_1854414_1_Elusimicrobiota
+VLDTNGVNVWCAAGKGTFGTS
+>M149-152cm_2490186_1_Selenomonadales
+VLDTKGINVWCAAGKGTFGTE
+>M649-652cm_1637926_1_Planctomycetota
+VLDTNGINVWCAAGKGTFGTE
+>M275-278cm_2047507_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTQ
+>M108-111cm_2657786_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGSD
+>M4-6cm_2883350_1_Dehalococcoidia
+VLDTKGINVWCAAGKGTFGTE
+>M649-652cm_MAG59-Aerophobetes
+VLETYGINVWCAAGKGLIWEK
+>M49-52cm_2539264_1_Bacteria
+VLDTKGINVWCAAGKGTFGTD
+>M99-102cm_1108973_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTE
+>M4-6cm_2621201_1_Planctomycetota
+GLDTKGINVWGAEGKGTVGT-
+>M49-52cm_2652180_1_Chloroflexota
+VIDTKGINVWCAAGKGTFGTD
+>M129-131cm_2844474_1_Planctomycetota
+VLDTQGINVWCAAGKGTFGTQ
+>M149-152cm_2383969_1_Bacteria
+AIDTKGINVWCAAGKGTFGTE
+>M300-303cm_MAG53-Planctomycetes
+VLDTDGINVWCAAGKGTFGTE
+>M749-752cm_302920_1_Dehalococcoidia
+VLDTKGINVWCAAGKGT----
+>M649-652cm_394569_1_Planctomycetota
+VLDTRGINVWCAAGKGTFGTD
+>M99-102cm_132650_3_Verrucomicrobiota
+VLDTEGINVWCAAGKGTFGTD
+>M10-12cm_782511_1_Fibrobacterota
+VIDTEGINVWCAAGKGKFGNE
+>M4-6cm_736947_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTE
+>M129-131cm_464091_1_Planctomycetota
+VLDTRGINVWCAAGKGTFGTD
+>M10-12cm_362386_2_Bacteria
+VVNTKGSNVWCAAAEGVFTTE
+>M15-18cm_494586_1_Deltaproteobacteria
+VAPAGGLDVWCAAGGGKFSID
+>M129-131cm_501748_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M99-102cm_624168_1_Planctomycetota
+----KGINVWCAAGKGTFGTD
+>M49-52cm_579615_1_Planctomycetota
+VIDTKGINVWCAAGKGTFGTD
+>M4-6cm_442444_2_Bacteria
+--------VWCAAGKGTFGTD
+>M18-21cm_806589_1_Deltaproteobacteria
+VAPAGGLDVWCAAGGGKFSID
+>M99-102cm_988412_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTE
+>M108-111cm_767185_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M10-12cm_941012_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M749-752cm_459206_1_Planctomycetota
+-----GINVWCAAGKGTFGTD
+>M649-652cm_595832_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M749-752cm_379520_1_Dehalococcoidia
+VIDTEGINVWCAAGKGTFGTD
+>M275-278cm_214520_2_Planctomycetota
+VLDTRGINVWCAAGKGTFGTK
+>M300-303cm_509553_2_Dehalococcoidia
+VLDTEGINVWCAAGKGTFGTD
+>M275-278cm_611686_1_Acidobacteriota
+VLDTKGINVWCAAGKGTFGTE
+>M749-752cm_398496_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGAD
+>M99-102cm_559276_1_Verrucomicrobiota
+VLDTKGINVWCAAGKGTFGTD
+>M10-12cm_MAG91Aero
+VLETYGINVWCAAGKGTFGTD
+>M10-12cm_40274_2_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M129-131cm_103018_3_Myxococcales
+VLDTKGINVWCAAGKGTFGTD
+>M149-152cm_72164_2_Anaerolineaceae
+VLDTQGVNVWCAAGKGTFGTD
+>M108-111cm_161165_2_Bacteria
+VLDTKGINVWCAAGKGTFSSE
+>M99-102cm_108740_3_Bacteria
+VLDTKGINVWCAAGKGTFGTD
+>M749-752cm_3279_6_Deltaproteobacteria
+VVNTKGINVWCAASGGYFTAD
+>M275-278cm_84750_2_Planctomycetota
+VLDTRGINVWCAAGKGTFGTD
+>M108-111cm_6254_4_Spirochaetales
+IIDTNGINVWCSSGKGKFSAT
+>M108-111cm_9519_5_Dehalococcoidia
+VIDTKGINVWCAAGKGTFGTD
+>M108-111cm_115973_2_Dehalococcoidia
+VIDTKGVNVWCAAGKGTFGTD
+>M28-31cm_145325_1_Chloroflexota
+VIDTKGINVWCAAGKGTFGTE
+>M300-303cm_MAG71-Phycisphaerales
+VLDTKGINVWCAAGKGTFGTD
+>M99-102cm_368326_1_Spirochaetales
+VIDTDGINVWCAAGKGRFSNS
+>M18-21cm_86523_2_Bacteria
+VVNTKGTNVWCAAAEGIFTTE
+>M300-303cm_367658_1_Verrucomicrobiota
+VLDTKGVNVWCAAGKGTFGTD
+>M49-52cm_53996_3_Planctomycetota
+VLDTKGINVWCAAGKGTFGTE
+>M28-31cm_128445_2_Planctomycetota
+VLDTRGINVWCAAGEGTFSTG
+>M129-131cm_285137_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M28-31cm_115563_2_Dehalococcoidia
+VIDTKGVNVWCAAGKGTFGTD
+>M149-152cm_118443_2_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M300-303cm_116318_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M21-24cm_374662_1_Bacteria
+VVNTKGANVWCAAAEGVFTTE
+>M129-131cm_352947_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M649-652cm_511423_1_Chlorobiota
+VLDTKGINVWCAAGKGNFGTD
+>M28-31cm_1490271_1_Bacillota
+VLDTDGINVWCAAGKGTFGTE
+>M99-102cm_1848391_1_Chlorobiota
+VLDTRGSNVWCAAGKGTFGSE
+>M12-15cm_1926799_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M28-31cm_1549827_1_Methanomicrobiales
+VLDTFGVNVWCAAGKGTFSAQ
+>M300-303cm_1482228_1_Aminicenantes
+VLDTKGINVWCAAGKGNFGTD
+>M649-652cm_1169561_1_Bacteria
+VVNTQGTNVWCAAAEGIFTTE
+>M99-102cm_1738632_1_Planctomycetota
+-LDTKGTNVWCAAGKGTFGTE
+>M28-31cm_1602342_1_Planctomycetota
+VLDTKGVNVWCAAGKGTFGTD
+>M108-111cm_1627674_1_Dehalococcoidia
+VIDTEGINVWCAAGKGTFGTD
+>M149-152cm_179608_3_Planctomycetota
+VLDTKGINVWCAAGKGTFGTE
+>M10-12cm_1819463_1_Aminicenantes
+VLDTKGINVWCAAGKGTFGTE
+>M12-15cm_1803292_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTE
+>M49-52cm_2023879_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTE
+>M99-102cm_2104821_1_Verrucomicrobiota
+VLDTHGINVWCAAGKGTFGTD
+>M28-31cm_2049663_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M49-52cm_537674_2_Myxococcales
+VLDTKGVNVWCAAGKGTFGTA
+>M10-12cm_2355099_1_Planctomycetota
+VLDTEGINVWCAAGKGTFGTD
+>M15-18cm_1818551_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M749-752cm_859091_1_Bacteria
+VLDTKGINVWCAAGKGTFGTD
+>M275-278cm_1090598_1_Planctomycetota
+VLDTKGINVWCAAGKGIFGTE
+>M129-131cm_2101147_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M10-12cm_1903450_1_Planctomycetota
+ILDTKGINVWCAAGKGTFGTD
+>M28-31cm_1849740_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTE
+>M10-12cm_1786815_1_Bacteria
+VLDTEGINVWCAAGKGTFGTD
+>M300-303cm_883679_1_Myxococcales
+VLDTKGINVWCAACKGTFGTE
+>M129-131cm_1158123_1_Aminicenantes
+VLDTKMINVWCAAAKGAFGTE
+>M129-131cm_1047277_1_Syntrophaceae
+VLDTNGVNVWCAAGKGTFGTS
+>M4-6cm_1147372_1_Bacteria
+-----GINVWCAAGKGTFGTK
+>M49-52cm_1176028_1-Bacteria
+VVDTGGINVWCAAGKGRFSAG
+>M49-52cm_905633_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGTD
+>M4-6cm_1051854_1_Bacteria
+VAEGKGINVWCSSGAG-----
+>M15-18cm_954167_1_Chloroflexota
+VLDTQGVNVWCAAGKSTFGTD
+>M108-111cm_MAG33-Planctomycetes
+VVDTDGINVWCAAGKGTFCND
+>M10-12cm_443556_1_Syntrophorhabdus
+VLNTSAINVWCAAGKGTFGTD
+>M300-303cm_826256_1_Bacteria
+VLDTKGINVWCAAGKGTFGTD
+>M749-752cm_649083_1_Planctomycetota
+VLDTEGINVWCAAGKGTFGTD
+>M4-6cm_942611_1_Chlorobiota
+VLDTRGINVWCAAGKGTFGTD
+>M108-111cm_1396073_1_Verrucomicrobiota
+VLDTKGIYVWCAAGKGTFGTE
+>M275-278cm_1130773_1_Syntrophobacteraceae
+VLDTEGINVWCAAGKGTFGTD
+>M4-6cm_843637_1_Dehalococcoidia
+VIDTEGINVWCAAGKGTFGTD
+>M108-111cm_1482566_1_Dehalococcoidia
+VIDTKGINVWCAAGKGTFGTD
+>M129-131cm_1217456_1_Verrucomicrobiota
+VLDTEGINVWCAAGKGTFGTD
+>M4-6cm_1181660_1_Myxococcales
+VLDTEGTNVWCAAGKGTFGTD
+>M108-111cm_1376842_1_Planctomycetota
+VLDTKAINVWCAAGKGTFGTE
+>M275-278cm_942485_1_Planctomycetota
+VLDTKGINVWCAAGKGTFGAD
+>M149-152cm_1186780_1_Bacteria
+-LDTKGVNVWCAAGKGTFGTD
+"""

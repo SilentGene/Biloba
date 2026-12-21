@@ -1,0 +1,118 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/leaf-label.md:3 ../../formats/dataset/leaf-label.md:9
+msgid "Leaf label"
+msgstr "末端标签"
+
+#: ../../formats/dataset/leaf-label.md:5
+msgid "`[[dataset.leaf_label]]`"
+msgstr "`[[dataset.leaf_label]]`"
+
+#: ../../formats/dataset/leaf-label.md:7
+msgid ""
+"Change how tip labels look: color, background, size, bold/italic, or "
+"replace the text."
+msgstr "改变末端标签的样子：颜色、背景、大小、粗体/斜体，或者替换文字。"
+
+#: ../../formats/dataset/leaf-label.md:9
+msgid "![Leaf label](../../_static/datasets/leaf_label.svg)"
+msgstr "![Leaf label](../../_static/datasets/leaf_label.svg)"
+
+#: ../../formats/dataset/leaf-label.md:11
+msgid "Settings"
+msgstr "设置"
+
+#: ../../formats/dataset/leaf-label.md:13
+msgid "Setting"
+msgstr "设置项"
+
+#: ../../formats/dataset/leaf-label.md:13
+#: ../../formats/dataset/leaf-label.md:21
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/leaf-label.md:13
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset/leaf-label.md:15
+msgid ""
+"Column separator: '\\s' (any spaces and tabs), \"\\t\", \",\" or \";\". "
+"Default '\\s'."
+msgstr "列分隔符：'\\s'（任意空格和制表符）、\"\\t\"、\",\" 或 \";\"。默认 '\\s'。"
+
+#: ../../formats/dataset/leaf-label.md:17
+msgid "Data format"
+msgstr "数据格式"
+
+#: ../../formats/dataset/leaf-label.md:19
+msgid "All columns are optional except id."
+msgstr "除 id 外，所有列都可以省略。"
+
+#: ../../formats/dataset/leaf-label.md:21
+msgid "Column"
+msgstr "列"
+
+#: ../../formats/dataset/leaf-label.md:21
+msgid "`font_size`"
+msgstr "`font_size`"
+
+#: ../../formats/dataset/leaf-label.md:23
+msgid "Label size, a number above 0."
+msgstr "标签大小，大于 0 的数字。"
+
+#: ../../formats/dataset/leaf-label.md:23
+msgid "`font_style`"
+msgstr "`font_style`"
+
+#: ../../formats/dataset/leaf-label.md:24
+msgid "Normal, Bold, Italic or Bold-Italic."
+msgstr "Normal、Bold、Italic 或 Bold-Italic。"
+
+#: ../../formats/dataset/leaf-label.md:24
+msgid "`font_color`"
+msgstr "`font_color`"
+
+#: ../../formats/dataset/leaf-label.md:25
+msgid "Text color, e.g. #d62728."
+msgstr "文字颜色，例如 #d62728。"
+
+#: ../../formats/dataset/leaf-label.md:25
+msgid "`background_color`"
+msgstr "`background_color`"
+
+#: ../../formats/dataset/leaf-label.md:26
+msgid "Color behind the label."
+msgstr "标签背景色。"
+
+#: ../../formats/dataset/leaf-label.md:26
+msgid "`new_label`"
+msgstr "`new_label`"
+
+#: ../../formats/dataset/leaf-label.md:27
+msgid "Text shown instead of the tip name."
+msgstr "用来代替末端名称显示的文字。"
+
+#: ../../formats/dataset/leaf-label.md:29
+msgid "Example file `leaf_label.toml`"
+msgstr "示例文件 `leaf_label.toml`"
+

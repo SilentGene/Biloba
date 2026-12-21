@@ -1,14 +1,15 @@
 import { coloredStripRowConfig, readableTextColor } from "../../datasets/tracks.js";
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../datasets/config.js";
+import { labelOffsetFromConfig } from "./labelOffset.js";
 
 // Colored strip labels and shapes.
-export function createColoredStripShapes({ addContent, drawLine, drawText, isRectangular, radialTrackPoint, scope, settings }) {
+export function createColoredStripShapes({ addContent, drawLine, drawText, isRectangular, offsetLabelPoint, radialTrackPoint, scope, settings }) {
   function coloredStripLabelOptions(dataset, row, center, fillColor, options = {}) {
     const labelConfig = coloredStripRowConfig(dataset, row).label || {};
     if (!heatmapConfigBoolean(labelConfig, "show_labels", true) || !row.label) return null;
     const fontSize = Math.max(1, heatmapConfigNumber(labelConfig, "label_font_size", 10));
     const position = String(heatmapConfigValue(labelConfig, "label_position", "inside")).toLowerCase() === "outside" ? "outside" : "inside";
-    const labelShift = heatmapConfigNumber(labelConfig, "label_shift", 0);
+    const offset = labelOffsetFromConfig(labelConfig, "label");
     const rotation = heatmapConfigNumber(labelConfig, "label_rotation", 90);
     const autoColor = position === "inside" && heatmapConfigBoolean(labelConfig, "label_color_auto", false);
     const fill = autoColor ? readableTextColor(fillColor) : heatmapConfigValue(labelConfig, "label_color", "#000000");
@@ -27,16 +28,15 @@ export function createColoredStripShapes({ addContent, drawLine, drawText, isRec
     }
     if (isRectangular) {
       const anchor = position === "outside" ? outsideAnchor(rotation, 1, 0) : null;
-      const x = anchor
-        ? options.outerX + anchor.offset + labelShift
-        : center[0] + labelShift;
+      const x = anchor ? options.outerX + anchor.offset : center[0];
+      const point = offsetLabelPoint([x, center[1]], offset);
       return {
-        point: [x, center[1]],
+        point,
         fillColor: fill,
         fontSize,
         justification: anchor ? anchor.justification : "center",
         rotation,
-        rotationCenter: [x, center[1]]
+        rotationCenter: point
       };
     }
     const radialRotation = (options.angle * 180) / Math.PI + (settings.radialClockwise ? 90 : -90) + rotation - 90;
@@ -49,10 +49,8 @@ export function createColoredStripShapes({ addContent, drawLine, drawText, isRec
       const length = Math.hypot(ahead[0] - base[0], ahead[1] - base[1]) || 1;
       anchor = outsideAnchor(finalRotation, (ahead[0] - base[0]) / length, (ahead[1] - base[1]) / length);
     }
-    const radius = anchor
-      ? options.outerRadius + anchor.offset + labelShift
-      : options.centerRadius + labelShift;
-    const point = radialTrackPoint(options.angle, radius);
+    const radius = anchor ? options.outerRadius + anchor.offset : options.centerRadius;
+    const point = offsetLabelPoint(radialTrackPoint(options.angle, radius), offset);
     return {
       point,
       fillColor: fill,

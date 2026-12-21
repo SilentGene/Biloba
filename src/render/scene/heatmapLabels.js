@@ -19,13 +19,13 @@ export function radialTrackNameRotation(labelAngle, edgeTipAngle, outsideDirecti
 
 // Heatmap column names.
 export function createHeatmapLabelDrawing({
-  addContent, createText, drawText, leaves, positions, radialLayoutScale, radialLeafAngularGap,
-  radialTrackPoint, scope, settings
+  addContent, createText, drawText, leaves, offsetLabelPoint, positions, radialLayoutScale,
+  radialLeafAngularGap, radialTrackPoint, scope, settings
 }) {
   // A column or track name in the rectangular layout, its edge nearest the tips at boundaryY
-  // (above the tips for "top", below them for "bottom"). As in iTOL, `options.rotation` turns the
+  // (above the tips for "top", below them for "bottom"). `options.rotation` turns the
   // text clockwise from upright, reading upwards: 0 stands it on end along the column, 90 lays it
-  // flat.
+  // flat. `options.offset` ({ x, y } in pixels, see labelOffset.js) moves it from there.
   function drawAlignedHeatmapColumnName(column, x, boundaryY, position, options) {
     const text = createText(column, [0, 0], {
       fillColor: options.fillColor,
@@ -55,7 +55,9 @@ export function createHeatmapLabelDrawing({
     // column.
     const edgeCorners = rotatedCorners.filter((corner) => Math.abs(corner.y - targetEdgeY) < 0.001);
     const anchorX = edgeCorners.reduce((sum, corner) => sum + corner.x, 0) / edgeCorners.length;
-    text.translate(new scope.Point(x - anchorX, boundaryY - targetEdgeY));
+    const offsetX = Number(options.offset?.x) || 0;
+    const offsetY = Number(options.offset?.y) || 0;
+    text.translate(new scope.Point(x - anchorX + offsetX, boundaryY - targetEdgeY + offsetY));
   }
 
   function radialHeatmapBoundaryAngle(position) {
@@ -74,7 +76,8 @@ export function createHeatmapLabelDrawing({
   // layout units) past the boundary of the first or last tip. Its nearest corner keeps `distance`
   // pixels (default 8) from that boundary, whatever its length and rotation. markHalfWidth: half the
   // on-screen width, round the circle, of the marks drawn on the edge tip (binary symbols have a
-  // fixed size and can reach past the boundary), so the gap is kept from them too.
+  // fixed size and can reach past the boundary), so the gap is kept from them too. `options.offset`
+  // then moves it (outward along the radius / round the circle, see labelOffset.js).
   function drawRadialHeatmapColumnName(column, radius, boundaryAngle, position, options) {
     const direction = settings.radialClockwise ? 1 : -1;
     const outsideDirection = position === "bottom" ? direction : -direction;
@@ -98,7 +101,7 @@ export function createHeatmapLabelDrawing({
     const hypot = Math.hypot(inner, halfAlong);
     const offsetAngle = Math.atan2(halfAlong, inner) + Math.asin(Math.min(1, distance / hypot));
     const labelAngle = boundaryAngle + outsideDirection * offsetAngle;
-    const point = radialTrackPoint(labelAngle, radius);
+    const point = offsetLabelPoint(radialTrackPoint(labelAngle, radius), options.offset);
     const edgeTipAngle = boundaryAngle - outsideDirection * radialLeafAngularGap() / 2;
     const rotation = radialTrackNameRotation(labelAngle, edgeTipAngle, outsideDirection) + extra;
     drawText(column, point, {

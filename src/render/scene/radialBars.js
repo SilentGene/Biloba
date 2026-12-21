@@ -6,7 +6,7 @@ import {
   heatmapConfigValue
 } from "../../datasets/config.js";
 import { barDatasetTrackWidth, barMaxHeight, barValueStats } from "../../datasets/tracks.js";
-import { barAxisFontSize, barAxisPanels, barAxisTicks, barScaleMax } from "../../datasets/barAxis.js";
+import { barAxisFontSize, barAxisPanels, barAxisPosition, barAxisTicks, barScaleMax } from "../../datasets/barAxis.js";
 import {
   BAR_AXIS_COLOR,
   BAR_AXIS_LABEL_INSET,
@@ -43,11 +43,11 @@ export function createRadialBarDrawing({
   }
 
   // Grid lines are arcs (whole rings when the tips go all around) at the axis ticks; none at
-  // baselineStart, the track offset where the baseline is drawn.
-  function drawRadialBarGrid(panels, trackWidth, fontSize, angles, baselineStart) {
+  // baselineStart, the track offset where the baseline is drawn. tickAngle: where the axis is.
+  function drawRadialBarGrid(panels, trackWidth, fontSize, angles, baselineStart, tickAngle = angles.end) {
     panels.forEach((panel) => {
       const base = radialTrackRadiusAtOffset(panel.start, 0);
-      radialPanelTicks(panel, trackWidth, fontSize, angles.end).forEach((tick) => {
+      radialPanelTicks(panel, trackWidth, fontSize, tickAngle).forEach((tick) => {
         if (tick.fraction === 0 && panel.start === baselineStart) return;
         drawRadialStrokeArc(angles.start, angles.end, base + tick.fraction * trackWidth, {
           strokeColor: BAR_GRID_COLOR, strokeWidth: BAR_GRID_WIDTH, strokeCap: "butt"
@@ -56,12 +56,12 @@ export function createRadialBarDrawing({
     });
   }
 
-  // Past the last tip (the chart's title is on the other side of the gap, past the first): a line
-  // out along the radius, ticks pointing away from the tips and the values beside them, written
-  // along the radius, never upside down and kept within the chart's radii (faceted charts are
-  // close together).
-  function drawRadialBarAxis(panels, trackWidth, fontSize, angle) {
-    const direction = settings.radialClockwise ? 1 : -1;
+  // Past the last tip, or past the first (`position` "top"; the chart's title is on the other side
+  // of the gap): a line out along the radius, ticks pointing away from the tips and the values
+  // beside them, written along the radius, never upside down and kept within the chart's radii
+  // (faceted charts are close together).
+  function drawRadialBarAxis(panels, trackWidth, fontSize, angle, position) {
+    const direction = (settings.radialClockwise ? 1 : -1) * (position === "top" ? -1 : 1);
     const lineOptions = { strokeColor: BAR_AXIS_COLOR, strokeWidth: BAR_AXIS_WIDTH, opacity: 1, strokeCap: "square" };
     panels.forEach((panel) => {
       const base = radialTrackRadiusAtOffset(panel.start, 0);
@@ -116,8 +116,12 @@ export function createRadialBarDrawing({
     const panels = barAxisPanels(dataset, stats, trackStart, trackWidth, facetGap);
     const axisFontSize = barAxisFontSize(dataset);
     const angles = showAxis || showGrid || showBaseline ? radialBarAngles() : null;
+    const axisPosition = barAxisPosition(dataset);
+    const axisAngle = angles && (axisPosition === "top" ? angles.start : angles.end);
+    // The title goes to the side of the gap the axis leaves free.
+    const titlePlacement = showAxis && axisPosition === "top" ? { radialSide: "bottom" } : {};
     drawHeatmapBackground(dataset, trackStart, trackSpan);
-    if (showGrid && angles) drawRadialBarGrid(panels, trackWidth, axisFontSize, angles, showBaseline ? trackStart : null);
+    if (showGrid && angles) drawRadialBarGrid(panels, trackWidth, axisFontSize, angles, showBaseline ? trackStart : null, axisAngle);
     // Only under the bars: an arc over the tips, not across the circle's opening.
     if (showBaseline && angles) {
       drawRadialStrokeArc(angles.start, angles.end, radialTrackRadiusAtOffset(trackStart, 0), {
@@ -127,9 +131,9 @@ export function createRadialBarDrawing({
       }).opacity = 0.32;
     }
     columns.forEach((column, columnIndex) => {
-      if (style === "faceted") drawBarColumnLabel(dataset, column, trackStart + columnIndex * (trackWidth + facetGap), trackWidth);
+      if (style === "faceted") drawBarColumnLabel(dataset, column, trackStart + columnIndex * (trackWidth + facetGap), trackWidth, 0, titlePlacement);
     });
-    if (style !== "faceted") drawBarColumnLabel(dataset, dataset.name || columns.join(" / "), trackStart, trackWidth);
+    if (style !== "faceted") drawBarColumnLabel(dataset, dataset.name || columns.join(" / "), trackStart, trackWidth, 0, titlePlacement);
     leaves.forEach((leaf) => {
       if (leaf.collapsed) return;
       const row = heatmapRowForLeaf(leaf, rowMap);
@@ -194,7 +198,7 @@ export function createRadialBarDrawing({
         radius += width;
       });
     });
-    if (showAxis && angles) drawRadialBarAxis(panels, trackWidth, axisFontSize, angles.end);
+    if (showAxis && angles) drawRadialBarAxis(panels, trackWidth, axisFontSize, axisAngle, axisPosition);
   }
 
   function drawBarDataset(dataset, trackStart) {

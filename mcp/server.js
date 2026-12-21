@@ -21,6 +21,7 @@ import {
   ReadResourceRequestSchema
 } from "@modelcontextprotocol/sdk/types.js";
 import { viewSettingsSchema } from "../src/automation/commands.js";
+import { datasetDocDir, datasetDocPages, timeTreesPage } from "../src/automation/datasetDocPages.js";
 import { imageCommands } from "../src/automation/imageCommands.js";
 import { toolError, toolResult } from "../src/automation/mcpProtocol.js";
 import { createAutomationSession } from "../src/automation/session.js";
@@ -104,9 +105,9 @@ const tools = [...automationTools, ...imageTools];
 // Resources: the format guides and examples, so a client can read them when it needs them.
 const exampleDir = path.join(root, "examples", "datasets");
 const docResources = [
-  { uri: "biloba://docs/dataset-format", name: "Dataset file format", file: path.join(root, "docs", "formats", "dataset.md"), mimeType: "text/markdown" },
-  { uri: "biloba://docs/project-format", name: "Project file format", file: path.join(root, "docs", "formats", "project.md"), mimeType: "text/markdown" },
-  { uri: "biloba://docs/time-trees", name: "Time trees (node ages, node bars, time axis, geological time scale)", file: path.join(root, "docs", "user-guide", "time-trees.md"), mimeType: "text/markdown" }
+  { uri: "biloba://docs/dataset-format", name: "Dataset file format", files: datasetDocPages.map((name) => path.join(root, datasetDocDir, `${name}.md`)), mimeType: "text/markdown" },
+  { uri: "biloba://docs/project-format", name: "Project file format", files: [path.join(root, "docs", "formats", "project.md")], mimeType: "text/markdown" },
+  { uri: "biloba://docs/time-trees", name: "Time trees (node ages, node bars, time axis, geological time scale)", files: [path.join(root, datasetDocDir, `${timeTreesPage}.md`)], mimeType: "text/markdown" }
 ];
 
 async function listResources() {
@@ -120,7 +121,7 @@ async function listResources() {
 
 async function readResource(uri) {
   const doc = docResources.find((item) => item.uri === uri);
-  if (doc) return { uri, mimeType: doc.mimeType, text: await fs.readFile(doc.file, "utf8") };
+  if (doc) return { uri, mimeType: doc.mimeType, text: (await Promise.all(doc.files.map((file) => fs.readFile(file, "utf8")))).map((text) => text.trimEnd()).join("\n\n") + "\n" };
   if (uri === "biloba://schema/view-settings") return { uri, mimeType: "application/json", text: JSON.stringify(viewSettingsSchema(), null, 2) };
   const example = /^biloba:\/\/examples\/datasets\/([\w.-]+\.toml)$/.exec(uri);
   if (example) return { uri, mimeType: "application/toml", text: await fs.readFile(path.join(exampleDir, example[1]), "utf8") };

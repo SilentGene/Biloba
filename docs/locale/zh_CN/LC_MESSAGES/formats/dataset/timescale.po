@@ -1,0 +1,238 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/timescale.md:3 ../../formats/dataset/timescale.md:9
+msgid "Timescale"
+msgstr "时间标尺"
+
+#: ../../formats/dataset/timescale.md:5
+msgid "`[[dataset.timescale]]`"
+msgstr "`[[dataset.timescale]]`"
+
+#: ../../formats/dataset/timescale.md:7
+msgid ""
+"Named intervals of the time axis, such as geological periods, drawn as "
+"colored bands beside the axis or behind the tree. Drawn only while the "
+"time axis is shown (Time Tree section), and not in the unrooted layout."
+msgstr "时间轴上带名称的区间，例如地质年代的纪，画成时间轴旁或树背后的彩色色带。只在显示时间轴时绘制（“时间树”分区），无根布局中不画。"
+
+#: ../../formats/dataset/timescale.md:9
+msgid "![Timescale](../../_static/datasets/timescale.svg)"
+msgstr "![Timescale](../../_static/datasets/timescale.svg)"
+
+#: ../../formats/dataset/timescale.md:11
+msgid ""
+"Start and end are compared with the time axis as it is shown, so the same"
+" dataset fits a tree whose ages are scaled to Ma in the Time Tree "
+"section; rows outside the axis are not drawn. The bands are drawn with "
+"the time axis, so turn the axis on to see them."
+msgstr ""
+"start 和 end 按时间轴上显示的数值比较，所以同一个数据集适用于在“时间树”分区中换算成 Ma "
+"的树；超出时间轴范围的行不绘制。色带随时间轴一起绘制，需要打开时间轴才能看到。"
+
+#: ../../formats/dataset/timescale.md:13
+msgid ""
+"The Time Tree section makes such a dataset from the International "
+"Chronostratigraphic Chart of the International Commission on Stratigraphy"
+" (ICS, CC BY 4.0): choose the ranks (eon, era, period, epoch, age) and "
+"click Add as dataset. The ages must be ages before present in Ma (set "
+"Unit to Ma). It keeps the intervals that reach into the tree's ages, with"
+" the chart's colors and codes as `short_label`, the coarsest rank "
+"farthest from the tree."
+msgstr ""
+"“时间树”分区可以用国际地层委员会（ICS）的国际年代地层表（CC BY "
+"4.0）生成这样的数据集：选择层级（宙、代、纪、世、期）后点“添加为数据集”。年龄必须是以 Ma 为单位的距今年龄（把“单位”设为 "
+"Ma）。它只保留与树的年龄范围有交集的区间，颜色用年代表的颜色，`short_label` 用年代表的代号，最粗的层级离树最远。"
+
+#: ../../formats/dataset/timescale.md:15
+msgid "Settings"
+msgstr "设置"
+
+#: ../../formats/dataset/timescale.md:17
+msgid "Setting"
+msgstr "设置项"
+
+#: ../../formats/dataset/timescale.md:17 ../../formats/dataset/timescale.md:34
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/timescale.md:17
+msgid "`position`"
+msgstr "`position`"
+
+#: ../../formats/dataset/timescale.md:19
+msgid ""
+"below or above: rows beside the time axis, under or over a rectangular "
+"tree (the axis moves past them) and along the axis in the opening of a "
+"circular one. behind: the intervals of the highest level (the finest "
+"division, such as periods) as columns behind the whole tree (rings in the"
+" circular layout). Default below."
+msgstr ""
+"below 或 "
+"above：在时间轴旁画成几行，矩形布局中位于树的下方或上方（时间轴会移到它们外侧），环形布局中沿圆形开口处的时间轴排列。behind：把最高层级（最细的划分，例如纪）的区间画成整棵树背后的竖条（环形布局中为圆环）。默认"
+" below。"
+
+#: ../../formats/dataset/timescale.md:19
+msgid "`band_height`"
+msgstr "`band_height`"
+
+#: ../../formats/dataset/timescale.md:20
+msgid "Height of one row, in pixels. Default 14."
+msgstr "每一行的高度（像素）。默认 14。"
+
+#: ../../formats/dataset/timescale.md:20
+msgid "`level_gap`"
+msgstr "`level_gap`"
+
+#: ../../formats/dataset/timescale.md:21
+msgid "Space between rows, in pixels. Default 0."
+msgstr "行与行之间的间距（像素）。默认 0。"
+
+#: ../../formats/dataset/timescale.md:21
+msgid "`opacity`"
+msgstr "`opacity`"
+
+#: ../../formats/dataset/timescale.md:22
+msgid "Opacity of the bands, 0 to 1. Default 1."
+msgstr "色带的不透明度，0 到 1。默认 1。"
+
+#: ../../formats/dataset/timescale.md:22
+msgid "`border_width`"
+msgstr "`border_width`"
+
+#: ../../formats/dataset/timescale.md:23
+msgid "Outline width of the rows, in pixels; 0 draws none. Default 0.5."
+msgstr "每行色块的边框宽度（像素）；0 表示不画。默认 0.5。"
+
+#: ../../formats/dataset/timescale.md:23
+msgid "`border_color`"
+msgstr "`border_color`"
+
+#: ../../formats/dataset/timescale.md:24
+msgid "Outline color. Default #ffffff."
+msgstr "边框颜色。默认 #ffffff。"
+
+#: ../../formats/dataset/timescale.md:24
+msgid "`show_labels`"
+msgstr "`show_labels`"
+
+#: ../../formats/dataset/timescale.md:25
+msgid ""
+"true writes each interval's name in its band, or its short_label when the"
+" name does not fit, or nothing when neither fits. Default true."
+msgstr "true 时在色块中写出区间名称；放不下时写 short_label；都放不下则不写。默认 true。"
+
+#: ../../formats/dataset/timescale.md:25
+msgid "`label_font_size`"
+msgstr "`label_font_size`"
+
+#: ../../formats/dataset/timescale.md:26
+msgid "Text size. Default 9."
+msgstr "文字大小。默认 9。"
+
+#: ../../formats/dataset/timescale.md:26
+msgid "`label_color`"
+msgstr "`label_color`"
+
+#: ../../formats/dataset/timescale.md:27
+msgid ""
+"Text color, or auto: black or white, whichever reads better on the band. "
+"Default auto."
+msgstr "文字颜色，或 auto：根据色块颜色自动选用黑色或白色。默认 auto。"
+
+#: ../../formats/dataset/timescale.md:27
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset/timescale.md:28
+msgid ""
+"Column separator: '\\s' (any spaces and tabs), \"\\t\", \",\" or \";\". "
+"Default '\\s'."
+msgstr "列分隔符：'\\s'（任意空格和制表符）、\"\\t\"、\",\" 或 \";\"。默认 '\\s'。"
+
+#: ../../formats/dataset/timescale.md:30
+msgid "Data format"
+msgstr "数据格式"
+
+#: ../../formats/dataset/timescale.md:32
+msgid "The id, start and end columns are required; the others are optional."
+msgstr "id、start 和 end 列必须填写，其他列可以省略。"
+
+#: ../../formats/dataset/timescale.md:34
+msgid "Column"
+msgstr "列"
+
+#: ../../formats/dataset/timescale.md:34
+msgid "`id`"
+msgstr "`id`"
+
+#: ../../formats/dataset/timescale.md:36
+msgid "Name of the interval, such as Cretaceous. Rows name intervals, not tips."
+msgstr "区间名称，例如 Cretaceous。每一行表示一个区间，不对应末端。"
+
+#: ../../formats/dataset/timescale.md:36
+msgid "`start`"
+msgstr "`start`"
+
+#: ../../formats/dataset/timescale.md:37
+msgid ""
+"Where the interval begins, in the units of the time axis as shown (for "
+"example Ma after the Time Tree section's scale)."
+msgstr "区间的起点，单位与时间轴上显示的相同（例如经“时间树”分区换算后的 Ma）。"
+
+#: ../../formats/dataset/timescale.md:37
+msgid "`end`"
+msgstr "`end`"
+
+#: ../../formats/dataset/timescale.md:38
+msgid "Where it ends. Either of start and end may be the older one."
+msgstr "区间的终点。start 和 end 谁更古老都可以。"
+
+#: ../../formats/dataset/timescale.md:38
+msgid "`color`"
+msgstr "`color`"
+
+#: ../../formats/dataset/timescale.md:39
+msgid "Band color. Default #d9d9d9."
+msgstr "色带颜色。默认 #d9d9d9。"
+
+#: ../../formats/dataset/timescale.md:39
+msgid "`short_label`"
+msgstr "`short_label`"
+
+#: ../../formats/dataset/timescale.md:40
+msgid "Shorter name, written when the id does not fit, such as K."
+msgstr "较短的名称，名称放不下时使用，例如 K。"
+
+#: ../../formats/dataset/timescale.md:40
+msgid "`level`"
+msgstr "`level`"
+
+#: ../../formats/dataset/timescale.md:41
+msgid ""
+"Row, a whole number: 1 is the row farthest from the tree, higher levels "
+"lie closer to it (for example 1 for eras, 2 for periods). Default 1."
+msgstr "所在的行，整数：1 是离树最远的一行，层级越高越靠近树（例如代为 1，纪为 2）。默认 1。"
+
+#: ../../formats/dataset/timescale.md:43
+msgid "Example file `timescale.toml`"
+msgstr "示例文件 `timescale.toml`"
+

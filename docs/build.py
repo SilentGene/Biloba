@@ -4,8 +4,9 @@
     python docs/build.py --out DIR    # the same into DIR (GitHub Pages builds into dist/docs)
     python docs/build.py --update     # re-extract English text and update locale/*/LC_MESSAGES/*.po
 
---update first rewrites formats/dataset.md from the in-app dataset guide (scripts/dataset-docs.js,
-needs Node) and fills its Chinese translation from the guide's Simplified Chinese text.
+--update first rewrites the dataset pages formats/dataset/*.md (all but the hand-written
+time-trees.md) from the in-app dataset guide (scripts/dataset-docs.js, needs Node) and fills their
+Chinese translation from the guide's Simplified Chinese text.
 
 Run it with the Python that has docs/requirements.txt installed.
 """
@@ -32,19 +33,29 @@ def run(*args):
 UNTRANSLATED = re.compile(r"`[^`]*`([,/ ]+`[^`]*`)*|!\[[^\]]*\]\([^)]*\)")
 
 
+# The dataset pages scripts/dataset-docs.js does not write (translated by hand).
+HAND_WRITTEN_DATASET_PAGES = {"time-trees.po"}
+
+
 def fill_dataset_po(translations_file, code="zh_CN"):
-    """Put the dataset guide's Chinese text into formats/dataset.po.
+    """Put the dataset guide's Chinese text into formats/dataset/*.po.
 
     Every paragraph scripts/dataset-docs.js wrote has its translation in the JSON map; those
     entries are overwritten (so changes in the guide's Chinese text arrive), the rest are kept.
     """
-    from babel.messages.pofile import read_po, write_po
-
     translations = json.loads(translations_file.read_text(encoding="utf-8"))
     # Sphinx extracts an escaped table pipe (\|) as a plain |.
     unescape = {k.replace(r"\|", "|"): v.replace(r"\|", "|") for k, v in translations.items()}
     translations.update(unescape)
-    po_file = DOCS / "locale" / code / "LC_MESSAGES" / "formats" / "dataset.po"
+    po_dir = DOCS / "locale" / code / "LC_MESSAGES" / "formats" / "dataset"
+    for po_file in sorted(po_dir.glob("*.po")):
+        if po_file.name not in HAND_WRITTEN_DATASET_PAGES:
+            fill_po(po_file, translations)
+
+
+def fill_po(po_file, translations):
+    from babel.messages.pofile import read_po, write_po
+
     with po_file.open("rb") as f:
         catalog = read_po(f)
     for message in catalog:

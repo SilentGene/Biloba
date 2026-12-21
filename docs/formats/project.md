@@ -224,7 +224,7 @@ The collapsed and rotated nodes, for every tree of the file. Optional, and so is
 
 Both are lists of nodes named by tips (see [How nodes are named](#how-nodes-are-named)). A node named by two tips counts in a tree only where that tree has the same clade, the one whose first and last tips they are; where the two tips span a larger clade (another topology), it is left out of that tree. Unlike dataset rows, which use the closest common ancestor of the two tips in every tree.
 
-Clade names are not listed here: they are the internal node names in `[trees]`. How a name and a collapsed triangle look is set in datasets: a `node` dataset's `label_*` columns for the name, a `branch` dataset's `triangle_*` columns for the triangle (see {doc}`dataset`).
+Clade names are not listed here: they are the internal node names in `[trees]`. How a name and a collapsed triangle look is set in datasets: a `node` dataset's `label_*` columns for the name, a `branch` dataset's `triangle_*` columns for the triangle (see {doc}`dataset/index`).
 
 #### Example
 
@@ -286,7 +286,7 @@ one	circle	#ff0000	#4a554b	1
 (project-datasets)=
 ### Datasets `[[dataset.<type>]]`
 
-One table per dataset, exactly as in a dataset file (see {doc}`dataset`): `name`, the settings, `sep` and `data`. They are written last, in drawing order, and read in the order they appear in the file (also when datasets of different types alternate).
+One table per dataset, exactly as in a dataset file (see {doc}`dataset/index`): `name`, the settings, `sep` and `data`. They are written last, in drawing order, and read in the order they appear in the file (also when datasets of different types alternate).
 
 ![Datasets](../_static/project/datasets.svg)
 
@@ -323,7 +323,7 @@ Sampled in 2024.
 
 ## Newick as Biloba writes it
 
-The same rules apply to exported Newick files, to Nexus trees and to the `[trees]` lines of a project, so iTOL and FigTree read branch lengths, support values and internal node names:
+The same rules apply to exported Newick files, to Nexus trees and to the `[trees]` lines of a project, so other tree viewers such as FigTree read branch lengths, support values and internal node names:
 
 - An internal node's name (its clade name in Biloba) is its label: `(B:0.1,C:0.1)INT1:0.1`.
 - When no internal node of a tree has a name, support values are the labels: `(B:0.1,C:0.1)90:0.1` (also `76.5/88` for SH-aLRT/UFBoot).
@@ -331,7 +331,7 @@ The same rules apply to exported Newick files, to Nexus trees and to the `[trees
 - Other attributes read from the tree (`[&posterior=0.98,...]`) are kept in the same `[&...]`; values with spaces or punctuation are `"quoted"`.
 - Labels are quoted only when they have spaces or one of `( ) [ ] ' : ; , "`, with `'single quotes'` and `''` for a quote inside: `'E. coli K-12'`, `'it''s'`.
 
-Biloba reads these and also: `"double quoted"` labels, `:0.1[90]` (iTOL's support after the branch length), NHX `[&&NHX:name=INT1:B=90]` (`name` as the node name, `B` as support), and several `[...]` on one node (MrBayes), which are merged.
+Biloba reads these and also: `"double quoted"` labels, `:0.1[90]` (support after the branch length), NHX `[&&NHX:name=INT1:B=90]` (`name` as the node name, `B` as support), and several `[...]` on one node (MrBayes), which are merged.
 
 ### How nodes are named
 

@@ -21,7 +21,7 @@ export function fadedRangeFill(scope, fillColor, origin, destination, { radial =
 }
 
 // Colored range backgrounds and their labels in every layout.
-export function createColoredRangeDrawing({ addContent, createText, cx, cy, drawText, isRectangular, links, radialTrackPoint, scope }) {
+export function createColoredRangeDrawing({ addContent, createText, cx, cy, drawText, isRectangular, links, offsetLabelPoint, radialTrackPoint, scope }) {
   // A ring sector. rounded: its four corners are quarter ellipses in (angle, radius) space, so they
   // follow the arcs.
   function drawRadialRangeSector({ startAngle, endAngle, innerRadius, outerRadius, fillColor, strokeColor, strokeWidth, rounded = false, gradient = false }) {
@@ -131,12 +131,18 @@ export function createColoredRangeDrawing({ addContent, createText, cx, cy, draw
     if (range.showLabel !== false) {
       const labelFontSize = clampNumber(range.labelFontSize, 1, 200, defaultColoredRangeLabelFontSize);
       const labelPoint = hull.reduce((best, point) => (point[0] > best[0] ? point : best), hull[0]);
-      drawText(range.label, [labelPoint[0] + Math.max(5, labelFontSize * 0.42), labelPoint[1] + labelFontSize / 3], {
+      const point = offsetLabelPoint([labelPoint[0] + Math.max(5, labelFontSize * 0.42), labelPoint[1] + labelFontSize / 3], rangeLabelOffset(range));
+      drawText(range.label, point, {
         fillColor: range.color || "#d79a27",
         fontSize: labelFontSize,
         fontWeight: "bold"
       });
     }
+  }
+
+  // label_offset_x / label_offset_y of the range (see labelOffset.js).
+  function rangeLabelOffset(range) {
+    return { x: range.labelOffsetX, y: range.labelOffsetY };
   }
 
   function coloredRangeLabelOptions(range, point) {
@@ -179,13 +185,11 @@ export function createColoredRangeDrawing({ addContent, createText, cx, cy, draw
       });
       text.rotate(90, new scope.Point(0, 0));
       addContent(text);
-      text.translate(new scope.Point(
-        box.right + gap - text.bounds.left,
-        centerY - text.bounds.center.y
-      ));
+      const [x, y] = offsetLabelPoint([box.right + gap, centerY], rangeLabelOffset(range));
+      text.translate(new scope.Point(x - text.bounds.left, y - text.bounds.center.y));
       return;
     }
-    const labelPlacement = coloredRangeLabelOptions(range, [box.right + gap, centerY + fontSize / 3]);
+    const labelPlacement = coloredRangeLabelOptions(range, offsetLabelPoint([box.right + gap, centerY + fontSize / 3], rangeLabelOffset(range)));
     drawText(range.label, labelPlacement.point, {
       fillColor,
       fontSize,
@@ -197,7 +201,7 @@ export function createColoredRangeDrawing({ addContent, createText, cx, cy, draw
   }
 
   function drawRadialColoredRangeLabel(range, angle, radius, fontSize) {
-    const point = radialTrackPoint(angle, radius + Math.max(6, fontSize * 0.5));
+    const point = offsetLabelPoint(radialTrackPoint(angle, radius + Math.max(6, fontSize * 0.5)), rangeLabelOffset(range));
     const rawRotation = (angle * 180) / Math.PI + 90;
     const rotation = rawRotation > 90 && rawRotation < 270 ? rawRotation + 180 : rawRotation;
     drawText(range.label, point, {

@@ -46,7 +46,8 @@ colname_color = "#000000"
 colname_size = 10
 colname_rotation = 45
 colname_distance = 8
-colname_shift = 0
+colname_offset_x = 0  # Moves the column names right, in pixels (circular layout: outward along the radius)
+colname_offset_y = 0  # Moves the column names down, in pixels (circular layout: round the circle in tip order)
 colname_position = "bottom" # can be "top" or "bottom"
 
 sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).

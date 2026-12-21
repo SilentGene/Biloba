@@ -89,6 +89,11 @@ export function datasetEditableText(dataset, rowsOverride) {
   } else if (dataset.type === "COLORED_RANGE") {
     headers = ["id", "range_label", "rounded_corner", "gradient", "scope", "color", "fill_opacity", "border_opacity", "border_width", "show_border", "border_color", "show_label", "label_font_size", "rotate_label"];
     values = rows.map((row) => [row.id, row.label, row.roundedCorner, row.gradient, row.rangeScope, row.color, row.fillOpacity, row.borderOpacity, row.borderWidth, row.showBorder, row.borderColor, row.showLabel, row.labelFontSize, row.edgeAlignedLabel]);
+    // The label_offset_* columns only when a row uses them.
+    if (rows.some((row) => row.labelOffsetX !== undefined || row.labelOffsetY !== undefined)) {
+      headers = [...headers, "label_offset_x", "label_offset_y"];
+      values = values.map((cells, index) => [...cells, rows[index].labelOffsetX, rows[index].labelOffsetY]);
+    }
   } else if (["HEATMAP", "BAR", "BINARY"].includes(dataset.type)) {
     headers = ["id", ...(dataset.columns || [])];
     values = rows.map((row) => [row.id, ...(dataset.columns || []).map((column) => row.values?.[column])]);
@@ -96,10 +101,10 @@ export function datasetEditableText(dataset, rowsOverride) {
     headers = ["id", "start", "end", "color", "short_label", "level"];
     values = rows.map((row) => [row.id, row.start, row.end, row.color, row.shortLabel, row.level]);
   } else if (dataset.type === "COLORED_STRIP") {
-    headers = ["id", "strip_label", "color", "strip_style", "start_position", "margin_left", "show_labels", "label_font_size", "label_color", "label_color_auto", "label_position", "label_rotation", "label_shift", "strip_width", "box_border_width", "box_border_color", "line_width"];
+    headers = ["id", "strip_label", "color", "strip_style", "start_position", "margin_left", "show_labels", "label_font_size", "label_color", "label_color_auto", "label_position", "label_rotation", "label_offset_x", "label_offset_y", "strip_width", "box_border_width", "box_border_color", "line_width"];
     values = rows.map((row) => {
       const config = row.config || {};
-      return [row.id, row.label, row.color, config.general?.strip_style, config.general?.start_position, config.general?.margin_left, config.label?.show_labels, config.label?.label_font_size, config.label?.label_color, config.label?.label_color_auto, config.label?.label_position, config.label?.label_rotation, config.label?.label_shift, config.strip?.strip_width ?? config.strip?.box_width, config.strip?.box_border_width, config.strip?.box_border_color, config.strip?.line_width];
+      return [row.id, row.label, row.color, config.general?.strip_style, config.general?.start_position, config.general?.margin_left, config.label?.show_labels, config.label?.label_font_size, config.label?.label_color, config.label?.label_color_auto, config.label?.label_position, config.label?.label_rotation, config.label?.label_offset_x, config.label?.label_offset_y, config.strip?.strip_width ?? config.strip?.box_width, config.strip?.box_border_width, config.strip?.box_border_color, config.strip?.line_width];
     });
   }
   const table = [headers.join("\t"), ...values.map((row) => row.map(editableDatasetCell).join("\t"))].join("\n");

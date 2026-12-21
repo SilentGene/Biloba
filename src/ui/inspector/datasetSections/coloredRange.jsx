@@ -39,6 +39,10 @@ export function addColoredRangeSections({ commonName, config, dataset, sections,
             <Checkbox checked={parseDatasetBoolean(config("label", "show_label", true), true)} onChange={(event) => update("label", "show_label", event.target.checked)}>{t("Show labels")}</Checkbox>
             <DatasetNumberControl label={t("Font size")} value={config("label", "label_font_size", defaultColoredRangeLabelFontSize)} min={1} max={200} suffix="px" onChange={(value) => update("label", "label_font_size", value)} />
             <Checkbox checked={parseDatasetBoolean(config("label", "rotate_label", false), false)} onChange={(event) => update("label", "rotate_label", event.target.checked)}>{t("Edge-aligned labels")}</Checkbox>
+            <FieldPair items={[
+              { label: t("Offset X"), children: <DatasetNumberInput label={t("Offset X")} value={config("label", "label_offset_x", 0)} step={0.5} suffix="px" onChange={(value) => update("label", "label_offset_x", value)} /> },
+              { label: t("Offset Y"), children: <DatasetNumberInput label={t("Offset Y")} value={config("label", "label_offset_y", 0)} step={0.5} suffix="px" onChange={(value) => update("label", "label_offset_y", value)} /> }
+            ]} />
           </div>
         )
       }

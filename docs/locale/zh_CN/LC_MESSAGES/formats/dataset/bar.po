@@ -1,0 +1,358 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/bar.md:3 ../../formats/dataset/bar.md:9
+msgid "Bar chart"
+msgstr "柱状图"
+
+#: ../../formats/dataset/bar.md:5
+msgid "`[[dataset.bar]]`"
+msgstr "`[[dataset.bar]]`"
+
+#: ../../formats/dataset/bar.md:7
+msgid ""
+"Bars beside the tips, one bar (or bar segment) per column, for values "
+"such as genome size or quality."
+msgstr "在末端旁边画柱子，每列一组柱（或柱的一段），用于基因组大小、质量等数值。"
+
+#: ../../formats/dataset/bar.md:9
+msgid "![Bar chart](../../_static/datasets/bar.svg)"
+msgstr "![Bar chart](../../_static/datasets/bar.svg)"
+
+#: ../../formats/dataset/bar.md:11
+msgid "Settings"
+msgstr "设置"
+
+#: ../../formats/dataset/bar.md:13
+msgid "Setting"
+msgstr "设置项"
+
+#: ../../formats/dataset/bar.md:13 ../../formats/dataset/bar.md:48
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/bar.md:13
+msgid "`bar_style`"
+msgstr "`bar_style`"
+
+#: ../../formats/dataset/bar.md:15
+msgid ""
+"How the columns are combined: stacked (one bar of segments), grouped "
+"(thinner bars side by side), percent-stacked (segments as shares of the "
+"row's total) or faceted (one chart per column, next to each other). "
+"Default stacked."
+msgstr ""
+"多列如何组合：stacked（一根柱分成几段）、grouped（几根较细的柱并排）、percent-stacked（每段表示占该行总和的比例）或 "
+"faceted（每列一个柱状图，并排放置）。默认 stacked。"
+
+#: ../../formats/dataset/bar.md:15
+msgid "`margin_left`"
+msgstr "`margin_left`"
+
+#: ../../formats/dataset/bar.md:16
+msgid ""
+"Empty space before the track, in multiples of the gap between tracks (for"
+" example 0.5). Default 0."
+msgstr "轨道前面留出的空白，以轨道间距为单位（例如 0.5）。默认 0。"
+
+#: ../../formats/dataset/bar.md:16
+msgid "`background_color`"
+msgstr "`background_color`"
+
+#: ../../formats/dataset/bar.md:17
+msgid "Color drawn behind the chart. Default: none."
+msgstr "柱状图背后的底色。默认：无。"
+
+#: ../../formats/dataset/bar.md:17
+msgid "`height_factor`"
+msgstr "`height_factor`"
+
+#: ../../formats/dataset/bar.md:18
+msgid ""
+"Height of the longest bar (its length along the value axis, the size of "
+"one chart) as a multiple of the automatic height, which follows the gap "
+"between tracks. Default 1."
+msgstr "最长柱子的高度（沿数值方向的长度，即一个柱状图的大小），是自动高度的倍数；自动高度随轨道间距而定。默认 1。"
+
+#: ../../formats/dataset/bar.md:18
+msgid "`width_factor`"
+msgstr "`width_factor`"
+
+#: ../../formats/dataset/bar.md:19
+msgid "Bar width (its thickness) relative to the tip spacing. Default 1."
+msgstr "柱子宽度（粗细）相对于末端间距的倍数。默认 1。"
+
+#: ../../formats/dataset/bar.md:19
+msgid "`border_width`"
+msgstr "`border_width`"
+
+#: ../../formats/dataset/bar.md:20
+msgid "Bar outline width in pixels; 0 draws none. Default 0."
+msgstr "柱子边框宽度（像素）；0 表示不画边框。默认 0。"
+
+#: ../../formats/dataset/bar.md:20
+msgid "`border_color`"
+msgstr "`border_color`"
+
+#: ../../formats/dataset/bar.md:21
+msgid "Bar outline color, also used for the baseline. Default #000000."
+msgstr "柱子边框颜色，基线也用这个颜色。默认 #000000。"
+
+#: ../../formats/dataset/bar.md:21
+msgid "`show_baseline`"
+msgstr "`show_baseline`"
+
+#: ../../formats/dataset/bar.md:22
+msgid "true draws a light line along the base of the bars. Default true."
+msgstr "true 时沿柱子底部画一条浅色基线。默认 true。"
+
+#: ../../formats/dataset/bar.md:22
+msgid "`show_y_axis`"
+msgstr "`show_y_axis`"
+
+#: ../../formats/dataset/bar.md:23
+msgid ""
+"true draws the value axis in black below the last tip (in the circular "
+"layout, along the radius after the last tip), with short ticks at round "
+"values and the values beside them (in percent for percent-stacked; one "
+"axis per chart when faceted). The numbers use label_font_size. Default "
+"false."
+msgstr ""
+"true 时在最后一个末端下方（环形布局中在最后一个末端之后，沿半径方向）画出黑色的数值轴，在整齐的数值处画短刻度并标出数值（percent-"
+"stacked 时为百分比；faceted 时每个图各有一条轴）。数字大小同 label_font_size。默认 false。"
+
+#: ../../formats/dataset/bar.md:23
+msgid "`y_axis_position`"
+msgstr "`y_axis_position`"
+
+#: ../../formats/dataset/bar.md:24
+msgid ""
+"Where show_y_axis draws the axis: bottom (below the last tip; in the "
+"circular layout, after the last tip) or top (above the first tip, under "
+"the chart's title; in the circular layout, before the first tip, and the "
+"title moves to the other side of the gap). Default bottom."
+msgstr ""
+"show_y_axis 画轴的位置：bottom（最后一个末端下方；环形布局中在最后一个末端之后）或 "
+"top（第一个末端上方、图名之下；环形布局中在第一个末端之前，图名移到缺口的另一侧）。默认 bottom。"
+
+#: ../../formats/dataset/bar.md:24
+msgid "`show_grid`"
+msgstr "`show_grid`"
+
+#: ../../formats/dataset/bar.md:25
+msgid ""
+"true draws gray grid lines across the chart at the axis ticks: straight "
+"lines in the rectangular layout, arcs (rings when the tips go all around)"
+" in the circular layout. Default false."
+msgstr "true 时在坐标轴刻度处画出横跨整个图的灰色网格线：矩形布局中是直线，环形布局中是圆弧（末端排满一圈时为整圆）。默认 false。"
+
+#: ../../formats/dataset/bar.md:25
+msgid "`color_palette`"
+msgstr "`color_palette`"
+
+#: ../../formats/dataset/bar.md:26
+msgid ""
+"Colors of the columns, in order, as a list: [\"#1f77b4\", \"#ff7f0e\"]. "
+"Default: blue, orange, green, red."
+msgstr "各列依次使用的颜色列表：[\"#1f77b4\", \"#ff7f0e\"]。默认：蓝、橙、绿、红。"
+
+#: ../../formats/dataset/bar.md:26
+msgid "`show_values`"
+msgstr "`show_values`"
+
+#: ../../formats/dataset/bar.md:27
+msgid "true writes each value on its bar. Default false."
+msgstr "true 时在柱子上写出数值。默认 false。"
+
+#: ../../formats/dataset/bar.md:27
+msgid "`value_font_size`"
+msgstr "`value_font_size`"
+
+#: ../../formats/dataset/bar.md:28
+msgid "Size of the values. Default 10."
+msgstr "数值字号。默认 10。"
+
+#: ../../formats/dataset/bar.md:28
+msgid "`value_color`"
+msgstr "`value_color`"
+
+#: ../../formats/dataset/bar.md:29
+msgid ""
+"Color of the values (when value_color_auto is off, or the value is "
+"outside the bar). Default #000000."
+msgstr "数值颜色（关闭 value_color_auto 或数值在柱外时使用）。默认 #000000。"
+
+#: ../../formats/dataset/bar.md:29
+msgid "`value_color_auto`"
+msgstr "`value_color_auto`"
+
+#: ../../formats/dataset/bar.md:30
+msgid "true picks black or white text so it stands out on the bar. Default true."
+msgstr "true 时根据柱子颜色自动选用黑色或白色文字。默认 true。"
+
+#: ../../formats/dataset/bar.md:30
+msgid "`value_position`"
+msgstr "`value_position`"
+
+#: ../../formats/dataset/bar.md:31
+msgid ""
+"inside-top, inside-center, inside-bottom, outside-top or outside-bottom "
+"(top is the end of the bar, bottom its base). Default inside-center."
+msgstr ""
+"inside-top、inside-center、inside-bottom、outside-top 或 outside-bottom（top "
+"指柱子末端，bottom 指柱子底部）。默认 inside-center。"
+
+#: ../../formats/dataset/bar.md:31
+msgid "`value_rotation`"
+msgstr "`value_rotation`"
+
+#: ../../formats/dataset/bar.md:32
+msgid "Rotation of the values in degrees. Default 0."
+msgstr "数值的旋转角度（度）。默认 0。"
+
+#: ../../formats/dataset/bar.md:32
+msgid "`value_offset_x`"
+msgstr "`value_offset_x`"
+
+#: ../../formats/dataset/bar.md:33
+msgid ""
+"Moves the values right, in pixels (in the circular layout: outward along "
+"the radius); negative values go the other way. Default 0."
+msgstr "数值向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/bar.md:33
+msgid "`value_offset_y`"
+msgstr "`value_offset_y`"
+
+#: ../../formats/dataset/bar.md:34
+msgid ""
+"Moves the values down, in pixels (in the circular layout: round the "
+"circle in the order of the tips); negative values go the other way. "
+"Default 0."
+msgstr "数值向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/bar.md:34
+msgid "`round_values`"
+msgstr "`round_values`"
+
+#: ../../formats/dataset/bar.md:35
+msgid "Number of decimals shown. Default: not rounded."
+msgstr "显示的小数位数。默认：不取整。"
+
+#: ../../formats/dataset/bar.md:35
+msgid "`show_labels`"
+msgstr "`show_labels`"
+
+#: ../../formats/dataset/bar.md:36
+msgid ""
+"true writes the chart's title (the dataset name, or each column name when"
+" faceted) above the track. Default true."
+msgstr "true 时在轨道上方写出图的标题（数据集名称；faceted 时为每列的列名）。默认 true。"
+
+#: ../../formats/dataset/bar.md:36
+msgid "`label_font_size`"
+msgstr "`label_font_size`"
+
+#: ../../formats/dataset/bar.md:37
+msgid "Text size. Default 10."
+msgstr "文字大小。默认 10。"
+
+#: ../../formats/dataset/bar.md:37
+msgid "`label_color`"
+msgstr "`label_color`"
+
+#: ../../formats/dataset/bar.md:38
+msgid "Text color. Default #000000."
+msgstr "文字颜色。默认 #000000。"
+
+#: ../../formats/dataset/bar.md:38
+msgid "`label_rotation`"
+msgstr "`label_rotation`"
+
+#: ../../formats/dataset/bar.md:39
+msgid ""
+"Degrees the text is turned clockwise: at 0 it stands upright along the "
+"column reading upwards (rectangular layout) or runs along the ring "
+"(circular layout); 90 lays it flat. Default 0."
+msgstr "文字顺时针旋转的角度：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"
+
+#: ../../formats/dataset/bar.md:39
+msgid "`label_offset_x`"
+msgstr "`label_offset_x`"
+
+#: ../../formats/dataset/bar.md:40
+msgid ""
+"Moves the text right, in pixels (in the circular layout: outward along "
+"the radius); negative values go the other way. Default 0."
+msgstr "文字向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/bar.md:40
+msgid "`label_offset_y`"
+msgstr "`label_offset_y`"
+
+#: ../../formats/dataset/bar.md:41
+msgid ""
+"Moves the text down, in pixels (in the circular layout: round the circle "
+"in the order of the tips); negative values go the other way. Default 0."
+msgstr "文字向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/bar.md:41
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset/bar.md:42
+msgid ""
+"Column separator: '\\s' (any spaces and tabs), \"\\t\", \",\" or \";\". "
+"Default '\\s'."
+msgstr "列分隔符：'\\s'（任意空格和制表符）、\"\\t\"、\",\" 或 \";\"。默认 '\\s'。"
+
+#: ../../formats/dataset/bar.md:44
+msgid "Data format"
+msgstr "数据格式"
+
+#: ../../formats/dataset/bar.md:46
+msgid "All columns are optional except id."
+msgstr "除 id 外，所有列都可以省略。"
+
+#: ../../formats/dataset/bar.md:48
+msgid "Column"
+msgstr "列"
+
+#: ../../formats/dataset/bar.md:48
+msgid "`id`"
+msgstr "`id`"
+
+#: ../../formats/dataset/bar.md:50
+msgid "Tip name."
+msgstr "末端名称。"
+
+#: ../../formats/dataset/bar.md:50
+msgid "*any other column*"
+msgstr "*其他任意列*"
+
+#: ../../formats/dataset/bar.md:51
+msgid "One bar series; cells are numbers."
+msgstr "一组柱；单元格是数字。"
+
+#: ../../formats/dataset/bar.md:53
+msgid "Example file `bar.toml`"
+msgstr "示例文件 `bar.toml`"
+

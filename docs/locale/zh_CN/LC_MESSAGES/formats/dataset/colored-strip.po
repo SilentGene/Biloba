@@ -1,0 +1,293 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/colored-strip.md:3
+#: ../../formats/dataset/colored-strip.md:9
+msgid "Colored strip"
+msgstr "色带"
+
+#: ../../formats/dataset/colored-strip.md:5
+msgid "`[[dataset.colored_strip]]`"
+msgstr "`[[dataset.colored_strip]]`"
+
+#: ../../formats/dataset/colored-strip.md:7
+msgid ""
+"A strip, line or bracket beside the tip labels marking groups of tips "
+"(habitat, taxonomy, cluster), with optional text."
+msgstr "在末端标签旁边画色带、线条或括号，标出一组末端（生境、分类、聚类），可附文字。"
+
+#: ../../formats/dataset/colored-strip.md:9
+msgid "![Colored strip](../../_static/datasets/colored_strip.svg)"
+msgstr "![Colored strip](../../_static/datasets/colored_strip.svg)"
+
+#: ../../formats/dataset/colored-strip.md:11
+msgid "Settings"
+msgstr "设置"
+
+#: ../../formats/dataset/colored-strip.md:13
+msgid "Setting"
+msgstr "设置项"
+
+#: ../../formats/dataset/colored-strip.md:13
+#: ../../formats/dataset/colored-strip.md:42
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/colored-strip.md:13
+msgid "`strip_style`"
+msgstr "`strip_style`"
+
+#: ../../formats/dataset/colored-strip.md:15
+msgid ""
+"Shape: box, line, square bracket, extended square bracket or curly "
+"bracket. Default box."
+msgstr "形状：box、line、square bracket、extended square bracket 或 curly bracket。默认 box。"
+
+#: ../../formats/dataset/colored-strip.md:15
+msgid "`start_position`"
+msgstr "`start_position`"
+
+#: ../../formats/dataset/colored-strip.md:16
+msgid ""
+"outside: a strip covers the whole rows of its first and last tips; "
+"middle: it runs from the center of the first tip to the center of the "
+"last. Default outside."
+msgstr "outside：色带覆盖首尾末端所在的整行；middle：色带从第一个末端的中心画到最后一个末端的中心。默认 outside。"
+
+#: ../../formats/dataset/colored-strip.md:16
+msgid "`margin_left`"
+msgstr "`margin_left`"
+
+#: ../../formats/dataset/colored-strip.md:17
+msgid ""
+"Empty space before the track, in multiples of the gap between tracks (for"
+" example 0.5). Default 0."
+msgstr "轨道前面留出的空白，以轨道间距为单位（例如 0.5）。默认 0。"
+
+#: ../../formats/dataset/colored-strip.md:17
+msgid "`strip_width`"
+msgstr "`strip_width`"
+
+#: ../../formats/dataset/colored-strip.md:18
+msgid "Width of the strip in pixels. Default 15."
+msgstr "色带宽度（像素）。默认 15。"
+
+#: ../../formats/dataset/colored-strip.md:18
+msgid "`box_border_width`"
+msgstr "`box_border_width`"
+
+#: ../../formats/dataset/colored-strip.md:19
+msgid "Outline width of the box style, in pixels. Default 1."
+msgstr "box 样式的边框宽度（像素）。默认 1。"
+
+#: ../../formats/dataset/colored-strip.md:19
+msgid "`box_border_color`"
+msgstr "`box_border_color`"
+
+#: ../../formats/dataset/colored-strip.md:20
+msgid "Outline color of the box style. Default #000000."
+msgstr "box 样式的边框颜色。默认 #000000。"
+
+#: ../../formats/dataset/colored-strip.md:20
+msgid "`line_width`"
+msgstr "`line_width`"
+
+#: ../../formats/dataset/colored-strip.md:21
+msgid "Line width of the line and bracket styles, in pixels. Default 2."
+msgstr "line 和括号样式的线宽（像素）。默认 2。"
+
+#: ../../formats/dataset/colored-strip.md:21
+msgid "`show_labels`"
+msgstr "`show_labels`"
+
+#: ../../formats/dataset/colored-strip.md:22
+msgid "true writes each row's strip_label. Default true."
+msgstr "true 时写出每行的 strip_label。默认 true。"
+
+#: ../../formats/dataset/colored-strip.md:22
+msgid "`label_font_size`"
+msgstr "`label_font_size`"
+
+#: ../../formats/dataset/colored-strip.md:23
+msgid "Text size. Default 10."
+msgstr "文字大小。默认 10。"
+
+#: ../../formats/dataset/colored-strip.md:23
+msgid "`label_color`"
+msgstr "`label_color`"
+
+#: ../../formats/dataset/colored-strip.md:24
+msgid "Text color. Default #000000."
+msgstr "文字颜色。默认 #000000。"
+
+#: ../../formats/dataset/colored-strip.md:24
+msgid "`label_color_auto`"
+msgstr "`label_color_auto`"
+
+#: ../../formats/dataset/colored-strip.md:25
+msgid ""
+"true picks black or white text so it stands out on the strip color "
+"(inside labels only). Default false."
+msgstr "true 时根据色带颜色自动选用黑色或白色文字（仅 inside 标签）。默认 false。"
+
+#: ../../formats/dataset/colored-strip.md:25
+msgid "`label_position`"
+msgstr "`label_position`"
+
+#: ../../formats/dataset/colored-strip.md:26
+msgid "inside (on the strip) or outside (beyond it). Default inside."
+msgstr "inside（写在色带上）或 outside（写在色带外侧）。默认 inside。"
+
+#: ../../formats/dataset/colored-strip.md:26
+msgid "`label_rotation`"
+msgstr "`label_rotation`"
+
+#: ../../formats/dataset/colored-strip.md:27
+msgid "Rotation in degrees. Default 90."
+msgstr "旋转角度（度）。默认 90。"
+
+#: ../../formats/dataset/colored-strip.md:27
+msgid "`label_offset_x`"
+msgstr "`label_offset_x`"
+
+#: ../../formats/dataset/colored-strip.md:28
+msgid ""
+"Moves the text right, in pixels (in the circular layout: outward along "
+"the radius); negative values go the other way. Default 0."
+msgstr "文字向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/colored-strip.md:28
+msgid "`label_offset_y`"
+msgstr "`label_offset_y`"
+
+#: ../../formats/dataset/colored-strip.md:29
+msgid ""
+"Moves the text down, in pixels (in the circular layout: round the circle "
+"in the order of the tips); negative values go the other way. Default 0."
+msgstr "文字向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/colored-strip.md:29
+msgid "`show_name`"
+msgstr "`show_name`"
+
+#: ../../formats/dataset/colored-strip.md:30
+msgid ""
+"true writes the dataset's name before the first tip, like a bar chart's "
+"name. Default false."
+msgstr "true 时在第一个末端之前写出数据集名称，与柱状图的名称相同。默认 false。"
+
+#: ../../formats/dataset/colored-strip.md:30
+msgid "`name_font_size`"
+msgstr "`name_font_size`"
+
+#: ../../formats/dataset/colored-strip.md:31
+msgid "Size of the name. Default 10."
+msgstr "名称的字号。默认 10。"
+
+#: ../../formats/dataset/colored-strip.md:31
+msgid "`name_color`"
+msgstr "`name_color`"
+
+#: ../../formats/dataset/colored-strip.md:32
+msgid "Color of the name. Default #000000."
+msgstr "名称的颜色。默认 #000000。"
+
+#: ../../formats/dataset/colored-strip.md:32
+msgid "`name_rotation`"
+msgstr "`name_rotation`"
+
+#: ../../formats/dataset/colored-strip.md:33
+msgid ""
+"Degrees the text is turned clockwise: at 0 it stands upright along the "
+"column reading upwards (rectangular layout) or runs along the ring "
+"(circular layout); 90 lays it flat. Default 0."
+msgstr "文字顺时针旋转的角度：0 时在矩形布局中沿列竖立、自下而上书写，在环形布局中沿圆弧书写；90 时横放。默认 0。"
+
+#: ../../formats/dataset/colored-strip.md:33
+msgid "`name_offset_x`"
+msgstr "`name_offset_x`"
+
+#: ../../formats/dataset/colored-strip.md:34
+msgid ""
+"Moves the name right, in pixels (in the circular layout: outward along "
+"the radius); negative values go the other way. Default 0."
+msgstr "名称向右移动的距离（像素；环形布局中为沿半径向外），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/colored-strip.md:34
+msgid "`name_offset_y`"
+msgstr "`name_offset_y`"
+
+#: ../../formats/dataset/colored-strip.md:35
+msgid ""
+"Moves the name down, in pixels (in the circular layout: round the circle "
+"in the order of the tips); negative values go the other way. Default 0."
+msgstr "名称向下移动的距离（像素；环形布局中为沿圆周、顺着末端排列的方向），负数向反方向移动。默认 0。"
+
+#: ../../formats/dataset/colored-strip.md:35
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset/colored-strip.md:36
+msgid ""
+"Column separator: '\\s' (any spaces and tabs), \"\\t\", \",\" or \";\". "
+"Default '\\s'."
+msgstr "列分隔符：'\\s'（任意空格和制表符）、\"\\t\"、\",\" 或 \";\"。默认 '\\s'。"
+
+#: ../../formats/dataset/colored-strip.md:38
+msgid "Data format"
+msgstr "数据格式"
+
+#: ../../formats/dataset/colored-strip.md:40
+msgid "All columns are optional except id."
+msgstr "除 id 外，所有列都可以省略。"
+
+#: ../../formats/dataset/colored-strip.md:42
+msgid "Column"
+msgstr "列"
+
+#: ../../formats/dataset/colored-strip.md:42
+msgid "`strip_label`"
+msgstr "`strip_label`"
+
+#: ../../formats/dataset/colored-strip.md:44
+msgid "Text written by the strip."
+msgstr "写在色带旁的文字。"
+
+#: ../../formats/dataset/colored-strip.md:44
+msgid "`color`"
+msgstr "`color`"
+
+#: ../../formats/dataset/colored-strip.md:45
+msgid "Strip color."
+msgstr "色带颜色。"
+
+#: ../../formats/dataset/colored-strip.md:45
+msgid "`strip_style, strip_width, …`"
+msgstr "`strip_style, strip_width, …`"
+
+#: ../../formats/dataset/colored-strip.md:46
+msgid "Any setting above can also be given per row as a column."
+msgstr "上面的设置项也可以作为列，逐行单独指定。"
+
+#: ../../formats/dataset/colored-strip.md:48
+msgid "Example file `colored_strip.toml`"
+msgstr "示例文件 `colored_strip.toml`"
+

@@ -1,23 +1,25 @@
-// Writes docs/formats/dataset.md from the in-app dataset guide (Preferences → Dataset guide), so
-// the documentation and the guide say the same: the type sections (summary, drawing, settings,
-// data format, example) come from src/ui/datasetGuide/guideContent.js and guideExamples.js, the
-// general sections are written here. Also writes the Chinese text of every paragraph as a JSON
-// map (English Markdown → Simplified Chinese), which docs/build.py --update puts into
-// docs/locale/zh_CN/LC_MESSAGES/formats/dataset.po.
+// Writes the dataset pages docs/formats/dataset/*.md from the in-app dataset guide (Preferences →
+// Dataset guide), so the documentation and the guide say the same: index.md holds the general
+// sections (written here), and each type has its own page (summary, drawing, settings, data
+// format, example from src/ui/datasetGuide/guideContent.js and guideExamples.js), so the docs'
+// sidebar lists the types. time-trees.md in the same folder is written by hand. Also writes the
+// Chinese text of every paragraph as a JSON map (English Markdown → Simplified Chinese), which
+// docs/build.py --update puts into docs/locale/zh_CN/LC_MESSAGES/formats/dataset/*.po.
 //
 //   node scripts/dataset-docs.js [translations.json]
 //
-// docs/build.py --update runs it; tests/datasetDocs.test.js checks dataset.md is up to date.
-import { writeFileSync } from "node:fs";
+// docs/build.py --update runs it; tests/datasetDocs.test.js checks the pages are up to date.
+import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { datasetGuideText, guideTypeOrder, isColumnName } from "../src/ui/datasetGuide/guideContent.js";
 import { guideExamples } from "../src/ui/datasetGuide/guideExamples.js";
+import { datasetDocDir, datasetDocPages, datasetTypePages, timeTreesPage } from "../src/automation/datasetDocPages.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const DATASET_DOC = path.join(ROOT, "docs/formats/dataset.md");
+export const DATASET_DOC_DIR = path.join(ROOT, datasetDocDir);
 
-/** The dataset page as Markdown, and its Chinese text: { markdown, translations }. */
+/** The dataset pages as Markdown by page name, and their Chinese text: { pages, translations }. */
 export function datasetDocs() {
   const en = datasetGuideText("en");
   const zh = datasetGuideText("zh-CN");
@@ -49,11 +51,14 @@ export function datasetDocs() {
     return lines.join("\n");
   }
 
-  const out = [];
+  const pages = {};
+  let out = [];
+  const page = (name) => { out = pages[name] = []; };
   const p = (e, z) => out.push(tr(e, z), "");
   const h = (level, e, z) => out.push(`${"#".repeat(level)} ${tr(e, z)}`, "");
   const raw = (s) => out.push(s, "");
 
+  page("index");
   h(1, "Biloba dataset files", "Biloba 数据集文件");
   p(en.overview.paragraphs[0], zh.overview.paragraphs[0]);
   p("Dataset files are [TOML](https://toml.io) text files (`.toml`) and can be written by hand or with any spreadsheet plus a text editor. Each dataset's rows name tips or clades of the tree; Biloba matches them by tip name and draws the dataset. Rows that match nothing are listed after loading, so you can see what did not fit. `examples/datasets/` has one example for every type.",
@@ -72,9 +77,9 @@ export function datasetDocs() {
   out.push("| Looks like | Dataset | What it does |", "|---|---|---|");
   for (const type of guideTypeOrder) {
     const e = en.types[type], z = zh.types[type];
-    const link = `[${e.name}](#${anchors[type]})`;
-    tr(link, `[${z.name}](#${anchors[type]})`);
-    out.push(`| ![${e.name}](../_static/datasets/${type}.svg) | ${link} | ${tr(cell(e.summary), cell(z.summary))} |`);
+    const link = `[${e.name}](${datasetTypePages[type]}.md)`;
+    tr(link, `[${z.name}](${datasetTypePages[type]}.md)`);
+    out.push(`| ![${e.name}](../../_static/datasets/${type}.svg) | ${link} | ${tr(cell(e.summary), cell(z.summary))} |`);
   }
   out.push("");
 
@@ -85,12 +90,12 @@ export function datasetDocs() {
   out.push(
     table(["Key", "Meaning"], ["键", "含义"], [
       ["name", "Required: the dataset's name (text in quotes), shown in the dataset list."],
-      ["settings", "Optional, all directly in the table as `key = value`. Settings left out use Biloba's defaults. Each type below lists all of its settings with their defaults."],
+      ["settings", "Optional, all directly in the table as `key = value`. Settings left out use Biloba's defaults. The page of each type lists all of its settings with their defaults."],
       ["sep", "The column separator: `'\\s'` for any run of spaces and tabs (also used if `sep` is left out), `\"\\t\"` (tab), `\",\"` or `\";\"`. Write `'\\s'` in single quotes: in `\"...\"` a backslash starts an escape, and `\"\\s\"` is not valid TOML. With `'\\s'` a cell cannot contain spaces; use `\"\\t\"` for such tables."],
       ["data", "Required: the table, as a multi-line text block."],
     ], [
       ["name", "必填：数据集的名称（加引号的文本），显示在数据集列表里。"],
-      ["settings", "可选，都以 `key = value` 的形式直接写在表里。没写的设置使用 Biloba 的默认值。下面每种类型都列出了它的全部设置及默认值。"],
+      ["settings", "可选，都以 `key = value` 的形式直接写在表里。没写的设置使用 Biloba 的默认值。每种类型的页面都列出了它的全部设置及默认值。"],
       ["sep", "列分隔符：`'\\s'` 表示任意连续的空格和制表符（不写 `sep` 时也用它），`\"\\t\"`（制表符），`\",\"` 或 `\";\"`。`'\\s'` 要用单引号：在 `\"...\"` 里反斜杠表示转义，`\"\\s\"` 不是合法的 TOML。用 `'\\s'` 时单元格里不能有空格；这样的表请用 `\"\\t\"`。"],
       ["data", "必填：数据表，写成多行文本块。"],
     ], (i) => i !== 1), "");
@@ -110,7 +115,7 @@ export function datasetDocs() {
   p("Patterns (`CONTAINS==` to `REGEX==`) compare with the tip names in the tree file, not with labels changed by `new_label`. An empty pattern text or an invalid regular expression matches nothing. Leaf labels and strips use every tip in a clade; node symbols, branch styles and ranges use the clade's node.",
     "模式（`CONTAINS==` 到 `REGEX==`）比较的是树文件里的末端名称，不是被 `new_label` 改过的标签。模式文字为空或正则表达式无效时不匹配任何末端。末端标签和色带作用于 clade 里的每个末端；节点符号、分支样式和色块作用于 clade 的节点。");
 
-  h(2, "Types", "数据集类型");
+  const styleRules = out;
 
   const notes = {
     node: [[
@@ -139,32 +144,33 @@ export function datasetDocs() {
 
   for (const type of guideTypeOrder) {
     const e = en.types[type], z = zh.types[type];
+    page(datasetTypePages[type]);
     raw(`(${anchors[type]})=`);
-    out.push(`### ${tr(e.name, z.name)} \`[[dataset.${type}]]\``, "");
-    tr(`${e.name} \`[[dataset.${type}]]\``, `${z.name} \`[[dataset.${type}]]\``);
+    h(1, e.name, z.name);
+    raw(`\`[[dataset.${type}]]\``);
     p(cell(e.summary), cell(z.summary));
-    raw(`![${e.name}](../_static/datasets/${type}.svg)`);
+    raw(`![${e.name}](../../_static/datasets/${type}.svg)`);
     for (const [ne, nz] of notes[type] || []) p(ne, nz);
     if (e.settings.length) {
-      h(4, en.settingsHeading, zh.settingsHeading);
+      h(2, en.settingsHeading, zh.settingsHeading);
       out.push(table(en.settingHead, zh.settingHead, e.settings, z.settings), "");
     }
-    h(4, en.dataHeading, zh.dataHeading);
+    h(2, en.dataHeading, zh.dataHeading);
     if (type !== "MSA") p(e.columnsNote || en.columnsNote, z.columnsNote || zh.columnsNote);
     out.push(table(en.columnHead, zh.columnHead, e.columns, z.columns, (i) => isColumnName(type, i)), "");
-    out.push(`#### ${tr(en.exampleHeading, zh.exampleHeading)} \`${type}.toml\``, "");
+    out.push(`## ${tr(en.exampleHeading, zh.exampleHeading)} \`${type}.toml\``, "");
     tr(`${en.exampleHeading} \`${type}.toml\``, `${zh.exampleHeading} \`${type}.toml\``);
     raw("```toml\n" + guideExamples[type].trimEnd() + "\n```");
-
-    if (type === "branch") {
-      out.push("(style-rules)=");
-      h(3, "Style rules", "样式规则");
-      p("The Style Editor button at the right end of the toolbar edits rules such as \"every tip whose name contains `Ref`: bold, red, star symbol\". They are kept as two ordinary datasets, saved with the project: the label styles as a `leaf_label` dataset named `Label style rules`, the symbols as a `node` dataset named `Symbol style rules`, one row per rule with the rule's pattern as `id`. Like all datasets they are matched again whenever the tree changes (other trees of the file, rerooting, pruning), and a rule matching no tip is kept.",
-        "工具栏右端的样式编辑器按钮用来编辑这样的规则：“名称包含 `Ref` 的所有末端：粗体、红色、星形符号”。它们保存为两个普通数据集，随项目一起保存：标签样式是名为 `Label style rules` 的 `leaf_label` 数据集，符号是名为 `Symbol style rules` 的 `node` 数据集，每条规则一行，规则的模式写在 `id` 里。和所有数据集一样，树改变时（文件中的其他树、重新定根、修剪）会重新匹配，没有匹配到末端的规则也会保留。");
-      p("Lower rows win over higher ones. Styles set on one tip by hand win over rules, and rules win over other datasets.",
-        "下面的行优先于上面的行。手动设置在单个末端上的样式优先于规则，规则优先于其他数据集。");
-    }
   }
+
+  // Style rules come on the overview page, after the ids.
+  out = styleRules;
+  out.push("(style-rules)=");
+  h(2, "Style rules", "样式规则");
+  p("The Style Editor button at the right end of the toolbar edits rules such as \"every tip whose name contains `Ref`: bold, red, star symbol\". They are kept as two ordinary datasets, saved with the project: the label styles as a `leaf_label` dataset named `Label style rules`, the symbols as a `node` dataset named `Symbol style rules`, one row per rule with the rule's pattern as `id`. Like all datasets they are matched again whenever the tree changes (other trees of the file, rerooting, pruning), and a rule matching no tip is kept.",
+    "工具栏右端的样式编辑器按钮用来编辑这样的规则：“名称包含 `Ref` 的所有末端：粗体、红色、星形符号”。它们保存为两个普通数据集，随项目一起保存：标签样式是名为 `Label style rules` 的 `leaf_label` 数据集，符号是名为 `Symbol style rules` 的 `node` 数据集，每条规则一行，规则的模式写在 `id` 里。和所有数据集一样，树改变时（文件中的其他树、重新定根、修剪）会重新匹配，没有匹配到末端的规则也会保留。");
+  p("Lower rows win over higher ones. Styles set on one tip by hand win over rules, and rules win over other datasets.",
+    "下面的行优先于上面的行。手动设置在单个末端上的样式优先于规则，规则优先于其他数据集。");
 
   h(2, "Errors", "错误");
   p("When a dataset cannot be read, Biloba says where:", "数据集无法读取时，Biloba 会指出位置：");
@@ -175,13 +181,17 @@ export function datasetDocs() {
   ];
   for (const [e, z] of errs) out.push(`- ${tr(e, z)}`);
   out.push("");
+  // The type pages (and Time trees) as the second level of the docs' sidebar.
+  raw(["```{toctree}", ":maxdepth: 1", ":hidden:", "", ...Object.values(datasetTypePages), timeTreesPage, "```"].join("\n"));
 
-  const markdown = out.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
-  return { markdown, translations: map };
+  const markdown = {};
+  for (const name of datasetDocPages) markdown[name] = pages[name].join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n";
+  return { pages: markdown, translations: map };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { markdown, translations } = datasetDocs();
-  writeFileSync(DATASET_DOC, markdown);
+  const { pages, translations } = datasetDocs();
+  mkdirSync(DATASET_DOC_DIR, { recursive: true });
+  for (const [name, markdown] of Object.entries(pages)) writeFileSync(path.join(DATASET_DOC_DIR, `${name}.md`), markdown);
   if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(translations, null, 1));
 }

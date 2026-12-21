@@ -73,6 +73,8 @@ Invert tree	反转树	反轉樹	ツリーを反転	트리 뒤집기	Invertir ár
 Align tips	末端对齐	末端對齊	末端を揃える	말단 정렬	Alinear hojas	Aligner les feuilles	Blätter ausrichten
 Font	字体	字型	フォント	글꼴	Fuente	Police	Schrift
 Shift	偏移	偏移	ずらし	이동	Desplazamiento	Décalage	Versatz
+Offset X	X 偏移	X 偏移	X オフセット	X 오프셋	Desplazamiento X	Décalage X	X-Versatz
+Offset Y	Y 偏移	Y 偏移	Y オフセット	Y 오프셋	Desplazamiento Y	Décalage Y	Y-Versatz
 Sorted	排序	排序	並べ替え	정렬	Ordenado	Trié	Sortiert
 Bootstrap	自举值	自展值	ブートストラップ	부트스트랩	Bootstrap	Bootstrap	Bootstrap
 Text	文字	文字	テキスト	텍스트	Texto	Texte	Text
@@ -278,11 +280,14 @@ Some edits are no longer shown	部分编辑不再显示	部分編輯不再顯示
 Show title	显示标题	顯示標題	タイトルを表示	제목 표시	Mostrar título	Afficher le titre	Titel anzeigen
 AI connection	AI 连接	AI 連線	AI 接続	AI 연결	Conexión con IA	Connexion IA	KI-Verbindung
 AI connection: {tool}	AI 连接：{tool}	AI 連線：{tool}	AI 接続: {tool}	AI 연결: {tool}	Conexión con IA: {tool}	Connexion IA : {tool}	KI-Verbindung: {tool}
-Lets an AI assistant on this computer (such as Claude Code or Claude Desktop) open, annotate and save trees in Biloba through MCP. You see every change, and Ctrl+Z undoes it.	让本机上的 AI 助手（如 Claude Code 或 Claude Desktop）通过 MCP 在 Biloba 中打开、注释和保存树。每处改动都会显示出来，按 Ctrl+Z 即可撤销。	讓本機上的 AI 助理（如 Claude Code 或 Claude Desktop）透過 MCP 在 Biloba 中開啟、註解和儲存樹。每處變更都會顯示出來，按 Ctrl+Z 即可復原。	このコンピューター上の AI アシスタント（Claude Code や Claude Desktop など）が MCP を通じて Biloba でツリーを開き、注釈を付け、保存できるようにします。すべての変更が表示され、Ctrl+Z で元に戻せます。	이 컴퓨터의 AI 어시스턴트(Claude Code, Claude Desktop 등)가 MCP를 통해 Biloba에서 트리를 열고, 주석을 달고, 저장할 수 있게 합니다. 모든 변경이 표시되며 Ctrl+Z로 되돌릴 수 있습니다.	Permite que un asistente de IA de este equipo (como Claude Code o Claude Desktop) abra, anote y guarde árboles en Biloba mediante MCP. Verás cada cambio y Ctrl+Z lo deshace.	Permet à un assistant IA de cet ordinateur (comme Claude Code ou Claude Desktop) d’ouvrir, d’annoter et d’enregistrer des arbres dans Biloba via MCP. Chaque modification est visible et Ctrl+Z l’annule.	Erlaubt einem KI-Assistenten auf diesem Computer (etwa Claude Code oder Claude Desktop), über MCP Bäume in Biloba zu öffnen, zu annotieren und zu speichern. Jede Änderung ist sichtbar und lässt sich mit Strg+Z rückgängig machen.
+Lets an AI assistant on this computer (such as Claude Code, Claude Desktop, Codex, or Gemini) open, annotate and save trees in Biloba through MCP. You see every change, and Ctrl+Z undoes it.	让本机上的 AI 助手（如 Claude Code、Claude Desktop、Codex 或 Gemini）通过 MCP 在 Biloba 中打开、注释和保存树。每处改动都会显示出来，按 Ctrl+Z 即可撤销。	讓本機上的 AI 助理（如 Claude Code、Claude Desktop、Codex 或 Gemini）透過 MCP 在 Biloba 中開啟、註解和儲存樹。每處變更都會顯示出來，按 Ctrl+Z 即可復原。	このコンピューター上の AI アシスタント（Claude Code、Claude Desktop、Codex、Gemini など）が MCP を通じて Biloba でツリーを開き、注釈を付け、保存できるようにします。すべての変更が表示され、Ctrl+Z で元に戻せます。	이 컴퓨터의 AI 어시스턴트(Claude Code, Claude Desktop, Codex, Gemini 등)가 MCP를 통해 Biloba에서 트리를 열고, 주석을 달고, 저장할 수 있게 합니다. 모든 변경이 표시되며 Ctrl+Z로 되돌릴 수 있습니다.	Permite que un asistente de IA de este equipo (como Claude Code, Claude Desktop, Codex o Gemini) abra, anote y guarde árboles en Biloba mediante MCP. Verás cada cambio y Ctrl+Z lo deshace.	Permet à un assistant IA de cet ordinateur (comme Claude Code, Claude Desktop, Codex ou Gemini) d’ouvrir, d’annoter et d’enregistrer des arbres dans Biloba via MCP. Chaque modification est visible et Ctrl+Z l’annule.	Erlaubt einem KI-Assistenten auf diesem Computer (etwa Claude Code, Claude Desktop, Codex oder Gemini), über MCP Bäume in Biloba zu öffnen, zu annotieren und zu speichern. Jede Änderung ist sichtbar und lässt sich mit Strg+Z rückgängig machen.
 The AI connection needs the desktop app.	AI 连接需要桌面版应用。	AI 連線需要桌面版應用程式。	AI 接続にはデスクトップアプリが必要です。	AI 연결에는 데스크톱 앱이 필요합니다.	La conexión con IA necesita la aplicación de escritorio.	La connexion IA nécessite l’application de bureau.	Die KI-Verbindung benötigt die Desktop-App.
 Allow AI connections	允许 AI 连接	允許 AI 連線	AI 接続を許可	AI 연결 허용	Permitir conexiones de IA	Autoriser les connexions IA	KI-Verbindungen erlauben
 Listening on {url}	正在监听 {url}	正在監聽 {url}	{url} で待機中	{url}에서 대기 중	Escuchando en {url}	À l’écoute sur {url}	Wartet auf {url}
 Port	端口	連接埠	ポート	포트	Puerto	Port	Port
+Port {port} is already in use, perhaps by another program or another Biloba window. Port {freePort} is free.	端口 {port} 已被占用，可能是其他程序或另一个 Biloba 窗口。端口 {freePort} 可用。	連接埠 {port} 已被占用，可能是其他程式或另一個 Biloba 視窗。連接埠 {freePort} 可用。	ポート {port} は使用中です（別のプログラムか別の Biloba ウィンドウの可能性があります）。ポート {freePort} は空いています。	포트 {port}이(가) 이미 사용 중입니다. 다른 프로그램이나 다른 Biloba 창일 수 있습니다. 포트 {freePort}은(는) 사용할 수 있습니다.	El puerto {port} ya está en uso, quizá por otro programa u otra ventana de Biloba. El puerto {freePort} está libre.	Le port {port} est déjà utilisé, peut-être par un autre programme ou une autre fenêtre de Biloba. Le port {freePort} est libre.	Port {port} ist bereits belegt, vielleicht durch ein anderes Programm oder ein anderes Biloba-Fenster. Port {freePort} ist frei.
+AI clients set up with the old port need the new address.	用旧端口设置的 AI 客户端需要改用新地址。	以舊連接埠設定的 AI 用戶端需要改用新位址。	古いポートで設定した AI クライアントには新しいアドレスが必要です。	이전 포트로 설정한 AI 클라이언트는 새 주소로 바꿔야 합니다.	Los clientes de IA configurados con el puerto anterior necesitan la nueva dirección.	Les clients IA configurés avec l’ancien port ont besoin de la nouvelle adresse.	KI-Clients, die mit dem alten Port eingerichtet wurden, brauchen die neue Adresse.
+Use port {port}	使用端口 {port}	使用連接埠 {port}	ポート {port} を使う	포트 {port} 사용	Usar el puerto {port}	Utiliser le port {port}	Port {port} verwenden
 Token	令牌	權杖	トークン	토큰	Token	Jeton	Token
 Hide	隐藏	隱藏	隠す	숨기기	Ocultar	Masquer	Ausblenden
 Show	显示	顯示	表示	표시	Mostrar	Afficher	Anzeigen
@@ -495,7 +500,8 @@ label color	标签颜色	標籤顏色	ラベルの色	레이블 색	color de la 
 automatic label color	自动标签颜色	自動標籤顏色	ラベル色の自動設定	자동 레이블 색	color automático de la etiqueta	couleur automatique des étiquettes	automatische Beschriftungsfarbe
 label position	标签位置	標籤位置	ラベルの位置	레이블 위치	posición de la etiqueta	position des étiquettes	Beschriftungsposition
 label rotation	标签旋转	標籤旋轉	ラベルの回転	레이블 회전	rotación de la etiqueta	rotation des étiquettes	Beschriftungsdrehung
-label shift	标签偏移	標籤偏移	ラベルのずらし	레이블 이동	desplazamiento de la etiqueta	décalage des étiquettes	Beschriftungsversatz
+label offset x	标签 X 偏移	標籤 X 偏移	ラベルの X オフセット	레이블 X 오프셋	desplazamiento X de la etiqueta	décalage X des étiquettes	X-Versatz der Beschriftung
+label offset y	标签 Y 偏移	標籤 Y 偏移	ラベルの Y オフセット	레이블 Y 오프셋	desplazamiento Y de la etiqueta	décalage Y des étiquettes	Y-Versatz der Beschriftung
 The text is not a Biloba dataset	这段文本不是 Biloba 数据集	這段文字不是 Biloba 資料集	このテキストは Biloba データセットではありません	이 텍스트는 Biloba 데이터셋이 아닙니다	El texto no es un conjunto de datos de Biloba	Le texte n’est pas un jeu de données Biloba	Der Text ist kein Biloba-Datensatz
 The dataset has no data = """ ... """ block	数据集缺少 data = """ ... """ 块	資料集缺少 data = """ ... """ 區塊	データセットに data = """ ... """ ブロックがありません	데이터셋에 data = """ ... """ 블록이 없습니다	El conjunto de datos no tiene un bloque data = """ ... """	Le jeu de données n’a pas de bloc data = """ ... """	Der Datensatz hat keinen Block data = """ ... """
 The data block is not closed	data 块没有结束	data 區塊沒有結束	data ブロックが閉じていません	data 블록이 닫히지 않았습니다	El bloque data no está cerrado	Le bloc data n’est pas fermé	Der data-Block ist nicht geschlossen
@@ -711,7 +717,8 @@ Label color	标签颜色	標籤顏色	ラベルの色	레이블 색	Color de la 
 Label position	标签位置	標籤位置	ラベルの位置	레이블 위치	Posición de la etiqueta	Position des étiquettes	Beschriftungsposition
 Label rotation	标签旋转	標籤旋轉	ラベルの回転	레이블 회전	Rotación de la etiqueta	Rotation des étiquettes	Beschriftungsdrehung
 deg	度	度	度	도	grados	degrés	Grad
-Label shift	标签偏移	標籤偏移	ラベルのずらし	레이블 이동	Desplazamiento de la etiqueta	Décalage des étiquettes	Beschriftungsversatz
+Label offset X	标签 X 偏移	標籤 X 偏移	ラベルの X オフセット	레이블 X 오프셋	Desplazamiento X de la etiqueta	Décalage X des étiquettes	X-Versatz der Beschriftung
+Label offset Y	标签 Y 偏移	標籤 Y 偏移	ラベルの Y オフセット	레이블 Y 오프셋	Desplazamiento Y de la etiqueta	Décalage Y des étiquettes	Y-Versatz der Beschriftung
 All tips in this clade	此进化枝中的所有末端	此演化支中的所有末端	このクレードのすべての末端	이 분기군의 모든 말단	Todas las hojas de este clado	Toutes les feuilles de ce clade	Alle Blätter dieser Klade
 This tip	此末端	此末端	この末端	이 말단	Esta hoja	Cette feuille	Dieses Blatt
 Labels	标签	標籤	ラベル	레이블	Etiquetas	Étiquettes	Beschriftungen
@@ -769,6 +776,7 @@ Automatic text color	自动文字颜色	自動文字顏色	文字色を自動設
 Position	位置	位置	位置	위치	Posición	Position	Position
 Round digits	保留小数位数	保留小數位數	小数点以下の桁数	소수 자릿수	Decimales	Décimales	Nachkommastellen
 Bars	柱	長條	棒	막대	Barras	Barres	Balken
+Y axis position	Y 轴位置	Y 軸位置	Y 軸の位置	Y축 위치	Posición del eje Y	Position de l’axe Y	Position der Y-Achse
 Show Y axis	显示 Y 轴	顯示 Y 軸	Y 軸を表示	Y축 표시	Mostrar eje Y	Afficher l’axe Y	Y-Achse anzeigen
 Show baseline	显示基线	顯示基線	基線を表示	기준선 표시	Mostrar línea base	Afficher la ligne de base	Grundlinie anzeigen
 Show grid lines	显示网格线	顯示格線	グリッド線を表示	격자선 표시	Mostrar líneas de cuadrícula	Afficher le quadrillage	Gitternetzlinien anzeigen

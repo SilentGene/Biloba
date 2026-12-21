@@ -70,7 +70,7 @@ ticks too.
 A time scale shows named intervals of time, such as geological periods, as colored bands beside
 the axis or behind the tree. It is an ordinary dataset of type `timescale`, so it is saved with the
 project and can be edited like any other dataset; see
-[Timescale](../formats/dataset.md#dataset-timescale) for its columns and settings.
+[Timescale](timescale.md) for its columns and settings.
 
 The quickest way to add one is from the Time Tree section, under **Geological time scale**:
 choose the ranks (eon, era, period, epoch, age) and click **Add as dataset**. Biloba writes a

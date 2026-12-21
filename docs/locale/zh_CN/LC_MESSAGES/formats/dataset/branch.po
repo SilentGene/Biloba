@@ -1,0 +1,166 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/branch.md:3 ../../formats/dataset/branch.md:9
+msgid "Branch style"
+msgstr "分支样式"
+
+#: ../../formats/dataset/branch.md:5
+msgid "`[[dataset.branch]]`"
+msgstr "`[[dataset.branch]]`"
+
+#: ../../formats/dataset/branch.md:7
+msgid ""
+"Color, dash or thicken branches, for example to mark a lineage. Also sets"
+" how a collapsed clade's triangle looks."
+msgstr "给分支换颜色、改成虚线或加粗，例如标出一个谱系；也设定折叠 clade 的三角形样式。"
+
+#: ../../formats/dataset/branch.md:9
+msgid "![Branch style](../../_static/datasets/branch.svg)"
+msgstr "![Branch style](../../_static/datasets/branch.svg)"
+
+#: ../../formats/dataset/branch.md:11
+msgid ""
+"The branch dialog on the canvas, and the triangle colors of the "
+"collapsed-clade dialog, write into a `branch` dataset named `Manual "
+"branch styles`. A row with only the `triangle_*` columns styles no "
+"branch."
+msgstr ""
+"画布上的分支对话框，以及折叠 clade 对话框里的三角形颜色，都写进名为 `Manual branch styles` 的 `branch` "
+"数据集。只有 `triangle_*` 列的行不改变分支样式。"
+
+#: ../../formats/dataset/branch.md:13
+msgid "Settings"
+msgstr "设置"
+
+#: ../../formats/dataset/branch.md:15
+msgid "Setting"
+msgstr "设置项"
+
+#: ../../formats/dataset/branch.md:15 ../../formats/dataset/branch.md:27
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/branch.md:15 ../../formats/dataset/branch.md:27
+msgid "`color`"
+msgstr "`color`"
+
+#: ../../formats/dataset/branch.md:17
+msgid "Branch color. Used by every row that leaves its own empty."
+msgstr "分支颜色。所有没有写这一列的行都用它。"
+
+#: ../../formats/dataset/branch.md:17 ../../formats/dataset/branch.md:29
+msgid "`line_style`"
+msgstr "`line_style`"
+
+#: ../../formats/dataset/branch.md:18
+msgid "solid, dashed or dotted. Used by every row that leaves its own empty."
+msgstr "solid、dashed 或 dotted。所有没有写这一列的行都用它。"
+
+#: ../../formats/dataset/branch.md:18 ../../formats/dataset/branch.md:30
+msgid "`width`"
+msgstr "`width`"
+
+#: ../../formats/dataset/branch.md:19
+msgid ""
+"Line width as a multiple of the tree's branch width (2 = twice as thick)."
+" Used by every row that leaves its own empty."
+msgstr "线宽，是树的分支宽度的倍数（2 = 两倍粗）。所有没有写这一列的行都用它。"
+
+#: ../../formats/dataset/branch.md:19 ../../formats/dataset/branch.md:31
+msgid "`scope`"
+msgstr "`scope`"
+
+#: ../../formats/dataset/branch.md:20
+msgid ""
+"node (only the branch leading to that node) or clade (that branch and "
+"every branch below it). Used by every row that leaves its own empty. "
+"Default node."
+msgstr "node（只有通向这个节点的分支）或 clade（这条分支及其下所有分支）。所有没有写这一列的行都用它。默认 node。"
+
+#: ../../formats/dataset/branch.md:20
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset/branch.md:21
+msgid ""
+"Column separator: '\\s' (any spaces and tabs), \"\\t\", \",\" or \";\". "
+"Default '\\s'."
+msgstr "列分隔符：'\\s'（任意空格和制表符）、\"\\t\"、\",\" 或 \";\"。默认 '\\s'。"
+
+#: ../../formats/dataset/branch.md:23
+msgid "Data format"
+msgstr "数据格式"
+
+#: ../../formats/dataset/branch.md:25
+msgid "All columns are optional except id."
+msgstr "除 id 外，所有列都可以省略。"
+
+#: ../../formats/dataset/branch.md:27
+msgid "Column"
+msgstr "列"
+
+#: ../../formats/dataset/branch.md:29
+msgid "Branch color."
+msgstr "分支颜色。"
+
+#: ../../formats/dataset/branch.md:30
+msgid "solid, dashed or dotted."
+msgstr "solid、dashed 或 dotted。"
+
+#: ../../formats/dataset/branch.md:31
+msgid "Line width as a multiple of the tree's branch width."
+msgstr "线宽，是树的分支宽度的倍数。"
+
+#: ../../formats/dataset/branch.md:32
+msgid ""
+"node (only the branch leading to this node) or clade (that branch and "
+"every branch below it)."
+msgstr "node（只有通向这个节点的分支）或 clade（这条分支及其下所有分支）。"
+
+#: ../../formats/dataset/branch.md:32
+msgid "`triangle_fill`"
+msgstr "`triangle_fill`"
+
+#: ../../formats/dataset/branch.md:33
+msgid "Fill color of the triangle drawn when this clade is collapsed."
+msgstr "这个 clade 折叠时所画三角形的填充色。"
+
+#: ../../formats/dataset/branch.md:33
+msgid "`triangle_border_color`"
+msgstr "`triangle_border_color`"
+
+#: ../../formats/dataset/branch.md:34
+msgid "Outline color of that triangle."
+msgstr "三角形的边框颜色。"
+
+#: ../../formats/dataset/branch.md:34
+msgid "`triangle_border_width`"
+msgstr "`triangle_border_width`"
+
+#: ../../formats/dataset/branch.md:35
+msgid "Outline width of that triangle in pixels, 0 or more."
+msgstr "三角形的边框宽度（像素），0 或以上。"
+
+#: ../../formats/dataset/branch.md:37
+msgid "Example file `branch.toml`"
+msgstr "示例文件 `branch.toml`"
+

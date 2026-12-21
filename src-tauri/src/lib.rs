@@ -139,6 +139,7 @@ pub fn run() {
       mcp::mcp_start,
       mcp::mcp_stop,
       mcp::mcp_status,
+      mcp::mcp_free_port,
       mcp::mcp_respond
     ])
     .run(tauri::generate_context!())

@@ -1,0 +1,573 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/index.md:1
+msgid "Biloba dataset files"
+msgstr "Biloba 数据集文件"
+
+#: ../../formats/dataset/index.md:3
+msgid ""
+"A dataset adds information to the open tree: it colors or renames tip "
+"labels, marks nodes with symbols, shades clades, or draws tracks of data "
+"beside the tips (strips, heatmaps, bar charts, presence/absence symbols)."
+msgstr ""
+"数据集用来给当前打开的树添加信息：给末端标签上色或改名、在节点上画符号、给 clade "
+"加底色，或者在末端旁边画数据轨道（色带、热图、柱状图、有无符号）。"
+
+#: ../../formats/dataset/index.md:5
+msgid ""
+"Dataset files are [TOML](https://toml.io) text files (`.toml`) and can be"
+" written by hand or with any spreadsheet plus a text editor. Each "
+"dataset's rows name tips or clades of the tree; Biloba matches them by "
+"tip name and draws the dataset. Rows that match nothing are listed after "
+"loading, so you can see what did not fit. `examples/datasets/` has one "
+"example for every type."
+msgstr ""
+"数据集文件是 [TOML](https://toml.io) "
+"文本文件（`.toml`），可以手写，也可以用任意电子表格加文本编辑器来写。数据集的每一行指向树上的末端或 clade，Biloba "
+"按末端名称匹配后画出来。没有匹配上的行会在载入后列出来，方便检查。`examples/datasets/` 里每种类型都有一个示例。"
+
+#: ../../formats/dataset/index.md:7
+msgid "The same explanations are in the app under Preferences → Dataset guide."
+msgstr "应用里的“偏好设置 → 数据集使用说明”中也有同样的说明。"
+
+#: ../../formats/dataset/index.md:9
+msgid "Using a dataset"
+msgstr "使用步骤"
+
+#: ../../formats/dataset/index.md:11
+msgid "Open a tree first."
+msgstr "先打开一棵树。"
+
+#: ../../formats/dataset/index.md:12
+msgid ""
+"Drag a dataset file onto the window, or click + next to Datasets in the "
+"left sidebar."
+msgstr "把数据集文件拖进窗口，或点击左侧边栏“Datasets”旁边的 +。"
+
+#: ../../formats/dataset/index.md:13
+msgid ""
+"The dataset appears in the Datasets list. Click it to open a window with "
+"its settings, hide it with its eye button, or drag to reorder the tracks."
+msgstr "数据集会出现在数据集列表里。点击它会打开一个窗口来修改它的设置；点眼睛按钮可以隐藏；拖动可以调整轨道顺序。"
+
+#: ../../formats/dataset/index.md:14
+msgid ""
+"To change the file itself, choose \"Edit Dataset TOML manually\"; errors "
+"point at the line to fix."
+msgstr "要直接修改文件内容，选择“Edit Dataset TOML manually”；有错误时会指出是哪一行。"
+
+#: ../../formats/dataset/index.md:15
+msgid ""
+"Datasets are saved inside the project file, so they come back when you "
+"open the project."
+msgstr "数据集会保存在项目文件里，下次打开项目时还在。"
+
+#: ../../formats/dataset/index.md:17
+msgid "Supported datasets"
+msgstr "支持的数据集"
+
+#: ../../formats/dataset/index.md:19
+msgid "Looks like"
+msgstr "效果"
+
+#: ../../formats/dataset/index.md:19
+msgid "Dataset"
+msgstr "数据集"
+
+#: ../../formats/dataset/index.md:19
+msgid "What it does"
+msgstr "作用"
+
+#: ../../formats/dataset/index.md:19
+msgid "![Leaf label](../../_static/datasets/leaf_label.svg)"
+msgstr "![Leaf label](../../_static/datasets/leaf_label.svg)"
+
+#: ../../formats/dataset/index.md:21
+msgid "Leaf label"
+msgstr "末端标签"
+
+#: ../../formats/dataset/index.md:21
+msgid "[Leaf label](leaf-label.md)"
+msgstr "[末端标签](leaf-label.md)"
+
+#: ../../formats/dataset/index.md:21
+msgid ""
+"Change how tip labels look: color, background, size, bold/italic, or "
+"replace the text."
+msgstr "改变末端标签的样子：颜色、背景、大小、粗体/斜体，或者替换文字。"
+
+#: ../../formats/dataset/index.md:21
+msgid "![Node symbol](../../_static/datasets/node.svg)"
+msgstr "![Node symbol](../../_static/datasets/node.svg)"
+
+#: ../../formats/dataset/index.md:22
+msgid "Node symbol"
+msgstr "节点符号"
+
+#: ../../formats/dataset/index.md:22
+msgid "[Node symbol](node.md)"
+msgstr "[节点符号](node.md)"
+
+#: ../../formats/dataset/index.md:22
+msgid ""
+"Draw a symbol on tips or internal nodes, for example to mark important "
+"genomes or well-supported clades."
+msgstr "在末端或内部节点上画符号，例如标出重要的基因组或支持率高的 clade。"
+
+#: ../../formats/dataset/index.md:22
+msgid "![Branch style](../../_static/datasets/branch.svg)"
+msgstr "![Branch style](../../_static/datasets/branch.svg)"
+
+#: ../../formats/dataset/index.md:23
+msgid "Branch style"
+msgstr "分支样式"
+
+#: ../../formats/dataset/index.md:23
+msgid "[Branch style](branch.md)"
+msgstr "[分支样式](branch.md)"
+
+#: ../../formats/dataset/index.md:23
+msgid ""
+"Color, dash or thicken branches, for example to mark a lineage. Also sets"
+" how a collapsed clade's triangle looks."
+msgstr "给分支换颜色、改成虚线或加粗，例如标出一个谱系；也设定折叠 clade 的三角形样式。"
+
+#: ../../formats/dataset/index.md:23
+msgid "![Colored range](../../_static/datasets/colored_range.svg)"
+msgstr "![Colored range](../../_static/datasets/colored_range.svg)"
+
+#: ../../formats/dataset/index.md:24
+msgid "Colored range"
+msgstr "色块"
+
+#: ../../formats/dataset/index.md:24
+msgid "[Colored range](colored-range.md)"
+msgstr "[色块](colored-range.md)"
+
+#: ../../formats/dataset/index.md:24
+msgid ""
+"Shade the area behind a clade and optionally write its name, to show "
+"groups such as orders or families."
+msgstr "给 clade 的区域加底色，并可写上名称，用来标出目、科等分组。"
+
+#: ../../formats/dataset/index.md:24
+msgid "![Colored strip](../../_static/datasets/colored_strip.svg)"
+msgstr "![Colored strip](../../_static/datasets/colored_strip.svg)"
+
+#: ../../formats/dataset/index.md:25
+msgid "Colored strip"
+msgstr "色带"
+
+#: ../../formats/dataset/index.md:25
+msgid "[Colored strip](colored-strip.md)"
+msgstr "[色带](colored-strip.md)"
+
+#: ../../formats/dataset/index.md:25
+msgid ""
+"A strip, line or bracket beside the tip labels marking groups of tips "
+"(habitat, taxonomy, cluster), with optional text."
+msgstr "在末端标签旁边画色带、线条或括号，标出一组末端（生境、分类、聚类），可附文字。"
+
+#: ../../formats/dataset/index.md:25
+msgid "![Heatmap](../../_static/datasets/heatmap.svg)"
+msgstr "![Heatmap](../../_static/datasets/heatmap.svg)"
+
+#: ../../formats/dataset/index.md:26
+msgid "Heatmap"
+msgstr "热图"
+
+#: ../../formats/dataset/index.md:26
+msgid "[Heatmap](heatmap.md)"
+msgstr "[热图](heatmap.md)"
+
+#: ../../formats/dataset/index.md:26
+msgid ""
+"A grid of colored cells beside the tips, one column per sample or "
+"variable, colored by value."
+msgstr "在末端旁边画一排彩色格子，每列是一个样本或变量，颜色表示数值大小。"
+
+#: ../../formats/dataset/index.md:26
+msgid "![Bar chart](../../_static/datasets/bar.svg)"
+msgstr "![Bar chart](../../_static/datasets/bar.svg)"
+
+#: ../../formats/dataset/index.md:27
+msgid "Bar chart"
+msgstr "柱状图"
+
+#: ../../formats/dataset/index.md:27
+msgid "[Bar chart](bar.md)"
+msgstr "[柱状图](bar.md)"
+
+#: ../../formats/dataset/index.md:27
+msgid ""
+"Bars beside the tips, one bar (or bar segment) per column, for values "
+"such as genome size or quality."
+msgstr "在末端旁边画柱子，每列一组柱（或柱的一段），用于基因组大小、质量等数值。"
+
+#: ../../formats/dataset/index.md:27
+msgid "![Binary (presence/absence)](../../_static/datasets/binary.svg)"
+msgstr "![Binary (presence/absence)](../../_static/datasets/binary.svg)"
+
+#: ../../formats/dataset/index.md:28
+msgid "Binary (presence/absence)"
+msgstr "二值（有/无）"
+
+#: ../../formats/dataset/index.md:28
+msgid "[Binary (presence/absence)](binary.md)"
+msgstr "[二值（有/无）](binary.md)"
+
+#: ../../formats/dataset/index.md:28
+msgid ""
+"One symbol per trait beside each tip: filled when present, outlined when "
+"absent, left out when unknown. Good for genes or traits."
+msgstr "每个末端旁边每个性状画一个符号：有为实心，无为空心，未知则不画。适合基因或性状的有无。"
+
+#: ../../formats/dataset/index.md:28
+msgid "![Sequence alignment](../../_static/datasets/MSA.svg)"
+msgstr "![Sequence alignment](../../_static/datasets/MSA.svg)"
+
+#: ../../formats/dataset/index.md:29
+msgid "Sequence alignment"
+msgstr "序列比对"
+
+#: ../../formats/dataset/index.md:29
+msgid "[Sequence alignment](msa.md)"
+msgstr "[序列比对](msa.md)"
+
+#: ../../formats/dataset/index.md:29
+msgid ""
+"A multiple sequence alignment beside the tips, residues colored by "
+"scheme, with a consensus row, a conservation graph and a position ruler "
+"(rectangular layout only)."
+msgstr "在末端旁画多序列比对，残基按配色方案着色，下方有一致序列和保守性柱状图，上方有位置标尺（仅矩形布局）。"
+
+#: ../../formats/dataset/index.md:29
+msgid "![Timescale](../../_static/datasets/timescale.svg)"
+msgstr "![Timescale](../../_static/datasets/timescale.svg)"
+
+#: ../../formats/dataset/index.md:30
+msgid "Timescale"
+msgstr "时间标尺"
+
+#: ../../formats/dataset/index.md:30
+msgid "[Timescale](timescale.md)"
+msgstr "[时间标尺](timescale.md)"
+
+#: ../../formats/dataset/index.md:30
+msgid ""
+"Named intervals of the time axis, such as geological periods, drawn as "
+"colored bands beside the axis or behind the tree. Drawn only while the "
+"time axis is shown (Time Tree section), and not in the unrooted layout."
+msgstr "时间轴上带名称的区间，例如地质年代的纪，画成时间轴旁或树背后的彩色色带。只在显示时间轴时绘制（“时间树”分区），无根布局中不画。"
+
+#: ../../formats/dataset/index.md:32
+msgid "File format"
+msgstr "文件格式"
+
+#: ../../formats/dataset/index.md:34
+msgid ""
+"Each dataset is one table that starts with `[[dataset.<type>]]` (two "
+"brackets), for example `[[dataset.heatmap]]`. Under it come `name` "
+"(required, in quotes) and any settings, all as `key = value` lines; "
+"settings left out use Biloba's default. Last come `sep`, the column "
+"separator, and `data`, the table between `\"\"\"` and `\"\"\"`:"
+msgstr ""
+"每个数据集是一张以 `[[dataset.<type>]]`（两层方括号）开头的表，例如 `[[dataset.heatmap]]`。下面写 "
+"`name`（必须有，要加引号）和各项设置，都是 `key = value` 的形式；没写的设置使用 Biloba 的默认值。最后写列分隔符 "
+"`sep` 和数据表 `data`，表格写在 `\"\"\"` 和 `\"\"\"` 之间："
+
+#: ../../formats/dataset/index.md:52
+msgid "Key"
+msgstr "键"
+
+#: ../../formats/dataset/index.md:52
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/index.md:52
+msgid "`name`"
+msgstr "`name`"
+
+#: ../../formats/dataset/index.md:54
+msgid "Required: the dataset's name (text in quotes), shown in the dataset list."
+msgstr "必填：数据集的名称（加引号的文本），显示在数据集列表里。"
+
+#: ../../formats/dataset/index.md:54
+msgid "*settings*"
+msgstr "*设置*"
+
+#: ../../formats/dataset/index.md:55
+msgid ""
+"Optional, all directly in the table as `key = value`. Settings left out "
+"use Biloba's defaults. The page of each type lists all of its settings "
+"with their defaults."
+msgstr "可选，都以 `key = value` 的形式直接写在表里。没写的设置使用 Biloba 的默认值。每种类型的页面都列出了它的全部设置及默认值。"
+
+#: ../../formats/dataset/index.md:55
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset/index.md:56
+msgid ""
+"The column separator: `'\\s'` for any run of spaces and tabs (also used "
+"if `sep` is left out), `\"\\t\"` (tab), `\",\"` or `\";\"`. Write `'\\s'`"
+" in single quotes: in `\"...\"` a backslash starts an escape, and "
+"`\"\\s\"` is not valid TOML. With `'\\s'` a cell cannot contain spaces; "
+"use `\"\\t\"` for such tables."
+msgstr ""
+"列分隔符：`'\\s'` 表示任意连续的空格和制表符（不写 `sep` 时也用它），`\"\\t\"`（制表符），`\",\"` 或 "
+"`\";\"`。`'\\s'` 要用单引号：在 `\"...\"` 里反斜杠表示转义，`\"\\s\"` 不是合法的 TOML。用 `'\\s'`"
+" 时单元格里不能有空格；这样的表请用 `\"\\t\"`。"
+
+#: ../../formats/dataset/index.md:56
+msgid "`data`"
+msgstr "`data`"
+
+#: ../../formats/dataset/index.md:57
+msgid "Required: the table, as a multi-line text block."
+msgstr "必填：数据表，写成多行文本块。"
+
+#: ../../formats/dataset/index.md:59
+msgid ""
+"The first line of the table that does not start with `#` is the header "
+"and must have an `id` column (`id`, `ID` or `Id`); the other columns "
+"depend on the type. Every line starting with `#` is ignored, and so are "
+"empty lines. An empty cell means \"not set\": the row keeps the default "
+"for that column."
+msgstr ""
+"表格中第一个不以 `#` 开头的行是表头，必须有 `id` 列（`id`、`ID`、`Id` 都可以）；其他列取决于数据集类型。所有以 `#` "
+"开头的行和空行都会被忽略。空单元格表示“不设置”：这一行在该列使用默认值。"
+
+#: ../../formats/dataset/index.md:61
+msgid ""
+"One file may hold several datasets, of the same or different types, one "
+"`[[dataset.<type>]]` table after the other; opening it adds each of them,"
+" in file order. A Biloba project stores its datasets the same way."
+msgstr ""
+"一个文件可以包含多个数据集，类型可以相同也可以不同，一个 `[[dataset.<type>]]` "
+"表接着一个；打开文件时按文件中的顺序逐个添加。Biloba 项目也用同样的方式保存数据集。"
+
+#: ../../formats/dataset/index.md:63
+msgid ""
+"The file must be valid TOML. Text values go in quotes (`name = "
+"\"Nodes\"`, not `name = Nodes`); numbers and `true`/`false` do not. "
+"Inside `\"\"\"...\"\"\"` a backslash starts an escape as in any TOML text"
+" (`\\t` is a tab, `\\\\` is one backslash). If the table holds "
+"backslashes that should stay as they are, such as Windows paths, write it"
+" between `'''` and `'''` instead: nothing inside is changed. Biloba does "
+"this itself when it saves such a table."
+msgstr ""
+"文件必须是合法的 TOML。文字值要加引号（`name = \"Nodes\"`，而不是 `name = Nodes`）；数字和 "
+"`true`/`false` 不加。在 `\"\"\"...\"\"\"` 中，反斜杠和任何 TOML 文本一样表示转义（`\\t` "
+"是制表符，`\\\\` 是一个反斜杠）。如果表格里有需要原样保留的反斜杠（例如 Windows 路径），改用 `'''` 和 `'''` "
+"包住表格：里面的内容不会被改动。Biloba 保存这样的表格时会自动这样做。"
+
+#: ../../formats/dataset/index.md:65
+msgid "How rows find tips"
+msgstr "每一行如何对应到末端"
+
+#: ../../formats/dataset/index.md:67
+msgid ""
+"The id column says which tips or nodes a row is about. What it may "
+"contain depends on the dataset type:"
+msgstr "id 列说明这一行对应哪些末端或节点。能写什么取决于数据集类型："
+
+#: ../../formats/dataset/index.md:69
+msgid "id"
+msgstr "id"
+
+#: ../../formats/dataset/index.md:69
+msgid "Means"
+msgstr "含义"
+
+#: ../../formats/dataset/index.md:69
+msgid "Used by"
+msgstr "适用于"
+
+#: ../../formats/dataset/index.md:69
+msgid "`GCA_001234`"
+msgstr "`GCA_001234`"
+
+#: ../../formats/dataset/index.md:71
+msgid ""
+"The tip with this name (upper/lower case does not matter for heatmap, bar"
+" and binary)."
+msgstr "名称为此的末端（热图、柱状图、二值数据集不区分大小写）。"
+
+#: ../../formats/dataset/index.md:71
+msgid "All types but timescale"
+msgstr "除时间标尺外的所有类型"
+
+#: ../../formats/dataset/index.md:71
+msgid "`TipA|TipB`"
+msgstr "`TipA|TipB`"
+
+#: ../../formats/dataset/index.md:72
+msgid ""
+"The clade whose closest common ancestor joins the two tips. Leaf label "
+"and colored strip use all tips in it; node, branch and colored range use "
+"the ancestor node."
+msgstr "这两个末端的最近共同祖先所代表的 clade。末端标签和色带作用于其中所有末端；节点符号、分支样式和色块作用于这个祖先节点。"
+
+#: ../../formats/dataset/index.md:72 ../../formats/dataset/index.md:73
+#: ../../formats/dataset/index.md:74 ../../formats/dataset/index.md:75
+#: ../../formats/dataset/index.md:76 ../../formats/dataset/index.md:77
+#: ../../formats/dataset/index.md:78 ../../formats/dataset/index.md:79
+msgid "Leaf label, node, branch, colored range, colored strip"
+msgstr "末端标签、节点符号、分支样式、色块、色带"
+
+#: ../../formats/dataset/index.md:72
+msgid "`CONTAINS==GCA`"
+msgstr "`CONTAINS==GCA`"
+
+#: ../../formats/dataset/index.md:73
+msgid "Every tip whose name contains GCA."
+msgstr "名称包含 GCA 的所有末端。"
+
+#: ../../formats/dataset/index.md:73
+msgid "`NOT_CONTAINS==GCA`"
+msgstr "`NOT_CONTAINS==GCA`"
+
+#: ../../formats/dataset/index.md:74
+msgid "Every tip whose name does not contain GCA."
+msgstr "名称不包含 GCA 的所有末端。"
+
+#: ../../formats/dataset/index.md:74
+msgid "`STARTS_WITH==GCA / ENDS_WITH==_ref`"
+msgstr "`STARTS_WITH==GCA / ENDS_WITH==_ref`"
+
+#: ../../formats/dataset/index.md:75
+msgid "Every tip whose name starts / ends with the text."
+msgstr "名称以这段文字开头 / 结尾的所有末端。"
+
+#: ../../formats/dataset/index.md:75
+msgid "`EQUALS==GCA_001234`"
+msgstr "`EQUALS==GCA_001234`"
+
+#: ../../formats/dataset/index.md:76
+msgid "The tip named exactly so."
+msgstr "名称完全相同的末端。"
+
+#: ../../formats/dataset/index.md:76
+msgid "`REGEX==^GC[AF]_[0-9]+`"
+msgstr "`REGEX==^GC[AF]_[0-9]+`"
+
+#: ../../formats/dataset/index.md:77
+msgid "Every tip whose name matches the regular expression (JavaScript syntax)."
+msgstr "名称符合这个正则表达式（JavaScript 语法）的所有末端。"
+
+#: ../../formats/dataset/index.md:77
+msgid "`CONTAINS_I==ref`"
+msgstr "`CONTAINS_I==ref`"
+
+#: ../../formats/dataset/index.md:78
+msgid ""
+"_I before == ignores upper/lower case (works with every pattern above). "
+"Patterns compare with the names in the tree file, not with changed "
+"labels."
+msgstr "在 == 前加 _I 表示不区分大小写（以上每种写法都可用）。匹配的是树文件里的原始名称，不是改过的标签。"
+
+#: ../../formats/dataset/index.md:78
+msgid "`n-150`"
+msgstr "`n-150`"
+
+#: ../../formats/dataset/index.md:79
+msgid ""
+"Biloba's own number for a node (leaf label and colored strip use the tips"
+" below it). Only fits the exact same tree text; prefer TipA|TipB."
+msgstr "Biloba 内部的节点编号（末端标签和色带作用于其下的末端）。只适用于完全相同的树文本；尽量用 TipA|TipB。"
+
+#: ../../formats/dataset/index.md:81
+msgid ""
+"Heatmap, bar, binary and sequence alignment rows must name a single tip "
+"exactly. Timescale rows name intervals of the time axis, not tips."
+msgstr "热图、柱状图、二值和序列比对数据集的每一行必须准确写出一个末端名称。时间标尺的每一行表示时间轴上的一个区间，不对应末端。"
+
+#: ../../formats/dataset/index.md:83
+msgid ""
+"Patterns (`CONTAINS==` to `REGEX==`) compare with the tip names in the "
+"tree file, not with labels changed by `new_label`. An empty pattern text "
+"or an invalid regular expression matches nothing. Leaf labels and strips "
+"use every tip in a clade; node symbols, branch styles and ranges use the "
+"clade's node."
+msgstr ""
+"模式（`CONTAINS==` 到 `REGEX==`）比较的是树文件里的末端名称，不是被 `new_label` "
+"改过的标签。模式文字为空或正则表达式无效时不匹配任何末端。末端标签和色带作用于 clade 里的每个末端；节点符号、分支样式和色块作用于 "
+"clade 的节点。"
+
+#: ../../formats/dataset/index.md:86
+msgid "Style rules"
+msgstr "样式规则"
+
+#: ../../formats/dataset/index.md:88
+msgid ""
+"The Style Editor button at the right end of the toolbar edits rules such "
+"as \"every tip whose name contains `Ref`: bold, red, star symbol\". They "
+"are kept as two ordinary datasets, saved with the project: the label "
+"styles as a `leaf_label` dataset named `Label style rules`, the symbols "
+"as a `node` dataset named `Symbol style rules`, one row per rule with the"
+" rule's pattern as `id`. Like all datasets they are matched again "
+"whenever the tree changes (other trees of the file, rerooting, pruning), "
+"and a rule matching no tip is kept."
+msgstr ""
+"工具栏右端的样式编辑器按钮用来编辑这样的规则：“名称包含 `Ref` "
+"的所有末端：粗体、红色、星形符号”。它们保存为两个普通数据集，随项目一起保存：标签样式是名为 `Label style rules` 的 "
+"`leaf_label` 数据集，符号是名为 `Symbol style rules` 的 `node` 数据集，每条规则一行，规则的模式写在 "
+"`id` 里。和所有数据集一样，树改变时（文件中的其他树、重新定根、修剪）会重新匹配，没有匹配到末端的规则也会保留。"
+
+#: ../../formats/dataset/index.md:90
+msgid ""
+"Lower rows win over higher ones. Styles set on one tip by hand win over "
+"rules, and rules win over other datasets."
+msgstr "下面的行优先于上面的行。手动设置在单个末端上的样式优先于规则，规则优先于其他数据集。"
+
+#: ../../formats/dataset/index.md:92
+msgid "Errors"
+msgstr "错误"
+
+#: ../../formats/dataset/index.md:94
+msgid "When a dataset cannot be read, Biloba says where:"
+msgstr "数据集无法读取时，Biloba 会指出位置："
+
+#: ../../formats/dataset/index.md:96
+msgid ""
+"`Line 2, column 8: ...`: the file is not valid TOML at that spot (often a"
+" text value without quotes)."
+msgstr "`Line 2, column 8: ...`：文件在该处不是合法的 TOML（常见原因是文字值没有加引号）。"
+
+#: ../../formats/dataset/index.md:97
+msgid ""
+"`Line 9: node_size \"big\" for B must be a number above 0`: a cell of the"
+" table has a value the column does not accept. The line number counts "
+"from the top of the file."
+msgstr ""
+"`Line 9: node_size \"big\" for B must be a number above "
+"0`：表格中某个单元格的值不被该列接受。行号从文件开头算起。"
+
+#: ../../formats/dataset/index.md:98
+msgid ""
+"`[[dataset.node]] name must be text in quotes`, `[[dataset.node]] sep "
+"must be text`: a setting has the wrong kind of value."
+msgstr ""
+"`[[dataset.node]] name must be text in quotes`、`[[dataset.node]] sep must"
+" be text`：某个设置的值类型不对。"
+

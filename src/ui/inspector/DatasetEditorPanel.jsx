@@ -45,8 +45,11 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
         <DatasetSwatch label={t("Color")} value={config(section, "label_color", "#000000")} onChange={(value) => update(section, "label_color", value)} />
       </CompactRow>
       <FieldPair items={[
-        { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config(section, "label_rotation", 0)} min={-360} max={360} suffix="°" onChange={(value) => update(section, "label_rotation", value)} /> },
-        { label: t("Shift"), children: <DatasetNumberInput label={t("Shift")} value={config(section, "label_shift", 0)} step={0.5} suffix="px" onChange={(value) => update(section, "label_shift", value)} /> }
+        { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config(section, "label_rotation", 0)} min={-360} max={360} suffix="°" onChange={(value) => update(section, "label_rotation", value)} /> }
+      ]} />
+      <FieldPair items={[
+        { label: t("Offset X"), children: <DatasetNumberInput label={t("Offset X")} value={config(section, "label_offset_x", 0)} step={0.5} suffix="px" onChange={(value) => update(section, "label_offset_x", value)} /> },
+        { label: t("Offset Y"), children: <DatasetNumberInput label={t("Offset Y")} value={config(section, "label_offset_y", 0)} step={0.5} suffix="px" onChange={(value) => update(section, "label_offset_y", value)} /> }
       ]} />
     </div>
   );

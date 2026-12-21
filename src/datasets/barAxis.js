@@ -1,4 +1,4 @@
-import { barStyle, heatmapConfigNumber } from "./config.js";
+import { barStyle, heatmapConfigNumber, heatmapConfigValue } from "./config.js";
 
 // The value scale of bar charts: where values end up along a bar, and the ticks of the value axis
 // and its grid lines.
@@ -25,6 +25,15 @@ export function barAxisPanels(dataset, stats, trackStart, trackWidth, facetGap) 
     max: barScaleMax(style, stats, column),
     percent
   }));
+}
+
+/**
+ * Where the value axis is drawn: "bottom" (below the last tip; past it in circular layouts, the
+ * default) or "top" (above the first tip; past it in circular layouts).
+ */
+export function barAxisPosition(dataset) {
+  const value = String(heatmapConfigValue(dataset.config?.bar || {}, "y_axis_position", "bottom") || "").trim().toLowerCase();
+  return value === "top" ? "top" : "bottom";
 }
 
 /** Font size of the axis numbers: that of the chart's title. */

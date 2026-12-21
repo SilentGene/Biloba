@@ -191,7 +191,7 @@ export const datasetConfigSections = {
   },
   bar: {
     value: valueKey,
-    bar: listed("border_width", "border_color", "width_factor", "show_baseline", "show_y_axis", "show_grid", "color_palette", "height_factor"),
+    bar: listed("border_width", "border_color", "width_factor", "show_baseline", "show_y_axis", "y_axis_position", "show_grid", "color_palette", "height_factor"),
     label: labelKey
   },
   binary: {
@@ -496,6 +496,8 @@ export function parseColoredRangeDataset(content) {
     const borderOpacity = hasDatasetValue(row, "border_opacity") ? Number(row.border_opacity) : undefined;
     const borderWidth = hasDatasetValue(row, "border_width") ? Number(row.border_width) : undefined;
     const labelFontSize = hasDatasetValue(row, "label_font_size") ? Number(row.label_font_size) : undefined;
+    const labelOffsetX = hasDatasetValue(row, "label_offset_x") ? Number(row.label_offset_x) : undefined;
+    const labelOffsetY = hasDatasetValue(row, "label_offset_y") ? Number(row.label_offset_y) : undefined;
     rows.push({
       id: targetId,
       label: hasDatasetValue(row, "range_label") ? row.range_label : targetId,
@@ -511,6 +513,8 @@ export function parseColoredRangeDataset(content) {
       showLabel: hasDatasetValue(row, "show_label") ? parseDatasetBoolean(row.show_label, true) : undefined,
       labelFontSize: Number.isFinite(labelFontSize) && labelFontSize > 0 ? labelFontSize : undefined,
       edgeAlignedLabel: hasDatasetValue(row, "rotate_label") ? parseDatasetBoolean(row.rotate_label, false) : undefined,
+      labelOffsetX: Number.isFinite(labelOffsetX) ? labelOffsetX : undefined,
+      labelOffsetY: Number.isFinite(labelOffsetY) ? labelOffsetY : undefined,
       lineNumber,
       sourceLine
     });
@@ -604,7 +608,7 @@ export function parseColoredStripDataset(content) {
     const { row, lineNumber, sourceLine } = record;
     const targetId = row.id || row.tip_node || row.label;
     if (!targetId) throw rowError(coloredStripTomlRoot, record, t("the id column is empty"));
-    const hasRowConfig = ["strip_style", "start_position", "margin_left", "show_labels", "label_font_size", "label_color", "label_color_auto", "label_position", "label_rotation", "label_shift", "strip_width", "box_width", "box_border_width", "box_border_color", "line_width"]
+    const hasRowConfig = ["strip_style", "start_position", "margin_left", "show_labels", "label_font_size", "label_color", "label_color_auto", "label_position", "label_rotation", "label_offset_x", "label_offset_y", "strip_width", "box_width", "box_border_width", "box_border_color", "line_width"]
       .some((key) => hasDatasetValue(row, key));
     const rowConfig = hasRowConfig ? {
       general: {
@@ -619,7 +623,8 @@ export function parseColoredStripDataset(content) {
         ...(hasDatasetValue(row, "label_color_auto") ? { label_color_auto: parseDatasetBoolean(row.label_color_auto, false) } : {}),
         ...(hasDatasetValue(row, "label_position") ? { label_position: row.label_position } : {}),
         ...(hasDatasetValue(row, "label_rotation") ? { label_rotation: Number(row.label_rotation) } : {}),
-        ...(hasDatasetValue(row, "label_shift") ? { label_shift: Number(row.label_shift) } : {})
+        ...(hasDatasetValue(row, "label_offset_x") ? { label_offset_x: Number(row.label_offset_x) } : {}),
+        ...(hasDatasetValue(row, "label_offset_y") ? { label_offset_y: Number(row.label_offset_y) } : {})
       },
       strip: {
         ...(hasDatasetValue(row, "strip_width")

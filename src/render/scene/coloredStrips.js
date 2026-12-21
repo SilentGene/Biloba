@@ -2,6 +2,7 @@ import { coloredStripConfigTrackWidth, coloredStripRowConfig, coloredStripTrackW
 import { coloredStripStartPosition, coloredStripStyle, heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../datasets/config.js";
 import { datasetTypeColor } from "../../datasets/parse.js";
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
+import { labelOffsetFromConfig } from "./labelOffset.js";
 
 // A whole colored strip dataset track.
 export function createColoredStripDrawing({
@@ -65,7 +66,7 @@ export function createColoredStripDrawing({
       fillColor: heatmapConfigValue(titleConfig, "name_color", "#000000"),
       fontSize: Math.max(1, heatmapConfigNumber(titleConfig, "name_font_size", 10)),
       rotation: heatmapConfigNumber(titleConfig, "name_rotation", 0),
-      shift: heatmapConfigNumber(titleConfig, "name_shift", 0)
+      offset: labelOffsetFromConfig(titleConfig, "name")
     });
   }
 

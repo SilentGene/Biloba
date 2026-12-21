@@ -58,7 +58,7 @@ Installers for Windows, macOS and Linux are on the [Releases page](https://githu
 - **Layouts**: rectangular, circular and unrooted.
 - **Tree editing**: collapse, rotate, prune (Treemmer) and reroot (by hand, or midpoint, MinVAR or MAD), with full undo.
 - **Node styling**: label, symbol and branch styles for single nodes or whole clades, clade names, and style rules by tip name pattern.
-- **Time trees**: dated trees from BEAST, MCMCTree and others are recognised; node ages and age intervals as labels, node bars for the uncertainty, a time axis with grid, and the geological time scale (ICS) in one click (see [Time trees](https://silentgene.github.io/Biloba/docs/user-guide/time-trees.html)).
+- **Time trees**: dated trees from BEAST, MCMCTree and others are recognised; node ages and age intervals as labels, node bars for the uncertainty, a time axis with grid, and the geological time scale (ICS) in one click (see [Time trees](https://silentgene.github.io/Biloba/docs/formats/dataset/time-trees.html)).
 - **Datasets**: many types, from label styles to heatmaps and sequence alignments (see [Supported datasets](#-supported-datasets)). They follow the tree through rerooting and pruning.
 - **Legends and scale bar**: written by hand or inferred from a dataset, placed anywhere on the canvas.
 - **Large trees**: trees with tens of thousands of tips; rerooting and pruning run in the background with progress and cancel.
@@ -105,59 +105,59 @@ A dataset adds information to the tree. Click a type for its columns and setting
 <table>
   <tr>
     <td align="center" width="33%">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-leaf-label"><img src="docs/_static/datasets/leaf_label.svg" alt="Leaf label dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-leaf-label"><b>Leaf labels</b></a> <code>leaf_label</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/leaf-label.html"><img src="docs/_static/datasets/leaf_label.svg" alt="Leaf label dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/leaf-label.html"><b>Leaf labels</b></a> <code>leaf_label</code><br>
       <sub>Color, background, size, bold or italic tip labels, or replace their text.</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-node"><img src="docs/_static/datasets/node.svg" alt="Node symbol dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-node"><b>Node symbols</b></a> <code>node</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/node.html"><img src="docs/_static/datasets/node.svg" alt="Node symbol dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/node.html"><b>Node symbols</b></a> <code>node</code><br>
       <sub>Symbols on tips or internal nodes, e.g. to mark key genomes or well-supported clades.</sub>
     </td>
     <td align="center" width="33%">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-branch"><img src="docs/_static/datasets/branch.svg" alt="Branch style dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-branch"><b>Branch styles</b></a> <code>branch</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/branch.html"><img src="docs/_static/datasets/branch.svg" alt="Branch style dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/branch.html"><b>Branch styles</b></a> <code>branch</code><br>
       <sub>Color, dash or thicken branches to mark a lineage; also the look of collapsed clades.</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-colored-range"><img src="docs/_static/datasets/colored_range.svg" alt="Colored range dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-colored-range"><b>Colored ranges</b></a> <code>colored_range</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/colored-range.html"><img src="docs/_static/datasets/colored_range.svg" alt="Colored range dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/colored-range.html"><b>Colored ranges</b></a> <code>colored_range</code><br>
       <sub>Shade the area behind a clade and name it, to show orders, families or other groups.</sub>
     </td>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-colored-strip"><img src="docs/_static/datasets/colored_strip.svg" alt="Colored strip dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-colored-strip"><b>Colored strips</b></a> <code>colored_strip</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/colored-strip.html"><img src="docs/_static/datasets/colored_strip.svg" alt="Colored strip dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/colored-strip.html"><b>Colored strips</b></a> <code>colored_strip</code><br>
       <sub>A strip, line or bracket beside the labels marking groups of tips, with optional text.</sub>
     </td>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-heatmap"><img src="docs/_static/datasets/heatmap.svg" alt="Heatmap dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-heatmap"><b>Heatmaps</b></a> <code>heatmap</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/heatmap.html"><img src="docs/_static/datasets/heatmap.svg" alt="Heatmap dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/heatmap.html"><b>Heatmaps</b></a> <code>heatmap</code><br>
       <sub>A grid of cells beside the tips, one column per sample or variable, colored by value.</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-bar"><img src="docs/_static/datasets/bar.svg" alt="Bar chart dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-bar"><b>Bar charts</b></a> <code>bar</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/bar.html"><img src="docs/_static/datasets/bar.svg" alt="Bar chart dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/bar.html"><b>Bar charts</b></a> <code>bar</code><br>
       <sub>Bars beside the tips for values such as genome size or quality, single or stacked.</sub>
     </td>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-binary"><img src="docs/_static/datasets/binary.svg" alt="Binary trait dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-binary"><b>Binary traits</b></a> <code>binary</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/binary.html"><img src="docs/_static/datasets/binary.svg" alt="Binary trait dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/binary.html"><b>Binary traits</b></a> <code>binary</code><br>
       <sub>One symbol per trait: filled when present, outlined when absent. Good for genes or traits.</sub>
     </td>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-msa"><img src="docs/_static/datasets/MSA.svg" alt="Sequence alignment dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-msa"><b>Sequence alignments</b></a> <code>MSA</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/msa.html"><img src="docs/_static/datasets/MSA.svg" alt="Sequence alignment dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/msa.html"><b>Sequence alignments</b></a> <code>MSA</code><br>
       <sub>An alignment beside the tips, colored by residue, with consensus and conservation.</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-timescale"><img src="docs/_static/datasets/timescale.svg" alt="Timescale dataset" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset.html#dataset-timescale"><b>Timescales</b></a> <code>timescale</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/timescale.html"><img src="docs/_static/datasets/timescale.svg" alt="Timescale dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/timescale.html"><b>Timescales</b></a> <code>timescale</code><br>
       <sub>Named intervals of time, such as geological periods, as colored bands along the time axis of a time tree.</sub>
     </td>
     <td></td>
@@ -202,8 +202,8 @@ The tools, the ways to name nodes and the security rules are described in [Conne
 
 **[Read the documentation](https://silentgene.github.io/Biloba/docs/)**. It covers:
 
-- [Time trees](https://silentgene.github.io/Biloba/docs/user-guide/time-trees.html): node ages, node bars, the time axis and the geological time scale.
-- [Dataset files](https://silentgene.github.io/Biloba/docs/formats/dataset.html): every dataset type, column and setting.
+- [Time trees](https://silentgene.github.io/Biloba/docs/formats/dataset/time-trees.html): node ages, node bars, the time axis and the geological time scale.
+- [Dataset files](https://silentgene.github.io/Biloba/docs/formats/dataset/index.html): every dataset type, column and setting.
 - [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html): what a project keeps and how it is written.
 - [Connecting AI assistants (MCP)](https://silentgene.github.io/Biloba/docs/development/mcp.html): the live connection, the standalone server and all tools.
 - [Storing projects in GitHub](https://silentgene.github.io/Biloba/docs/development/github-storage.html): signing in and saving to your own repository.

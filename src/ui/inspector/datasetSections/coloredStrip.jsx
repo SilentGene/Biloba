@@ -51,8 +51,11 @@ export function addColoredStripSections({ commonName, config, dataset, marginCon
             <Checkbox checked={parseDatasetBoolean(config("label", "label_color_auto", false), false)} onChange={(event) => update("label", "label_color_auto", event.target.checked)}>{t("Automatic text color")}</Checkbox>
             <AppearanceControlRow label={t("Position")}><Select value={config("label", "label_position", "inside")} options={translateOptions(coloredStripLabelPositionOptions, t)} onChange={(value) => update("label", "label_position", value)} /></AppearanceControlRow>
             <FieldPair items={[
-              { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config("label", "label_rotation", 90)} min={-360} max={360} suffix="°" onChange={(value) => update("label", "label_rotation", value)} /> },
-              { label: t("Shift"), children: <DatasetNumberInput label={t("Shift")} value={config("label", "label_shift", 0)} step={0.5} suffix="px" onChange={(value) => update("label", "label_shift", value)} /> }
+              { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config("label", "label_rotation", 90)} min={-360} max={360} suffix="°" onChange={(value) => update("label", "label_rotation", value)} /> }
+            ]} />
+            <FieldPair items={[
+              { label: t("Offset X"), children: <DatasetNumberInput label={t("Offset X")} value={config("label", "label_offset_x", 0)} step={0.5} suffix="px" onChange={(value) => update("label", "label_offset_x", value)} /> },
+              { label: t("Offset Y"), children: <DatasetNumberInput label={t("Offset Y")} value={config("label", "label_offset_y", 0)} step={0.5} suffix="px" onChange={(value) => update("label", "label_offset_y", value)} /> }
             ]} />
           </div>
         )
@@ -66,8 +69,11 @@ export function addColoredStripSections({ commonName, config, dataset, marginCon
               <DatasetSwatch label={t("Color")} value={config("title", "name_color", "#000000")} onChange={(value) => update("title", "name_color", value)} />
             </CompactRow>
             <FieldPair items={[
-              { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config("title", "name_rotation", 0)} min={-360} max={360} suffix="°" onChange={(value) => update("title", "name_rotation", value)} /> },
-              { label: t("Shift"), children: <DatasetNumberInput label={t("Shift")} value={config("title", "name_shift", 0)} step={0.5} suffix="px" onChange={(value) => update("title", "name_shift", value)} /> }
+              { label: t("Rotation"), children: <DatasetNumberInput label={t("Rotation")} value={config("title", "name_rotation", 0)} min={-360} max={360} suffix="°" onChange={(value) => update("title", "name_rotation", value)} /> }
+            ]} />
+            <FieldPair items={[
+              { label: t("Offset X"), children: <DatasetNumberInput label={t("Offset X")} value={config("title", "name_offset_x", 0)} step={0.5} suffix="px" onChange={(value) => update("title", "name_offset_x", value)} /> },
+              { label: t("Offset Y"), children: <DatasetNumberInput label={t("Offset Y")} value={config("title", "name_offset_y", 0)} step={0.5} suffix="px" onChange={(value) => update("title", "name_offset_y", value)} /> }
             ]} />
           </div>
         )

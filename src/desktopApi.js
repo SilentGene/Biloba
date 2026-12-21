@@ -313,6 +313,7 @@ function tauriDesktopApi() {
       start: (port, token) => invoke("mcp_start", { port, token }),
       stop: () => invoke("mcp_stop"),
       status: () => invoke("mcp_status"),
+      freePort: (port) => invoke("mcp_free_port", { port }),
       respond: (id, body) => invoke("mcp_respond", { id, body }),
       onRequest: (handler) => listen("mcp-request", (event) => handler(event.payload))
     },

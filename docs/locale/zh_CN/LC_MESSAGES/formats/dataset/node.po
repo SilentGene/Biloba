@@ -1,0 +1,199 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 13:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/node.md:3 ../../formats/dataset/node.md:9
+msgid "Node symbol"
+msgstr "节点符号"
+
+#: ../../formats/dataset/node.md:5
+msgid "`[[dataset.node]]`"
+msgstr "`[[dataset.node]]`"
+
+#: ../../formats/dataset/node.md:7
+msgid ""
+"Draw a symbol on tips or internal nodes, for example to mark important "
+"genomes or well-supported clades."
+msgstr "在末端或内部节点上画符号，例如标出重要的基因组或支持率高的 clade。"
+
+#: ../../formats/dataset/node.md:9
+msgid "![Node symbol](../../_static/datasets/node.svg)"
+msgstr "![Node symbol](../../_static/datasets/node.svg)"
+
+#: ../../formats/dataset/node.md:11
+msgid ""
+"The node dialogs on the canvas write symbols and the look of clade names "
+"into a `node` dataset named `Manual node symbols`, one row per node and "
+"scope; their rows win over the style rules. A row with only the `label_*`"
+" columns draws no symbol."
+msgstr ""
+"画布上的节点对话框把符号和 clade 名称的样式写进名为 `Manual node symbols` 的 `node` "
+"数据集，每个节点和范围一行；这些行优先于样式规则。只有 `label_*` 列的行不画符号。"
+
+#: ../../formats/dataset/node.md:13
+msgid "Settings"
+msgstr "设置"
+
+#: ../../formats/dataset/node.md:15
+msgid "Setting"
+msgstr "设置项"
+
+#: ../../formats/dataset/node.md:15 ../../formats/dataset/node.md:29
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/node.md:15 ../../formats/dataset/node.md:29
+msgid "`node_size`"
+msgstr "`node_size`"
+
+#: ../../formats/dataset/node.md:17
+msgid ""
+"Symbol size, a number above 0. Used by every row that leaves its own "
+"empty."
+msgstr "符号大小，大于 0 的数字。所有没有写这一列的行都用它。"
+
+#: ../../formats/dataset/node.md:17 ../../formats/dataset/node.md:31
+msgid "`shape`"
+msgstr "`shape`"
+
+#: ../../formats/dataset/node.md:18
+msgid ""
+"Circle, Triangle, Star or Rectangle. Used by every row that leaves its "
+"own empty."
+msgstr "Circle、Triangle、Star 或 Rectangle。所有没有写这一列的行都用它。"
+
+#: ../../formats/dataset/node.md:18 ../../formats/dataset/node.md:32
+msgid "`fill`"
+msgstr "`fill`"
+
+#: ../../formats/dataset/node.md:19
+msgid "Fill color. Used by every row that leaves its own empty."
+msgstr "填充色。所有没有写这一列的行都用它。"
+
+#: ../../formats/dataset/node.md:19 ../../formats/dataset/node.md:33
+msgid "`border_color`"
+msgstr "`border_color`"
+
+#: ../../formats/dataset/node.md:20
+msgid "Border color. Used by every row that leaves its own empty."
+msgstr "边框颜色。所有没有写这一列的行都用它。"
+
+#: ../../formats/dataset/node.md:20 ../../formats/dataset/node.md:34
+msgid "`border_width`"
+msgstr "`border_width`"
+
+#: ../../formats/dataset/node.md:21
+msgid "Border width, 0 or more. Used by every row that leaves its own empty."
+msgstr "边框宽度，0 或以上。所有没有写这一列的行都用它。"
+
+#: ../../formats/dataset/node.md:21 ../../formats/dataset/node.md:35
+msgid "`scope`"
+msgstr "`scope`"
+
+#: ../../formats/dataset/node.md:22
+msgid ""
+"node (only that node) or clade (that node and every node below it). Used "
+"by every row that leaves its own empty. Default node."
+msgstr "node（只有这个节点）或 clade（这个节点及其下所有节点）。所有没有写这一列的行都用它。默认 node。"
+
+#: ../../formats/dataset/node.md:22
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset/node.md:23
+msgid ""
+"Column separator: '\\s' (any spaces and tabs), \"\\t\", \",\" or \";\". "
+"Default '\\s'."
+msgstr "列分隔符：'\\s'（任意空格和制表符）、\"\\t\"、\",\" 或 \";\"。默认 '\\s'。"
+
+#: ../../formats/dataset/node.md:25
+msgid "Data format"
+msgstr "数据格式"
+
+#: ../../formats/dataset/node.md:27
+msgid "All columns are optional except id."
+msgstr "除 id 外，所有列都可以省略。"
+
+#: ../../formats/dataset/node.md:29
+msgid "Column"
+msgstr "列"
+
+#: ../../formats/dataset/node.md:31
+msgid "Symbol size, a number above 0."
+msgstr "符号大小，大于 0 的数字。"
+
+#: ../../formats/dataset/node.md:32
+msgid "Circle, Triangle, Star or Rectangle."
+msgstr "Circle、Triangle、Star 或 Rectangle。"
+
+#: ../../formats/dataset/node.md:33
+msgid "Fill color."
+msgstr "填充色。"
+
+#: ../../formats/dataset/node.md:34
+msgid "Outline color."
+msgstr "边框颜色。"
+
+#: ../../formats/dataset/node.md:35
+msgid "Outline width, 0 or more."
+msgstr "边框宽度，0 或以上。"
+
+#: ../../formats/dataset/node.md:36
+msgid "node (only this node) or clade (this node and every node below it)."
+msgstr "node（只有这个节点）或 clade（这个节点及其下所有节点）。"
+
+#: ../../formats/dataset/node.md:36
+msgid "`label_font_size`"
+msgstr "`label_font_size`"
+
+#: ../../formats/dataset/node.md:37
+msgid ""
+"Size of the node's name. An internal node's name is its clade name, shown"
+" beside its triangle when the clade is collapsed."
+msgstr "节点名称的大小。内部节点的名称就是它的 clade 名，clade 折叠时显示在三角形旁。"
+
+#: ../../formats/dataset/node.md:37
+msgid "`label_color`"
+msgstr "`label_color`"
+
+#: ../../formats/dataset/node.md:38
+msgid "Color of the name."
+msgstr "名称颜色。"
+
+#: ../../formats/dataset/node.md:38
+msgid "`label_font_style`"
+msgstr "`label_font_style`"
+
+#: ../../formats/dataset/node.md:39
+msgid "Normal, Bold, Italic or Bold-Italic."
+msgstr "Normal、Bold、Italic 或 Bold-Italic。"
+
+#: ../../formats/dataset/node.md:39
+msgid "`label_offset_x / label_offset_y`"
+msgstr "`label_offset_x / label_offset_y`"
+
+#: ../../formats/dataset/node.md:40
+msgid "Moves the name sideways / up and down, in pixels."
+msgstr "名称的水平 / 垂直位移（像素）。"
+
+#: ../../formats/dataset/node.md:42
+msgid "Example file `node.toml`"
+msgstr "示例文件 `node.toml`"
+

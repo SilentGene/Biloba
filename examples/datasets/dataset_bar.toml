@@ -16,7 +16,8 @@ value_color = "#000000"
 value_color_auto = true  # If set to true, the value color will be automatically determined based on the darkness of the strip color, regardless of the value_color setting. Only effective when value_position is set to "inside".
 value_position = "inside-center"  # Position of the value, can be "inside-top", "inside-bottom", "inside-center", "outside-top", or "outside-bottom"
 value_rotation = 90  # Rotation of the value, in degree. 0 means horizontal, and positive values mean rotating counter-clockwise.
-value_shift = 0  # Shift the value position, in pixels. Positive values mean shifting away from the strip, and negative values mean shifting towards the strip.
+value_offset_x = 0  # Moves the values right, in pixels (circular layout: outward along the radius)
+value_offset_y = 0  # Moves the values down, in pixels (circular layout: round the circle in tip order)
 round_values = 0  # Round the display values to this number of decimal points. If set to 0, values will be rounded to integers.
 
 # Bars
@@ -27,6 +28,7 @@ height_factor = 1  # Height of the longest bar, as a multiple of the automatic h
 width_factor = 1  # Bar width (thickness) relative to the tip spacing.
 show_baseline = true  # Whether to draw a light line along the base of the bars
 show_y_axis = false  # Whether to draw the value axis (black, with short ticks and their values) below the bars
+y_axis_position = "bottom"  # Where the value axis is drawn: bottom (below the last tip) or top (above the first)
 show_grid = false  # Whether to draw gray grid lines across the chart at the axis ticks
 color_palette = [ "#1f77b4", "#ff7f0e" ]  # The color palette used for the bars. Colors can be specified in hex format
 
@@ -34,8 +36,9 @@ color_palette = [ "#1f77b4", "#ff7f0e" ]  # The color palette used for the bars.
 show_labels = true  # show bar labels (i.e., the column names in the data table)
 label_font_size = 10
 label_color = "#000000"
-label_rotation = 0  # Degrees the label is turned clockwise, as in iTOL: 0 stands it upright along the column, 90 lays it flat.
-label_shift = 0  # Shift the label position
+label_rotation = 0  # Degrees the label is turned clockwise: 0 stands it upright along the column, 90 lays it flat.
+label_offset_x = 0  # Moves the label right, in pixels (circular layout: outward along the radius)
+label_offset_y = 0  # Moves the label down, in pixels (circular layout: round the circle in tip order)
 
 sep = "\t"  # The separator used in the data table. Can be "\t", ",", ";" or '\s' (any run of spaces and tabs).
 

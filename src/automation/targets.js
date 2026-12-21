@@ -1,5 +1,5 @@
 // How automation commands (src/automation/commands.js) find trees, nodes and datasets from what an
-// AI client writes. Nodes are named the way dataset rows name them (docs/formats/dataset.md):
+// AI client writes. Nodes are named the way dataset rows name them (docs/formats/dataset/index.md):
 // a tip name, "first tip|last tip" or ["first tip", "last tip"] for the clade they span, a clade
 // name, a tip name pattern such as CONTAINS==GCA, or an internal id ("n-12") as a last resort.
 

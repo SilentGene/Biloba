@@ -56,7 +56,7 @@ export function createBinaryDrawing({
 
   // `turn`: degrees to turn the symbol by. In circular layouts it is the direction of the tip's
   // radius, so a symbol is drawn as in the rectangular layout (where the track runs to the right)
-  // and turned with its tip, as iTOL does: squares follow the ring like heatmap cells and
+  // and turned with its tip: squares follow the ring like heatmap cells and
   // right-pointing shapes point outward. A checkmark is turned the other way up where it would
   // stand on its head.
   function drawBinarySymbol(dataset, point, value, columnIndex, turn = 0) {
@@ -85,7 +85,9 @@ export function createBinaryDrawing({
       star.fillColor = fillColor;
       star.strokeColor = strokeWidth > 0 ? strokeColor : null;
       star.strokeWidth = strokeWidth;
-      star.rotate(-90 + turn, new scope.Point(point));
+      // Path.Star starts with an inner point at the top. Rectangular: one tip straight up.
+      // Circular: one tip along the tip's radius, pointing outward.
+      star.rotate(isRectangular ? -36 : -90 + turn, new scope.Point(point));
       addContent(star);
       return;
     }
