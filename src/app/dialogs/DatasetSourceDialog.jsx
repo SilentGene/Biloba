@@ -4,6 +4,7 @@ import { sheetFromText, sheetToText } from "../../datasets/sheetModel.js";
 import { useLanguage } from "../../i18n.jsx";
 import { DraggableModalFrame } from "../../ui/DraggableModalFrame.jsx";
 import { useAppContext } from "../AppContext.js";
+import { useTipNames } from "../hooks/useDatasetSheet.js";
 
 const DatasetTomlCodeEditor = lazy(() => import("./DatasetTomlCodeEditor.jsx"));
 const DatasetSheetEditor = lazy(() => import("../../ui/datasetSheet/DatasetSheetEditor.jsx"));
@@ -20,7 +21,8 @@ function tableOf(text) {
 // Edit a dataset's TOML by hand; "Edit in table" shows its data as a table in the same window,
 // whose edits are written straight into the text, and "Edit as text" goes back.
 export function DatasetSourceDialog() {
-  const { applyDatasetEditor, datasetEditor, setDatasetEditor } = useAppContext();
+  const { applyDatasetEditor, datasetEditor, setDatasetEditor, tree } = useAppContext();
+  const tipNames = useTipNames(tree);
   const { t } = useLanguage();
   const [showWhitespace, setShowWhitespace] = useState(false);
   const [table, setTable] = useState(null);
@@ -64,6 +66,7 @@ export function DatasetSourceDialog() {
         {table?.sheet ? (
           <Suspense fallback={<div className="dataset-sheet" />}>
             <DatasetSheetEditor
+              tipNames={tipNames}
               key={table.key}
               initialSheet={table.sheet}
               toolbarEnd={<Button size="small" onClick={() => setTable(null)}>{t("Edit as text")}</Button>}

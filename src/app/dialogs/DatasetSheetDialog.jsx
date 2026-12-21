@@ -6,6 +6,7 @@ import { DraggableModalFrame } from "../../ui/DraggableModalFrame.jsx";
 import { DatasetTypeSymbol } from "../../ui/DatasetTypeSymbols.jsx";
 import { sheetsEqual } from "../../datasets/sheetModel.js";
 import { useAppContext } from "../AppContext.js";
+import { useTipNames } from "../hooks/useDatasetSheet.js";
 import { useSheetDecorations } from "../hooks/useSheetDecorations.jsx";
 
 const DatasetSheetEditor = lazy(() => import("../../ui/datasetSheet/DatasetSheetEditor.jsx"));
@@ -15,8 +16,9 @@ const DatasetSheetEditor = lazy(() => import("../../ui/datasetSheet/DatasetSheet
 export function DatasetSheetDialog() {
   const { t } = useLanguage();
   const {
-    applyDatasetSheet, closeDatasetSheet, datasets, fileTabs, openSheetInTomlEditor, sheetDialog, sheetDialogStale
+    applyDatasetSheet, closeDatasetSheet, datasets, fileTabs, openSheetInTomlEditor, sheetDialog, sheetDialogStale, tree
   } = useAppContext();
+  const tipNames = useTipNames(tree);
   const [error, setError] = useState("");
   const draftRef = useRef(null);
   const key = sheetDialog?.key;
@@ -99,6 +101,7 @@ export function DatasetSheetDialog() {
           {error && <Alert type="error" showIcon closable className="dataset-sheet-alert" message={error} onClose={() => setError("")} />}
           <Suspense fallback={<div className="dataset-sheet" />}>
             <DatasetSheetEditor
+              tipNames={tipNames}
               key={key}
               initialSheet={sheetDialog.initialSheet}
               onSheetChange={(sheet) => {

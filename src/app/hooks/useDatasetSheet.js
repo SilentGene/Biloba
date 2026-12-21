@@ -6,6 +6,7 @@ import { isStyleRulesDataset } from "../../datasets/labelRules.js";
 import { emptySheet, newDatasetText, rowIsEmpty, sheetFromText, sheetToText } from "../../datasets/sheetModel.js";
 import { sheetSchema } from "../../datasets/columnSchema.js";
 import { msg, t } from "../../i18nCore.js";
+import { collectLeaves } from "../../model/tree.js";
 import { announceAppliedDataset } from "./useDatasetSourceEditor.js";
 
 // A draft dataset the table editor shows on the tree while it is edited. It is only drawn: it
@@ -19,6 +20,14 @@ export function useDatasetPreview(datasets) {
     return datasets.map((item) => item.id === datasetPreview.id ? datasetPreview : item);
   }, [datasetPreview, datasets]);
   return { datasetPreview, setDatasetPreview, shownDatasets };
+}
+
+// The shown tree's tip names, offered in the table's id column.
+export function useTipNames(tree) {
+  return useMemo(() => {
+    if (!tree) return [];
+    return [...new Set(collectLeaves(tree).map((leaf) => leaf.name).filter(Boolean))];
+  }, [tree]);
 }
 
 // Datasets whose type the table edits (an alignment is FASTA text, not a table).

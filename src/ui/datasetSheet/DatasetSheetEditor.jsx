@@ -7,6 +7,7 @@ import { rowIsEmpty } from "../../datasets/sheetModel.js";
 import { normalizeRange } from "./sheetLayout.js";
 import { SheetGrid } from "./SheetGrid.jsx";
 import { useSheetHistory } from "./useSheetHistory.js";
+import { useCellKinds } from "./cellKinds.jsx";
 
 const start = { row: 0, column: 0 };
 
@@ -29,9 +30,9 @@ function keepTableKeys(event) {
  * The table editor: a toolbar, the grid and a status line. It keeps its own undo history and
  * reports every change with onSheetChange.
  * @param {{ initialSheet: any, onSheetChange: (sheet: any) => void, toolbarEnd?: any, gridProps?: any,
- *   tools?: (api: any) => any, status?: any }} props
+ *   tools?: (api: any) => any, status?: any, tipNames?: string[] }} props
  */
-export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolbarEnd, gridProps, tools, status }) {
+export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolbarEnd, gridProps, tools, status, tipNames }) {
   const { t } = useLanguage();
   const history = useSheetHistory(initialSheet);
   const { sheet, commit, undo, redo, canUndo, canRedo } = history;
@@ -52,6 +53,20 @@ export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolba
     const timer = window.setTimeout(() => setNotice(null), 6000);
     return () => window.clearTimeout(timer);
   }, [notice]);
+
+  const cells = useCellKinds(sheet, { tipNames });
+
+  // Selects the next cell with an issue of this level after the active one (wrapping round).
+  function goToIssue(level) {
+    const list = cells.issues.filter((issue) => issue.level === level);
+    if (!list.length) return;
+    const { row, column } = selection.focus;
+    const next = list.find((issue) => issue.row > row || (issue.row === row && issue.column > column)) || list[0];
+    const cell = { row: next.row, column: next.column };
+    setSelection({ anchor: cell, focus: cell, reveal: true });
+    showNotice(next.message, next.level === "error" ? "error" : "warning");
+    focusGrid();
+  }
 
   const rowsWithData = useMemo(() => sheet.rows.filter((row) => !rowIsEmpty(row)).length, [sheet.rows]);
   const focusGrid = () => gridRef.current?.focus();
@@ -105,10 +120,23 @@ export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolba
         setSelection={setSelection}
         onNotice={showNotice}
         gridRef={gridRef}
+        renderCell={cells.renderCell}
+        editorFor={cells.editorFor}
+        columnTitle={cells.columnTitle}
         {...(typeof gridProps === "function" ? gridProps(api) : gridProps)}
       />
       <div className="dataset-sheet-status">
         <span>{t("{rows} rows × {columns} columns", { rows: rowsWithData, columns: sheet.columns.length })}</span>
+        {cells.errors > 0 && (
+          <button type="button" className="dataset-sheet-status-error" onClick={() => goToIssue("error")}>
+            {cells.errors === 1 ? t("1 error") : t("{count} errors", { count: cells.errors })}
+          </button>
+        )}
+        {cells.warnings > 0 && (
+          <button type="button" className="dataset-sheet-status-warning" onClick={() => goToIssue("warning")}>
+            {cells.warnings === 1 ? t("1 warning") : t("{count} warnings", { count: cells.warnings })}
+          </button>
+        )}
         {status}
         {notice && <span className={`dataset-sheet-notice dataset-sheet-notice--${notice.type}`} role="status">{notice.text}</span>}
       </div>

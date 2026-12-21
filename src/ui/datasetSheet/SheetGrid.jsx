@@ -21,6 +21,12 @@ function cellOfElement(element) {
   return { row: Number(row.dataset.row), column: cell && row.contains(cell) ? Number(cell.dataset.column) : -1 };
 }
 
+// Events from popups put in the page body (choice lists, the color picker) reach the grid through
+// React, not through the page: the grid leaves them alone.
+function fromPortal(event) {
+  return !event.currentTarget.contains(event.target);
+}
+
 function cellFromEvent(event) {
   return cellOfElement(event.target);
 }
@@ -29,12 +35,12 @@ function cellFromPoint(x, y) {
   return cellOfElement(document.elementFromPoint(x, y));
 }
 
-const Cell = memo(function Cell({ value, column, left, width, frozen, selected, active, handle, editor, renderCell, onHandle }) {
+const Cell = memo(function Cell({ value, row, column, left, width, frozen, selected, active, handle, editor, renderCell, onHandle }) {
   const classes = ["dataset-sheet-cell"];
   if (frozen) classes.push("dataset-sheet-cell--frozen");
   if (selected) classes.push("is-selected");
   if (active) classes.push("is-active");
-  const decorated = renderCell ? renderCell(value, column) : null;
+  const decorated = renderCell ? renderCell(value, column, row) : null;
   if (decorated?.className) classes.push(decorated.className);
   const style = frozen ? { width, left: sheetRowNumberWidth } : { width, left };
   return (
@@ -54,6 +60,7 @@ const SheetRow = memo(function SheetRow({
     <Cell
       key={column}
       value={cells[column] ?? ""}
+      row={index}
       column={column}
       left={offsets[column]}
       width={width(column)}
@@ -86,7 +93,7 @@ const SheetRow = memo(function SheetRow({
  *   sheet: any, commit: (next: any) => void, onUndo: () => void, onRedo: () => void,
  *   selection: { anchor: { row: number, column: number }, focus: { row: number, column: number } },
  *   setSelection: (selection: any) => void, onNotice?: (text: string, type?: string) => void,
- *   renderCell?: (value: string, column: number) => any, rowMarks?: any[], editorFor?: (props: any) => any,
+ *   renderCell?: (value: string, column: number, row: number) => any, rowMarks?: any[], editorFor?: (props: any) => any,
  *   onFillHandle?: (event: any) => void, onContextMenu?: (event: any, cell: any) => void, columnTitle?: (name: string) => string,
  *   gridRef?: any
  * }} props
@@ -104,6 +111,7 @@ export function SheetGrid({
   editingRef.current = editing;
   const dragRef = useRef(null);
   const revealRef = useRef(false);
+  const revealedRef = useRef(null);
 
   const rowCount = sheet.rows.length + 1;
   const columnCount = sheet.columns.length;
@@ -132,8 +140,11 @@ export function SheetGrid({
 
   // Keep the active cell in view after moving it from the keyboard.
   useLayoutEffect(() => {
-    if (!revealRef.current) return;
+    // A selection set from outside the grid with reveal: true is brought into view once.
+    const outside = selection.reveal && revealedRef.current !== selection;
+    if (!revealRef.current && !outside) return;
     revealRef.current = false;
+    revealedRef.current = selection;
     const element = scrollRef.current;
     if (!element) return;
     const { top, left } = scrollToShow(selection.focus, {
@@ -230,6 +241,7 @@ export function SheetGrid({
   }, [commit, editing, onNotice, range, select, sheet, t]);
 
   function onKeyDown(event) {
+    if (fromPortal(event)) return;
     if (editing) return;
     const primary = event.ctrlKey || event.metaKey;
     const { focus } = selection;
@@ -310,6 +322,7 @@ export function SheetGrid({
   }
 
   function onPointerDown(event) {
+    if (fromPortal(event)) return;
     if (event.button !== 0) return;
     if (event.target.closest(".dataset-sheet-fill-handle, .dataset-sheet-resizer, .dataset-sheet-editor, .dataset-sheet-popup")) return;
     if (editingRef.current) finishEditing(null);
@@ -356,13 +369,18 @@ export function SheetGrid({
   }
 
   function onDoubleClick(event) {
-    const cell = cellFromEvent(event);
-    if (!cell || cell.column < 0 || event.target.closest(".dataset-sheet-fill-handle")) return;
+    if (fromPortal(event)) return;
+    // The pointer is captured by the grid while pressed, so the event's target is the grid: the
+    // cell is the one under the pointer.
+    const under = document.elementFromPoint(event.clientX, event.clientY);
+    const cell = cellOfElement(under);
+    if (!cell || cell.column < 0 || under?.closest(".dataset-sheet-fill-handle, .dataset-sheet-editor")) return;
     select(cell, cell, false);
     startEditing(cell, cellValue(sheet, cell.row, cell.column), "edit");
   }
 
   function onGridContextMenu(event) {
+    if (fromPortal(event)) return;
     if (!onContextMenu) return;
     const header = event.target.closest("[data-header-column]");
     const cell = header ? { row: -1, column: Number(header.dataset.headerColumn) } : cellFromEvent(event);
