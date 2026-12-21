@@ -10,13 +10,6 @@ export function idColumnIndex(sheet) {
   return sheet.columns.findIndex((name) => String(name).trim().toLowerCase() === "id");
 }
 
-function rowWith(row, column, value) {
-  const cells = [...row.cells];
-  while (cells.length <= column) cells.push("");
-  cells[column] = value;
-  return { ...row, cells };
-}
-
 /**
  * The sheet with cells set: updates is a list of { row, column, value }; rows past the end are
  * added.
@@ -24,14 +17,20 @@ function rowWith(row, column, value) {
 export function withCells(sheet, updates) {
   if (!updates.length) return sheet;
   const rows = [...sheet.rows];
-  let changed = false;
+  // Each changed row is copied once, however many of its cells change.
+  const copied = new Set();
   for (const { row, column, value } of updates) {
     if ((rows[row]?.cells[column] ?? "") === value) continue;
     while (rows.length <= row) rows.push({ cells: [] });
-    rows[row] = rowWith(rows[row], column, value);
-    changed = true;
+    if (!copied.has(row)) {
+      rows[row] = { ...rows[row], cells: [...rows[row].cells] };
+      copied.add(row);
+    }
+    const cells = rows[row].cells;
+    while (cells.length <= column) cells.push("");
+    cells[column] = value;
   }
-  return changed ? { ...sheet, rows } : sheet;
+  return copied.size ? { ...sheet, rows } : sheet;
 }
 
 export function setCell(sheet, row, column, value) {
