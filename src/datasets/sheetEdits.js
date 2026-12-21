@@ -24,12 +24,14 @@ function rowWith(row, column, value) {
 export function withCells(sheet, updates) {
   if (!updates.length) return sheet;
   const rows = [...sheet.rows];
+  let changed = false;
   for (const { row, column, value } of updates) {
+    if ((rows[row]?.cells[column] ?? "") === value) continue;
     while (rows.length <= row) rows.push({ cells: [] });
-    if ((rows[row].cells[column] ?? "") === value) continue;
     rows[row] = rowWith(rows[row], column, value);
+    changed = true;
   }
-  return { ...sheet, rows };
+  return changed ? { ...sheet, rows } : sheet;
 }
 
 export function setCell(sheet, row, column, value) {

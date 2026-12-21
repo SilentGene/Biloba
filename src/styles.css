@@ -4259,6 +4259,325 @@ textarea {
   flex: 1;
 }
 
+/* Dataset table editor (ui/datasetSheet/) */
+.dataset-sheet {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dataset-sheet-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dataset-sheet-toolbar-gap {
+  width: 6px;
+}
+
+.dataset-sheet-toolbar-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  color: #6f7a6c;
+  font-size: 12px;
+}
+
+.dataset-sheet-grid {
+  position: relative;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  border: 1px solid #e3e8e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  user-select: none;
+}
+
+.dataset-sheet-grid:focus-visible {
+  border-color: var(--brand-green-border);
+}
+
+.dataset-sheet-canvas {
+  position: relative;
+}
+
+.dataset-sheet-header {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  display: flex;
+  border-bottom: 1px solid #dfe5dc;
+  background: #f2f5f0;
+}
+
+.dataset-sheet-corner {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  width: 52px;
+  flex: 0 0 52px;
+  background: #f2f5f0;
+}
+
+.dataset-sheet-colhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 0 8px;
+  border-right: 1px solid #e3e8e0;
+  color: #44523f;
+  cursor: default;
+  font-weight: 600;
+}
+
+.dataset-sheet-colhead > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dataset-sheet-colhead--frozen {
+  position: sticky;
+  z-index: 2;
+  flex: 0 0 auto;
+  background: #f2f5f0;
+}
+
+.dataset-sheet-colhead.is-selected {
+  background: #e2ece0;
+  color: var(--brand-green);
+}
+
+.dataset-sheet-colhead--unknown > span:first-child {
+  color: #a3aba1;
+  font-style: italic;
+}
+
+.dataset-sheet-resizer {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: -4px;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+}
+
+.dataset-sheet-body {
+  position: relative;
+}
+
+.dataset-sheet-row {
+  position: absolute;
+  left: 0;
+  display: flex;
+  height: 26px;
+}
+
+.dataset-sheet-rownum {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  display: flex;
+  width: 52px;
+  flex: 0 0 52px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-right: 8px;
+  border-right: 1px solid #e3e8e0;
+  border-bottom: 1px solid #f0f3ee;
+  background: #fafbf9;
+  color: #a3aba1;
+  cursor: default;
+}
+
+.dataset-sheet-rownum.is-selected {
+  background: #e2ece0;
+  color: var(--brand-green);
+}
+
+.dataset-sheet-cell {
+  position: absolute;
+  top: 0;
+  display: flex;
+  height: 26px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  border-right: 1px solid #f0f3ee;
+  border-bottom: 1px solid #f0f3ee;
+  background: #fff;
+  color: #2f3a2c;
+  cursor: cell;
+}
+
+.dataset-sheet-cell--frozen {
+  position: sticky;
+  z-index: 1;
+  flex: 0 0 auto;
+  border-right-color: #dfe5dc;
+}
+
+.dataset-sheet-cell.is-selected {
+  background: #eef5ee;
+}
+
+.dataset-sheet-cell.is-active {
+  z-index: 3;
+  box-shadow: inset 0 0 0 2px #6f9b69;
+}
+
+.dataset-sheet-text {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1 1 auto;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+.dataset-sheet-cell--number .dataset-sheet-text {
+  text-align: right;
+}
+
+.dataset-sheet-cell--error {
+  box-shadow: inset 0 0 0 1px #e58a84;
+  background: #fff4f3;
+}
+
+.dataset-sheet-cell--warning {
+  box-shadow: inset 0 0 0 1px #e8c27a;
+  background: #fffaf0;
+}
+
+.dataset-sheet-cell--placeholder .dataset-sheet-text {
+  color: #b9c0b6;
+}
+
+.dataset-sheet-swatch {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 1px solid rgb(0 0 0 / 18%);
+  border-radius: 4px;
+}
+
+.dataset-sheet-fill-handle {
+  position: absolute;
+  z-index: 4;
+  right: -3px;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #fff;
+  background: #6f9b69;
+  cursor: crosshair;
+}
+
+.dataset-sheet-fill-target {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  border: 1px dashed #6f9b69;
+  pointer-events: none;
+}
+
+.dataset-sheet-editor {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 6px;
+  border: 2px solid #6f9b69;
+  outline: none;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.dataset-sheet-select.ant-select {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  height: 100%;
+  font-size: 12px;
+}
+
+.dataset-sheet-mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.dataset-sheet-mark--matched {
+  background: #6f9b69;
+}
+
+.dataset-sheet-mark--unmatched {
+  background: #e0a04a;
+}
+
+.dataset-sheet-mark--note {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  color: #a3aba1;
+  font-size: 10px;
+}
+
+.dataset-sheet-status {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 20px;
+  color: #8a9488;
+  font-size: 12px;
+}
+
+.dataset-sheet-status button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline dotted;
+}
+
+.dataset-sheet-status-error {
+  color: #b03030;
+}
+
+.dataset-sheet-status-warning {
+  color: #a86b12;
+}
+
+.dataset-sheet-notice {
+  margin-left: auto;
+}
+
+.dataset-sheet-notice--warning {
+  color: #a86b12;
+}
+
 /* Dataset editor, data preview (editable) */
 .dsp {
   display: flex;
