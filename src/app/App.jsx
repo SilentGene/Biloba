@@ -8,6 +8,8 @@ import { UnmatchedRowsDialog } from "./dialogs/UnmatchedRowsDialog.jsx";
 import { NodeStyleDialogHost } from "./dialogs/NodeStyleDialogHost.jsx";
 import { DatasetSourceDialog } from "./dialogs/DatasetSourceDialog.jsx";
 import { DatasetSettingsDialog } from "./dialogs/DatasetSettingsDialog.jsx";
+import { DatasetSheetDialog } from "./dialogs/DatasetSheetDialog.jsx";
+import { NewDatasetDialog } from "./dialogs/NewDatasetDialog.jsx";
 import { LegendSettingsDialog } from "./dialogs/LegendSettingsDialog.jsx";
 import { AboutDialog } from "./dialogs/AboutDialog.jsx";
 import { DatasetGuideDialog } from "./dialogs/DatasetGuideDialog.jsx";
@@ -34,6 +36,7 @@ import { useDatasetMatching } from "./hooks/useDatasetMatching.js";
 import { useDatasetList } from "./hooks/useDatasetList.js";
 import { useDatasetConfig } from "./hooks/useDatasetConfig.jsx";
 import { useDatasetSourceEditor } from "./hooks/useDatasetSourceEditor.js";
+import { useDatasetPreview, useDatasetSheet } from "./hooks/useDatasetSheet.js";
 import { useImportFiles } from "./hooks/useImportFiles.js";
 import { useOpenFiles } from "./hooks/useOpenFiles.js";
 import { useSaveProject } from "./hooks/useSaveProject.js";
@@ -80,12 +83,13 @@ export function App() {
   const {
     coloredStripDraftMemoryRef, previewCladeAnnotations, previewDatasets, setStyleDialog, styleDialog
   } = useStyleDialog({ cladeAnnotations, datasets, newick, settings });
+  const { datasetPreview, setDatasetPreview, shownDatasets } = useDatasetPreview(datasets);
   const {
     branchStats, displayTree, effectiveBranchStyles, effectiveCladeAnnotations, effectiveColoredRanges,
     effectiveLabelStyles, effectiveNodeStyles, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges,
     selected, timeTree, tree, treeError, treeStats, treeSummaryById, visualDatasets
   } = useTreeData({
-    activeTree, cladeAnnotations: previewCladeAnnotations || cladeAnnotations, collapsedNodeIds, datasets, newick,
+    activeTree, cladeAnnotations: previewCladeAnnotations || cladeAnnotations, collapsedNodeIds, datasets: shownDatasets, newick,
     rotatedNodeIds, selectedDataset, settings, styleDatasets: previewDatasets, styleRulesDraft, treeTabs
   });
   useAutoSettings({ displayTree, nodeLabelAutoRangeRef, nodeLabelRange, nodeLabelRanges, setSettings, settings });
@@ -125,6 +129,13 @@ export function App() {
     unmatchedRowsDialog
   } = useDatasetSourceEditor({
     datasets, selected, setSelectedDataset, setStatus, tree, updateEditor
+  });
+  const {
+    applyDatasetSheet, closeDatasetSheet, newDatasetOpen, openDatasetSheet, openNewDatasetSheet,
+    openSheetInTomlEditor, setNewDatasetOpen, sheetDialog, sheetDialogStale, sheetDraftDataset
+  } = useDatasetSheet({
+    activeFileId, datasets, openStyleRules, setDatasetEditor, setDatasetPreview, setDatasets, setSelectedDataset,
+    setStatus, summarizeDatasetMatches, tree, updateEditor
   });
   const { importPayloads } = useImportFiles({
     addTreeTabs, datasets,
@@ -243,7 +254,9 @@ export function App() {
     treeStats, treeSummaryById, treeTask, undoEditor, unmatchedRowsDialog,
     updateDatasetConfig, updateEditor, updateLegend,
     checkForUpdates, checkOnStart, installUpdate, noticeHolder, setCheckOnStart, setUpdateDialogOpen, update,
-    updateDialogOpen
+    updateDialogOpen,
+    applyDatasetSheet, closeDatasetSheet, datasetPreview, newDatasetOpen, openDatasetSheet, openNewDatasetSheet,
+    openSheetInTomlEditor, setDatasetPreview, setNewDatasetOpen, sheetDialog, sheetDialogStale, sheetDraftDataset
   };
 
   return (
@@ -267,6 +280,8 @@ export function App() {
       <DatasetSettingsDialog />
       <LegendSettingsDialog />
       <DatasetSourceDialog />
+      <DatasetSheetDialog />
+      <NewDatasetDialog />
       <AboutDialog />
       <DatasetGuideDialog />
       <PruneDialog />

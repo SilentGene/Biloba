@@ -3,6 +3,30 @@ import { useState } from "react";
 import { datasetEditableText, datasetWithEditedText } from "../../datasets/editing.js";
 import { t } from "../../i18nCore.js";
 
+/**
+ * The status line, and a warning when rows did not match the tree, after a dataset was edited.
+ * @param {any} dataset
+ * @param {{ matched: number, unmatchedRows?: any[] } | null} match null for a type that does not style the tree
+ * @param {(text: string) => void} setStatus
+ * @param {string} [addedMessage] status for a new dataset that does not style the tree
+ */
+export function announceAppliedDataset(dataset, match, setStatus, addedMessage) {
+  if (match) {
+    setStatus(t("Applied dataset changes to {name}: {matched}/{total} rules matched", { name: dataset.name, matched: match.matched, total: dataset.items }));
+  } else {
+    setStatus(addedMessage ? t(addedMessage, { name: dataset.name }) : t("Applied dataset changes to {name}", { name: dataset.name }));
+  }
+  if (match?.unmatchedRows?.length) {
+    Modal.warning({
+      title: t("Dataset applied with unmatched IDs"),
+      content: match.unmatchedRows.length === 1
+        ? t("1 row could not be matched to the current tree.")
+        : t("{count} rows could not be matched to the current tree.", { count: match.unmatchedRows.length }),
+      okText: t("OK")
+    });
+  }
+}
+
 // Editing a dataset's TOML by hand, and the unmatched-rows report.
 export function useDatasetSourceEditor({
   datasets, selected, setSelectedDataset, setStatus, tree, updateEditor
@@ -36,19 +60,8 @@ export function useDatasetSourceEditor({
         ...present,
         datasets: present.datasets.map((dataset) => dataset.id === current.id ? nextDataset : dataset)
       }));
-      setStatus(result
-        ? t("Applied dataset changes to {name}: {matched}/{total} rules matched", { name: nextDataset.name, matched: result.matched, total: nextDataset.items })
-        : t("Applied dataset changes to {name}", { name: nextDataset.name }));
+      announceAppliedDataset(nextDataset, result, setStatus);
       setDatasetEditor(null);
-      if (result?.unmatchedRows?.length) {
-        Modal.warning({
-          title: t("Dataset applied with unmatched IDs"),
-          content: result.unmatchedRows.length === 1
-            ? t("1 row could not be matched to the current tree.")
-            : t("{count} rows could not be matched to the current tree.", { count: result.unmatchedRows.length }),
-          okText: t("OK")
-        });
-      }
     } catch (error) {
       setDatasetEditor((value) => value ? { ...value, error: error.message } : value);
     }

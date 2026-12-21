@@ -20,6 +20,11 @@ function ToolButton({ icon: Icon, label, onClick, disabled, children }) {
   );
 }
 
+// Keys the app would take (undo, open, find, duplicate) stay in the table while it has the focus.
+function keepTableKeys(event) {
+  if ((event.ctrlKey || event.metaKey) && ["z", "y", "d", "f", "o"].includes(event.key.toLowerCase())) event.stopPropagation();
+}
+
 /**
  * The table editor: a toolbar, the grid and a status line. It keeps its own undo history and
  * reports every change with onSheetChange.
@@ -75,7 +80,7 @@ export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolba
   const rowsSelected = range.bottom - range.top + 1;
 
   return (
-    <div className="dataset-sheet">
+    <div className="dataset-sheet" onKeyDown={keepTableKeys}>
       <div className="dataset-sheet-toolbar">
         <ToolButton icon={Undo2} label={t("Undo")} onClick={() => { undo(); focusGrid(); }} disabled={!canUndo} />
         <ToolButton icon={Redo2} label={t("Redo")} onClick={() => { redo(); focusGrid(); }} disabled={!canRedo} />

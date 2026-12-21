@@ -1,11 +1,13 @@
 import { Button, Modal } from "antd";
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { DeleteOutlined, EditOutlined, TableOutlined } from "@ant-design/icons";
 import { useEffect } from "react";
 import { useLanguage } from "../../i18n.jsx";
 import { DatasetEditorPanel } from "../../ui/inspector/DatasetEditorPanel.jsx";
 import { DraggableModalFrame } from "../../ui/DraggableModalFrame.jsx";
 import { colorToHex } from "../../utils/color.js";
 import { useAppContext } from "../AppContext.js";
+import { datasetHasTable } from "../hooks/useDatasetSheet.js";
+import { isStyleRulesDataset } from "../../datasets/labelRules.js";
 
 // The settings of one dataset, opened by clicking it in the sidebar or on the canvas; it is also
 // deleted here. Changes apply at once; the dialog does not block the canvas, so the tree can be
@@ -13,7 +15,7 @@ import { useAppContext } from "../AppContext.js";
 export function DatasetSettingsDialog() {
   const { t } = useLanguage();
   const {
-    datasetElementModeById, datasets, deleteDataset, openDatasetEditor, setDatasetElementModeById,
+    datasetElementModeById, datasets, deleteDataset, openDatasetEditor, openDatasetSheet, setDatasetElementModeById,
     setSettings, setSettingsDatasetId, settings, settingsDatasetId, updateDatasetConfig
   } = useAppContext();
   const dataset = datasets.find((item) => item.id === settingsDatasetId) || null;
@@ -43,9 +45,20 @@ export function DatasetSettingsDialog() {
       onCancel={close}
       footer={(
         <div className="dataset-settings-footer">
-          <Button icon={<EditOutlined />} onClick={() => dataset && openDatasetEditor(dataset)}>
-            {t("Edit Dataset TOML manually")}
-          </Button>
+          <span className="dataset-settings-footer-start">
+            {(datasetHasTable(dataset) || isStyleRulesDataset(dataset)) && (
+              <Button icon={<TableOutlined />} onClick={() => {
+                if (!dataset) return;
+                setSettingsDatasetId(null);
+                openDatasetSheet(dataset);
+              }}>
+                {t("Edit in table")}
+              </Button>
+            )}
+            <Button icon={<EditOutlined />} onClick={() => dataset && openDatasetEditor(dataset)}>
+              {t("Edit Dataset TOML manually")}
+            </Button>
+          </span>
           <span className="dataset-settings-footer-end">
             <Button danger icon={<DeleteOutlined />} onClick={() => dataset && deleteDataset(dataset.id)}>{t("Delete dataset")}</Button>
             <Button type="primary" onClick={close}>{t("Close")}</Button>

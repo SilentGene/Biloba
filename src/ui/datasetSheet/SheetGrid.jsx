@@ -13,16 +13,20 @@ import {
 // Enter, Home/End, Page Up/Down, F2 or typing to edit, Delete to clear, Ctrl+C/X/V, Ctrl+D, Ctrl+A.
 // Undo and redo are the editor's (onUndo / onRedo). One spare row at the end takes new rows.
 
+// The row and column of the cell (or row number, column -1) an element is in.
+function cellOfElement(element) {
+  const row = element?.closest?.("[data-row]");
+  if (!row) return null;
+  const cell = element.closest("[data-column]");
+  return { row: Number(row.dataset.row), column: cell && row.contains(cell) ? Number(cell.dataset.column) : -1 };
+}
+
 function cellFromEvent(event) {
-  const element = event.target.closest?.("[data-row]");
-  if (!element) return null;
-  return { row: Number(element.dataset.row), column: Number(element.dataset.column ?? -1) };
+  return cellOfElement(event.target);
 }
 
 function cellFromPoint(x, y) {
-  const element = document.elementFromPoint(x, y)?.closest?.("[data-row]");
-  if (!element) return null;
-  return { row: Number(element.dataset.row), column: Number(element.dataset.column ?? -1) };
+  return cellOfElement(document.elementFromPoint(x, y));
 }
 
 const Cell = memo(function Cell({ value, column, left, width, frozen, selected, active, handle, editor, renderCell, onHandle }) {

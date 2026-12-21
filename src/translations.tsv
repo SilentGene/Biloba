@@ -34,7 +34,6 @@ Notes	备注	備註	メモ	메모	Notas	Notes	Notizen
 Trees	树	樹	ツリー	트리	Árboles	Arbres	Bäume
 Datasets	数据集	資料集	データセット	데이터셋	Conjuntos de datos	Jeux de données	Datensätze
 No datasets imported	未导入数据集	未匯入資料集	データセットが読み込まれていません	가져온 데이터셋이 없습니다	No se ha importado ningún conjunto de datos	Aucun jeu de données importé	Keine Datensätze importiert
-Import dataset	导入数据集	匯入資料集	データセットを読み込む	데이터셋 가져오기	Importar conjunto de datos	Importer un jeu de données	Datensatz importieren
 Write project notes...	添加项目备注……	新增專案備註……	プロジェクトのメモを書く…	프로젝트 메모 작성...	Escribir notas del proyecto...	Écrire des notes de projet...	Projektnotizen schreiben...
 Open another tree	打开另一棵树	開啟另一棵樹	別のツリーを開く	다른 트리 열기	Abrir otro árbol	Ouvrir un autre arbre	Anderen Baum öffnen
 Open a tree to begin	打开一个树文件	開啟一個樹檔案	ツリーを開いて始めましょう	트리를 열어 시작하세요	Abra un árbol para empezar	Ouvrez un arbre pour commencer	Öffnen Sie einen Baum, um zu beginnen
@@ -222,13 +221,8 @@ Show Border	显示边框	顯示邊框	枠線を表示	테두리 표시	Mostrar b
 Show border	显示边框	顯示邊框	枠線を表示	테두리 표시	Mostrar borde	Afficher la bordure	Rahmen anzeigen
 Show whitespace	显示空白符	顯示空白符	空白文字を表示	공백 문자 표시	Mostrar espacios en blanco	Afficher les espaces	Leerzeichen anzeigen
 {rows} rows × {columns} columns	{rows} 行 × {columns} 列	{rows} 列 × {columns} 欄	{rows} 行 × {columns} 列	{rows}행 × {columns}열	{rows} filas × {columns} columnas	{rows} lignes × {columns} colonnes	{rows} Zeilen × {columns} Spalten
-Show {count} more rows	再显示 {count} 行	再顯示 {count} 列	さらに {count} 行を表示	{count}행 더 보기	Mostrar {count} filas más	Afficher {count} lignes de plus	{count} weitere Zeilen anzeigen
-Preview data	预览数据	預覽資料	データをプレビュー	데이터 미리보기	Vista previa de datos	Aperçu des données	Datenvorschau
-The data cannot be previewed	无法预览数据	無法預覽資料	データをプレビューできません	데이터를 미리 볼 수 없습니다	No se pueden previsualizar los datos	Impossible d’afficher un aperçu des données	Die Daten können nicht in der Vorschau angezeigt werden
 Delete row	删除行	刪除列	行を削除	행 삭제	Eliminar fila	Supprimer la ligne	Zeile löschen
-Delete column	删除列	刪除欄	列を削除	열 삭제	Eliminar columna	Supprimer la colonne	Spalte löschen
 Add row	添加行	新增列	行を追加	행 추가	Añadir fila	Ajouter une ligne	Zeile hinzufügen
-Add column	添加列	新增欄	列を追加	열 추가	Añadir columna	Ajouter une colonne	Spalte hinzufügen
 Attach to tip labels	紧跟末端标签	緊跟末端標籤	末端ラベルの直後に配置	말단 라벨 바로 뒤에 배치	Adjuntar a las etiquetas de punta	Attacher aux étiquettes des feuilles	An Spitzenbeschriftungen anhängen
 Node	节点	節點	ノード	노드	Nodo	Nœud	Knoten
 Clade	进化枝	演化支	クレード	분기군	Clado	Clade	Klade
@@ -502,7 +496,6 @@ label position	标签位置	標籤位置	ラベルの位置	레이블 위치	pos
 label rotation	标签旋转	標籤旋轉	ラベルの回転	레이블 회전	rotación de la etiqueta	rotation des étiquettes	Beschriftungsdrehung
 label offset x	标签 X 偏移	標籤 X 偏移	ラベルの X オフセット	레이블 X 오프셋	desplazamiento X de la etiqueta	décalage X des étiquettes	X-Versatz der Beschriftung
 label offset y	标签 Y 偏移	標籤 Y 偏移	ラベルの Y オフセット	레이블 Y 오프셋	desplazamiento Y de la etiqueta	décalage Y des étiquettes	Y-Versatz der Beschriftung
-The text is not a Biloba dataset	这段文本不是 Biloba 数据集	這段文字不是 Biloba 資料集	このテキストは Biloba データセットではありません	이 텍스트는 Biloba 데이터셋이 아닙니다	El texto no es un conjunto de datos de Biloba	Le texte n’est pas un jeu de données Biloba	Der Text ist kein Biloba-Datensatz
 The dataset has no data = """ ... """ block	数据集缺少 data = """ ... """ 块	資料集缺少 data = """ ... """ 區塊	データセットに data = """ ... """ ブロックがありません	데이터셋에 data = """ ... """ 블록이 없습니다	El conjunto de datos no tiene un bloque data = """ ... """	Le jeu de données n’a pas de bloc data = """ ... """	Der Datensatz hat keinen Block data = """ ... """
 The data block is not closed	data 块没有结束	data 區塊沒有結束	data ブロックが閉じていません	data 블록이 닫히지 않았습니다	El bloque data no está cerrado	Le bloc data n’est pas fermé	Der data-Block ist nicht geschlossen
 Invalid regular expression: {message}	正则表达式无效：{message}	正規表示式無效：{message}	正規表現が正しくありません: {message}	잘못된 정규식: {message}	Expresión regular no válida: {message}	Expression régulière invalide : {message}	Ungültiger regulärer Ausdruck: {message}
@@ -1054,3 +1047,19 @@ Delete {count} rows	删除 {count} 行	刪除 {count} 列	{count} 行を削除	{
 Pasted {count} rows	已粘贴 {count} 行	已貼上 {count} 列	{count} 行を貼り付けました	{count}개 행을 붙여 넣었습니다	Se pegaron {count} filas	{count} lignes collées	{count} Zeilen eingefügt
 Biloba does not read these columns: {columns}	Biloba 不读取这些列：{columns}	Biloba 不讀取這些欄：{columns}	Biloba はこれらの列を読みません：{columns}	Biloba는 다음 열을 읽지 않습니다: {columns}	Biloba no lee estas columnas: {columns}	Biloba ne lit pas ces colonnes : {columns}	Biloba liest diese Spalten nicht: {columns}
 {count} cells past the last column were left out	超出最后一列的 {count} 个单元格未粘贴	超出最後一欄的 {count} 個儲存格未貼上	最後の列を超える {count} 個のセルは貼り付けませんでした	마지막 열을 넘는 셀 {count}개는 붙여 넣지 않았습니다	Se omitieron {count} celdas más allá de la última columna	{count} cellules au-delà de la dernière colonne ont été ignorées	{count} Zellen hinter der letzten Spalte wurden ausgelassen
+Import dataset file…	导入数据集文件…	匯入資料集檔案…	データセットファイルを読み込む…	데이터셋 파일 가져오기…	Importar archivo de conjunto de datos…	Importer un fichier de jeu de données…	Datensatzdatei importieren…
+New dataset…	新建数据集…	新增資料集…	新しいデータセット…	새 데이터셋…	Nuevo conjunto de datos…	Nouveau jeu de données…	Neuer Datensatz…
+Add dataset	添加数据集	新增資料集	データセットを追加	데이터셋 추가	Añadir conjunto de datos	Ajouter un jeu de données	Datensatz hinzufügen
+New dataset	新建数据集	新資料集	新しいデータセット	새 데이터셋	Nuevo conjunto de datos	Nouveau jeu de données	Neuer Datensatz
+Edit in table	在表格中编辑	在表格中編輯	表で編集	표에서 편집	Editar en tabla	Modifier dans un tableau	In Tabelle bearbeiten
+Tree styles	树的样式	樹的樣式	ツリーのスタイル	트리 스타일	Estilos del árbol	Styles de l’arbre	Baumstile
+Tracks beside the tips	叶端旁的轨道	葉端旁的軌道	先端の横のトラック	팁 옆의 트랙	Pistas junto a las puntas	Pistes à côté des feuilles	Spuren neben den Blättern
+Time axis	时间轴	時間軸	時間軸	시간 축	Eje temporal	Axe du temps	Zeitachse
+Discard the changes in the table?	放弃表格中的修改？	放棄表格中的修改？	表の変更を破棄しますか？	표의 변경 내용을 버릴까요?	¿Descartar los cambios de la tabla?	Abandonner les modifications du tableau ?	Änderungen in der Tabelle verwerfen?
+Discard	放弃	放棄	破棄	버리기	Descartar	Abandonner	Verwerfen
+Keep editing	继续编辑	繼續編輯	編集を続ける	계속 편집	Seguir editando	Continuer la modification	Weiter bearbeiten
+Switch back to the file of this table to apply it	切换回此表格所属的文件后才能应用	切換回此表格所屬的檔案後才能套用	適用するには、この表のファイルに戻ってください	적용하려면 이 표의 파일로 돌아가세요	Vuelve al archivo de esta tabla para aplicarla	Revenez au fichier de ce tableau pour l’appliquer	Wechseln Sie zur Datei dieser Tabelle zurück, um sie anzuwenden
+The dataset is no longer in this file	该数据集已不在此文件中	該資料集已不在此檔案中	データセットはもうこのファイルにありません	데이터셋이 더 이상 이 파일에 없습니다	El conjunto de datos ya no está en este archivo	Le jeu de données n’est plus dans ce fichier	Der Datensatz ist nicht mehr in dieser Datei
+Enter at least one row	请至少填写一行	請至少填寫一列	少なくとも 1 行入力してください	행을 하나 이상 입력하세요	Introduce al menos una fila	Saisissez au moins une ligne	Geben Sie mindestens eine Zeile ein
+Added dataset {name}	已添加数据集 {name}	已新增資料集 {name}	データセット {name} を追加しました	데이터셋 {name}을(를) 추가했습니다	Se añadió el conjunto de datos {name}	Jeu de données {name} ajouté	Datensatz {name} hinzugefügt
+This table belongs to {file}. Switch back to it to apply the changes.	此表格属于 {file}。切换回该文件后才能应用修改。	此表格屬於 {file}。切換回該檔案後才能套用修改。	この表は {file} のものです。変更を適用するには、そのファイルに戻ってください。	이 표는 {file}의 것입니다. 변경 내용을 적용하려면 그 파일로 돌아가세요.	Esta tabla pertenece a {file}. Vuelve a ese archivo para aplicar los cambios.	Ce tableau appartient à {file}. Revenez à ce fichier pour appliquer les modifications.	Diese Tabelle gehört zu {file}. Wechseln Sie dorthin zurück, um die Änderungen anzuwenden.

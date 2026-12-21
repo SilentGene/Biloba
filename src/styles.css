@@ -28,8 +28,7 @@ textarea,
 [contenteditable="true"],
 .cm-editor,
 .cm-content,
-.dataset-guide-content,
-.dsp-textdata {
+.dataset-guide-content {
   -webkit-user-select: text;
   user-select: text;
 }
@@ -4578,176 +4577,6 @@ textarea {
   color: #a86b12;
 }
 
-/* Dataset editor, data preview (editable) */
-.dsp {
-  display: flex;
-  min-height: 0;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.dsp-count {
-  color: #8a9488;
-  font-size: 12px;
-}
-
-.dsp-wrap {
-  min-height: 0;
-  flex: 1 1 auto;
-  overflow: auto;
-  border: 1px solid #e3e8e0;
-  border-radius: 8px;
-}
-
-.dsp-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 12px;
-}
-
-.dsp-table th,
-.dsp-table td {
-  padding: 2px 4px;
-  border-bottom: 1px solid #edf0eb;
-}
-
-.dsp-table th {
-  position: sticky;
-  z-index: 1;
-  top: 0;
-  background: #f2f5f0;
-  color: #44523f;
-  font-weight: 600;
-  text-align: left;
-}
-
-.dsp-table tbody tr:hover td {
-  background: #f8faf6;
-}
-
-.dsp-table input:not([type="color"]) {
-  min-width: 60px;
-  field-sizing: content;
-  padding: 3px 6px;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  outline: none;
-}
-
-.dsp-table input:not([type="color"]):hover {
-  border-color: #dfe5dc;
-}
-
-.dsp-table input:not([type="color"]):focus {
-  border-color: #6f9b69;
-  background: #fff;
-  box-shadow: 0 0 0 2px rgb(53 102 56 / 12%);
-}
-
-.dsp-table .dsp-rownum {
-  width: 34px;
-  min-width: 34px;
-  padding-right: 6px;
-  color: #a3aba1;
-  text-align: right;
-  user-select: none;
-}
-
-.dsp-table .dsp-rowtools {
-  width: 28px;
-  text-align: center;
-}
-
-.dsp-comment-row input {
-  width: 100%;
-  field-sizing: fixed;
-  color: #8a9488;
-  font-style: italic;
-}
-
-.dsp-cell {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 6px;
-}
-
-.dsp-swatch {
-  position: relative;
-  display: inline-block;
-  flex: 0 0 auto;
-  width: 18px;
-  height: 18px;
-  overflow: hidden;
-  border: 1px solid rgb(0 0 0 / 18%);
-  border-radius: 5px;
-  background: conic-gradient(#e3e6e1 25%, #fff 0 50%, #e3e6e1 0 75%, #fff 0) 0 0 / 8px 8px;
-}
-
-.dsp-swatch-fill {
-  position: absolute;
-  inset: 0;
-}
-
-.dsp-swatch input[type="color"] {
-  position: absolute;
-  inset: -4px;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-  opacity: 0;
-}
-
-.dsp-icon-button {
-  display: inline-flex;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: #a3aba1;
-  cursor: pointer;
-  font-size: 15px;
-  line-height: 1;
-}
-
-.dsp-icon-button:hover {
-  background: #f6e4e4;
-  color: #b03030;
-}
-
-.dsp-icon-button--add:hover {
-  background: #e6efe3;
-  color: #356638;
-}
-
-.dsp-foot {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.dsp-textdata {
-  min-height: 300px;
-  flex: 1 1 auto;
-  resize: none;
-  font-family: "Cascadia Code", Consolas, monospace;
-  font-size: 12px;
-  white-space: pre;
-}
-
 /* GitHub open/save dialog */
 .github-dialog {
   display: grid;
@@ -5035,9 +4864,89 @@ textarea {
   padding-right: 18px;
 }
 
+.dataset-settings-footer-start,
 .dataset-settings-footer-end {
   display: inline-flex;
   gap: 8px;
+}
+
+/* The dataset table window (DatasetSheetDialog) and "New dataset" (NewDatasetDialog). */
+.dataset-sheet-content {
+  gap: 8px;
+}
+
+.dataset-sheet-alert {
+  flex: 0 0 auto;
+}
+
+.new-dataset-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.new-dataset-group h3 {
+  margin: 0 0 6px;
+  color: #6f7a6c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.new-dataset-types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.new-dataset-type {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 10px;
+  border: 1px solid #e3e8e0;
+  border-radius: 8px;
+  background: #fff;
+  color: #2f3a2c;
+  cursor: pointer;
+  text-align: left;
+}
+
+.new-dataset-type:hover {
+  border-color: var(--brand-green-border);
+  background: var(--brand-green-softer);
+}
+
+.new-dataset-type.is-selected {
+  border-color: #6f9b69;
+  background: var(--brand-green-soft);
+  box-shadow: inset 0 0 0 1px #6f9b69;
+}
+
+.new-dataset-type-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.new-dataset-type small {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #6f7a6c;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.new-dataset-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #44523f;
+  font-size: 13px;
 }
 
 /* The folded left sidebar (Sidebar.jsx): a strip with only its expand button. The dragged width
