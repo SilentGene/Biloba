@@ -4978,8 +4978,11 @@ textarea {
   padding-right: 2px;
 }
 
+/* Four buttons do not fit the window's default width: the row wraps, Delete and Close staying at
+   the right of the second line. */
 .dataset-settings-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
 }
@@ -4994,7 +4997,13 @@ textarea {
 .dataset-settings-footer-start,
 .dataset-settings-footer-end {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 8px;
+}
+
+.dataset-settings-footer-end {
+  justify-content: flex-end;
+  margin-left: auto;
 }
 
 /* The dataset table window (DatasetSheetDialog) and "New dataset" (NewDatasetDialog). */
