@@ -10,6 +10,7 @@ computer, never on a server; they leave it only when you save them to your GitHu
 
 user-guide/installation
 user-guide/library
+user-guide/dataset-table
 ```
 
 ```{toctree}

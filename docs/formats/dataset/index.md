@@ -9,9 +9,9 @@ The same explanations are in the app under Preferences → Dataset guide.
 ## Using a dataset
 
 1. Open a tree first.
-2. Drag a dataset file onto the window, or click + next to Datasets in the left sidebar.
+2. Drag a dataset file onto the window, or click + next to Datasets in the left sidebar and choose "Import dataset file…"; "New dataset…" there starts an empty dataset of the type you pick.
 3. The dataset appears in the Datasets list. Click it to open a window with its settings, hide it with its eye button, or drag to reorder the tracks.
-4. To change the file itself, choose "Edit Dataset TOML manually"; errors point at the line to fix.
+4. To change the rows, choose "Edit in table" in the dataset's window: a table like a spreadsheet, which takes rows pasted from Excel and marks values Biloba cannot read. To change the file itself, choose "Edit Dataset TOML manually"; errors point at the line to fix.
 5. Datasets are saved inside the project file, so they come back when you open the project.
 
 ## Supported datasets

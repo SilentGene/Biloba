@@ -1,0 +1,278 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.6.3\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 15:05+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../user-guide/dataset-table.md:1
+msgid "Editing datasets in a table"
+msgstr "在表格中编辑数据集"
+
+#: ../../user-guide/dataset-table.md:3
+msgid ""
+"The rows of a dataset can be edited in a table, as in a spreadsheet: type"
+" into cells, paste rows from Excel or another spreadsheet, fill a column,"
+" and see on the tree what the rows do before keeping them. The table "
+"edits the dataset's rows only; its settings stay in the dataset's window,"
+" and the file format is described in "
+"[Datasets](../formats/dataset/index.md)."
+msgstr "数据集的数据行可以像电子表格一样在表格中编辑：在单元格里输入、粘贴从 Excel 或其他电子表格复制的行、填充一整列，并在保留之前就在树上看到这些行的效果。表格只编辑数据集的数据行；数据集的设置仍在它的窗口里修改，文件格式见[数据集](../formats/dataset/index.md)。"
+
+#: ../../user-guide/dataset-table.md:8
+msgid "Opening the table"
+msgstr "打开表格"
+
+#: ../../user-guide/dataset-table.md:10
+msgid ""
+"**A dataset you have**: open its window from the Datasets list and choose"
+" **Edit in table**. The window **Edit Dataset TOML manually** switches "
+"between the table and the text with **Edit in table** and **Edit as "
+"text**; edits made in one show in the other."
+msgstr "**已有的数据集**：在数据集列表中打开它的窗口，选择 **在表格中编辑**。在 **手动编辑数据集 TOML** 窗口中，可以用 **在表格中编辑** 和 **以文本编辑** 在表格和文本之间切换；在一处做的修改会出现在另一处。"
+
+#: ../../user-guide/dataset-table.md:13
+msgid ""
+"**A new dataset**: click **+** beside *Datasets* and choose **New "
+"dataset…**. Pick a type (they are grouped as tree styles, tracks beside "
+"the tips and the time axis) and give it a name; the table opens with the "
+"type's columns and no rows."
+msgstr "**新数据集**：点击 *数据集* 旁边的 **+**，选择 **新建数据集…**。选一个类型（分为树的样式、末端旁的轨道和时间轴三组）并起个名字；表格打开时带有该类型的列，没有数据行。"
+
+#: ../../user-guide/dataset-table.md:17
+msgid ""
+"MSA datasets, whose data is an alignment rather than rows, have no table."
+" The label and symbol style rules open the **Style Editor** window "
+"instead."
+msgstr "MSA 数据集的数据是一段比对而不是数据行，因此没有表格。标签和符号的样式规则会改为打开 **样式编辑器** 窗口。"
+
+#: ../../user-guide/dataset-table.md:20
+msgid ""
+"Nothing changes in the project until you choose **Apply changes** (**Add "
+"dataset** for a new one), which is one step of the app's undo. **Cancel**"
+" or the window's **×** asks before leaving edits that were not applied. "
+"If you switch to another file while the table is open, it can be applied "
+"only once you switch back."
+msgstr "在选择 **应用修改**（新数据集为 **添加数据集**）之前，项目不会有任何变化；这次应用在程序的撤销记录中算作一步。**取消** 或窗口的 **×** 会在丢弃尚未应用的修改前先询问。如果表格打开时切换到了另一个文件，要切换回来才能应用。"
+
+#: ../../user-guide/dataset-table.md:25
+msgid "Moving and editing"
+msgstr "移动与编辑"
+
+#: ../../user-guide/dataset-table.md:27
+msgid ""
+"Click a cell to select it; Shift+click or drag selects a block, and "
+"clicking a row number or a column name selects the whole row or column. "
+"The `id` column stays at the left while the table scrolls sideways."
+msgstr "单击单元格即可选中；按住 Shift 单击或拖动可以选中一块区域，单击行号或列名会选中整行或整列。表格横向滚动时，`id` 列始终留在左侧。"
+
+#: ../../user-guide/dataset-table.md:31
+msgid "Keys"
+msgstr "按键"
+
+#: ../../user-guide/dataset-table.md:31
+msgid "What they do"
+msgstr "作用"
+
+#: ../../user-guide/dataset-table.md:33
+msgid "Arrow keys, Tab, Enter"
+msgstr "方向键、Tab、Enter"
+
+#: ../../user-guide/dataset-table.md:33
+msgid "Move the selection (with Shift: Tab and Enter go back)"
+msgstr "移动选区（按住 Shift 时，Tab 和 Enter 往回移动）"
+
+#: ../../user-guide/dataset-table.md:34
+msgid "Shift+arrow keys"
+msgstr "Shift+方向键"
+
+#: ../../user-guide/dataset-table.md:34
+msgid "Grow the selection"
+msgstr "扩大选区"
+
+#: ../../user-guide/dataset-table.md:35
+msgid "Ctrl+arrow keys, Ctrl+Home, Ctrl+End"
+msgstr "Ctrl+方向键、Ctrl+Home、Ctrl+End"
+
+#: ../../user-guide/dataset-table.md:35
+msgid "Go to the edge of the table"
+msgstr "跳到表格边缘"
+
+#: ../../user-guide/dataset-table.md:36
+msgid "Typing"
+msgstr "直接输入"
+
+#: ../../user-guide/dataset-table.md:36
+msgid "Replaces the cell's value"
+msgstr "替换单元格中的值"
+
+#: ../../user-guide/dataset-table.md:37
+msgid "F2 or double-click"
+msgstr "F2 或双击"
+
+#: ../../user-guide/dataset-table.md:37
+msgid "Edits the value that is there"
+msgstr "编辑单元格中已有的值"
+
+#: ../../user-guide/dataset-table.md:38
+msgid "Enter / Tab, Esc"
+msgstr "Enter / Tab、Esc"
+
+#: ../../user-guide/dataset-table.md:38
+msgid "Keep the edit and move on / leave it"
+msgstr "保留编辑并移到下一格 / 放弃编辑"
+
+#: ../../user-guide/dataset-table.md:39
+msgid "Delete, Backspace"
+msgstr "Delete、Backspace"
+
+#: ../../user-guide/dataset-table.md:39
+msgid "Clear the selected cells"
+msgstr "清空选中的单元格"
+
+#: ../../user-guide/dataset-table.md:40
+msgid "Ctrl+C, Ctrl+X, Ctrl+V"
+msgstr "Ctrl+C、Ctrl+X、Ctrl+V"
+
+#: ../../user-guide/dataset-table.md:40
+msgid "Copy, cut and paste"
+msgstr "复制、剪切和粘贴"
+
+#: ../../user-guide/dataset-table.md:41
+msgid "Ctrl+D"
+msgstr "Ctrl+D"
+
+#: ../../user-guide/dataset-table.md:41
+msgid "Fill down: copy the top row of the selection into the rows below it"
+msgstr "向下填充：把选区第一行复制到下面的各行"
+
+#: ../../user-guide/dataset-table.md:42
+msgid "Ctrl+Z, Ctrl+Y"
+msgstr "Ctrl+Z、Ctrl+Y"
+
+#: ../../user-guide/dataset-table.md:42
+msgid "Undo and redo inside the table"
+msgstr "在表格内撤销和重做"
+
+#: ../../user-guide/dataset-table.md:44
+msgid ""
+"Above the table are buttons to undo and redo, add a row at the end, "
+"insert rows above the selection and delete the selected rows. A right "
+"click on a cell or column name opens a menu with these and the tools "
+"below."
+msgstr "表格上方有撤销、重做、在末尾添加一行、在选区上方插入行和删除选中行的按钮。在单元格或列名上单击右键会打开一个菜单，包含这些操作以及下面介绍的工具。"
+
+#: ../../user-guide/dataset-table.md:48
+msgid "Pasting"
+msgstr "粘贴"
+
+#: ../../user-guide/dataset-table.md:50
+msgid ""
+"Copied cells are pasted with the selected cell as their top-left corner, "
+"and the table grows when the block reaches past its last row. When the "
+"first copied row is a header (it has an `id` column, or all its names are"
+" columns of the type), the columns are matched by name, in any order; "
+"names the table lacks are added as columns, and those that Biloba does "
+"not read are listed. Without a header, cells past the last column are "
+"left out, except in heatmap, bar and binary datasets, where they become "
+"new data columns."
+msgstr "复制的单元格以选中的单元格为左上角粘贴；超出最后一行时表格会自动增加行。如果复制内容的第一行是表头（含有 `id` 列，或者所有名称都是该类型的列），会按名称对应各列，顺序不限；表格中没有的名称会添加为新列，Biloba 不读取的列会列出来。没有表头时，超出最后一列的单元格会被舍弃；但在 heatmap、bar 和 binary 数据集中，它们会成为新的数据列。"
+
+#: ../../user-guide/dataset-table.md:57
+msgid "Filling"
+msgstr "填充"
+
+#: ../../user-guide/dataset-table.md:59
+msgid ""
+"The small square at the bottom right of the selection is the fill handle."
+" Drag it down, up or sideways to repeat the selected cells over the cells"
+" you drag across. Double-click it to fill down as far as the column "
+"beside it has values."
+msgstr "选区右下角的小方块是填充柄。向下、向上或向两侧拖动它，会把选中的单元格重复填到拖过的单元格中。双击填充柄会一直向下填充，直到旁边一列没有值为止。"
+
+#: ../../user-guide/dataset-table.md:63
+msgid ""
+"**Color by value** (in the toolbar and the right-click menu) gives every "
+"distinct value of one column its own color in a color column, for example"
+" a color for each phylum. Choose the preset palette or a color-blind safe"
+" one; colors already in the table are kept unless you tick **Replace "
+"colors already in the table**. On a color cell, the right-click menu can "
+"also give that color to every row with the same label."
+msgstr "**按值配色**（在工具栏和右键菜单中）会为某一列的每个不同取值在颜色列中分配一种颜色，例如每个门一种颜色。可以选择预设调色板或色盲友好的调色板；除非勾选 **替换表格中已有的颜色**，表格中已有的颜色会保留。在颜色单元格上，右键菜单还可以把这个颜色用到标签相同的每一行。"
+
+#: ../../user-guide/dataset-table.md:69
+msgid "Columns"
+msgstr "列"
+
+#: ../../user-guide/dataset-table.md:71
+msgid ""
+"**Add column** adds one of the type's optional columns that the table "
+"does not have yet. In heatmap, bar and binary datasets it adds a data "
+"column; data columns can be renamed and deleted from the right-click menu"
+" of their name. The `id` column and columns that every row needs cannot "
+"be deleted."
+msgstr "**添加列** 会添加该类型中表格还没有的可选列。在 heatmap、bar 和 binary 数据集中，它会添加一个数据列；数据列可以在列名的右键菜单中重命名和删除。`id` 列以及每一行都必需的列不能删除。"
+
+#: ../../user-guide/dataset-table.md:76
+msgid "What the table checks"
+msgstr "表格会检查什么"
+
+#: ../../user-guide/dataset-table.md:78
+msgid ""
+"Cells show their values the way Biloba reads them: color cells with a "
+"swatch, columns with a fixed set of values (font styles, shapes, "
+"`true`/`false`) with a list to choose from. In the `id` column, typing "
+"suggests the tip names of the shown tree."
+msgstr "单元格按 Biloba 读取的方式显示值：颜色单元格带色块，只有固定几种取值的列（字体样式、形状、`true`/`false`）可以从列表中选择。在 `id` 列中输入时，会提示当前显示的树的末端名称。"
+
+#: ../../user-guide/dataset-table.md:82
+msgid ""
+"A value that Biloba would refuse, so that the dataset cannot be applied, "
+"is marked as an error; a value that would be ignored is marked as a "
+"warning. Point at a marked cell to see why. The status bar under the "
+"table counts errors and warnings; click a count to go to the next one and"
+" read what is wrong with it."
+msgstr "Biloba 会拒绝、导致数据集无法应用的值会标为错误；会被忽略的值会标为警告。把鼠标指向标出的单元格可以看到原因。表格下方的状态栏会统计错误和警告的数目；点击数目会跳到下一个，并显示问题所在。"
+
+#: ../../user-guide/dataset-table.md:87
+msgid "The table and the tree"
+msgstr "表格与树"
+
+#: ../../user-guide/dataset-table.md:89
+msgid ""
+"A dot before a row's number shows whether the row matches a tip or clade "
+"of the shown tree, and the toolbar counts the rows that match. **Add all "
+"tips** adds a row for every tip that has none yet, in the order of the "
+"tree, so that only the other columns are left to fill."
+msgstr "行号前的圆点表示这一行是否匹配当前显示的树上的某个末端或 clade，工具栏会统计匹配的行数。**添加所有末端** 会按树中的顺序，为每个还没有行的末端添加一行，只剩其他列需要填写。"
+
+#: ../../user-guide/dataset-table.md:93
+msgid ""
+"While **Show on tree** is on, the tree is drawn with the table as it is, "
+"a moment after each edit, before anything is applied; switch it off to "
+"see the tree as it was. For trees with more than 5,000 tips it starts "
+"off, as drawing them again after each edit can be slow. The window **Edit"
+" Dataset TOML manually** has the same switch."
+msgstr "打开 **在树上显示** 时，每次编辑后稍等片刻，树就会按表格当前的内容重新绘制，此时还没有应用任何修改；关闭它可以看到原来的树。末端超过 5,000 个的树默认关闭此开关，因为每次编辑后重绘可能较慢。**手动编辑数据集 TOML** 窗口中也有同样的开关。"
+
+#~ msgid ""
+#~ "MSA datasets, whose data is an "
+#~ "alignment rather than rows, have no "
+#~ "table. The label and symbol style "
+#~ "rules open the **Style rules** window"
+#~ " instead."
+#~ msgstr ""
