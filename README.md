@@ -44,14 +44,6 @@ Installers for Windows, macOS and Linux are on the [Releases page](https://githu
   <a href="https://silentgene.github.io/Biloba/app/"><img alt="Open the web version" src="https://img.shields.io/badge/%F0%9F%8C%90%20Open-web%20version-2f6f9f?style=for-the-badge"></a>
 </p>
 
-<p align="center">
-  <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="examples/showcase/Biloba_showcase.jpg" alt="Biloba showing a circular GTDB bacterial tree with phylum colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and binary traits" width="100%"></a>
-</p>
-<p align="center"><sub>The GTDB R232 bacterial tree, pruned to 396 species representatives, with phylum branch colors, genus ranges, genome quality symbols, completeness and contamination heatmaps, genome size bars and type material / 16S traits. Open <a href="examples/showcase/showcase.toml"><code>examples/showcase/showcase.toml</code></a> to explore it.</sub></p>
-<p align="center">
-  <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img alt="Try this tree online" src="https://img.shields.io/badge/%E2%96%B6%20Try%20this%20tree%20online-web%20version-2f6f9f?style=for-the-badge"></a>
-</p>
-
 ## 🌳 Example trees
 
 Click a tree to open it in the web version, with every dataset, legend and setting ready to explore and change. In the desktop app, they are in the Library, in the Examples collection.
@@ -62,13 +54,13 @@ Click a tree to open it in the web version, with every dataset, legend and setti
       <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="docs/_static/examples/showcase.jpg" alt="GTDB bacterial tree" width="400"></a><br>
       <b>GTDB bacterial tree</b><br>
       <sub>396 species in a circular layout, with genus ranges, genome quality symbols, heatmaps, genome size bars and binary traits.</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><b>▶ Open in the web version</b></a> · <a href="examples/showcase/showcase.toml"><code>showcase.toml</code></a>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square"></a> <a href="examples/showcase/showcase.toml"><code>showcase.toml</code></a>
     </td>
     <td align="center" valign="top" width="50%">
       <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img src="docs/_static/examples/bacteria_timetree.jpg" alt="Dated tree of Bacteria" width="400"></a><br>
       <b>Dated tree of Bacteria</b><br>
       <sub>A time tree on the geological time scale, with node age intervals, branches colored by lifestyle and the Great Oxidation Event. Adapted from <a href="https://doi.org/10.1126/science.adp1853">Davín et al. 2025</a> (<a href="https://doi.org/10.6084/m9.figshare.23899299">data</a>, CC BY 4.0).</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><b>▶ Open in the web version</b></a> · <a href="examples/showcase/bacteria_timetree.toml"><code>bacteria_timetree.toml</code></a>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square"></a> <a href="examples/showcase/bacteria_timetree.toml"><code>bacteria_timetree.toml</code></a>
     </td>
   </tr>
   <tr>
@@ -76,13 +68,13 @@ Click a tree to open it in the web version, with every dataset, legend and setti
       <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img src="docs/_static/examples/HgcA_MSA.jpg" alt="HgcA gene tree with alignment" width="400"></a><br>
       <b>HgcA gene tree with alignment</b><br>
       <sub>HgcA sequences from sediment metagenomes, colored by phylum, beside the aligned core motif with its consensus and conservation.</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><b>▶ Open in the web version</b></a> · <a href="examples/showcase/HgcA_MSA.toml"><code>HgcA_MSA.toml</code></a>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square"></a> <a href="examples/showcase/HgcA_MSA.toml"><code>HgcA_MSA.toml</code></a>
     </td>
     <td align="center" valign="top" width="50%">
       <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img src="docs/_static/examples/methanogen_MAGs.jpg" alt="Methanogen genomes and their metabolism" width="400"></a><br>
       <b>Methanogen genomes and their metabolism</b><br>
       <sub>Methanogen MAGs grouped by clade, beside the marker genes of each methanogenesis pathway.</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><b>▶ Open in the web version</b></a> · <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square"></a> <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
     </td>
   </tr>
 </table>
