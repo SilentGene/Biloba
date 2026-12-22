@@ -51,30 +51,30 @@ Click a tree to open it in the web version, with every dataset, legend and setti
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="docs/_static/examples/showcase.jpg" alt="GTDB bacterial tree" width="400"></a><br>
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="docs/_static/examples/showcase.jpg" alt="GTDB bacterial tree" width="400"></a><br>
       <b>GTDB bacterial tree</b><br>
-      <sub>396 species in a circular layout, with genus ranges, genome quality symbols, heatmaps, genome size bars and binary traits.</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square"></a> <a href="examples/showcase/showcase.toml"><code>showcase.toml</code></a>
+      <sub>396 species in a circular layout, with genus ranges, genome quality symbols, heatmaps, genome size bars and binary traits.</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/showcase.toml"><code>showcase.toml</code></a>
     </td>
     <td align="center" valign="top" width="50%">
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img src="docs/_static/examples/bacteria_timetree.jpg" alt="Dated tree of Bacteria" width="400"></a><br>
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img src="docs/_static/examples/bacteria_timetree.jpg" alt="Dated tree of Bacteria" width="400"></a><br>
       <b>Dated tree of Bacteria</b><br>
-      <sub>A time tree on the geological time scale, with node age intervals, branches colored by lifestyle and the Great Oxidation Event. Adapted from <a href="https://doi.org/10.1126/science.adp1853">Davín et al. 2025</a> (<a href="https://doi.org/10.6084/m9.figshare.23899299">data</a>, CC BY 4.0).</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square"></a> <a href="examples/showcase/bacteria_timetree.toml"><code>bacteria_timetree.toml</code></a>
+      <sub>A time tree on the geological time scale, with node age intervals, branches colored by lifestyle and the Great Oxidation Event. Adapted from <a href="https://doi.org/10.1126/science.adp1853">Davín et al. 2025</a> (<a href="https://doi.org/10.6084/m9.figshare.23899299">data</a>, CC BY 4.0).</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/bacteria_timetree.toml"><code>bacteria_timetree.toml</code></a>
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img src="docs/_static/examples/HgcA_MSA.jpg" alt="HgcA gene tree with alignment" width="400"></a><br>
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img src="docs/_static/examples/HgcA_MSA.jpg" alt="HgcA gene tree with alignment" width="400"></a><br>
       <b>HgcA gene tree with alignment</b><br>
-      <sub>HgcA sequences from sediment metagenomes, colored by phylum, beside the aligned core motif with its consensus and conservation.</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square"></a> <a href="examples/showcase/HgcA_MSA.toml"><code>HgcA_MSA.toml</code></a>
+      <sub>HgcA sequences from sediment metagenomes, colored by phylum, beside the aligned core motif with its consensus and conservation.</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/HgcA_MSA.toml"><code>HgcA_MSA.toml</code></a>
     </td>
     <td align="center" valign="top" width="50%">
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img src="docs/_static/examples/methanogen_MAGs.jpg" alt="Methanogen genomes and their metabolism" width="400"></a><br>
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img src="docs/_static/examples/methanogen_MAGs.jpg" alt="Methanogen genomes and their metabolism" width="400"></a><br>
       <b>Methanogen genomes and their metabolism</b><br>
-      <sub>Methanogen MAGs grouped by clade, beside the marker genes of each methanogenesis pathway.</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square"></a> <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
+      <sub>Methanogen MAGs grouped by clade, beside the marker genes of each methanogenesis pathway.</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
     </td>
   </tr>
 </table>

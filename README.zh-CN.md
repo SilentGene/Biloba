@@ -51,30 +51,30 @@ Windows、macOS 和 Linux 的安装包在 [Releases 页面](https://github.com/S
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="docs/_static/examples/showcase.jpg" alt="GTDB 细菌树" width="400"></a><br>
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="docs/_static/examples/showcase.jpg" alt="GTDB 细菌树" width="400"></a><br>
       <b>GTDB 细菌树</b><br>
-      <sub>环形布局的 396 个物种，带有属的彩色范围、基因组质量符号、热图、基因组大小柱状图和二分数据。</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square"></a> <a href="examples/showcase/showcase.toml"><code>showcase.toml</code></a>
+      <sub>环形布局的 396 个物种，带有属的彩色范围、基因组质量符号、热图、基因组大小柱状图和二分数据。</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/showcase.toml"><code>showcase.toml</code></a>
     </td>
     <td align="center" valign="top" width="50%">
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img src="docs/_static/examples/bacteria_timetree.jpg" alt="细菌定年树" width="400"></a><br>
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img src="docs/_static/examples/bacteria_timetree.jpg" alt="细菌定年树" width="400"></a><br>
       <b>细菌定年树</b><br>
-      <sub>配有地质年代表的时间树，显示节点年龄区间、按生活方式着色的分支以及大氧化事件。改编自 <a href="https://doi.org/10.1126/science.adp1853">Davín et al. 2025</a>（<a href="https://doi.org/10.6084/m9.figshare.23899299">数据</a>，CC BY 4.0）。</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square"></a> <a href="examples/showcase/bacteria_timetree.toml"><code>bacteria_timetree.toml</code></a>
+      <sub>配有地质年代表的时间树，显示节点年龄区间、按生活方式着色的分支以及大氧化事件。改编自 <a href="https://doi.org/10.1126/science.adp1853">Davín et al. 2025</a>（<a href="https://doi.org/10.6084/m9.figshare.23899299">数据</a>，CC BY 4.0）。</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/bacteria_timetree.toml"><code>bacteria_timetree.toml</code></a>
     </td>
   </tr>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img src="docs/_static/examples/HgcA_MSA.jpg" alt="HgcA 基因树与序列比对" width="400"></a><br>
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img src="docs/_static/examples/HgcA_MSA.jpg" alt="HgcA 基因树与序列比对" width="400"></a><br>
       <b>HgcA 基因树与序列比对</b><br>
-      <sub>来自沉积物宏基因组的 HgcA 序列，按门着色，旁边是核心基序的序列比对及其共有序列和保守性。</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square"></a> <a href="examples/showcase/HgcA_MSA.toml"><code>HgcA_MSA.toml</code></a>
+      <sub>来自沉积物宏基因组的 HgcA 序列，按门着色，旁边是核心基序的序列比对及其共有序列和保守性。</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/HgcA_MSA.toml"><code>HgcA_MSA.toml</code></a>
     </td>
     <td align="center" valign="top" width="50%">
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img src="docs/_static/examples/methanogen_MAGs.jpg" alt="产甲烷菌基因组与代谢潜力" width="400"></a><br>
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img src="docs/_static/examples/methanogen_MAGs.jpg" alt="产甲烷菌基因组与代谢潜力" width="400"></a><br>
       <b>产甲烷菌基因组与代谢潜力</b><br>
-      <sub>按分支分组的产甲烷菌 MAG，旁边是各产甲烷途径的标记基因。</sub><br>
-      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square"></a> <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
+      <sub>按分支分组的产甲烷菌 MAG，旁边是各产甲烷途径的标记基因。</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
     </td>
   </tr>
 </table>
