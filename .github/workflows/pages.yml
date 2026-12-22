@@ -34,7 +34,7 @@ jobs:
       - run: npm ci
       - run: npm test
       # The web version into dist/app, the home page and its images around it, and the
-      # showcase project opened by app/?open=examples/showcase/showcase.toml
+      # example projects opened by app/?open=examples/showcase/<name>.toml
       # (scripts/build-site.js).
       - run: npm run build:pages
       # The documentation goes into dist/docs after the front end, because

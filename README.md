@@ -52,6 +52,87 @@ Installers for Windows, macOS and Linux are on the [Releases page](https://githu
   <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img alt="Try this tree online" src="https://img.shields.io/badge/%E2%96%B6%20Try%20this%20tree%20online-web%20version-2f6f9f?style=for-the-badge"></a>
 </p>
 
+## 🌳 Example trees
+
+Click a tree to open it in the web version, with every dataset, legend and setting ready to explore and change. In the desktop app, they are in the Library, in the Examples collection.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="docs/_static/examples/showcase.jpg" alt="GTDB bacterial tree" width="400"></a><br>
+      <b>GTDB bacterial tree</b><br>
+      <sub>396 species in a circular layout, with genus ranges, genome quality symbols, heatmaps, genome size bars and binary traits.</sub><br>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><b>▶ Open in the web version</b></a> · <a href="examples/showcase/showcase.toml"><code>showcase.toml</code></a>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img src="docs/_static/examples/bacteria_timetree.jpg" alt="Dated tree of Bacteria" width="400"></a><br>
+      <b>Dated tree of Bacteria</b><br>
+      <sub>A time tree on the geological time scale, with node age intervals, branches colored by lifestyle and the Great Oxidation Event. Adapted from <a href="https://doi.org/10.1126/science.adp1853">Davín et al. 2025</a> (<a href="https://doi.org/10.6084/m9.figshare.23899299">data</a>, CC BY 4.0).</sub><br>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><b>▶ Open in the web version</b></a> · <a href="examples/showcase/bacteria_timetree.toml"><code>bacteria_timetree.toml</code></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img src="docs/_static/examples/HgcA_MSA.jpg" alt="HgcA gene tree with alignment" width="400"></a><br>
+      <b>HgcA gene tree with alignment</b><br>
+      <sub>HgcA sequences from sediment metagenomes, colored by phylum, beside the aligned core motif with its consensus and conservation.</sub><br>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><b>▶ Open in the web version</b></a> · <a href="examples/showcase/HgcA_MSA.toml"><code>HgcA_MSA.toml</code></a>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img src="docs/_static/examples/methanogen_MAGs.jpg" alt="Methanogen genomes and their metabolism" width="400"></a><br>
+      <b>Methanogen genomes and their metabolism</b><br>
+      <sub>Methanogen MAGs grouped by clade, beside the marker genes of each methanogenesis pathway.</sub><br>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><b>▶ Open in the web version</b></a> · <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
+    </td>
+  </tr>
+</table>
+
+## 📸 Screenshots
+
+<p align="center">
+  <a href="docs/_static/screenshots/main-window.jpg"><img src="docs/_static/screenshots/main-window.jpg" alt="Everything in one window" width="100%"></a>
+</p>
+<p align="center"><b>Everything in one window</b><br><sub>Datasets, legends and notes on the left, the tree in the middle, and its settings on the right.</sub></p>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/time-tree.jpg"><img src="docs/_static/screenshots/time-tree.jpg" alt="More room for the tree" width="400"></a><br>
+      <b>More room for the tree</b><br>
+      <sub>Fold both side panels away; several files stay open in tabs.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/start-page.jpg"><img src="docs/_static/screenshots/start-page.jpg" alt="Start page" width="400"></a><br>
+      <b>Start page</b><br>
+      <sub>Import a tree, open a project, or go on with a recent file.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/dataset-settings.jpg"><img src="docs/_static/screenshots/dataset-settings.jpg" alt="Dataset settings and table" width="400"></a><br>
+      <b>Dataset settings and table</b><br>
+      <sub>Change how a dataset looks and edit its rows like a spreadsheet; the tree follows at once.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/dataset-toml.jpg"><img src="docs/_static/screenshots/dataset-toml.jpg" alt="Datasets are plain text" width="400"></a><br>
+      <b>Datasets are plain text</b><br>
+      <sub>Every dataset can also be edited directly as TOML.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/library.jpg"><img src="docs/_static/screenshots/library.jpg" alt="Library" width="400"></a><br>
+      <b>Library</b><br>
+      <sub>Find recent files, sort your trees into collections, and see which datasets each one holds.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/dataset-guide.jpg"><img src="docs/_static/screenshots/dataset-guide.jpg" alt="Built-in dataset guide" width="400"></a><br>
+      <b>Built-in dataset guide</b><br>
+      <sub>What each dataset type does and how to write it, explained in the app.</sub>
+    </td>
+  </tr>
+</table>
+
 ## ✨ Features
 
 - **Tree formats**: Newick, Nexus, phyloXML, NeXML and phyJSON; several trees per file, each in its own tab.
@@ -195,6 +276,22 @@ Biloba offers its operations to AI assistants (Claude Code, Claude Desktop and o
 
   You see every change the assistant makes, and Ctrl+Z undoes it.
 - **Standalone, without the app**: `npm run mcp` starts a stdio server from this source folder, for example `claude mcp add --scope user biloba -- node /path/to/Biloba/mcp/server.js`. It keeps its trees in memory until they are saved. For screenshots and image export it draws with the app's own code in a headless Edge, Chrome or Chromium already installed on the computer.
+
+### 💬 Things to ask
+
+Once connected, open a tree in Biloba and tell the assistant what you want in plain words:
+
+- **Reroot the tree**
+
+  > Use the Biloba MCP to reroot the tree I have open at its midpoint.
+
+- **Turn a table into a heatmap**
+
+  > Use the Biloba MCP to add this table of genome completeness to the open tree as a heatmap dataset.
+
+- **Design a figure for publication**
+
+  > I want to publish this tree. Here are all the metadata tables I have for it. Use the Biloba MCP and decide how best to present the tree with the different kinds of datasets.
 
 The tools, the ways to name nodes and the security rules are described in [Connecting AI assistants](https://silentgene.github.io/Biloba/docs/development/mcp.html).
 

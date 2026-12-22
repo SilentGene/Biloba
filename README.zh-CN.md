@@ -45,12 +45,93 @@ Windows、macOS 和 Linux 的安装包在 [Releases 页面](https://github.com/S
 </p>
 
 <p align="center">
-  <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="examples/showcase/Biloba_showcase.jpg" alt="Biloba 显示一棵环形的 GTDB 细菌树，带有门的颜色、属的范围、基因组质量符号、完整度和污染度热图、基因组大小柱状图以及二元性状" width="100%"></a>
+  <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="examples/showcase/Biloba_showcase.jpg" alt="Biloba 显示一棵环形的 GTDB 细菌树，带有门的颜色、属的范围、基因组质量符号、完整度和污染度热图、基因组大小柱状图以及二分数据" width="100%"></a>
 </p>
 <p align="center"><sub>GTDB R232 细菌树，剪枝到 396 个物种代表，带有按门着色的分支、属的彩色范围、基因组质量符号、完整度和污染度热图、基因组大小柱状图，以及模式材料 / 16S 性状。打开 <a href="examples/showcase/showcase.toml"><code>examples/showcase/showcase.toml</code></a> 即可查看。</sub></p>
 <p align="center">
   <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img alt="在线试用这棵树" src="https://img.shields.io/badge/%E2%96%B6%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8%E8%BF%99%E6%A3%B5%E6%A0%91-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=for-the-badge"></a>
 </p>
+
+## 🌳 示例树
+
+点击任意一棵树，即可在网页版中直接打开，所有数据集、图例和设置都可以随意查看和修改。在桌面版中，它们位于树库的“示例”合集里。
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><img src="docs/_static/examples/showcase.jpg" alt="GTDB 细菌树" width="400"></a><br>
+      <b>GTDB 细菌树</b><br>
+      <sub>环形布局的 396 个物种，带有属的彩色范围、基因组质量符号、热图、基因组大小柱状图和二分数据。</sub><br>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/showcase.toml"><b>▶ 在网页版中打开</b></a> · <a href="examples/showcase/showcase.toml"><code>showcase.toml</code></a>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><img src="docs/_static/examples/bacteria_timetree.jpg" alt="细菌定年树" width="400"></a><br>
+      <b>细菌定年树</b><br>
+      <sub>配有地质年代表的时间树，显示节点年龄区间、按生活方式着色的分支以及大氧化事件。改编自 <a href="https://doi.org/10.1126/science.adp1853">Davín et al. 2025</a>（<a href="https://doi.org/10.6084/m9.figshare.23899299">数据</a>，CC BY 4.0）。</sub><br>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/bacteria_timetree.toml"><b>▶ 在网页版中打开</b></a> · <a href="examples/showcase/bacteria_timetree.toml"><code>bacteria_timetree.toml</code></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><img src="docs/_static/examples/HgcA_MSA.jpg" alt="HgcA 基因树与序列比对" width="400"></a><br>
+      <b>HgcA 基因树与序列比对</b><br>
+      <sub>来自沉积物宏基因组的 HgcA 序列，按门着色，旁边是核心基序的序列比对及其共有序列和保守性。</sub><br>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/HgcA_MSA.toml"><b>▶ 在网页版中打开</b></a> · <a href="examples/showcase/HgcA_MSA.toml"><code>HgcA_MSA.toml</code></a>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img src="docs/_static/examples/methanogen_MAGs.jpg" alt="产甲烷菌基因组与代谢潜力" width="400"></a><br>
+      <b>产甲烷菌基因组与代谢潜力</b><br>
+      <sub>按分支分组的产甲烷菌 MAG，旁边是各产甲烷途径的标记基因。</sub><br>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><b>▶ 在网页版中打开</b></a> · <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
+    </td>
+  </tr>
+</table>
+
+## 📸 界面截图
+
+<p align="center">
+  <a href="docs/_static/screenshots/main-window.jpg"><img src="docs/_static/screenshots/main-window.jpg" alt="一个窗口，一目了然" width="100%"></a>
+</p>
+<p align="center"><b>一个窗口，一目了然</b><br><sub>左侧是数据集、图例和备注，中间是树，右侧是各项设置。</sub></p>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/time-tree.jpg"><img src="docs/_static/screenshots/time-tree.jpg" alt="给树更多空间" width="400"></a><br>
+      <b>给树更多空间</b><br>
+      <sub>两侧面板都可以收起；多个文件以标签页同时打开。</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/start-page.jpg"><img src="docs/_static/screenshots/start-page.jpg" alt="起始页" width="400"></a><br>
+      <b>起始页</b><br>
+      <sub>导入树、打开项目，或继续处理最近的文件。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/dataset-settings.jpg"><img src="docs/_static/screenshots/dataset-settings.jpg" alt="数据集设置与表格" width="400"></a><br>
+      <b>数据集设置与表格</b><br>
+      <sub>调整数据集的外观，像电子表格一样编辑每一行，树会立即更新。</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/dataset-toml.jpg"><img src="docs/_static/screenshots/dataset-toml.jpg" alt="数据集就是纯文本" width="400"></a><br>
+      <b>数据集就是纯文本</b><br>
+      <sub>每个数据集也可以直接以 TOML 文本编辑。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/library.jpg"><img src="docs/_static/screenshots/library.jpg" alt="树库" width="400"></a><br>
+      <b>树库</b><br>
+      <sub>查找最近的文件，把树整理成合集，并查看每个文件包含哪些数据集。</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/dataset-guide.jpg"><img src="docs/_static/screenshots/dataset-guide.jpg" alt="内置数据集使用说明" width="400"></a><br>
+      <b>内置数据集使用说明</b><br>
+      <sub>在应用内说明每种数据集的作用和写法。</sub>
+    </td>
+  </tr>
+</table>
 
 ## ✨ 功能
 
@@ -143,8 +224,8 @@ D	87.21
       <sub>叶子旁的柱子，表示基因组大小或质量等数值，可以是单个或堆叠的。</sub>
     </td>
     <td align="center">
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/binary.html"><img src="docs/_static/datasets/binary.svg" alt="二元性状数据集" width="230"></a><br>
-      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/binary.html"><b>二元性状</b></a> <code>binary</code><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/binary.html"><img src="docs/_static/datasets/binary.svg" alt="二分数据" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/binary.html"><b>二分数据</b></a> <code>binary</code><br>
       <sub>每个性状一个符号：存在时实心，不存在时空心。适合表示基因或性状。</sub>
     </td>
     <td align="center">
@@ -185,6 +266,22 @@ Biloba 把自己的操作提供给 AI 助手（Claude Code、Claude Desktop 和�
 
   助手做的每一处改动你都能看到，按 Ctrl+Z 就能撤销。
 - **独立运行，不需要应用**：在源码目录中运行 `npm run mcp` 会启动一个 stdio 服务，例如 `claude mcp add --scope user biloba -- node /path/to/Biloba/mcp/server.js`。它把树保存在内存中，直到你保存为止。截图和导出图片时，它会在电脑上已安装的 Edge、Chrome 或 Chromium 无头模式中用应用自己的代码绘图。
+
+### 💬 试着这样对 AI 说
+
+连接好之后，在 Biloba 中打开一棵树，用平常说话的方式告诉助手你想做什么：
+
+- **重定根**
+
+  > 使用 Biloba MCP，帮我把正在打开的这棵树用中点置根法置根。
+
+- **把表格变成热图**
+
+  > 使用 Biloba MCP，把我提供给你的这个基因组完整度表格用 heatmap 数据集的形式添加到正在打开的树上。
+
+- **设计一张用于发表的图**
+
+  > 我想要发表这棵进化树。现在我提供给你关于这棵树的所有 metadata 表格，请使用 Biloba MCP，帮我决定怎么用各种各样的数据集美化它。
 
 工具列表、指定节点的方式和安全规则见[连接 AI 助手](https://silentgene.github.io/Biloba/docs/zh_CN/development/mcp.html)。
 
