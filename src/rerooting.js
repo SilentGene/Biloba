@@ -1,4 +1,5 @@
 import { parseNewickTree as readNewick, writeNewickTree as writeNewick } from "./io/newickText.js";
+import { rerootTree } from "./io/rerootTree.js";
 import { msg } from "./i18nCore.js";
 
 const EPSILON = 1e-12;
@@ -28,7 +29,7 @@ export function rerootNewickByMethod(source, method, { onProgress } = {}) {
 
   const edgeBaseNode = tree.getNode(result.edgeBaseNodeId);
   if (!edgeBaseNode) throw new Error(msg("Could not resolve reroot edge"));
-  tree.reroot(edgeBaseNode, result.prop);
+  rerootTree(tree, edgeBaseNode, result.prop);
   return {
     newick: writeNewick(tree),
     result: {

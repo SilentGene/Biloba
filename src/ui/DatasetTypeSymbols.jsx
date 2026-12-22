@@ -1,7 +1,8 @@
 // One small drawing per dataset type, colored by what the type does (io/projectDatasetTypes.js):
 // green for the types that style the tree, violet for tracks beside the tips, amber for the time
 // axis. Shown in the Library's dataset column (a count follows a type that is there more than once)
-// and before the type of each dataset in the sidebar's list (app/layout/DatasetList.jsx).
+// and before the type of each dataset in the sidebar's list (app/layout/DatasetList.jsx), in the
+// "New dataset" window and in the dataset guide's menu.
 import { canonicalDatasetType, datasetTypeKind, datasetTypeSummary } from "../io/projectDatasetTypes.js";
 
 const kindColors = { tree: "#1d9e75", track: "#7f77dd", time: "#ba7517", other: "#8a958d" };

@@ -9,9 +9,10 @@ the file format is described in [Datasets](../formats/dataset/index.md).
 
 - **A dataset you have**: click it in the Datasets list. Its window shows the settings at the
   top and the table below them. (**Edit Dataset TOML manually** edits the same dataset as text.)
-- **A new dataset**: click **+** beside *Datasets* and choose **New dataset…**. Pick a type
-  (they are grouped as tree styles, tracks beside the leaves and the time axis) and give it a
-  name; the table opens with the type's columns and no rows.
+- **A new dataset**: click **+** beside *Datasets*. Pick a type (they are grouped as tree
+  styles, tracks beside the leaves and the time axis) and give it a name; the table opens with
+  the type's columns and no rows. **Import dataset file…** in the same window opens a dataset
+  file instead.
 
 MSA datasets, whose data is an alignment rather than rows, have no table. The label and symbol
 style rules open the **Style Editor** window instead.

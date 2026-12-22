@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 import { assignPolar, assignUnrooted } from "../../../layout/radial.js";
 import { assignRectangular } from "../../../slantedLayout.js";
-import { datasetTrackPixelSpan, datasetTrackSlotCount } from "../../../datasets/tracks.js";
+import { datasetTrackPixelSpan } from "../../../datasets/tracks.js";
 import { expandCollapsedGeometryTree } from "../../../model/tree.js";
 import { arrayMax } from "../../../utils/numbers.js";
 import { timeAxisShown } from "../../../model/timeAxis.js";
 
 // Node positions and sizes for the current layout, before any drawing.
-export function useLayoutGeometry({ datasets, legends, settings, showAllTipLabels, tree, viewHeight, viewWidth, zoom }) {
+export function useLayoutGeometry({ datasets, settings, tree, zoom }) {
   const cx = 430;
 
   const cy = 345;
@@ -46,42 +46,9 @@ export function useLayoutGeometry({ datasets, legends, settings, showAllTipLabel
   // Datasets attached to tip labels take no room in the aligned track column.
   const attachEnabled = !isUnrooted && !(isRectangular && settings.invertTree);
 
-  const datasetSlotCount = datasetTrackSlotCount(datasets, attachEnabled);
-
-  const autoFitKey = [
-    tree.id,
-    layout,
-    datasetSlotCount,
-    legends.length,
-    settings.labelSize,
-    settings.showLabels,
-    showAllTipLabels,
-    settings.showScale,
-    settings.showTimeAxis,
-    settings.timeAxisPosition,
-    settings.layoutScaleX,
-    settings.layoutScaleY,
-    settings.boardRotation,
-    settings.radialArc,
-    settings.radialRotation,
-    settings.radialClockwise,
-    settings.rectangularRotation,
-    settings.rectangularLayoutStyle,
-    settings.collapsedStyle,
-    settings.invertTree,
-    settings.unrootedRotation,
-    settings.useBranchLengths,
-    settings.leafSorting,
-    settings.showLeafSymbol,
-    settings.leafSymbolSize,
-    settings.leafSymbolBorderWidth,
-    settings.showInternalSymbol,
-    settings.internalSymbolSize,
-    settings.internalSymbolBorderWidth,
-    zoom,
-    viewWidth,
-    viewHeight
-  ].join("|");
+  // Only another tree or layout is fitted to the canvas again. Settings, datasets and the window size
+  // keep the user's zoom (useViewportFitting, useCanvasResize).
+  const autoFitKey = [tree.id, layout].join("|");
 
   const maxDistance = Math.max(arrayMax([...geometryPositions.values()].map((value) => settings.useBranchLengths ? value.distance || 0 : value.depth || 0)), 0.000001);
 

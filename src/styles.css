@@ -1546,11 +1546,27 @@ textarea {
   color: var(--brand-green);
 }
 
-.zoom-label {
+.zoom-input {
   width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
   text-align: center;
+  font: inherit;
   font-size: 13px;
   color: #223029;
+}
+
+.zoom-input:hover:enabled {
+  border-color: #d8ddd1;
+}
+
+.zoom-input:focus {
+  border-color: var(--brand-green);
+  background: #fff;
+  outline: none;
 }
 
 .canvas-wrap {
@@ -3595,6 +3611,11 @@ textarea {
   min-width: 0;
 }
 
+/* A line has no outline color. */
+.legend-entry-style-row .ant-color-picker-trigger-disabled {
+  opacity: 0.4;
+}
+
 .slider-row {
   display: grid;
   gap: 8px;
@@ -4034,7 +4055,7 @@ textarea {
 /* Preferences → Dataset guide */
 .dataset-guide {
   display: grid;
-  grid-template-columns: 172px minmax(0, 1fr);
+  grid-template-columns: 190px minmax(0, 1fr);
   gap: 18px;
   height: min(70vh, 640px);
 }
@@ -4049,6 +4070,9 @@ textarea {
 }
 
 .dataset-guide-nav button {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -4058,6 +4082,12 @@ textarea {
   font-size: 13px;
   padding: 7px 10px;
   text-align: left;
+}
+
+/* Level with the first line of a name that wraps. */
+.dataset-guide-nav button > svg {
+  flex: 0 0 auto;
+  margin-top: calc((1lh - 14px) / 2);
 }
 
 .dataset-guide-nav button:hover {
@@ -4802,6 +4832,12 @@ textarea {
   border-radius: 4px;
 }
 
+/* Border colors: a hollow square, like the pickers with .color-picker-outline. */
+.dataset-sheet-swatch--outline {
+  border-width: 3px;
+  background: #fff;
+}
+
 .dataset-sheet-fill-handle {
   position: absolute;
   z-index: 4;
@@ -5372,6 +5408,17 @@ textarea {
   gap: 12px;
 }
 
+/* Import and the guide stand at the left, apart from Cancel and Create. */
+.new-dataset-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.new-dataset-footer > :nth-child(2) {
+  margin-right: auto;
+}
+
 .new-dataset-group h3 {
   margin: 0 0 6px;
   color: #6f7a6c;
@@ -5413,16 +5460,14 @@ textarea {
 
 .new-dataset-type-name {
   display: inline-flex;
+  overflow-wrap: anywhere;
   align-items: center;
   gap: 6px;
   font-weight: 600;
 }
 
 .new-dataset-type small {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
   color: #6f7a6c;
   font-size: 12px;
   line-height: 1.35;

@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "../../../render/canvasSize.js";
-import { legendDimensions } from "../../../model/legends.js";
+import { keepLegendsInView, legendDimensions } from "../../../model/legends.js";
 
 // Refs and view state of the canvas (viewport, hover, menus, legend focus) and floating panel placement.
-export function useCanvasViewState({ legends }) {
+export function useCanvasViewState({ legends: storedLegends }) {
   const canvasRef = useRef(null);
 
   const canvasWrapRef = useRef(null);
@@ -61,6 +61,13 @@ export function useCanvasViewState({ legends }) {
   const viewHeight = viewSize.height;
 
   const viewSizeMeasured = viewSize.measured;
+
+  // Where the legends are drawn, clicked and exported: part of each is always on the canvas. The stored
+  // positions stay as they are, so a legend returns to its place when the window grows again.
+  const legends = useMemo(
+    () => (viewSizeMeasured ? keepLegendsInView(storedLegends, { width: viewWidth, height: viewHeight }) : storedLegends),
+    [storedLegends, viewHeight, viewSizeMeasured, viewWidth]
+  );
 
   const focusedLegend = legends.find((legend) => legend.id === focusedLegendId) || null;
 
@@ -124,11 +131,11 @@ export function useCanvasViewState({ legends }) {
   return {
     activeNodeSubmenu, canvasRef, canvasWrapRef, dragDepthRef, focusedLegend, focusedLegendMetrics,
     focusedTipIdRef, hoveredLeafId, hoveredLegendId, hoveredNodeId, hoveredScaleBar,
-    isDatasetDragActive, legendDragRef, nodeMenu, nodeMenuPosition, nodeMenuRef, panRef,
+    isDatasetDragActive, legendDragRef, legends, nodeMenu, nodeMenuPosition, nodeMenuRef, panRef,
     placeFloatingPanel, pointerStartRef, previousViewSizeRef, resizeFrameRef, scaleMenu,
     setActiveNodeSubmenu, setDatasetDragActive, setFocusedLegendId, setHoveredLeafId,
     setHoveredLegendId, setHoveredNodeId, setHoveredScaleBar, setNodeMenu, setNodeMenuPosition,
     setScaleMenu, setTooltip, setTooltipPosition, setViewSize, setViewport, tooltip, tooltipPosition,
-    tooltipRef, viewHeight, viewSize, viewSizeMeasured, viewWidth, viewport
+    tooltipRef, viewHeight, viewSizeMeasured, viewWidth, viewport
   };
 }

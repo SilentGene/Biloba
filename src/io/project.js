@@ -51,6 +51,7 @@ export const projectViewSettingFields = [
   ["rectangular_layout_style", "rectangularLayoutStyle"],
   ["collapsed_style", "collapsedStyle"],
   ["invert_tree", "invertTree"],
+  ["show_root_branch", "showRootBranch"],
   ["unrooted_rotation", "unrootedRotation"],
   ["use_branch_lengths", "useBranchLengths"],
   ["label_size", "labelSize"],

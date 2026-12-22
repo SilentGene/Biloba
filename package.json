@@ -26,6 +26,7 @@
     "@codemirror/language": "^6.12.4",
     "@codemirror/legacy-modes": "^6.5.3",
     "@codemirror/lint": "^6.9.7",
+    "@fontsource/roboto": "^5.3.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@tauri-apps/api": "~2.11.1",
     "@tauri-apps/plugin-dialog": "^2.7.2",

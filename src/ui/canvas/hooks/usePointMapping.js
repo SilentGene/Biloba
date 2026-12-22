@@ -22,7 +22,7 @@ export function usePointMapping({
   ]);
 }
 
-function createPointMapping({
+export function createPointMapping({
   contentRotation, cx, cy, geometryLeafGap, geometryRectSlotCount, geometryUnrootedScale,
   isRectangular, isRooted, isSlanted, isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance,
   positions, radialInner, radialLayoutScale, radialOuter, rectLeft, rectSlotCount, rectTop,
@@ -150,7 +150,7 @@ function createPointMapping({
   }
 
   function rectangularAncestorBranch() {
-    if (!isRectangular || !isRooted) return null;
+    if (!isRectangular || !isRooted || settings.showRootBranch === false) return null;
     const rootPos = positions.get(tree.id);
     if (!rootPos) return null;
     const leafIndex = rootPos.leafIndex;

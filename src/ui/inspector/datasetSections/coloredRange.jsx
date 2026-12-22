@@ -29,7 +29,7 @@ export function addColoredRangeSections({ config, dataset, flag, sections, showT
     {
       key: "border", label: t("Border"), toggle: showToggle("range", "show_border", true, t("Show border")), children: (
         <>
-          <DatasetColorControl label={t("Color")} value={config("range", "border_color", color)} onChange={(value) => update("range", "border_color", value)} />
+          <DatasetColorControl label={t("Color")} outline value={config("range", "border_color", color)} onChange={(value) => update("range", "border_color", value)} />
           <DatasetNumberControl label={t("Width")} value={config("range", "border_width", defaultColoredRangeBorderWidth)} min={0} max={100} step={0.5} suffix="px" onChange={(value) => update("range", "border_width", value)} />
           <DatasetNumberControl label={t("Opacity")} value={config("range", "border_opacity", defaultColoredRangeBorderOpacity)} min={0} max={1} step={0.05} onChange={(value) => update("range", "border_opacity", value)} />
         </>

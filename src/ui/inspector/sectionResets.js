@@ -23,6 +23,7 @@ export function createSectionResets({ nodeLabelRange, nodeLabelRanges, update })
     rectangularLayoutStyle: defaultSettings.rectangularLayoutStyle,
     collapsedStyle: defaultSettings.collapsedStyle,
     invertTree: defaultSettings.invertTree,
+    showRootBranch: defaultSettings.showRootBranch,
     unrootedRotation: defaultSettings.unrootedRotation,
     unrootedStyle: defaultSettings.unrootedStyle,
     useBranchLengths: defaultSettings.useBranchLengths

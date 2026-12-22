@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 00:43+1000\n"
+"POT-Creation-Date: 2026-12-22 10:38+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,8 +20,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../formats/dataset/binary.md:3 ../../formats/dataset/binary.md:9
-msgid "Binary (presence/absence)"
-msgstr "二值（有/无）"
+msgid "Binary"
+msgstr "二分数据"
 
 #: ../../formats/dataset/binary.md:5
 msgid "`[[dataset.binary]]`"
@@ -34,8 +34,8 @@ msgid ""
 msgstr "每个末端旁边每个性状画一个符号：有为实心，无为空心，未知则不画。适合基因或性状的有无。"
 
 #: ../../formats/dataset/binary.md:9
-msgid "![Binary (presence/absence)](../../_static/datasets/binary.svg)"
-msgstr "![Binary (presence/absence)](../../_static/datasets/binary.svg)"
+msgid "![Binary](../../_static/datasets/binary.svg)"
+msgstr "![Binary](../../_static/datasets/binary.svg)"
 
 #: ../../formats/dataset/binary.md:11
 msgid "Settings"

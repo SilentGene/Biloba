@@ -101,7 +101,7 @@ The server keeps its trees in memory for as long as it runs. Ask the assistant t
 | `new_tree` | Open a tree from Newick text |
 | `select_tree` | Make another open tree the active one |
 | `save` | Save as a project (`.toml`), Nexus with the project embedded, Newick or Nexus |
-| `export_image` | Export the drawing as SVG, PNG, JPG or PDF |
+| `export_image` | Export the drawing as SVG, PNG, JPG or PDF (PNG and JPG are 3000 px wide at 300 dpi unless a width is given) |
 
 **Editing** (each call is one undo step)
 

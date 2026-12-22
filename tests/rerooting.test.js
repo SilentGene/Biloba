@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readNewick } from "phylojs";
+import { rerootNewickAtNodeId } from "../src/io/newick.js";
+import { displaySupport, nodeName, parseNewickTree } from "../src/io/newickText.js";
 import { rerootNewickByMethod } from "../src/rerooting.js";
 
 const tree = "((A:1,B:1):1,(C:1,(D:1,E:6):1):1);";
@@ -105,4 +107,61 @@ test("fast MinVAR and MAD choose the same root as the simple reference version",
       assert.ok(Math.abs(actual.result.score - expected.result.score) < 1e-9, `${method} on ${newick}`);
     }
   }
+});
+
+// Every branch with a support value, as "tips on the side without A" -> value.
+function supportBySplit(newick) {
+  const { root } = parseNewickTree(newick);
+  const tipsOf = (node) => (node.children.length ? node.children.flatMap(tipsOf) : [node.label]);
+  const all = tipsOf(root).sort();
+  const splits = {};
+  const visit = (node) => {
+    const support = displaySupport(node);
+    if (support !== undefined) {
+      const below = tipsOf(node).sort();
+      const side = below.includes("A") ? all.filter((tip) => !below.includes(tip)) : below;
+      const key = side.join("");
+      assert.ok(splits[key] === undefined || splits[key] === support, `${key} has two values`);
+      splits[key] = support;
+    }
+    node.children.forEach(visit);
+  };
+  visit(root);
+  return splits;
+}
+
+const supportTree = "(A:1,B:1,((C:1,D:1)11:1,((E:1,F:1)33:1,(G:1,H:1)44:1)22:1)55:1);";
+
+test("rerooting at any node keeps every support value on its branch", () => {
+  const variants = [
+    supportTree,
+    // A root with two children: the value of its branch on both sides, or on one.
+    "((A:1,B:1)55:1,((C:1,D:1)11:1,((E:1,F:1)33:1,(G:1,H:1)44:1)22:1)55:1);",
+    "((A:1,B:1):1,((C:1,D:1)11:1,((E:1,F:1)33:1,(G:1,H:1)44:1)22:1)55:1);",
+    "((A:1,B:1)55:1,((C:1,D:1)11:1,((E:1,F:1)33:1,(G:1,H:1)44:1)22:1):1);",
+    supportTree.replace(/\)(\d\d)/g, ")[&posterior=0.$1]")
+  ];
+  for (const source of variants) {
+    const expected = supportBySplit(source);
+    assert.equal(Object.keys(expected).length, 5);
+    for (const node of parseNewickTree(source).nodeList) {
+      if (!node.parent) continue;
+      assert.deepEqual(supportBySplit(rerootNewickAtNodeId(source, `n-${node.id}`)), expected);
+    }
+  }
+});
+
+test("midpoint, MinVAR and MAD keep every support value on its branch", () => {
+  const source = supportTree.replace("E:1", "E:9");
+  for (const method of ["midpoint", "minvar", "mad"]) {
+    assert.deepEqual(supportBySplit(rerootNewickByMethod(source, method).newick), supportBySplit(source));
+  }
+});
+
+test("rerooting moves support values but not the names of nodes", () => {
+  const source = "(A:1,B:1,((C:1,D:1)x[&support=11]:1,((E:1,F:1)y[&support=33]:1,(G:1,H:1)44:1)z[&support=22]:1)w[&support=55]:1);";
+  const target = parseNewickTree(source).nodeList.find((node) => node.label === "y");
+  const next = rerootNewickAtNodeId(source, `n-${target.id}`);
+  assert.deepEqual(supportBySplit(next), supportBySplit(source));
+  assert.deepEqual(parseNewickTree(next).nodeList.map(nodeName).filter((name) => /^[w-z]$/.test(name)).sort(), ["w", "x", "y", "z"]);
 });

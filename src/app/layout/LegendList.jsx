@@ -7,17 +7,19 @@ import { PencilSparkles } from "../../ui/icons/PencilSparkles.js";
 import { useLanguage } from "../../i18n.jsx";
 
 // The legend groups of the current file, like the dataset list: add (inferred from a dataset or
-// by hand), show/hide, open one's settings (where it is deleted).
+// the branch label symbols of support values, or by hand), show/hide, open one's settings (where it is deleted).
 export function LegendList() {
   const { t } = useLanguage();
   const {
-    addInferredLegend, addManualLegend, datasets, legends, selectLegendForEditing,
-    selectedDataset, selectedLegendId, settingsLegendId, toggleLegendVisibility
+    addInferredLegend, addManualLegend, addSupportLegend, datasets, legends, selectLegendForEditing,
+    selectedDataset, selectedLegendId, settingsLegendId, supportLegend, toggleLegendVisibility
   } = useAppContext();
   const [inferenceOpen, setInferenceOpen] = useState(false);
 
+  const canInfer = datasets.length > 0 || Boolean(supportLegend);
+
   const addItems = [
-    { key: "infer", icon: <PencilSparkles size={14} />, label: t("Auto-infer"), disabled: !datasets.length, title: datasets.length ? t("Choose a dataset to infer from") : t("Import a dataset first") },
+    { key: "infer", icon: <PencilSparkles size={14} />, label: t("Auto-infer"), disabled: !canInfer, title: canInfer ? t("Choose a dataset to infer from") : t("Import a dataset first") },
     { key: "manual", icon: <Plus size={14} />, label: t("Manually") }
   ];
   const chooseAdd = ({ key }) => {
@@ -91,11 +93,16 @@ export function LegendList() {
       <LegendInferenceDialog
         open={inferenceOpen}
         datasets={datasets}
+        supportLegend={supportLegend}
         preferredDatasetId={selectedDataset}
         onCancel={() => setInferenceOpen(false)}
         onConfirm={(datasetId) => {
           setInferenceOpen(false);
           addInferredLegend(datasetId);
+        }}
+        onConfirmSupport={() => {
+          setInferenceOpen(false);
+          addSupportLegend();
         }}
       />
     </section>

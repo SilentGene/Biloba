@@ -79,6 +79,7 @@ export function ColoredRangeForm() {
           {draft.showBorder !== false && (
             <Form.Item label={t("Border color")}>
               <FloatingStyleColorPicker
+                outline
                 value={draft.borderColor || draft.color}
                 showText
                 onChange={(color) => onDraftChange({ borderColor: colorToHex(color, draft.borderColor || draft.color) })}

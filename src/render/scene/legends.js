@@ -1,9 +1,18 @@
-import { legendDimensions, normalizeLegend } from "../../model/legends.js";
+import { isLegendLine, legendDimensions, normalizeLegend } from "../../model/legends.js";
 
 // Legend groups drawn over the canvas.
 export function createLegendDrawing({ createLine, createText, legendGroup, legends, scope }) {
   function drawLegendSymbol(legend, entry, center) {
     const radius = legend.symbolSize / 2;
+    if (isLegendLine(entry.shape)) {
+      if (entry.strokeWidth <= 0) return;
+      legendGroup.addChild(createLine([center[0] - radius, center[1]], [center[0] + radius, center[1]], {
+        strokeColor: entry.fillColor, strokeWidth: entry.strokeWidth, strokeCap: "butt", opacity: 1,
+        // Three dashes that fill the symbol's width from end to end.
+        dashArray: entry.shape === "dashed_line" ? [legend.symbolSize * 0.24, legend.symbolSize * 0.14] : undefined
+      }));
+      return;
+    }
     let symbol;
     if (entry.shape === "circle") {
       symbol = new scope.Path.Circle({ center, radius });
@@ -37,7 +46,7 @@ export function createLegendDrawing({ createLine, createText, legendGroup, legen
         point: [legend.x, legend.y],
         size: [metrics.width, metrics.height],
         radius: 3,
-        fillColor: legend.backgroundColor,
+        fillColor: legend.showBackground ? legend.backgroundColor : null,
         strokeColor: legend.showBorder && legend.borderWidth > 0 ? legend.borderColor : null,
         strokeWidth: legend.showBorder ? legend.borderWidth : 0
       });

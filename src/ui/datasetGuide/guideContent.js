@@ -510,7 +510,7 @@ const en = {
     stepsHeading: "Using a dataset",
     steps: [
       "Open a tree first.",
-      "Drag a dataset file onto the window, or click + next to Datasets in the left sidebar and choose \"Import dataset file…\"; \"New dataset…\" there starts an empty dataset of the type you pick.",
+      "Drag a dataset file onto the window, or click + next to Datasets in the left sidebar and choose \"Import dataset file…\" in the window that opens. The same window starts an empty dataset of the type you pick.",
       "The dataset appears in the Datasets list. Click it to open a window with its settings, hide it with its eye button, or drag to reorder the tracks.",
       "To change the rows, edit the table below the settings in the dataset's window: a table like a spreadsheet, whose edits show on the tree at once, which takes rows pasted from Excel and marks values Biloba cannot read. To change the file itself, choose \"Edit Dataset TOML manually\"; errors point at the line to fix.",
       "Datasets are saved inside the project file, so they come back when you open the project.",
@@ -633,7 +633,7 @@ const en = {
       settings: enSettings.bar,
     },
     binary: {
-      name: "Binary (presence/absence)",
+      name: "Binary",
       summary: "One symbol per trait beside each leaf: filled when present, outlined when absent, left out when unknown. Good for genes or traits.",
       columns: [
         ["id", "Leaf name."],
@@ -687,7 +687,7 @@ const zhCN = {
     stepsHeading: "使用步骤",
     steps: [
       "先打开一棵树。",
-      "把数据集文件拖进窗口，或点击左侧边栏“Datasets”旁边的 + 并选择“Import dataset file…”；选“New dataset…”可新建一个所选类型的空数据集。",
+      "把数据集文件拖进窗口，或点击左侧边栏“Datasets”旁边的 +，在打开的窗口里点“Import dataset file…”。在同一窗口里也可以选择类型，新建一个空数据集。",
       "数据集会出现在数据集列表里。点击它会打开一个窗口来修改它的设置；点眼睛按钮可以隐藏；拖动可以调整轨道顺序。",
       "要修改数据行，直接编辑数据集窗口中设置下方的表格：这是一个类似电子表格的表格，修改会立即显示在树上，可以粘贴从 Excel 复制的行，Biloba 读不懂的值会被标出。要直接修改文件内容，选择“Edit Dataset TOML manually”；有错误时会指出是哪一行。",
       "数据集会保存在项目文件里，下次打开项目时还在。",
@@ -709,7 +709,7 @@ const zhCN = {
     paragraphs: ["id 列说明这一行对应哪些末端或节点。能写什么取决于数据集类型："],
     head: ["id", "含义", "适用于"],
     rows: [
-      ["GCA_001234", "名称为此的末端（热图、柱状图、二值数据集不区分大小写）。", "除时间标尺外的所有类型"],
+      ["GCA_001234", "名称为此的末端（热图、柱状图和二分数据不区分大小写）。", "除时间标尺外的所有类型"],
       ["LeafA|LeafB", "这两个末端的最近共同祖先所代表的 clade。末端标签和色带作用于其中所有末端；节点符号、分支样式和色块作用于这个祖先节点。", "末端标签、节点符号、分支样式、色块、色带"],
       ["CONTAINS==GCA", "名称包含 GCA 的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
       ["NOT_CONTAINS==GCA", "名称不包含 GCA 的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
@@ -719,7 +719,7 @@ const zhCN = {
       ["CONTAINS_I==ref", "在 == 前加 _I 表示不区分大小写（以上每种写法都可用）。匹配的是树文件里的原始名称，不是改过的标签。", "末端标签、节点符号、分支样式、色块、色带"],
       ["n-150", "Biloba 内部的节点编号（末端标签和色带作用于其下的末端）。只适用于完全相同的树文本；尽量用 LeafA|LeafB。", "末端标签、节点符号、分支样式、色块、色带"],
     ],
-    note: "热图、柱状图、二值和序列比对数据集的每一行必须准确写出一个末端名称。时间标尺的每一行表示时间轴上的一个区间，不对应末端。",
+    note: "热图、柱状图、二分数据和序列比对的每一行必须准确写出一个末端名称。时间标尺的每一行表示时间轴上的一个区间，不对应末端。",
   },
   types: {
     leaf_label: {
@@ -810,7 +810,7 @@ const zhCN = {
       settings: zhCNSettings.bar,
     },
     binary: {
-      name: "二值（有/无）",
+      name: "二分数据",
       summary: "每个末端旁边每个性状画一个符号：有为实心，无为空心，未知则不画。适合基因或性状的有无。",
       columns: [
         ["id", "末端名称。"],
@@ -866,7 +866,7 @@ const zhTW = {
     stepsHeading: "使用步驟",
     steps: [
       "先開啟一棵樹。",
-      "把資料集檔案拖進視窗，或點左側邊欄「Datasets」旁的 + 並選「Import dataset file…」；選「New dataset…」可新增一個所選類型的空資料集。",
+      "把資料集檔案拖進視窗，或點左側邊欄「Datasets」旁的 +，在開啟的視窗裡點「Import dataset file…」。在同一視窗裡也可以選擇類型，新增一個空資料集。",
       "資料集會出現在資料集清單中。點它可在右側面板修改設定；點眼睛按鈕可隱藏；拖曳可調整軌道順序。",
       "要修改資料列，直接編輯資料集視窗中設定下方的表格：這是一個類似試算表的表格，修改會立即顯示在樹上，可以貼上從 Excel 複製的列，Biloba 讀不懂的值會被標出。要直接修改檔案內容，選「Edit Dataset TOML manually」；有錯誤時會指出是哪一行。",
       "資料集會儲存在專案檔中，下次開啟專案時還在。",
@@ -888,7 +888,7 @@ const zhTW = {
     paragraphs: ["id 欄說明這一列對應哪些末端或節點。能寫什麼取決於資料集類型："],
     head: ["id", "含義", "適用於"],
     rows: [
-      ["GCA_001234", "名稱為此的末端（熱圖、長條圖、二值資料集不分大小寫）。", "除時間標尺外的所有類型"],
+      ["GCA_001234", "名稱為此的末端（熱圖、長條圖和二分資料不分大小寫）。", "除時間標尺外的所有類型"],
       ["LeafA|LeafB", "這兩個末端的最近共同祖先所代表的 clade。末端標籤和色帶作用於其中所有末端；節點符號、分支樣式和色塊作用於這個祖先節點。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
       ["CONTAINS==GCA", "名稱包含 GCA 的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
       ["NOT_CONTAINS==GCA", "名稱不包含 GCA 的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
@@ -898,7 +898,7 @@ const zhTW = {
       ["CONTAINS_I==ref", "在 == 前加 _I 表示不分大小寫（以上每種寫法都可用）。比對的是樹檔案裡的原始名稱，不是改過的標籤。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
       ["n-150", "Biloba 內部的節點編號（末端標籤和色帶作用於其下的末端）。只適用於完全相同的樹文字；盡量用 LeafA|LeafB。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
     ],
-    note: "熱圖、長條圖、二值和序列比對資料集的每一列必須準確寫出一個末端名稱。時間標尺的每一列表示時間軸上的一個區間，不對應末端。",
+    note: "熱圖、長條圖、二分資料和序列比對的每一列必須準確寫出一個末端名稱。時間標尺的每一列表示時間軸上的一個區間，不對應末端。",
   },
   types: {
     leaf_label: { ...zhCN.types.leaf_label, settings: zhTWSettings.leaf_label, name: "末端標籤", summary: "改變末端標籤的樣子：顏色、背景、大小、粗體/斜體，或替換文字。", columns: [["font_size", "標籤大小，大於 0 的數字。"], ["font_style", "Normal、Bold、Italic 或 Bold-Italic。"], ["font_color", "文字顏色，例如 #d62728。"], ["background_color", "標籤背景色。"], ["new_label", "用來取代末端名稱顯示的文字。用 <i>…</i> 包住的文字顯示為斜體，例如 CdhD <i>Methanosarcina</i>。"]] },
@@ -914,7 +914,7 @@ const zhTW = {
       summary: "在末端旁畫長條，每欄一組長條（或長條的一段），用於基因組大小、品質等數值。",
       columns: [["id", "末端名稱。"], ["其他任意欄", "一組長條；儲存格是數字。"]],
     },
-    binary: { ...zhCN.types.binary, settings: zhTWSettings.binary, name: "二值（有/無）", summary: "每個末端旁每個性狀畫一個符號：有為實心，無為空心，未知則不畫。適合基因或性狀的有無。", columns: [["id", "末端名稱。"], ["其他任意欄", "一個性狀：1 = 實心符號，0 = 空心，-1 = 不畫。"]] },
+    binary: { ...zhCN.types.binary, settings: zhTWSettings.binary, name: "二分資料", summary: "每個末端旁每個性狀畫一個符號：有為實心，無為空心，未知則不畫。適合基因或性狀的有無。", columns: [["id", "末端名稱。"], ["其他任意欄", "一個性狀：1 = 實心符號，0 = 空心，-1 = 不畫。"]] },
     MSA: {
       ...zhCN.types.MSA,
       settings: zhTWSettings.MSA,

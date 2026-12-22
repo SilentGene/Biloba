@@ -295,7 +295,7 @@ export const automationTools = [
   },
   {
     name: "update_legend",
-    description: "Change a legend (by id or title): title, show_title, x, y (canvas px), entries (replaces the list), show_border, show_divider, background_color, border_color, border_width, title_color, text_color, title_size, text_size, symbol_size, category_gap.",
+    description: "Change a legend (by id or title): title, show_title, x, y (canvas px), entries (replaces the list; shape is square, circle, triangle, diamond, star, line or dashed_line; the lines are horizontal, in color, stroke_width thick), show_border, show_divider, show_background, background_color, border_color, border_width, title_color, text_color, title_size, text_size, symbol_size, category_gap.",
     inputSchema: {
       type: "object",
       properties: {
@@ -307,6 +307,7 @@ export const automationTools = [
         y: { type: "number" },
         show_border: { type: "boolean" },
         show_divider: { type: "boolean" },
+        show_background: { type: "boolean" },
         background_color: color,
         border_color: color,
         border_width: { type: "number" },
@@ -379,7 +380,7 @@ export const imageTools = [
     inputSchema: object({
       path: { type: "string" },
       format: { type: "string", enum: ["svg", "png", "jpg", "pdf"] },
-      width: { type: "integer", minimum: 200, maximum: 4000, description: "png, jpg: image width in px (default: the drawing's own size)." }
+      width: { type: "integer", minimum: 200, maximum: 4000, description: "png, jpg: image width in px (default 3000, at 300 dpi)." }
     }, ["path"])
   }
 ];

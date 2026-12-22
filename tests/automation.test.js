@@ -200,9 +200,12 @@ test("style rules, legends, view settings and tip label replacement", async () =
 
   const legend = await session.run("add_legend", { title: "Groups", entries: [{ label: "One", color: "blue", shape: "circle" }] });
   assert.equal(legend.legend.entries[0].color, "#1f77b4");
-  await session.run("update_legend", { legend: "Groups", title: "Clades", x: 300 });
+  const line = await session.run("update_legend", { legend: "Groups", entries: [{ label: "One", color: "blue", shape: "line", stroke_width: 3 }] });
+  assert.equal(line.legend.entries[0].shape, "line");
+  await session.run("update_legend", { legend: "Groups", title: "Clades", x: 300, show_background: false });
   assert.equal(session.present.legends[0].title, "Clades");
   assert.equal(session.present.legends[0].x, 300);
+  assert.equal(session.present.legends[0].showBackground, false);
 
   await session.run("set_view_settings", { settings: { layout: "radial", labelSize: 9, showScale: false } });
   assert.equal(session.present.settings.layout, "radial");

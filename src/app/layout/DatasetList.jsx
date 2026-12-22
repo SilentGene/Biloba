@@ -6,7 +6,6 @@ import {
   Plus
 } from "lucide-react";
 import { useRef } from "react";
-import { Dropdown } from "antd";
 import { useAppContext } from "../AppContext.js";
 import { datasetShownInLayout } from "../../datasets/tracks.js";
 import { DatasetTypeSymbol } from "../../ui/DatasetTypeSymbols.jsx";
@@ -22,7 +21,6 @@ export function DatasetList() {
     finishDatasetDrag,
     moveDataset,
     moveDatasetByOffset,
-    openDatasetFiles,
     setNewDatasetOpen,
     selectDatasetForEditing,
     selectedDataset,
@@ -79,21 +77,9 @@ export function DatasetList() {
       <div className="sidebar-section-title">
         <ChevronDown size={14} />
         <h2>{t("Datasets")}</h2>
-        <Dropdown
-          trigger={["click"]}
-          placement="bottomRight"
-          menu={{
-            items: [
-              { key: "import", label: t("Import dataset file…") },
-              { key: "new", label: t("New dataset…") }
-            ],
-            onClick: ({ key }) => (key === "import" ? openDatasetFiles() : setNewDatasetOpen(true))
-          }}
-        >
-          <button type="button" aria-label={t("Add dataset")} title={t("Add dataset")}>
-            <Plus size={15} />
-          </button>
-        </Dropdown>
+        <button type="button" aria-label={t("Add dataset")} title={t("Add dataset")} onClick={() => setNewDatasetOpen(true)}>
+          <Plus size={15} />
+        </button>
       </div>
       <div className="sidebar-list dataset-list">
         {datasets.length === 0 && (

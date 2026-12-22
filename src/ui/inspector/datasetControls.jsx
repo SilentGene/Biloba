@@ -176,10 +176,11 @@ export function DatasetOptionalRow({ label, checked, onChange, children }) {
   );
 }
 
-export function DatasetColorControl({ label, value, onChange, fallback = "#000000" }) {
+// `outline` as in DatasetSwatch.
+export function DatasetColorControl({ label, value, onChange, fallback = "#000000", outline = false }) {
   return (
     <AppearanceControlRow label={label}>
-      <FloatingStyleColorPicker value={value || fallback} showText onChangeComplete={(color) => onChange(colorToHex(color, fallback))} />
+      <FloatingStyleColorPicker value={value || fallback} outline={outline} showText onChangeComplete={(color) => onChange(colorToHex(color, fallback))} />
     </AppearanceControlRow>
   );
 }

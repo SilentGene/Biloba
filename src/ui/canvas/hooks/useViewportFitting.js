@@ -1,6 +1,11 @@
 import { useEffect, useRef } from "react";
 import { legendDimensions } from "../../../model/legends.js";
+import { anchoredViewport, returnedViewport, sameFrame } from "../../../model/viewAnchor.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
+
+// Where each tree tab (by its random id) was last shown, for coming back to it. Kept outside the
+// component, which is taken down while a tab whose tree cannot be read is shown; it lasts until the app is closed.
+const leftViews = new Map();
 
 // The tree position saved in a project's settings, or null.
 function savedViewport(settings) {
@@ -12,8 +17,8 @@ function savedViewport(settings) {
 // Fitting, zooming and focusing the view, and converting screen to drawing coordinates.
 export function useViewportFitting({
   autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
-  focusedTipIdRef, getContentBounds, isRectangular, incomingLinkByChildId, isUnrooted, leafLabelTargets, legends,
-  nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarAtZoom, selectedTipId,
+  focusedTipIdRef, getContentBounds, isRectangular, incomingLinkByChildId, isUnrooted, leafGap, leafLabelTargets, legends,
+  nodes, onViewportChange, onViewportMove, radialLayoutScale, rectSlotCount, rectTop, rotateBoardPoint, scaleBarAtZoom, selectedTipId,
   setViewport, settings, showScale, viewHeight, viewKey, viewSizeMeasured = true, viewWidth, viewport
 }) {
   const lastFitRef = useRef(null);
@@ -108,25 +113,45 @@ export function useViewportFitting({
     };
   }
 
-  // A tree tab is first shown where the project put it ([view] x, y, zoom), else fitted; later
-  // changes of the layout fit it again. A repeated run for the same key changes nothing.
+  // A tree tab is first shown where the project put it ([view] x, y, zoom), else fitted; coming back
+  // to it shows it as it was left. Another
+  // layout fits it again. A repeated run for the same key changes nothing. Settings that stretch or
+  // turn the tree keep the zoom and what is in the middle of the canvas (model/viewAnchor.js); all
+  // others leave the view alone.
   // The viewport to move to is worked out while rendering, so the scene built in this same render
   // is painted there at once (`shownViewport`). Setting it only in the effect painted the scene
   // first at the old viewport, and then showed that picture shrunk or moved until a second paint.
   // Nothing is fitted before the canvas size is measured: a fit for the default size would be
   // drawn small first, and would use up the project's saved position.
   const fitKey = String(autoFitKey);
+  const layoutScaleX = isRectangular || isUnrooted ? settings.layoutScaleX || 1 : radialLayoutScale;
+  const frame = {
+    cx,
+    cy,
+    rotation: contentRotation,
+    scaleX: layoutScaleX,
+    scaleY: isRectangular ? settings.layoutScaleY || 1 : layoutScaleX,
+    rows: isRectangular ? { top: rectTop, gap: leafGap, count: rectSlotCount } : null
+  };
   const lastFit = lastFitRef.current;
   const fitPending = !lastFit || lastFit.viewKey !== viewKey || lastFit.fitKey !== fitKey;
   const pendingViewport = fitPending && viewSizeMeasured
-    ? (((!lastFit || lastFit.viewKey !== viewKey) && savedViewport(settings)) || fitViewport())
-    : null;
+    ? (((!lastFit || lastFit.viewKey !== viewKey) && (leftViews.has(viewKey)
+      ? returnedViewport(leftViews.get(viewKey), { fitKey, frame, width: viewWidth, height: viewHeight })
+      : savedViewport(settings))) || fitViewport())
+    : lastFit && !sameFrame(lastFit.frame, frame)
+      ? anchoredViewport(viewport, lastFit.frame, frame, [viewWidth / 2, viewHeight / 2])
+      : null;
   useEffect(() => {
     if (!pendingViewport) return;
-    lastFitRef.current = { viewKey, fitKey };
+    lastFitRef.current = { viewKey, fitKey, frame };
     setViewport(pendingViewport);
-  }, [autoFitKey, viewKey, viewSizeMeasured]);
+  }, [autoFitKey, viewKey, viewSizeMeasured, frame.rotation, frame.scaleX, frame.scaleY, frame.rows?.gap, frame.rows?.count]);
   const shownViewport = pendingViewport || viewport;
+
+  useEffect(() => {
+    if (viewSizeMeasured) leftViews.set(viewKey, { fitKey, frame, viewport: shownViewport, width: viewWidth, height: viewHeight });
+  });
 
   useEffect(() => {
     onViewportMove?.(viewport);

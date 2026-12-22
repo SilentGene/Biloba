@@ -15,6 +15,7 @@ Replace	替换	取代	置換	바꾸기	Reemplazar	Remplacer	Ersetzen
 Topology	树形	樹形	トポロジー	토폴로지	Topología	Topologie	Topologie
 Zoom out	缩小	縮小	縮小	축소	Alejar	Dézoomer	Verkleinern
 Zoom in	放大	放大	拡大	확대	Acercar	Zoomer	Vergrößern
+Zoom level	缩放比例	縮放比例	表示倍率	확대/축소 비율	Nivel de zoom	Niveau de zoom	Zoomstufe
 Fit	适应窗口	符合視窗	全体表示	화면 맞춤	Ajustar	Ajuster	Einpassen
 Layout	布局	版面配置	レイアウト	레이아웃	Diseño	Disposition	Layout
 Variants	变体	變體	バリエーション	변형	Variantes	Variantes	Varianten
@@ -69,6 +70,8 @@ Scaling factor	缩放系数	縮放係數	拡大率	배율	Factor de escala	Facte
 Rotation	旋转角度	旋轉角度	回転角度	회전	Rotación	Rotation	Drehung
 Use branch lengths	使用枝长	使用枝長	枝長を使う	가지 길이 사용	Usar longitudes de rama	Utiliser les longueurs de branche	Astlängen verwenden
 Invert tree	反转树	反轉樹	ツリーを反転	트리 뒤집기	Invertir árbol	Inverser l’arbre	Baum umkehren
+Root branch	根部横线	根部橫線	根の線	루트 선	Rama de la raíz	Branche de la racine	Wurzelast
+The short line before the root. Only rooted trees have one.	根节点前的短横线。只有有根树才有。	根節點前的短橫線。只有有根樹才有。	根の手前の短い線です。有根ツリーにだけ表示されます。	루트 앞의 짧은 선입니다. 루트가 있는 트리에만 표시됩니다.	La línea corta antes de la raíz. Solo la tienen los árboles enraizados.	Le petit trait avant la racine. Seuls les arbres enracinés en ont un.	Die kurze Linie vor der Wurzel. Nur gewurzelte Bäume haben eine.
 Align leaves	末端对齐	末端對齊	末端を揃える	말단 정렬	Alinear hojas	Aligner les feuilles	Blätter ausrichten
 Font	字体	字型	フォント	글꼴	Fuente	Police	Schrift
 Shift	偏移	偏移	ずらし	이동	Desplazamiento	Décalage	Versatz
@@ -594,6 +597,8 @@ Leaves: unknown	末端：未知	末端：未知	末端: 不明	말단: 알 수 �
 Unknown date	未知日期	未知日期	日付不明	알 수 없는 날짜	Fecha desconocida	Date inconnue	Unbekanntes Datum
 There is no tree to save	没有可保存的树	沒有可儲存的樹	保存するツリーがありません	저장할 트리가 없습니다	No hay ningún árbol para guardar	Aucun arbre à enregistrer	Kein Baum zum Speichern
 Enter a label value to replace	请输入要替换的标签文字	請輸入要取代的標籤文字	置換するラベルを入力してください	바꿀 레이블 값을 입력하세요	Escriba la etiqueta que quiere reemplazar	Saisissez l’étiquette à remplacer	Geben Sie die zu ersetzende Beschriftung ein
+Dashed line	虚线	虛線	破線	파선	Línea discontinua	Ligne en tirets	Gestrichelte Linie
+Horizontal line	横线	橫線	横線	가로선	Línea horizontal	Ligne horizontale	Horizontale Linie
 Square	正方形	正方形	正方形	정사각형	Cuadrado	Carré	Quadrat
 Diamond	菱形	菱形	ひし形	마름모	Rombo	Losange	Raute
 Left edges	左边缘	左邊緣	左端	왼쪽 가장자리	Bordes izquierdos	Bords gauches	Linke Kanten
@@ -803,6 +808,8 @@ Legend x position	图例 x 位置	圖例 x 位置	凡例の x 位置	범례 x �
 Legend y position	图例 y 位置	圖例 y 位置	凡例の y 位置	범례 y 위치	Posición y de la leyenda	Position y de la légende	y-Position der Legende
 Group border	组边框	群組邊框	グループの枠線	그룹 테두리	Borde del grupo	Bordure du groupe	Gruppenrahmen
 Group border settings	组边框设置	群組邊框設定	グループの枠線の設定	그룹 테두리 설정	Ajustes del borde del grupo	Réglages de la bordure du groupe	Einstellungen des Gruppenrahmens
+Background settings	背景设置	背景設定	背景の設定	배경 설정	Ajustes del fondo	Réglages de l’arrière-plan	Hintergrundeinstellungen
+Background color	背景颜色	背景顏色	背景色	배경색	Color de fondo	Couleur d’arrière-plan	Hintergrundfarbe
 Divider	分隔线	分隔線	区切り線	구분선	Separador	Séparateur	Trennlinie
 Title color	标题颜色	標題顏色	タイトルの色	제목 색	Color del título	Couleur du titre	Titelfarbe
 Title size	标题大小	標題大小	タイトルのサイズ	제목 크기	Tamaño del título	Taille du titre	Titelgröße
@@ -980,6 +987,10 @@ GTDB bacterial tree	GTDB 细菌树	GTDB 細菌樹	GTDB 細菌系統樹	GTDB 세�
 396 species from 42 phyla in a radial layout, with colored ranges, heatmaps, bars and legends	42 个门的 396 个物种，放射状布局，带有着色范围、热图、柱状图和图例	42 個門的 396 個物種，放射狀版面，帶有著色範圍、熱圖、長條圖和圖例	42 門 396 種を放射状レイアウトで表示。色付き範囲、ヒートマップ、棒グラフ、凡例付き	42개 문의 396개 종을 방사형 레이아웃으로 표시하며, 색상 범위·히트맵·막대·범례 포함	396 especies de 42 filos en disposición radial, con rangos de color, mapas de calor, barras y leyendas	396 espèces de 42 embranchements en disposition radiale, avec plages colorées, cartes thermiques, barres et légendes	396 Arten aus 42 Stämmen im radialen Layout, mit farbigen Bereichen, Heatmaps, Balken und Legenden
 HgcA gene tree with alignment	HgcA 基因树与多序列比对	HgcA 基因樹與多序列比對	アラインメント付き HgcA 遺伝子系統樹	정렬이 포함된 HgcA 유전자 트리	Árbol génico de HgcA con alineamiento	Arbre de gènes HgcA avec alignement	HgcA-Genbaum mit Alignment
 HgcA sequences from sediment metagenomes in a rectangular layout, colored by phylum, beside the aligned core motif	来自沉积物宏基因组的 HgcA 序列，矩形布局，按门着色，旁边是比对后的核心基序	來自沉積物宏基因體的 HgcA 序列，矩形版面，依門著色，旁邊是比對後的核心模體	堆積物メタゲノム由来の HgcA 配列を矩形レイアウトで門ごとに色分けし、アラインメントしたコアモチーフを並べて表示	퇴적물 메타게놈의 HgcA 서열을 직사각형 레이아웃으로 문별 색상과 함께 표시하고, 옆에 정렬된 핵심 모티프 표시	Secuencias de HgcA de metagenomas de sedimentos en disposición rectangular, coloreadas por filo, junto al motivo central alineado	Séquences HgcA de métagénomes de sédiments en disposition rectangulaire, colorées par embranchement, à côté du motif central aligné	HgcA-Sequenzen aus Sediment-Metagenomen im rechteckigen Layout, nach Stamm gefärbt, neben dem alignierten Kernmotiv
+Methanogen genomes and their metabolic potential	产甲烷菌基因组及其代谢潜能	產甲烷菌基因體及其代謝潛能	メタン生成菌ゲノムとその代謝能	메탄생성균 유전체와 대사 잠재력	Genomas de metanógenos y su potencial metabólico	Génomes de méthanogènes et leur potentiel métabolique	Genome von Methanogenen und ihr Stoffwechselpotenzial
+Methanogen MAGs in a rectangular layout, colored by clade, beside the marker genes of each methanogenesis pathway	产甲烷菌 MAG，矩形布局，按支系着色，旁边是各产甲烷途径的标志基因	產甲烷菌 MAG，矩形佈局，按支系著色，旁邊是各產甲烷途徑的標誌基因	メタン生成菌の MAG を矩形レイアウトで表示し、クレードごとに色分けして、各メタン生成経路のマーカー遺伝子を横に並べたもの	메탄생성균 MAG를 직사각형 레이아웃으로 표시하고 분기군별로 색칠했으며, 옆에 각 메탄 생성 경로의 표지 유전자를 배치	MAG de metanógenos en disposición rectangular, coloreados por clado, junto a los genes marcadores de cada vía de metanogénesis	MAG de méthanogènes en disposition rectangulaire, colorés par clade, à côté des gènes marqueurs de chaque voie de méthanogenèse	MAGs von Methanogenen im rechteckigen Layout, nach Klade gefärbt, neben den Markergenen jedes Methanogeneseweges
+Dated tree of Bacteria on the geological time scale	带地质年代标尺的细菌定年树	帶地質年代標尺的細菌定年樹	地質年代尺度付きの細菌の時間系統樹	지질 연대표가 있는 세균 연대 트리	Árbol datado de bacterias con la escala de tiempo geológico	Arbre daté des bactéries sur l’échelle des temps géologiques	Datierter Bakterienbaum mit geologischer Zeitskala
+Bacteria, mitochondria and plastids in a rectangular time tree, with node age intervals, branches colored by lifestyle, and the Great Oxidation Event	细菌、线粒体和质体的矩形时间树，带有节点年龄区间，分支按生活方式着色，并标出大氧化事件	細菌、粒線體和質體的矩形時間樹，帶有節點年齡區間，分支依生活方式著色，並標出大氧化事件	細菌・ミトコンドリア・色素体の時間系統樹を矩形レイアウトで表示。ノード年代の区間、生活様式で色分けした枝、大酸化イベント付き	세균, 미토콘드리아, 색소체의 직사각형 시간 트리. 노드 연대 구간, 생활 방식별 가지 색상, 산소 대폭발 사건 표시	Bacterias, mitocondrias y plastos en un árbol temporal rectangular, con intervalos de edad de los nodos, ramas coloreadas por modo de vida y la Gran Oxidación	Bactéries, mitochondries et plastes dans un arbre temporel rectangulaire, avec intervalles d’âge des nœuds, branches colorées par mode de vie et la Grande Oxydation	Bakterien, Mitochondrien und Plastiden in einem rechteckigen Zeitbaum, mit Altersintervallen der Knoten, nach Lebensweise gefärbten Ästen und der Großen Sauerstoffkatastrophe
 Manage collections	管理分类	管理分類	コレクションを管理	컬렉션 관리	Gestionar colecciones	Gérer les collections	Sammlungen verwalten
 Show all {count}	显示全部 {count} 个	顯示全部 {count} 個	{count} 件すべて表示	{count}개 모두 보기	Mostrar los {count}	Afficher les {count}	Alle {count} anzeigen
 Search names and notes	搜索文件名和备注	搜尋檔名和備註	名前とメモを検索	이름과 메모 검색	Buscar nombres y notas	Chercher noms et notes	Namen, Notizen suchen
@@ -1045,7 +1056,6 @@ Pasted {count} rows	已粘贴 {count} 行	已貼上 {count} 列	{count} 行を�
 Biloba does not read these columns: {columns}	Biloba 不读取这些列：{columns}	Biloba 不讀取這些欄：{columns}	Biloba はこれらの列を読みません：{columns}	Biloba는 다음 열을 읽지 않습니다: {columns}	Biloba no lee estas columnas: {columns}	Biloba ne lit pas ces colonnes : {columns}	Biloba liest diese Spalten nicht: {columns}
 {count} cells past the last column were left out	超出最后一列的 {count} 个单元格未粘贴	超出最後一欄的 {count} 個儲存格未貼上	最後の列を超える {count} 個のセルは貼り付けませんでした	마지막 열을 넘는 셀 {count}개는 붙여 넣지 않았습니다	Se omitieron {count} celdas más allá de la última columna	{count} cellules au-delà de la dernière colonne ont été ignorées	{count} Zellen hinter der letzten Spalte wurden ausgelassen
 Import dataset file…	导入数据集文件…	匯入資料集檔案…	データセットファイルを読み込む…	데이터셋 파일 가져오기…	Importar archivo de conjunto de datos…	Importer un fichier de jeu de données…	Datensatzdatei importieren…
-New dataset…	新建数据集…	新增資料集…	新しいデータセット…	새 데이터셋…	Nuevo conjunto de datos…	Nouveau jeu de données…	Neuer Datensatz…
 Add dataset	添加数据集	新增資料集	データセットを追加	데이터셋 추가	Añadir conjunto de datos	Ajouter un jeu de données	Datensatz hinzufügen
 New dataset	新建数据集	新資料集	新しいデータセット	새 데이터셋	Nuevo conjunto de datos	Nouveau jeu de données	Neuer Datensatz
 Edit in table	在表格中编辑	在表格中編輯	表で編集	표에서 편집	Editar en tabla	Modifier dans un tableau	In Tabelle bearbeiten
@@ -1102,3 +1112,12 @@ All rows: a change is written into every row of the table.	所有行：修改会
 Empty cells only: it is used by the rows that leave that column empty.	仅空白单元格：只用于该列为空的行。	僅空白儲存格：只用於該欄為空的列。	空のセルのみ：その列が空の行にだけ使われます。	빈 셀만: 해당 열이 비어 있는 행에만 사용됩니다.	Solo celdas vacías: lo usan las filas que dejan esa columna vacía.	Cellules vides uniquement : elle sert aux lignes dont cette colonne est vide.	Nur leere Zellen: Sie gilt für die Zeilen, in denen diese Spalte leer ist.
 Drag to resize the settings; double-click to reset	拖动以调整设置区的高度；双击恢复	拖曳以調整設定區的高度；按兩下恢復	ドラッグして設定の高さを変更、ダブルクリックで元に戻す	드래그하여 설정 영역 높이 조절, 두 번 클릭하면 초기화	Arrastra para cambiar el alto de los ajustes; doble clic para restablecerlo	Faites glisser pour redimensionner les réglages ; double-cliquez pour rétablir	Ziehen, um die Höhe der Einstellungen zu ändern; Doppelklick setzt sie zurück
 Columns	列	欄	列	열	Columnas	Colonnes	Spalten
+Color, resize or rename leaf labels	更改末端标签的颜色、大小或文字	更改末端標籤的顏色、大小或文字	葉ラベルの色・大きさ・文字を変更	잎 레이블의 색, 크기, 텍스트 변경	Cambia color, tamaño o texto de las hojas	Couleur, taille ou texte des feuilles	Farbe, Größe oder Text der Blattnamen
+Mark leaves or nodes with symbols	用符号标记末端或节点	用符號標記末端或節點	葉やノードを記号で示す	잎이나 노드를 기호로 표시	Marca hojas o nodos con símbolos	Marque feuilles ou nœuds par des symboles	Blätter oder Knoten mit Symbolen markieren
+Color, dash or thicken branches	更改分支的颜色、虚线或粗细	更改分支的顏色、虛線或粗細	枝の色・破線・太さを変更	가지의 색, 점선, 굵기 변경	Cambia color, trazo o grosor de las ramas	Couleur, tirets ou épaisseur des branches	Farbe, Strichart oder Dicke der Äste
+Shade the area behind a clade	给 clade 的区域加底色	為 clade 的區域加底色	クレードの背景を塗る	클레이드 배경 칠하기	Sombrea el área detrás de un clado	Colorez le fond d’un clade	Fläche hinter einer Klade einfärben
+Mark groups with a strip or bracket	用色带或括号标出分组	用色帶或括號標出分組	帯や括弧でグループを示す	띠나 괄호로 그룹 표시	Marca grupos con una banda o corchete	Marquez les groupes par une bande ou un crochet	Gruppen mit Streifen oder Klammer markieren
+Show values as colored cells	用彩色格子表示数值	用彩色格子表示數值	値を色付きのセルで表示	값을 색칠한 칸으로 표시	Muestra valores como celdas de color	Affichez les valeurs en cellules colorées	Werte als farbige Zellen zeigen
+Show values as bars	用柱子的长短表示数值	用長條的長短表示數值	値を棒の長さで表示	값을 막대로 표시	Muestra valores como barras	Affichez les valeurs en barres	Werte als Balken zeigen
+Show which genes or traits are present	显示基因或性状的有无	顯示基因或性狀的有無	遺伝子や形質の有無を表示	유전자나 형질의 유무 표시	Muestra qué genes o rasgos están presentes	Affichez les gènes ou traits présents	Vorhandene Gene oder Merkmale zeigen
+Show geological periods on the time axis	在时间轴上显示地质年代	在時間軸上顯示地質年代	時間軸に地質年代を表示	시간축에 지질 시대 표시	Muestra períodos geológicos en el eje temporal	Affichez les périodes géologiques sur l’axe du temps	Geologische Perioden auf der Zeitachse zeigen

@@ -1,0 +1,782 @@
+# Biloba project file
+notes = '''
+Methanogen MAGs and their metabolic potentials
+IQ-TREE LG+F+R4
+Species tree built according to GTDB ar53 marker genes
+'''
+
+[trees]
+methanogen_genome_tree = '[&R] (((Abisko_HL_MAG119:0.122675038,Abisko_HL_MAG120:0.1092668225)100:0.0861380987,(Abisko_HL_MAG115:0.0460614202,(Abisko_HL_MAG117:0.0061040818,(Abisko_HL_MAG118:0.0020655016,Abisko_HL_MAG116:0.0030808263)100:0.0052374058)100:0.065952748)100:0.1008354727):0.19058940515,((Abisko_HL_MAG84:0.7441085353,Abisko_HL_MAG83:0.4572638698)100:0.1756529733,((((Abisko_HL_MAG66:0.0191183524,Abisko_HL_MAG65:0.0196505746)100:0.0532560668,(Abisko_HL_MAG69:0.0100672962,(Abisko_HL_MAG67:0.0068288269,(Abisko_HL_MAG68:0.0165951613,(Abisko_HL_MAG64:0.0067147045,Abisko_HL_MAG63:0.0057847818)98:0.00470494)49:0.004678556)46:0.0032874977)100:0.0505980644)100:0.0443962525,(Abisko_HL_MAG78:0.0539092756,(Abisko_HL_MAG79:0.0566883944,((Abisko_HL_MAG73:0.0207734655,Abisko_HL_MAG72:0.0250390335)100:0.032445051,((Abisko_HL_MAG74:0.0215468897,(Abisko_HL_MAG77:0.0631069099,Abisko_HL_MAG76:0.0003957878)100:0.0285396303)99:0.0108390518,(Abisko_HL_MAG75:0.0307529013,(Abisko_HL_MAG71:0.005877282,Abisko_HL_MAG70:0.0145359542)100:0.0217777953)100:0.0167962297)100:0.0235507523)74:0.0104801187)100:0.0148367143)100:0.0403667667)100:0.4515105912,((Abisko_HL_MAG81:0.0769175461,Abisko_HL_MAG80:0.0613140595)100:0.3182281129,((Abisko_HL_MAG43:0.0078658896,(Abisko_HL_MAG62:0.0024992404,(Abisko_HL_MAG45:0.0055269873,(Abisko_HL_MAG60:0.0018362848,Abisko_HL_MAG59:0.0019263265)98:0.0007773589)98:0.0032316885)100:0.026931026)100:0.0235116488,(Abisko_HL_MAG52:0.0150481611,(((Abisko_HL_MAG54:0.0156975002,Abisko_HL_MAG46:0.0079555771)100:0.0132462628,(Abisko_HL_MAG57:0.0247373837,Abisko_HL_MAG40:0.008259709)70:0.0060495322)100:0.0136781918,(Abisko_HL_MAG55:0.0061437578,((Abisko_HL_MAG42:0.0220197905,(Abisko_HL_MAG49:0.0321705092,Abisko_HL_MAG44:0.0294098999)75:0.0043833901)90:0.0037108765,((Abisko_HL_MAG56:0.0049516403,Abisko_HL_MAG50:0.0076430349)100:0.0141568938,(Abisko_HL_MAG51:0.0342439102,(Abisko_HL_MAG41:0.0040118465,((Abisko_HL_MAG48:0.004941912,Abisko_HL_MAG47:0.0029550386)67:0.0011092288,(Abisko_HL_MAG58:0.0132451569,(Abisko_HL_MAG61:0.0037022571,Abisko_HL_MAG53:0.0885632085)91:0.0039725109)58:0.001347345)92:0.0023607969)53:0.0012369302)99:0.0049078379)65:0.0013962024)90:0.0066604985)100:0.0252293913)99:0.0187232313)77:0.0159170437)100:0.3034025399)99:0.0622688238)100:0.1444419054)100:0.19058940515);'
+
+[view]
+x = 436
+y = 60
+zoom = 0.4
+layout_scale_x = 2.38
+label_size = 30
+branch_width = 4
+guide_color = "#b5b5b5"
+guide_width = 1.5
+leaf_sorting = "not-sorted"
+ring_gap = 1
+scale_bar_value = 0.1
+show_notes = true
+show_labels = false
+node_label_style = "different-symbols"
+show_leaf_symbol = false
+
+[view.branch_label]
+source = "bootstrap"
+
+[view.branch_label.rules.1]
+min = 0
+max = 70
+shape = "circle"
+fill_color = "#e4e4e4"
+border_color = "#000000"
+border_width = 1
+size = 8
+
+[view.branch_label.rules.2]
+min = 71
+max = 90
+shape = "circle"
+fill_color = "#828282"
+border_color = "#000000"
+border_width = 1
+size = 8
+
+[view.branch_label.rules.3]
+min = 91
+max = 100
+shape = "circle"
+fill_color = "#000000"
+border_color = "#000000"
+border_width = 1
+size = 8
+
+[[legends]]
+name = "Bootstrap"
+show_name = true
+x = 196.00003317483657
+y = 450.2857830135106
+show_border = false
+show_divider = false
+show_background = true
+background_color = "#ffffff"
+border_color = "#6b756b"
+border_width = 1
+title_color = "#1f2621"
+text_color = "#242a25"
+title_size = 13
+text_size = 11
+symbol_size = 10
+category_gap = 5
+sep = "\t"
+data = """
+label	shape	fill_color	stroke_color	stroke_width
+0–70	circle	#e4e4e4	#000000	1
+71–90	circle	#828282	#000000	1
+91–100	circle	#000000	#000000	1
+"""
+
+[[dataset.colored_strip]]
+name = "Clades (line 1)"
+margin_left = -1400.13
+label_font_size = 42
+label_rotation = 0
+strip_width = 63
+box_border_width = 12
+box_border_color = "#ffffff"
+sep = "\t"
+data = """
+id	strip_label	color	strip_style	start_position	margin_left	show_labels	label_font_size	label_color	label_color_auto	label_position	label_rotation	label_offset_x	label_offset_y	strip_width	box_border_width	box_border_color	line_width
+Abisko_HL_MAG119|Abisko_HL_MAG116	Thermoplasmatota	#8fbada										-218.3	-28				
+Abisko_HL_MAG84|Abisko_HL_MAG83	Methanobacteriota	#ffbf87										-217.2	0				
+Abisko_HL_MAG66|Abisko_HL_MAG63	Halobacteriota	#95cf95										-178.7	-28				
+Abisko_HL_MAG78|Abisko_HL_MAG70	Halobacteriota	#eb9392										-178.7	-28				
+Abisko_HL_MAG81|Abisko_HL_MAG80	Halobacteriota	#cab3df										-178.7	-28				
+Abisko_HL_MAG43|Abisko_HL_MAG53	Halobacteriota	#c6aaa6										-178.7	-28				
+"""
+
+[[dataset.colored_strip]]
+name = "Clades (line 2)"
+margin_left = -63
+label_font_size = 42
+label_rotation = 0
+strip_width = 63
+box_border_width = 12
+box_border_color = "#ffffff"
+sep = "\t"
+data = """
+id	strip_label	color	strip_style	start_position	margin_left	show_labels	label_font_size	label_color	label_color_auto	label_position	label_rotation	label_offset_x	label_offset_y	strip_width	box_border_width	box_border_color	line_width
+Abisko_HL_MAG119|Abisko_HL_MAG116	Methanomassiliicoccales	#8fbada										-275.6	28				
+Abisko_HL_MAG84|Abisko_HL_MAG83		#ffbf87										-43.5	0				
+Abisko_HL_MAG66|Abisko_HL_MAG63	Methanoregula	#95cf95										-183.4	28				
+Abisko_HL_MAG78|Abisko_HL_MAG70	Methanospirillaceae	#eb9392										-230	28				
+Abisko_HL_MAG81|Abisko_HL_MAG80	Methanothrix	#cab3df										-164.7	28				
+Abisko_HL_MAG43|Abisko_HL_MAG53	Bog-38	#c6aaa6										-111.1	28				
+"""
+
+[[dataset.colored_strip]]
+name = "McrA"
+margin_left = 1341.13
+show_labels = false
+strip_width = 83.79
+box_border_width = 0
+show_name = true
+name_font_size = 40
+name_rotation = 90
+name_offset_y = -14
+sep = "\t"
+data = """
+id	strip_label	color	strip_style	start_position	margin_left	show_labels	label_font_size	label_color	label_color_auto	label_position	label_rotation	label_offset_x	label_offset_y	strip_width	box_border_width	box_border_color	line_width
+Abisko_HL_MAG119|Abisko_HL_MAG53		#f8b3ae															
+"""
+
+[[dataset.heatmap]]
+name = "McrA: guides"
+margin_left = -43.89
+width_factor = 0.1
+row_spacing = 10
+col_spacing = 65.59
+color_min = "#9a9a9a"
+color_max = "#9a9a9a"
+colname_position = "bottom"
+colname_rotation = 45
+colname_size = 38
+colname_distance = 26
+sep = "\t"
+data = """
+id	mcrA
+Abisko_HL_MAG119	1
+Abisko_HL_MAG120	1
+Abisko_HL_MAG115	1
+Abisko_HL_MAG117	1
+Abisko_HL_MAG118	1
+Abisko_HL_MAG116	1
+Abisko_HL_MAG84	1
+Abisko_HL_MAG83	1
+Abisko_HL_MAG66	1
+Abisko_HL_MAG65	1
+Abisko_HL_MAG69	1
+Abisko_HL_MAG67	1
+Abisko_HL_MAG68	1
+Abisko_HL_MAG64	1
+Abisko_HL_MAG63	1
+Abisko_HL_MAG78	1
+Abisko_HL_MAG79	1
+Abisko_HL_MAG73	1
+Abisko_HL_MAG72	1
+Abisko_HL_MAG74	1
+Abisko_HL_MAG77	1
+Abisko_HL_MAG76	1
+Abisko_HL_MAG75	1
+Abisko_HL_MAG71	1
+Abisko_HL_MAG70	1
+Abisko_HL_MAG81	1
+Abisko_HL_MAG80	1
+Abisko_HL_MAG43	1
+Abisko_HL_MAG62	1
+Abisko_HL_MAG45	1
+Abisko_HL_MAG60	1
+Abisko_HL_MAG59	1
+Abisko_HL_MAG52	1
+Abisko_HL_MAG54	1
+Abisko_HL_MAG46	1
+Abisko_HL_MAG57	1
+Abisko_HL_MAG40	1
+Abisko_HL_MAG55	1
+Abisko_HL_MAG42	1
+Abisko_HL_MAG49	1
+Abisko_HL_MAG44	1
+Abisko_HL_MAG56	1
+Abisko_HL_MAG50	1
+Abisko_HL_MAG51	1
+Abisko_HL_MAG41	1
+Abisko_HL_MAG48	1
+Abisko_HL_MAG47	1
+Abisko_HL_MAG58	1
+Abisko_HL_MAG61	1
+Abisko_HL_MAG53	1
+"""
+
+[[dataset.binary]]
+name = "McrA: genes"
+margin_left = -12
+shape = ["circle"]
+size_factor = 0.5556
+spacing_factor = 2.4793
+border_width = 0
+color_palette = ["#000000"]
+show_labels = false
+sep = "\t"
+data = """
+id	mcrA
+Abisko_HL_MAG119	-1
+Abisko_HL_MAG120	1
+Abisko_HL_MAG115	1
+Abisko_HL_MAG117	1
+Abisko_HL_MAG118	1
+Abisko_HL_MAG116	-1
+Abisko_HL_MAG84	-1
+Abisko_HL_MAG83	1
+Abisko_HL_MAG66	1
+Abisko_HL_MAG65	-1
+Abisko_HL_MAG69	1
+Abisko_HL_MAG67	1
+Abisko_HL_MAG68	-1
+Abisko_HL_MAG64	-1
+Abisko_HL_MAG63	1
+Abisko_HL_MAG78	1
+Abisko_HL_MAG79	-1
+Abisko_HL_MAG73	-1
+Abisko_HL_MAG72	-1
+Abisko_HL_MAG74	1
+Abisko_HL_MAG77	1
+Abisko_HL_MAG76	1
+Abisko_HL_MAG75	1
+Abisko_HL_MAG71	-1
+Abisko_HL_MAG70	1
+Abisko_HL_MAG81	1
+Abisko_HL_MAG80	1
+Abisko_HL_MAG43	1
+Abisko_HL_MAG62	-1
+Abisko_HL_MAG45	-1
+Abisko_HL_MAG60	1
+Abisko_HL_MAG59	-1
+Abisko_HL_MAG52	-1
+Abisko_HL_MAG54	-1
+Abisko_HL_MAG46	1
+Abisko_HL_MAG57	1
+Abisko_HL_MAG40	-1
+Abisko_HL_MAG55	1
+Abisko_HL_MAG42	1
+Abisko_HL_MAG49	1
+Abisko_HL_MAG44	1
+Abisko_HL_MAG56	-1
+Abisko_HL_MAG50	1
+Abisko_HL_MAG51	1
+Abisko_HL_MAG41	-1
+Abisko_HL_MAG48	1
+Abisko_HL_MAG47	-1
+Abisko_HL_MAG58	1
+Abisko_HL_MAG61	-1
+Abisko_HL_MAG53	-1
+"""
+
+[[dataset.colored_strip]]
+name = "Hydrogenotrophic"
+margin_left = 51.78
+show_labels = false
+strip_width = 362.13
+box_border_width = 0
+show_name = true
+name_font_size = 40
+name_rotation = 90
+name_offset_y = -14
+sep = "\t"
+data = """
+id	strip_label	color	strip_style	start_position	margin_left	show_labels	label_font_size	label_color	label_color_auto	label_position	label_rotation	label_offset_x	label_offset_y	strip_width	box_border_width	box_border_color	line_width
+Abisko_HL_MAG119|Abisko_HL_MAG53		#d3ffce															
+"""
+
+[[dataset.heatmap]]
+name = "Hydrogenotrophic: guides"
+margin_left = -322.24
+width_factor = 0.1
+row_spacing = 10
+col_spacing = 65.59
+color_min = "#9a9a9a"
+color_max = "#9a9a9a"
+colname_position = "bottom"
+colname_rotation = 45
+colname_size = 38
+colname_distance = 26
+sep = "\t"
+data = """
+id	mer	mtd	mch	ftr	fwd
+Abisko_HL_MAG119	1	1	1	1	1
+Abisko_HL_MAG120	1	1	1	1	1
+Abisko_HL_MAG115	1	1	1	1	1
+Abisko_HL_MAG117	1	1	1	1	1
+Abisko_HL_MAG118	1	1	1	1	1
+Abisko_HL_MAG116	1	1	1	1	1
+Abisko_HL_MAG84	1	1	1	1	1
+Abisko_HL_MAG83	1	1	1	1	1
+Abisko_HL_MAG66	1	1	1	1	1
+Abisko_HL_MAG65	1	1	1	1	1
+Abisko_HL_MAG69	1	1	1	1	1
+Abisko_HL_MAG67	1	1	1	1	1
+Abisko_HL_MAG68	1	1	1	1	1
+Abisko_HL_MAG64	1	1	1	1	1
+Abisko_HL_MAG63	1	1	1	1	1
+Abisko_HL_MAG78	1	1	1	1	1
+Abisko_HL_MAG79	1	1	1	1	1
+Abisko_HL_MAG73	1	1	1	1	1
+Abisko_HL_MAG72	1	1	1	1	1
+Abisko_HL_MAG74	1	1	1	1	1
+Abisko_HL_MAG77	1	1	1	1	1
+Abisko_HL_MAG76	1	1	1	1	1
+Abisko_HL_MAG75	1	1	1	1	1
+Abisko_HL_MAG71	1	1	1	1	1
+Abisko_HL_MAG70	1	1	1	1	1
+Abisko_HL_MAG81	1	1	1	1	1
+Abisko_HL_MAG80	1	1	1	1	1
+Abisko_HL_MAG43	1	1	1	1	1
+Abisko_HL_MAG62	1	1	1	1	1
+Abisko_HL_MAG45	1	1	1	1	1
+Abisko_HL_MAG60	1	1	1	1	1
+Abisko_HL_MAG59	1	1	1	1	1
+Abisko_HL_MAG52	1	1	1	1	1
+Abisko_HL_MAG54	1	1	1	1	1
+Abisko_HL_MAG46	1	1	1	1	1
+Abisko_HL_MAG57	1	1	1	1	1
+Abisko_HL_MAG40	1	1	1	1	1
+Abisko_HL_MAG55	1	1	1	1	1
+Abisko_HL_MAG42	1	1	1	1	1
+Abisko_HL_MAG49	1	1	1	1	1
+Abisko_HL_MAG44	1	1	1	1	1
+Abisko_HL_MAG56	1	1	1	1	1
+Abisko_HL_MAG50	1	1	1	1	1
+Abisko_HL_MAG51	1	1	1	1	1
+Abisko_HL_MAG41	1	1	1	1	1
+Abisko_HL_MAG48	1	1	1	1	1
+Abisko_HL_MAG47	1	1	1	1	1
+Abisko_HL_MAG58	1	1	1	1	1
+Abisko_HL_MAG61	1	1	1	1	1
+Abisko_HL_MAG53	1	1	1	1	1
+"""
+
+[[dataset.binary]]
+name = "Hydrogenotrophic: genes"
+margin_left = -290.34
+shape = ["circle"]
+size_factor = 0.5556
+spacing_factor = 2.4793
+border_width = 0
+color_palette = ["#000000"]
+show_labels = false
+sep = "\t"
+data = """
+id	mer	mtd	mch	ftr	fwd
+Abisko_HL_MAG119	-1	-1	-1	-1	-1
+Abisko_HL_MAG120	-1	-1	-1	-1	-1
+Abisko_HL_MAG115	-1	-1	-1	-1	-1
+Abisko_HL_MAG117	-1	-1	-1	-1	1
+Abisko_HL_MAG118	-1	-1	-1	-1	-1
+Abisko_HL_MAG116	-1	-1	-1	1	1
+Abisko_HL_MAG84	1	-1	1	1	-1
+Abisko_HL_MAG83	1	1	1	1	1
+Abisko_HL_MAG66	1	1	1	1	1
+Abisko_HL_MAG65	1	1	1	1	1
+Abisko_HL_MAG69	1	1	1	1	1
+Abisko_HL_MAG67	1	-1	1	1	1
+Abisko_HL_MAG68	1	1	1	-1	1
+Abisko_HL_MAG64	1	1	1	1	1
+Abisko_HL_MAG63	1	1	1	1	1
+Abisko_HL_MAG78	1	1	-1	1	1
+Abisko_HL_MAG79	1	1	1	-1	1
+Abisko_HL_MAG73	1	1	1	1	1
+Abisko_HL_MAG72	1	-1	1	1	1
+Abisko_HL_MAG74	1	1	1	1	1
+Abisko_HL_MAG77	-1	-1	-1	1	1
+Abisko_HL_MAG76	1	1	1	1	1
+Abisko_HL_MAG75	1	1	-1	1	1
+Abisko_HL_MAG71	-1	-1	1	1	1
+Abisko_HL_MAG70	1	1	1	1	1
+Abisko_HL_MAG81	-1	1	-1	-1	1
+Abisko_HL_MAG80	1	1	1	-1	1
+Abisko_HL_MAG43	1	1	1	1	1
+Abisko_HL_MAG62	-1	1	1	1	1
+Abisko_HL_MAG45	-1	1	-1	1	1
+Abisko_HL_MAG60	1	1	1	1	1
+Abisko_HL_MAG59	-1	-1	-1	-1	1
+Abisko_HL_MAG52	1	-1	1	-1	1
+Abisko_HL_MAG54	1	1	-1	1	1
+Abisko_HL_MAG46	1	1	1	1	1
+Abisko_HL_MAG57	-1	-1	1	1	1
+Abisko_HL_MAG40	-1	1	-1	1	-1
+Abisko_HL_MAG55	1	1	1	1	1
+Abisko_HL_MAG42	1	-1	1	1	1
+Abisko_HL_MAG49	1	1	1	1	1
+Abisko_HL_MAG44	-1	1	1	1	1
+Abisko_HL_MAG56	-1	-1	1	-1	-1
+Abisko_HL_MAG50	1	1	1	1	1
+Abisko_HL_MAG51	1	1	1	1	1
+Abisko_HL_MAG41	1	1	1	1	-1
+Abisko_HL_MAG48	1	1	1	1	1
+Abisko_HL_MAG47	1	1	1	1	1
+Abisko_HL_MAG58	1	1	1	1	1
+Abisko_HL_MAG61	1	1	1	1	-1
+Abisko_HL_MAG53	-1	-1	1	-1	1
+"""
+
+[[dataset.colored_strip]]
+name = "Acetotrophic"
+margin_left = 51.78
+show_labels = false
+strip_width = 362.13
+box_border_width = 0
+show_name = true
+name_font_size = 40
+name_rotation = 90
+name_offset_y = -14
+sep = "\t"
+data = """
+id	strip_label	color	strip_style	start_position	margin_left	show_labels	label_font_size	label_color	label_color_auto	label_position	label_rotation	label_offset_x	label_offset_y	strip_width	box_border_width	box_border_color	line_width
+Abisko_HL_MAG119|Abisko_HL_MAG53		#c1f8ff															
+"""
+
+[[dataset.heatmap]]
+name = "Acetotrophic: guides"
+margin_left = -322.24
+width_factor = 0.1
+row_spacing = 10
+col_spacing = 65.59
+color_min = "#9a9a9a"
+color_max = "#9a9a9a"
+colname_position = "bottom"
+colname_rotation = 45
+colname_size = 38
+colname_distance = 26
+sep = "\t"
+data = """
+id	coo	cdh	acs	acdA	pta
+Abisko_HL_MAG119	1	1	1	1	1
+Abisko_HL_MAG120	1	1	1	1	1
+Abisko_HL_MAG115	1	1	1	1	1
+Abisko_HL_MAG117	1	1	1	1	1
+Abisko_HL_MAG118	1	1	1	1	1
+Abisko_HL_MAG116	1	1	1	1	1
+Abisko_HL_MAG84	1	1	1	1	1
+Abisko_HL_MAG83	1	1	1	1	1
+Abisko_HL_MAG66	1	1	1	1	1
+Abisko_HL_MAG65	1	1	1	1	1
+Abisko_HL_MAG69	1	1	1	1	1
+Abisko_HL_MAG67	1	1	1	1	1
+Abisko_HL_MAG68	1	1	1	1	1
+Abisko_HL_MAG64	1	1	1	1	1
+Abisko_HL_MAG63	1	1	1	1	1
+Abisko_HL_MAG78	1	1	1	1	1
+Abisko_HL_MAG79	1	1	1	1	1
+Abisko_HL_MAG73	1	1	1	1	1
+Abisko_HL_MAG72	1	1	1	1	1
+Abisko_HL_MAG74	1	1	1	1	1
+Abisko_HL_MAG77	1	1	1	1	1
+Abisko_HL_MAG76	1	1	1	1	1
+Abisko_HL_MAG75	1	1	1	1	1
+Abisko_HL_MAG71	1	1	1	1	1
+Abisko_HL_MAG70	1	1	1	1	1
+Abisko_HL_MAG81	1	1	1	1	1
+Abisko_HL_MAG80	1	1	1	1	1
+Abisko_HL_MAG43	1	1	1	1	1
+Abisko_HL_MAG62	1	1	1	1	1
+Abisko_HL_MAG45	1	1	1	1	1
+Abisko_HL_MAG60	1	1	1	1	1
+Abisko_HL_MAG59	1	1	1	1	1
+Abisko_HL_MAG52	1	1	1	1	1
+Abisko_HL_MAG54	1	1	1	1	1
+Abisko_HL_MAG46	1	1	1	1	1
+Abisko_HL_MAG57	1	1	1	1	1
+Abisko_HL_MAG40	1	1	1	1	1
+Abisko_HL_MAG55	1	1	1	1	1
+Abisko_HL_MAG42	1	1	1	1	1
+Abisko_HL_MAG49	1	1	1	1	1
+Abisko_HL_MAG44	1	1	1	1	1
+Abisko_HL_MAG56	1	1	1	1	1
+Abisko_HL_MAG50	1	1	1	1	1
+Abisko_HL_MAG51	1	1	1	1	1
+Abisko_HL_MAG41	1	1	1	1	1
+Abisko_HL_MAG48	1	1	1	1	1
+Abisko_HL_MAG47	1	1	1	1	1
+Abisko_HL_MAG58	1	1	1	1	1
+Abisko_HL_MAG61	1	1	1	1	1
+Abisko_HL_MAG53	1	1	1	1	1
+"""
+
+[[dataset.binary]]
+name = "Acetotrophic: genes"
+margin_left = -290.34
+shape = ["circle"]
+size_factor = 0.5556
+spacing_factor = 2.4793
+border_width = 0
+color_palette = ["#000000"]
+show_labels = false
+sep = "\t"
+data = """
+id	coo	cdh	acs	acdA	pta
+Abisko_HL_MAG119	1	1	-1	1	-1
+Abisko_HL_MAG120	1	1	1	1	-1
+Abisko_HL_MAG115	1	1	1	1	-1
+Abisko_HL_MAG117	1	-1	1	1	-1
+Abisko_HL_MAG118	-1	1	1	1	-1
+Abisko_HL_MAG116	-1	-1	1	1	-1
+Abisko_HL_MAG84	1	1	1	1	1
+Abisko_HL_MAG83	1	-1	1	-1	-1
+Abisko_HL_MAG66	1	1	1	1	-1
+Abisko_HL_MAG65	-1	1	1	1	-1
+Abisko_HL_MAG69	-1	1	1	1	-1
+Abisko_HL_MAG67	1	1	1	1	-1
+Abisko_HL_MAG68	-1	1	1	1	-1
+Abisko_HL_MAG64	-1	-1	1	1	-1
+Abisko_HL_MAG63	-1	1	1	1	-1
+Abisko_HL_MAG78	-1	1	1	1	-1
+Abisko_HL_MAG79	-1	1	1	1	-1
+Abisko_HL_MAG73	-1	1	1	1	-1
+Abisko_HL_MAG72	-1	-1	1	1	-1
+Abisko_HL_MAG74	-1	1	1	1	-1
+Abisko_HL_MAG77	-1	1	1	1	-1
+Abisko_HL_MAG76	-1	1	1	1	-1
+Abisko_HL_MAG75	-1	1	1	1	-1
+Abisko_HL_MAG71	1	1	1	1	-1
+Abisko_HL_MAG70	-1	1	1	1	-1
+Abisko_HL_MAG81	-1	1	-1	-1	-1
+Abisko_HL_MAG80	1	-1	1	-1	-1
+Abisko_HL_MAG43	1	-1	-1	1	-1
+Abisko_HL_MAG62	1	1	1	1	-1
+Abisko_HL_MAG45	1	1	1	1	-1
+Abisko_HL_MAG60	-1	1	1	1	-1
+Abisko_HL_MAG59	-1	-1	1	1	-1
+Abisko_HL_MAG52	1	-1	-1	1	-1
+Abisko_HL_MAG54	-1	-1	-1	-1	-1
+Abisko_HL_MAG46	-1	1	1	1	-1
+Abisko_HL_MAG57	1	1	1	1	-1
+Abisko_HL_MAG40	-1	1	1	1	-1
+Abisko_HL_MAG55	1	1	1	1	-1
+Abisko_HL_MAG42	1	1	1	1	-1
+Abisko_HL_MAG49	1	1	1	1	-1
+Abisko_HL_MAG44	-1	-1	1	1	-1
+Abisko_HL_MAG56	1	1	1	1	-1
+Abisko_HL_MAG50	1	1	1	1	-1
+Abisko_HL_MAG51	1	1	-1	1	-1
+Abisko_HL_MAG41	1	1	1	1	-1
+Abisko_HL_MAG48	-1	1	1	1	-1
+Abisko_HL_MAG47	1	1	-1	-1	-1
+Abisko_HL_MAG58	1	1	1	1	-1
+Abisko_HL_MAG61	1	1	-1	1	-1
+Abisko_HL_MAG53	1	1	1	1	-1
+"""
+
+[[dataset.colored_strip]]
+name = "Methylotrophic"
+margin_left = 51.78
+show_labels = false
+strip_width = 292.54
+box_border_width = 0
+show_name = true
+name_font_size = 40
+name_rotation = 90
+name_offset_y = -14
+sep = "\t"
+data = """
+id	strip_label	color	strip_style	start_position	margin_left	show_labels	label_font_size	label_color	label_color_auto	label_position	label_rotation	label_offset_x	label_offset_y	strip_width	box_border_width	box_border_color	line_width
+Abisko_HL_MAG119|Abisko_HL_MAG53		#ffdbff															
+"""
+
+[[dataset.heatmap]]
+name = "Methylotrophic: guides"
+margin_left = -252.65
+width_factor = 0.1
+row_spacing = 10
+col_spacing = 65.59
+color_min = "#9a9a9a"
+color_max = "#9a9a9a"
+colname_position = "bottom"
+colname_rotation = 45
+colname_size = 38
+colname_distance = 26
+sep = "\t"
+data = """
+id	mtbA (Methylamine)	mtmB (mono-Methylamine)	mtt (Trimethylamine)	mtaA (Methanol)
+Abisko_HL_MAG119	1	1	1	1
+Abisko_HL_MAG120	1	1	1	1
+Abisko_HL_MAG115	1	1	1	1
+Abisko_HL_MAG117	1	1	1	1
+Abisko_HL_MAG118	1	1	1	1
+Abisko_HL_MAG116	1	1	1	1
+Abisko_HL_MAG84	1	1	1	1
+Abisko_HL_MAG83	1	1	1	1
+Abisko_HL_MAG66	1	1	1	1
+Abisko_HL_MAG65	1	1	1	1
+Abisko_HL_MAG69	1	1	1	1
+Abisko_HL_MAG67	1	1	1	1
+Abisko_HL_MAG68	1	1	1	1
+Abisko_HL_MAG64	1	1	1	1
+Abisko_HL_MAG63	1	1	1	1
+Abisko_HL_MAG78	1	1	1	1
+Abisko_HL_MAG79	1	1	1	1
+Abisko_HL_MAG73	1	1	1	1
+Abisko_HL_MAG72	1	1	1	1
+Abisko_HL_MAG74	1	1	1	1
+Abisko_HL_MAG77	1	1	1	1
+Abisko_HL_MAG76	1	1	1	1
+Abisko_HL_MAG75	1	1	1	1
+Abisko_HL_MAG71	1	1	1	1
+Abisko_HL_MAG70	1	1	1	1
+Abisko_HL_MAG81	1	1	1	1
+Abisko_HL_MAG80	1	1	1	1
+Abisko_HL_MAG43	1	1	1	1
+Abisko_HL_MAG62	1	1	1	1
+Abisko_HL_MAG45	1	1	1	1
+Abisko_HL_MAG60	1	1	1	1
+Abisko_HL_MAG59	1	1	1	1
+Abisko_HL_MAG52	1	1	1	1
+Abisko_HL_MAG54	1	1	1	1
+Abisko_HL_MAG46	1	1	1	1
+Abisko_HL_MAG57	1	1	1	1
+Abisko_HL_MAG40	1	1	1	1
+Abisko_HL_MAG55	1	1	1	1
+Abisko_HL_MAG42	1	1	1	1
+Abisko_HL_MAG49	1	1	1	1
+Abisko_HL_MAG44	1	1	1	1
+Abisko_HL_MAG56	1	1	1	1
+Abisko_HL_MAG50	1	1	1	1
+Abisko_HL_MAG51	1	1	1	1
+Abisko_HL_MAG41	1	1	1	1
+Abisko_HL_MAG48	1	1	1	1
+Abisko_HL_MAG47	1	1	1	1
+Abisko_HL_MAG58	1	1	1	1
+Abisko_HL_MAG61	1	1	1	1
+Abisko_HL_MAG53	1	1	1	1
+"""
+
+[[dataset.binary]]
+name = "Methylotrophic: genes"
+margin_left = -220.76
+shape = ["circle"]
+size_factor = 0.5556
+spacing_factor = 2.4793
+border_width = 0
+color_palette = ["#000000"]
+show_labels = false
+sep = "\t"
+data = """
+id	mtbA (Methylamine)	mtmB (mono-Methylamine)	mtt (Trimethylamine)	mtaA (Methanol)
+Abisko_HL_MAG119	-1	-1	-1	1
+Abisko_HL_MAG120	1	-1	1	1
+Abisko_HL_MAG115	-1	-1	-1	-1
+Abisko_HL_MAG117	-1	-1	-1	1
+Abisko_HL_MAG118	-1	1	-1	-1
+Abisko_HL_MAG116	-1	-1	-1	1
+Abisko_HL_MAG84	-1	-1	1	-1
+Abisko_HL_MAG83	-1	-1	-1	-1
+Abisko_HL_MAG66	-1	-1	-1	-1
+Abisko_HL_MAG65	-1	-1	-1	-1
+Abisko_HL_MAG69	-1	-1	-1	-1
+Abisko_HL_MAG67	-1	-1	-1	-1
+Abisko_HL_MAG68	-1	-1	-1	-1
+Abisko_HL_MAG64	-1	-1	-1	-1
+Abisko_HL_MAG63	-1	-1	-1	-1
+Abisko_HL_MAG78	-1	-1	-1	-1
+Abisko_HL_MAG79	-1	-1	-1	-1
+Abisko_HL_MAG73	-1	-1	-1	-1
+Abisko_HL_MAG72	-1	-1	-1	-1
+Abisko_HL_MAG74	-1	-1	-1	-1
+Abisko_HL_MAG77	-1	-1	-1	-1
+Abisko_HL_MAG76	-1	-1	-1	-1
+Abisko_HL_MAG75	-1	-1	-1	-1
+Abisko_HL_MAG71	-1	-1	-1	-1
+Abisko_HL_MAG70	-1	-1	-1	-1
+Abisko_HL_MAG81	-1	-1	-1	-1
+Abisko_HL_MAG80	-1	-1	-1	-1
+Abisko_HL_MAG43	-1	-1	-1	-1
+Abisko_HL_MAG62	-1	-1	-1	-1
+Abisko_HL_MAG45	-1	-1	-1	-1
+Abisko_HL_MAG60	-1	-1	-1	-1
+Abisko_HL_MAG59	-1	-1	-1	-1
+Abisko_HL_MAG52	-1	-1	-1	-1
+Abisko_HL_MAG54	-1	-1	-1	-1
+Abisko_HL_MAG46	-1	-1	-1	-1
+Abisko_HL_MAG57	-1	-1	-1	-1
+Abisko_HL_MAG40	-1	-1	-1	-1
+Abisko_HL_MAG55	-1	-1	-1	-1
+Abisko_HL_MAG42	-1	-1	-1	-1
+Abisko_HL_MAG49	-1	-1	-1	-1
+Abisko_HL_MAG44	-1	-1	-1	-1
+Abisko_HL_MAG56	-1	-1	1	-1
+Abisko_HL_MAG50	-1	-1	-1	-1
+Abisko_HL_MAG51	-1	-1	1	-1
+Abisko_HL_MAG41	-1	-1	-1	-1
+Abisko_HL_MAG48	-1	-1	-1	-1
+Abisko_HL_MAG47	-1	-1	-1	-1
+Abisko_HL_MAG58	-1	-1	-1	-1
+Abisko_HL_MAG61	-1	-1	-1	1
+Abisko_HL_MAG53	-1	-1	-1	1
+"""
+
+[[dataset.leaf_label]]
+name = "Leaf labels by clade"
+sep = "\t"
+data = """
+id	font_size	font_style	font_color	background_color	new_label
+Abisko_HL_MAG119|Abisko_HL_MAG116			#2f6fa3		
+Abisko_HL_MAG84|Abisko_HL_MAG83			#c8690a		
+Abisko_HL_MAG66|Abisko_HL_MAG63			#3b8a3b		
+Abisko_HL_MAG78|Abisko_HL_MAG70			#c9423f		
+Abisko_HL_MAG81|Abisko_HL_MAG80			#7d55b0		
+Abisko_HL_MAG43|Abisko_HL_MAG53			#8a5f58		
+"""
+
+[[dataset.node]]
+name = "Node symbols by clade"
+node_size = 12
+shape = "Circle"
+border_color = "#ffffff"
+border_width = 1
+scope = "node"
+sep = "\t"
+data = """
+id	node_size	shape	fill	border_color	border_width	scope
+Abisko_HL_MAG119			#2f6fa3			
+Abisko_HL_MAG120			#2f6fa3			
+Abisko_HL_MAG115			#2f6fa3			
+Abisko_HL_MAG117			#2f6fa3			
+Abisko_HL_MAG118			#2f6fa3			
+Abisko_HL_MAG116			#2f6fa3			
+Abisko_HL_MAG84			#c8690a			
+Abisko_HL_MAG83			#c8690a			
+Abisko_HL_MAG66			#3b8a3b			
+Abisko_HL_MAG65			#3b8a3b			
+Abisko_HL_MAG69			#3b8a3b			
+Abisko_HL_MAG67			#3b8a3b			
+Abisko_HL_MAG68			#3b8a3b			
+Abisko_HL_MAG64			#3b8a3b			
+Abisko_HL_MAG63			#3b8a3b			
+Abisko_HL_MAG78			#c9423f			
+Abisko_HL_MAG79			#c9423f			
+Abisko_HL_MAG73			#c9423f			
+Abisko_HL_MAG72			#c9423f			
+Abisko_HL_MAG74			#c9423f			
+Abisko_HL_MAG77			#c9423f			
+Abisko_HL_MAG76			#c9423f			
+Abisko_HL_MAG75			#c9423f			
+Abisko_HL_MAG71			#c9423f			
+Abisko_HL_MAG70			#c9423f			
+Abisko_HL_MAG81			#7d55b0			
+Abisko_HL_MAG80			#7d55b0			
+Abisko_HL_MAG43			#8a5f58			
+Abisko_HL_MAG62			#8a5f58			
+Abisko_HL_MAG45			#8a5f58			
+Abisko_HL_MAG60			#8a5f58			
+Abisko_HL_MAG59			#8a5f58			
+Abisko_HL_MAG52			#8a5f58			
+Abisko_HL_MAG54			#8a5f58			
+Abisko_HL_MAG46			#8a5f58			
+Abisko_HL_MAG57			#8a5f58			
+Abisko_HL_MAG40			#8a5f58			
+Abisko_HL_MAG55			#8a5f58			
+Abisko_HL_MAG42			#8a5f58			
+Abisko_HL_MAG49			#8a5f58			
+Abisko_HL_MAG44			#8a5f58			
+Abisko_HL_MAG56			#8a5f58			
+Abisko_HL_MAG50			#8a5f58			
+Abisko_HL_MAG51			#8a5f58			
+Abisko_HL_MAG41			#8a5f58			
+Abisko_HL_MAG48			#8a5f58			
+Abisko_HL_MAG47			#8a5f58			
+Abisko_HL_MAG58			#8a5f58			
+Abisko_HL_MAG61			#8a5f58			
+Abisko_HL_MAG53			#8a5f58			
+"""

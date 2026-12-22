@@ -102,6 +102,11 @@ export function LayoutControls({ settings, update }) {
               {t("Invert tree")}
             </Checkbox>
           </CheckboxRow>
+          <Tooltip title={t("The short line before the root. Only rooted trees have one.")}>
+            <Checkbox checked={settings.showRootBranch !== false} onChange={(event) => update({ showRootBranch: event.target.checked })}>
+              {t("Root branch")}
+            </Checkbox>
+          </Tooltip>
         </>
       )}
       {settings.layout === "unrooted" && (

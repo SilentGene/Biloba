@@ -15,6 +15,8 @@ import { msg, t } from "../i18nCore.js";
 
 const bool = { kind: "bool", values: ["true", "false"] };
 const color = { kind: "color" };
+// Shown as a hollow square, like the border color pickers.
+const borderColor = { kind: "color", outline: true };
 const text = { kind: "text" };
 const number = { kind: "number" };
 const aboveZero = { kind: "number", above: 0 };
@@ -46,7 +48,7 @@ export const sheetSchemas = {
       ["node_size", aboveZero, { strict: true }],
       ["shape", { kind: "enum", values: symbolShapeOptions.map((option) => option.label) }, { strict: true }],
       ["fill", color],
-      ["border_color", color],
+      ["border_color", borderColor],
       ["border_width", zeroOrMore, { strict: true }],
       ["scope", scopes, { strict: true }],
       ["label_font_size", aboveZero, { strict: true }],
@@ -65,7 +67,7 @@ export const sheetSchemas = {
       ["width", aboveZero, { strict: true }],
       ["scope", scopes, { strict: true }],
       ["triangle_fill", color],
-      ["triangle_border_color", color],
+      ["triangle_border_color", borderColor],
       ["triangle_border_width", zeroOrMore, { strict: true }]
     ])],
     starter: ["id", "color", "line_style", "width", "scope"]
@@ -80,7 +82,7 @@ export const sheetSchemas = {
       ["border_opacity", { kind: "number", min: 0, max: 1 }],
       ["border_width", zeroOrMore],
       ["show_border", bool],
-      ["border_color", color],
+      ["border_color", borderColor],
       ["rounded_corner", bool],
       ["gradient", bool],
       ["show_label", bool],
@@ -109,7 +111,7 @@ export const sheetSchemas = {
       ["label_offset_y", number],
       ["strip_width", aboveZero],
       ["box_border_width", zeroOrMore],
-      ["box_border_color", color],
+      ["box_border_color", borderColor],
       ["line_width", zeroOrMore]
     ])],
     starter: ["id", "strip_label", "color"]

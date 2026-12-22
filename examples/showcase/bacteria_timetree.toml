@@ -1,0 +1,366 @@
+# Biloba project file
+notes = '''
+A dated tree of Bacteria: adapted from Figure 3 of
+Davín AA, Woodcroft BJ, Soo RM, et al. (2025) A geological timescale for bacterial evolution and oxygen adaptation. Science 388: eadp1853. 
+https://doi.org/10.1126/science.adp1853
+Data: https://doi.org/10.6084/m9.figshare.23899299 (CC BY 4.0), pruned to 83 tips.
+'''
+
+[trees]
+bacteria_timetree = '''
+[&R] (('Sneathia sanguinegens':4119.511,(('Aminobacterium colombiense':3665.23,('Fervidobacterium nodosum':3401.555,('Thermus antranikianii':1516.52,'Deinococcus metallilatus':1516.52)[&age_95%_HPD={1066.8,2067.5}]:1885.035)[&age_95%_HPD={2786.4,3831.4}]:263.675)[&age_95%_HPD={3037.3,4019.3}]:342.963,(('Dictyoglomus thermophilum':3745.365,('Termititenax persephonae':3615.78,('Gloeobacter violaceus':2304.955,(('Crocosphaera subtropica':1454.939,('Synechococcus elongatus':826.161,'Prochlorococcus marinus':826.161)[&age_95%_HPD={558.7,1103.1}]:628.778)[&age_95%_HPD={1322.4,1607.6}]:275.736,('Gloeomargarita lithophora':1484.736,('Plastid (Arabidopsis)':1188.717,'Plastid (red alga)':1188.717)[&age_95%_HPD={1076.5,1315.4}]:296.019)[&age_95%_HPD={1346.5,1639.4}]:245.94)[&age_95%_HPD={1588.0,1897.3}]:574.279)[&age_95%_HPD={2107.6,2475.4}]:1310.826)[&age_95%_HPD={3485.9,3784.3}]:129.585)[&age_95%_HPD={3587.5,3924.4}]:161.148,(('Chthonomonas calidirosea':3674.003,(('Paceibacteria bacterium':2854.308,'Saccharimonadia bacterium':2854.308)[&age_95%_HPD={2652.0,3052.4}]:641.908,('Dehalogenimonas formicexedens':2174.92,('Thermomicrobium roseum':1799.506,'Chloroflexus aurantiacus':1799.506)[&age_95%_HPD={1542.1,2013.0}]:375.413)[&age_95%_HPD={2033.5,2308.6}]:1321.297)[&age_95%_HPD={3278.5,3708.1}]:177.787)[&age_95%_HPD={3476.8,3878.0}]:113.112,(('Cryptobacterium curtum':2940.027,('Rothia dentocariosa':2750.604,('Thermoleophilum album':2258.214,'Rubrobacter radiotolerans':2258.214)[&age_95%_HPD={1946.2,2599.5}]:492.391)[&age_95%_HPD={2484.7,3021.1}]:189.423)[&age_95%_HPD={2636.1,3242.5}]:688.218,('Acetohalobium arabaticum':3336.812,('Limnochorda pilosa':3203.59,('Sulfobacillus thermosulfidooxidans':3078.994,((('Veillonella parvula':1491.936,'Sporomusa sphaeroides':1491.936)[&age_95%_HPD={1232.0,1813.3}]:758.293,('Moorella thermoacetica':1669.238,'Desulfitobacterium dehalogenans':1669.238)[&age_95%_HPD={1361.6,2013.8}]:580.991)[&age_95%_HPD={1775.2,2709.9}]:529.07,(('Alicyclobacillus acidocaldarius':2293.833,('Acholeplasma laidlawii':1905.476,'Brevibacillus brevis':1905.476)[&age_95%_HPD={1717.0,2091.5}]:388.357)[&age_95%_HPD={2077.6,2505.1}]:414.439,('Caldicellulosiruptor saccharolyticus':2431.244,('Acetobacterium woodii':2113.469,'Peptostreptococcus anaerobius':2113.469)[&age_95%_HPD={1877.1,2343.9}]:317.774)[&age_95%_HPD={2244.5,2626.9}]:277.029)[&age_95%_HPD={2503.9,2922.6}]:71.027)[&age_95%_HPD={2563.2,2999.0}]:299.695)[&age_95%_HPD={2824.1,3332.6}]:124.596)[&age_95%_HPD={2940.3,3471.6}]:133.222)[&age_95%_HPD={3049.7,3615.2}]:291.434)[&age_95%_HPD={3369.0,3857.1}]:158.869)[&age_95%_HPD={3596.4,3987.6}]:119.399)[&age_95%_HPD={3735.9,4100.7}]:101.679)[&age_95%_HPD={3825.3,4209.8}]:111.318)[&age_95%_HPD={3914.3,4354.4}]:36.101,(('Treponema phagedenis':3023.588,'Leptonema illini':3023.588)[&age_95%_HPD={2499.3,3494.7}]:909.441,(('Elusimicrobium minutum':3598.688,((('Paludisphaera borealis':2400.092,'Brocadia sinica':2400.092)[&age_95%_HPD={2118.1,2662.9}]:780.998,('Moanabacter tarae':1944.389,'Methylacidiphilum infernorum':1944.389)[&age_95%_HPD={1645.3,2269.4}]:1236.701)[&age_95%_HPD={2922.8,3432.5}]:305.57,('Gemmatimonas aurantiaca':2924.29,('Fibrobacter succinogenes':2703.33,('Caldithrix abyssi':2506.137,('Chlorobium limicola':2045.656,('Flavobacterium aquatile':1850.332,'Rhodothermus marinus':1850.332)[&age_95%_HPD={1637.6,2044.4}]:195.324)[&age_95%_HPD={1836.5,2230.8}]:460.481)[&age_95%_HPD={2298.6,2716.1}]:197.193)[&age_95%_HPD={2492.4,2914.0}]:220.959)[&age_95%_HPD={2696.2,3143.7}]:562.37)[&age_95%_HPD={3235.2,3736.5}]:112.028)[&age_95%_HPD={3341.7,3858.6}]:194.933,((('Chrysiogenes arsenatis':2420.503,'Denitrovibrio acetiphilus':2420.503)[&age_95%_HPD={1607.4,3097.6}]:844.248,(('Persephonella marina':1407.058,'Hydrogenobacter thermophilus':1407.058)[&age_95%_HPD={1032.2,1857.7}]:1613.871,('Campylobacter fetus':1041.955,('Sulfurimonas autotrophica':914.746,'Aliarcobacter butzleri':914.746)[&age_95%_HPD={717.1,1136.7}]:127.209)[&age_95%_HPD={848.0,1275.3}]:1978.973)[&age_95%_HPD={2600.0,3379.3}]:243.822)[&age_95%_HPD={2838.2,3571.1}]:324.774,(('Geothrix fermentans':2714.752,('Pyrinomonas methylaliphatogenes':1295.734,'Chloracidobacterium thermophilum':1295.734)[&age_95%_HPD={1020.1,1578.1}]:1419.017)[&age_95%_HPD={2406.7,3102.7}]:754.648,((('Methylomirabilis limnetica':2306.394,'Nitrospina gracilis':2306.394)[&age_95%_HPD={1949.1,2833.1}]:196.463,('Thermodesulfovibrio yellowstonii':2094.692,('Nitrospira nitrificans':1689.618,'Leptospirillum ferrooxidans':1689.618)[&age_95%_HPD={1351.4,2050.9}]:405.073)[&age_95%_HPD={1778.0,2481.0}]:408.166)[&age_95%_HPD={2127.6,3100.0}]:854.497,(('Desulfobulbus propionicus':1993.238,'Desulfococcus multivorans':1993.238)[&age_95%_HPD={1741.8,2280.3}]:1175.35,(('Bdellovibrio bacteriovorus':2436.547,('Myxococcus fulvus':1205.458,'Anaeromyxobacter dehalogenans':1205.458)[&age_95%_HPD={870.6,1584.1}]:1231.089)[&age_95%_HPD={2299.6,2555.4}]:649.674,('Geobacter metallireducens':3013.127,(('Acidithiobacillus ferrooxidans':2207.865,('Nitrosomonas europaea':2103.21,('Methylococcus capsulatus':1883.646,('Legionella pneumophila':1571.416,'Escherichia flexneri':1571.416)[&age_95%_HPD={1428.3,1696.7}]:312.23)[&age_95%_HPD={1812.7,1970.0}]:219.564)[&age_95%_HPD={2004.2,2205.7}]:104.656)[&age_95%_HPD={2097.8,2318.0}]:537.395,(('Mitochondrion (Arabidopsis)':1705.183,('Mitochondrion (fungus)':1479.414,'Mitochondrion (insect)':1479.414)[&age_95%_HPD={1207.4,1706.3}]:225.769)[&age_95%_HPD={1498.5,1862.6}]:597.295,(('Magnetovibrio blakemorei':1147.997,'Rhodospirillum rubrum':1147.997)[&age_95%_HPD={811.3,1415.8}]:513.91,('Parvibaculum lavamentivorans':1044.51,'Methylocella silvestris':1044.51)[&age_95%_HPD={905.6,1190.4}]:617.398)[&age_95%_HPD={1519.9,1812.8}]:640.571)[&age_95%_HPD={2132.5,2480.5}]:442.781)[&age_95%_HPD={2589.2,2908.5}]:267.867)[&age_95%_HPD={2823.9,3220.1}]:73.093)[&age_95%_HPD={2883.9,3289.4}]:82.367)[&age_95%_HPD={2958.9,3385.4}]:188.767)[&age_95%_HPD={3135.0,3593.2}]:112.044)[&age_95%_HPD={3241.3,3697.1}]:120.125)[&age_95%_HPD={3368.7,3833.2}]:204.096)[&age_95%_HPD={3555.3,4084.5}]:139.409)[&age_95%_HPD={3651.8,4226.9}]:222.582)[&age_95%_HPD={3941.5,4397.8}];
+'''
+
+[view]
+x = 535
+y = 42
+zoom = 0.43
+layout_scale_x = 2.6
+label_size = 15
+branch_width = 2.5
+leaf_sorting = "not-sorted"
+show_notes = true
+show_bootstrap = false
+node_label_max = 0
+time_unit = "Ma"
+show_time_axis = true
+time_axis_interval = 500
+time_axis_minor_ticks = 4
+time_axis_font_size = 15
+time_axis_title = "Age (Ma)"
+time_grid_style = "dashed"
+show_node_bars = true
+node_bar_color = "#555555"
+node_bar_opacity = 0.25
+node_bar_thickness = 7
+
+[view.branch_label]
+source = "bootstrap"
+
+[view.branch_label.rules.1]
+min = 0
+max = 0
+shape = "circle"
+fill_color = "#A1A1A1"
+border_color = "#000000"
+border_width = 1
+size = 4
+
+[[legends]]
+name = "Predicted lifestyle"
+show_name = true
+x = 17.14282405305778
+y = 37.14288330078125
+show_border = false
+show_divider = true
+show_background = false
+background_color = "#ffffff"
+border_color = "#6b756b"
+border_width = 1
+title_color = "#1f2621"
+text_color = "#242a25"
+title_size = 16
+text_size = 14
+symbol_size = 17
+category_gap = 7
+sep = "\t"
+data = """
+label	shape	fill_color	stroke_color	stroke_width
+Aerobic	line	#d9601a	#d9601a	2
+Anaerobic	line	#3b6fb6	#3b6fb6	2
+Not predicted (organelles)	line	#8a8a8a	#8a8a8a	2
+Lifestyle transition	dashed_line	#000000	#4a554b	2
+"""
+
+[[legends]]
+name = "Great Oxidation Event"
+show_name = false
+x = 18.57140184097034
+y = 194.57135009765625
+show_border = false
+show_divider = false
+show_background = true
+background_color = "#ffffff"
+border_color = "#6b756b"
+border_width = 1
+title_color = "#1f2621"
+text_color = "#242a25"
+title_size = 20
+text_size = 14
+symbol_size = 13
+category_gap = 7
+sep = "\t"
+data = """
+label	shape	fill_color	stroke_color	stroke_width
+Great Oxidation Event	square	#f7c6b0	#f7c6b0	0
+"""
+
+[[dataset.timescale]]
+name = "Great Oxidation Event"
+position = "behind"
+opacity = 0.55
+show_labels = false
+sep = "\t"
+data = """
+id	start	end	color	short_label	level
+Great Oxidation Event	2430	2330	#f7c6b0		1
+"""
+
+[[dataset.timescale]]
+name = "Geological time scale (ICS 2026-06)"
+band_height = 24
+label_font_size = 14
+sep = "\t"
+data = """
+id	start	end	color	short_label	level
+Hadean	4567	4031	#AE027E	HA	1
+Archean	4031	2500	#F0047F	AR	1
+Proterozoic	2500	538.8	#F73563	PR	1
+Phanerozoic	538.8	0	#9AD9DD	PH	1
+Eoarchean	4031	3600	#DA037F	EA	2
+Paleoarchean	3600	3200	#F4449F	PA	2
+Mesoarchean	3200	2800	#F768A9	MA	2
+Neoarchean	2800	2500	#F99BC1	NA	2
+Paleoproterozoic	2500	1600	#F74370	PP	2
+Mesoproterozoic	1600	1000	#FDB462	MP	2
+Neoproterozoic	1000	538.8	#FEB342	NP	2
+Paleozoic	538.8	251.902	#99C08D	PZ	2
+Mesozoic	251.902	66	#67C5CA	MZ	2
+Cenozoic	66	0	#F2F91D	CZ	2
+"""
+
+[[dataset.branch]]
+name = "Predicted lifestyle"
+sep = "\t"
+data = """
+id	color	line_style	width	scope
+Sneathia sanguinegens|Methylocella silvestris	#3b6fb6	solid		
+Sneathia sanguinegens|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Sneathia sanguinegens	#3b6fb6	solid		
+Aminobacterium colombiense|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Aminobacterium colombiense|Deinococcus metallilatus	#3b6fb6	solid		
+Aminobacterium colombiense	#3b6fb6	solid		
+Fervidobacterium nodosum|Deinococcus metallilatus	#3b6fb6	solid		
+Fervidobacterium nodosum	#3b6fb6	solid		
+Thermus antranikianii|Deinococcus metallilatus	#d9601a	dashed		
+Thermus antranikianii	#d9601a	solid		
+Deinococcus metallilatus	#d9601a	solid		
+Dictyoglomus thermophilum|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Dictyoglomus thermophilum|Plastid (red alga)	#3b6fb6	solid		
+Dictyoglomus thermophilum	#3b6fb6	solid		
+Termititenax persephonae|Plastid (red alga)	#3b6fb6	solid		
+Termititenax persephonae	#3b6fb6	solid		
+Gloeobacter violaceus|Plastid (red alga)	#d9601a	dashed		
+Gloeobacter violaceus	#d9601a	solid		
+Crocosphaera subtropica|Plastid (red alga)	#d9601a	solid		
+Crocosphaera subtropica|Prochlorococcus marinus	#d9601a	solid		
+Crocosphaera subtropica	#d9601a	solid		
+Synechococcus elongatus|Prochlorococcus marinus	#d9601a	solid		
+Synechococcus elongatus	#d9601a	solid		
+Prochlorococcus marinus	#d9601a	solid		
+Gloeomargarita lithophora|Plastid (red alga)	#d9601a	solid		
+Gloeomargarita lithophora	#d9601a	solid		
+Plastid (Arabidopsis)|Plastid (red alga)	#8a8a8a	solid		
+Plastid (Arabidopsis)	#8a8a8a	solid		
+Plastid (red alga)	#8a8a8a	solid		
+Chthonomonas calidirosea|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Chthonomonas calidirosea|Chloroflexus aurantiacus	#3b6fb6	solid		
+Chthonomonas calidirosea	#d9601a	dashed		
+Paceibacteria bacterium|Chloroflexus aurantiacus	#3b6fb6	solid		
+Paceibacteria bacterium|Saccharimonadia bacterium	#3b6fb6	solid		
+Paceibacteria bacterium	#3b6fb6	solid		
+Saccharimonadia bacterium	#d9601a	dashed		
+Dehalogenimonas formicexedens|Chloroflexus aurantiacus	#3b6fb6	solid		
+Dehalogenimonas formicexedens	#3b6fb6	solid		
+Thermomicrobium roseum|Chloroflexus aurantiacus	#3b6fb6	solid		
+Thermomicrobium roseum	#d9601a	dashed		
+Chloroflexus aurantiacus	#3b6fb6	solid		
+Cryptobacterium curtum|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Cryptobacterium curtum|Rubrobacter radiotolerans	#3b6fb6	solid		
+Cryptobacterium curtum	#3b6fb6	solid		
+Rothia dentocariosa|Rubrobacter radiotolerans	#3b6fb6	solid		
+Rothia dentocariosa	#d9601a	dashed		
+Thermoleophilum album|Rubrobacter radiotolerans	#3b6fb6	solid		
+Thermoleophilum album	#d9601a	dashed		
+Rubrobacter radiotolerans	#d9601a	dashed		
+Acetohalobium arabaticum|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Acetohalobium arabaticum	#3b6fb6	solid		
+Limnochorda pilosa|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Limnochorda pilosa	#3b6fb6	solid		
+Sulfobacillus thermosulfidooxidans|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Sulfobacillus thermosulfidooxidans	#d9601a	dashed		
+Veillonella parvula|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Veillonella parvula|Desulfitobacterium dehalogenans	#3b6fb6	solid		
+Veillonella parvula|Sporomusa sphaeroides	#3b6fb6	solid		
+Veillonella parvula	#3b6fb6	solid		
+Sporomusa sphaeroides	#3b6fb6	solid		
+Moorella thermoacetica|Desulfitobacterium dehalogenans	#3b6fb6	solid		
+Moorella thermoacetica	#3b6fb6	solid		
+Desulfitobacterium dehalogenans	#3b6fb6	solid		
+Alicyclobacillus acidocaldarius|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Alicyclobacillus acidocaldarius|Brevibacillus brevis	#3b6fb6	solid		
+Alicyclobacillus acidocaldarius	#d9601a	dashed		
+Acholeplasma laidlawii|Brevibacillus brevis	#d9601a	dashed		
+Acholeplasma laidlawii	#3b6fb6	dashed		
+Brevibacillus brevis	#d9601a	solid		
+Caldicellulosiruptor saccharolyticus|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Caldicellulosiruptor saccharolyticus	#3b6fb6	solid		
+Acetobacterium woodii|Peptostreptococcus anaerobius	#3b6fb6	solid		
+Acetobacterium woodii	#3b6fb6	solid		
+Peptostreptococcus anaerobius	#3b6fb6	solid		
+Treponema phagedenis|Methylocella silvestris	#3b6fb6	solid		
+Treponema phagedenis|Leptonema illini	#3b6fb6	solid		
+Treponema phagedenis	#3b6fb6	solid		
+Leptonema illini	#3b6fb6	solid		
+Elusimicrobium minutum|Methylocella silvestris	#3b6fb6	solid		
+Elusimicrobium minutum|Rhodothermus marinus	#3b6fb6	solid		
+Elusimicrobium minutum	#3b6fb6	solid		
+Paludisphaera borealis|Rhodothermus marinus	#3b6fb6	solid		
+Paludisphaera borealis|Methylacidiphilum infernorum	#3b6fb6	solid		
+Paludisphaera borealis|Brocadia sinica	#3b6fb6	solid		
+Paludisphaera borealis	#d9601a	dashed		
+Brocadia sinica	#3b6fb6	solid		
+Moanabacter tarae|Methylacidiphilum infernorum	#3b6fb6	solid		
+Moanabacter tarae	#d9601a	dashed		
+Methylacidiphilum infernorum	#d9601a	dashed		
+Gemmatimonas aurantiaca|Rhodothermus marinus	#3b6fb6	solid		
+Gemmatimonas aurantiaca	#d9601a	dashed		
+Fibrobacter succinogenes|Rhodothermus marinus	#3b6fb6	solid		
+Fibrobacter succinogenes	#3b6fb6	solid		
+Caldithrix abyssi|Rhodothermus marinus	#3b6fb6	solid		
+Caldithrix abyssi	#3b6fb6	solid		
+Chlorobium limicola|Rhodothermus marinus	#d9601a	dashed		
+Chlorobium limicola	#3b6fb6	dashed		
+Flavobacterium aquatile|Rhodothermus marinus	#d9601a	solid		
+Flavobacterium aquatile	#d9601a	solid		
+Rhodothermus marinus	#d9601a	solid		
+Chrysiogenes arsenatis|Methylocella silvestris	#3b6fb6	solid		
+Chrysiogenes arsenatis|Aliarcobacter butzleri	#3b6fb6	solid		
+Chrysiogenes arsenatis|Denitrovibrio acetiphilus	#3b6fb6	solid		
+Chrysiogenes arsenatis	#3b6fb6	solid		
+Denitrovibrio acetiphilus	#3b6fb6	solid		
+Persephonella marina|Aliarcobacter butzleri	#3b6fb6	solid		
+Persephonella marina|Hydrogenobacter thermophilus	#3b6fb6	solid		
+Persephonella marina	#3b6fb6	solid		
+Hydrogenobacter thermophilus	#d9601a	dashed		
+Campylobacter fetus|Aliarcobacter butzleri	#3b6fb6	solid		
+Campylobacter fetus	#3b6fb6	solid		
+Sulfurimonas autotrophica|Aliarcobacter butzleri	#3b6fb6	solid		
+Sulfurimonas autotrophica	#3b6fb6	solid		
+Aliarcobacter butzleri	#d9601a	dashed		
+Geothrix fermentans|Methylocella silvestris	#3b6fb6	solid		
+Geothrix fermentans|Chloracidobacterium thermophilum	#3b6fb6	solid		
+Geothrix fermentans	#3b6fb6	solid		
+Pyrinomonas methylaliphatogenes|Chloracidobacterium thermophilum	#d9601a	dashed		
+Pyrinomonas methylaliphatogenes	#d9601a	solid		
+Chloracidobacterium thermophilum	#d9601a	solid		
+Methylomirabilis limnetica|Methylocella silvestris	#3b6fb6	solid		
+Methylomirabilis limnetica|Leptospirillum ferrooxidans	#3b6fb6	solid		
+Methylomirabilis limnetica|Nitrospina gracilis	#3b6fb6	solid		
+Methylomirabilis limnetica	#d9601a	dashed		
+Nitrospina gracilis	#d9601a	dashed		
+Thermodesulfovibrio yellowstonii|Leptospirillum ferrooxidans	#3b6fb6	solid		
+Thermodesulfovibrio yellowstonii	#3b6fb6	solid		
+Nitrospira nitrificans|Leptospirillum ferrooxidans	#d9601a	dashed		
+Nitrospira nitrificans	#d9601a	solid		
+Leptospirillum ferrooxidans	#3b6fb6	dashed		
+Desulfobulbus propionicus|Methylocella silvestris	#3b6fb6	solid		
+Desulfobulbus propionicus|Desulfococcus multivorans	#3b6fb6	solid		
+Desulfobulbus propionicus	#3b6fb6	solid		
+Desulfococcus multivorans	#3b6fb6	solid		
+Bdellovibrio bacteriovorus|Methylocella silvestris	#3b6fb6	solid		
+Bdellovibrio bacteriovorus|Anaeromyxobacter dehalogenans	#d9601a	dashed		
+Bdellovibrio bacteriovorus	#d9601a	solid		
+Myxococcus fulvus|Anaeromyxobacter dehalogenans	#d9601a	solid		
+Myxococcus fulvus	#d9601a	solid		
+Anaeromyxobacter dehalogenans	#3b6fb6	dashed		
+Geobacter metallireducens|Methylocella silvestris	#3b6fb6	solid		
+Geobacter metallireducens	#3b6fb6	solid		
+Acidithiobacillus ferrooxidans|Methylocella silvestris	#3b6fb6	solid		
+Acidithiobacillus ferrooxidans|Escherichia flexneri	#d9601a	dashed		
+Acidithiobacillus ferrooxidans	#d9601a	solid		
+Nitrosomonas europaea|Escherichia flexneri	#d9601a	solid		
+Nitrosomonas europaea	#d9601a	solid		
+Methylococcus capsulatus|Escherichia flexneri	#d9601a	solid		
+Methylococcus capsulatus	#d9601a	solid		
+Legionella pneumophila|Escherichia flexneri	#d9601a	solid		
+Legionella pneumophila	#d9601a	solid		
+Escherichia flexneri	#d9601a	solid		
+Mitochondrion (Arabidopsis)|Methylocella silvestris	#d9601a	dashed		
+Mitochondrion (Arabidopsis)|Mitochondrion (insect)	#8a8a8a	solid		
+Mitochondrion (Arabidopsis)	#8a8a8a	solid		
+Mitochondrion (fungus)|Mitochondrion (insect)	#8a8a8a	solid		
+Mitochondrion (fungus)	#8a8a8a	solid		
+Mitochondrion (insect)	#8a8a8a	solid		
+Magnetovibrio blakemorei|Methylocella silvestris	#d9601a	dashed		
+Magnetovibrio blakemorei|Rhodospirillum rubrum	#3b6fb6	dashed		
+Magnetovibrio blakemorei	#3b6fb6	solid		
+Rhodospirillum rubrum	#3b6fb6	solid		
+Parvibaculum lavamentivorans|Methylocella silvestris	#d9601a	solid		
+Parvibaculum lavamentivorans	#d9601a	solid		
+Methylocella silvestris	#d9601a	solid		
+"""
+
+[[dataset.leaf_label]]
+name = "Species names in italics"
+sep = "\t"
+data = """
+id	font_size	font_style	font_color	background_color	new_label
+REGEX==^[A-Z][a-z]+ (?!bacterium)[a-z]+$		Italic			
+"""
+
+[[dataset.colored_strip]]
+name = "Phylum"
+label_position = "outside"
+label_rotation = 0
+label_font_size = 15
+strip_width = 10
+box_border_width = 0
+sep = "\t"
+data = """
+id	strip_label	color	strip_style	start_position	margin_left	show_labels	label_font_size	label_color	label_color_auto	label_position	label_rotation	label_offset_x	label_offset_y	strip_width	box_border_width	box_border_color	line_width
+Sneathia sanguinegens	Fusobacteriota	#9e9e9e															
+Aminobacterium colombiense	Synergistota	#9e9e9e															
+Fervidobacterium nodosum	Thermotogota	#9e9e9e															
+Thermus antranikianii|Deinococcus metallilatus	Deinococcota	#c62828															
+Dictyoglomus thermophilum	Dictyoglomota	#9e9e9e															
+Termititenax persephonae	Margulisbacteria	#9e9e9e															
+Gloeobacter violaceus		#1c9099															
+Crocosphaera subtropica|Prochlorococcus marinus	Cyanobacteria	#1c9099															
+Gloeomargarita lithophora		#1c9099															
+Plastid (Arabidopsis)|Plastid (red alga)	Plastids	#2ca25f															
+Chthonomonas calidirosea	Armatimonadota	#9e9e9e															
+Paceibacteria bacterium|Saccharimonadia bacterium	Patescibacteria	#c9a6e4															
+Dehalogenimonas formicexedens|Chloroflexus aurantiacus	Chloroflexota	#4a5fb0															
+Cryptobacterium curtum|Rubrobacter radiotolerans	Actinobacteriota	#6fb7e8															
+Acetohalobium arabaticum	Firmicutes_F	#c9654b															
+Limnochorda pilosa	Firmicutes_G	#f0906c															
+Sulfobacillus thermosulfidooxidans	Firmicutes_E	#f7b799															
+Veillonella parvula|Sporomusa sphaeroides	Firmicutes_C	#d6604d															
+Moorella thermoacetica|Desulfitobacterium dehalogenans	Firmicutes_B	#e08a5f															
+Alicyclobacillus acidocaldarius|Brevibacillus brevis	Firmicutes	#ef6f5a															
+Caldicellulosiruptor saccharolyticus|Peptostreptococcus anaerobius	Firmicutes_A	#f4a582															
+Treponema phagedenis|Leptonema illini	Spirochaetota	#1e7b34															
+Elusimicrobium minutum	Elusimicrobiota	#9e9e9e															
+Paludisphaera borealis|Brocadia sinica	Planctomycetota	#f49ac2															
+Moanabacter tarae|Methylacidiphilum infernorum	Verrucomicrobiota	#2c8c7a															
+Gemmatimonas aurantiaca	Gemmatimonadota	#9e9e9e															
+Fibrobacter succinogenes	Fibrobacterota	#9e9e9e															
+Caldithrix abyssi	Calditrichota	#9e9e9e															
+Chlorobium limicola|Rhodothermus marinus	Bacteroidota	#f6b52e															
+Chrysiogenes arsenatis	Chrysiogenetota	#9e9e9e															
+Denitrovibrio acetiphilus	Deferribacterota	#9e9e9e															
+Persephonella marina|Hydrogenobacter thermophilus	Aquificota	#00a6a6															
+Campylobacter fetus|Aliarcobacter butzleri	Campylobacterota	#4a7bd0															
+Geothrix fermentans|Chloracidobacterium thermophilum	Acidobacteriota	#b5651d															
+Methylomirabilis limnetica	Methylomirabilota	#9e9e9e															
+Nitrospina gracilis	Nitrospinota	#9e9e9e															
+Thermodesulfovibrio yellowstonii|Leptospirillum ferrooxidans	Nitrospirota	#8d6e63															
+Desulfobulbus propionicus|Desulfococcus multivorans	Desulfobacterota	#8c6bb1															
+Bdellovibrio bacteriovorus	Bdellovibrionota	#9e9e9e															
+Myxococcus fulvus|Anaeromyxobacter dehalogenans	Myxococcota	#b04a8f															
+Geobacter metallireducens	Desulfobacterota	#8c6bb1															
+Acidithiobacillus ferrooxidans|Escherichia flexneri	Proteobacteria	#8cc63f															
+Mitochondrion (Arabidopsis)|Mitochondrion (insect)	Mitochondria	#d4479a															
+Magnetovibrio blakemorei|Methylocella silvestris	Proteobacteria	#8cc63f															
+"""

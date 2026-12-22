@@ -1,9 +1,8 @@
-import { useEffect, useLayoutEffect } from "react";
+import { useLayoutEffect } from "react";
 
-// Follow the canvas size and keep the view steady when it changes.
+// Follow the canvas size. A resize keeps the zoom and what is in the middle of the canvas.
 export function useCanvasResize({
-  canvasRef, previousViewSizeRef, resizeFrameRef, setViewSize, setViewport, viewHeight, viewSize,
-  viewWidth
+  canvasRef, previousViewSizeRef, resizeFrameRef, setViewSize, setViewport
 }) {
   // The first measurement is taken before the browser paints, so the first picture already has the
   // real size; later changes (window or panel resizes) are batched into the next frame.
@@ -16,13 +15,20 @@ export function useCanvasResize({
       const height = Math.round(rect?.height || 0);
       return width > 0 && height > 0 ? { width: Math.max(64, width), height: Math.max(64, height) } : null;
     };
-    const applySize = (size) => setViewSize((current) => (
-      current.measured && current.width === size.width && current.height === size.height
-        ? current
-        : { ...size, measured: true }
-    ));
+    // Size and position change in one render, so the tree is not painted at the old position first.
+    const applySize = (size) => {
+      const previous = previousViewSizeRef.current;
+      if (previous.width === size.width && previous.height === size.height) return;
+      previousViewSizeRef.current = size;
+      setViewSize({ ...size, measured: true });
+      setViewport((current) => ({
+        ...current,
+        x: current.x + (size.width - previous.width) / 2,
+        y: current.y + (size.height - previous.height) / 2
+      }));
+    };
     const initial = measure();
-    if (initial) previousViewSizeRef.current = { ...initial, measured: true };
+    if (initial) previousViewSizeRef.current = initial;
     // Without a measurable parent, draw at the default size rather than not at all.
     setViewSize((current) => (initial ? { ...initial, measured: true } : { ...current, measured: true }));
     if (!target) return undefined;
@@ -45,16 +51,4 @@ export function useCanvasResize({
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only when the values listed change, as it did inside TreeCanvas
   }, []);
-
-  useEffect(() => {
-    const previous = previousViewSizeRef.current;
-    previousViewSizeRef.current = viewSize;
-    if (previous.width === viewWidth && previous.height === viewHeight) return;
-    setViewport((current) => ({
-      ...current,
-      x: current.x + (viewWidth - previous.width) / 2,
-      y: current.y + (viewHeight - previous.height) / 2
-    }));
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs only when the values listed change, as it did inside TreeCanvas
-  }, [viewHeight, viewSize, viewWidth]);
 }

@@ -1,4 +1,5 @@
 mod github;
+mod glyphs;
 mod library;
 mod mcp;
 
@@ -117,6 +118,7 @@ pub fn run() {
       write_text_file,
       write_binary_file,
       open_project_page,
+      glyphs::glyph_outlines,
       github::github_status,
       github::github_device_start,
       github::github_device_poll,

@@ -3,6 +3,7 @@ import { collectLeaves, collectTree, countLeaves } from "../model/tree.js";
 import { timeTreeInfo } from "../model/timeTree.js";
 import { newickProblem } from "./newickCheck.js";
 import { readNexusTrees } from "./nexusTrees.js";
+import { rerootTree } from "./rerootTree.js";
 import { displaySupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
 import { t } from "../i18nCore.js";
 
@@ -256,7 +257,7 @@ export function rerootNewickAtNodeId(source, normalizedNodeId) {
   const phyloTree = readNewick(source.trim());
   const targetNode = phyloTree.getNode(nodeId);
   if (!targetNode) throw new Error(t("Node not found"));
-  phyloTree.reroot(targetNode);
+  rerootTree(phyloTree, targetNode);
   return writeNewickTree(phyloTree);
 }
 

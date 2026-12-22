@@ -98,9 +98,9 @@ export function App() {
     tipSearchHighlightStore, tipSearchOptions, tipSearchStore
   } = useTipSearch({ displayTree, effectiveLabelStyles, setStatus });
   const {
-    addInferredLegend, addManualLegend, alignLegends, deleteLegend, selectedLegendId,
-    selectLegendForEditing, setSelectedLegendId, setSettingsLegendId, settingsLegendId, toggleLegendVisibility, updateLegend
-  } = useLegendActions({ datasets, legends, selectedDataset, setLegends, setStatus });
+    addInferredLegend, addManualLegend, addSupportLegend, alignLegends, deleteLegend, selectedLegendId,
+    selectLegendForEditing, setSelectedLegendId, setSettingsLegendId, settingsLegendId, supportLegend, toggleLegendVisibility, updateLegend
+  } = useLegendActions({ datasets, legends, nodeLabelRanges, selectedDataset, setLegends, setStatus, settings });
   const {
     addPickedFilesToCollection, addToCollection, canRevealFile, createCollection, datasetTypes, deleteLibraryCollection, exportLibraryArchive,
     importLibraryArchive, library, libraryAvailable, readLibraryArchiveFile,
@@ -221,7 +221,7 @@ export function App() {
     aboutOpen, activeFile, activeHistory,
     applyAutoCollapse, collapseDialog, collapseDraft, collapsedNodeIds, collapsePreview, collapseTips, collapseTopological,
     selectCollapseAction, setCollapseDialog, setCollapseDraft, activeTree, activeTreeId, addInferredLegend,
-    addManualLegend, alignLegends, appVersion, applyBranchDraft, applyColoredStripDraft,
+    addManualLegend, addSupportLegend, alignLegends, appVersion, applyBranchDraft, applyColoredStripDraft,
     applyCladeTextDraft, applyDatasetEditor, applyLabelDraft, applyNodeDraft, applyRangeDraft, branchStats,
     branchStyles: effectiveBranchStyles,
     addStyleRule, applyStyleRules, closeStyleRules, moveStyleRule,
@@ -246,7 +246,7 @@ export function App() {
     scheduleCanvasAlertDismiss, selectDatasetForEditing, selected, selectedDataset, selectedLegendId, selectLegendForEditing,
     selectedTipSearch, selectedTipSearchId, selectedTreeByFileRef, setAboutOpen,
     setCloseRequest, setDatasetDropTarget, setDatasetEditor,
-    setDatasetElementModeById, setDraggedDatasetId, setNotes, setSettingsDatasetId, settingsDatasetId, setSettingsLegendId, settingsLegendId, toggleLegendVisibility, setOpenMenu, setPruneDialog,
+    setDatasetElementModeById, setDraggedDatasetId, setNotes, setSettingsDatasetId, settingsDatasetId, setSettingsLegendId, settingsLegendId, supportLegend, toggleLegendVisibility, setOpenMenu, setPruneDialog,
     setPruneDraft, setReplaceCursorId, setReplaceDraft, setSelectedDataset, setSelectedLegendId,
     setSelectedTipSearchId, setSettings, setStatus, setStyleDialog,
     setUnmatchedRowsDialog, settings, showCanvasError, status, styleDialog, svgRef, t, timeTree,

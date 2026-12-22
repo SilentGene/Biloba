@@ -1,4 +1,5 @@
-import { bytesToBase64, svgToPdfBytes } from "./pdf.js";
+import { svgToPdfBytes } from "./pdf.js";
+import { bytesToBase64 } from "./pdfBytes.js";
 import { rasterizeSvg } from "./raster.js";
 
 export const imageFormats = ["svg", "png", "jpg", "pdf"];
@@ -13,7 +14,7 @@ export function imageFormatOfPath(path) {
 /**
  * The drawing's SVG as a file of the given format, as the Export menu makes it, in a form that
  * can be passed on as JSON: the SVG text, or the PNG / JPG / PDF bytes in base64.
- * width (png, jpg): the image width in px; by default the drawing's own size.
+ * width (png, jpg): the image width in px; by default EXPORT_IMAGE_WIDTH (raster.js).
  * @returns {Promise<{ format: string, encoding: "utf8" | "base64", data: string }>}
  */
 export async function exportImageData(svg, format, { width = null } = {}) {

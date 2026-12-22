@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Input, Modal } from "antd";
+import { Button, Input, Modal } from "antd";
+import { Database, FileInput } from "lucide-react";
 import { msg, useLanguage } from "../../i18n.jsx";
 import { DatasetTypeSymbol } from "../../ui/DatasetTypeSymbols.jsx";
 import { datasetGuideText } from "../../ui/datasetGuide/guideContent.js";
@@ -13,10 +14,23 @@ const groups = [
   { kind: "time", label: msg("Time axis") }
 ];
 
-// "New dataset": pick a type and a name, then fill in the table.
+// What each type is for, short enough to be read whole on its card (the guide's summary is the tooltip).
+const typeHints = {
+  leaf_label: msg("Color, resize or rename leaf labels"),
+  node: msg("Mark leaves or nodes with symbols"),
+  branch: msg("Color, dash or thicken branches"),
+  colored_range: msg("Shade the area behind a clade"),
+  colored_strip: msg("Mark groups with a strip or bracket"),
+  heatmap: msg("Show values as colored cells"),
+  bar: msg("Show values as bars"),
+  binary: msg("Show which genes or traits are present"),
+  timescale: msg("Show geological periods on the time axis")
+};
+
+// "New dataset": pick a type and a name, then fill in the table; or import a dataset file instead.
 export function NewDatasetDialog() {
   const { language, t } = useLanguage();
-  const { newDatasetOpen, openNewDatasetSheet, setNewDatasetOpen } = useAppContext();
+  const { newDatasetOpen, openDatasetFiles, openNewDatasetSheet, setDatasetGuideOpen, setNewDatasetOpen } = useAppContext();
   const guide = datasetGuideText(language);
   const [root, setRoot] = useState("colored_strip");
   const [name, setName] = useState("");
@@ -38,17 +52,30 @@ export function NewDatasetDialog() {
     if (name.trim()) openNewDatasetSheet(root, name.trim());
   };
 
+  const importFile = () => {
+    setNewDatasetOpen(false);
+    openDatasetFiles();
+  };
+
   return (
     <Modal
       className="new-dataset-modal"
       title={t("New dataset")}
       open={newDatasetOpen}
-      width={760}
+      width={820}
       okText={t("Create")}
       cancelText={t("Cancel")}
       okButtonProps={{ disabled: !name.trim() }}
       onOk={create}
       onCancel={() => setNewDatasetOpen(false)}
+      footer={(_, { OkBtn, CancelBtn }) => (
+        <div className="new-dataset-footer">
+          <Button icon={<FileInput size={15} />} onClick={importFile}>{t("Import dataset file…")}</Button>
+          <Button icon={<Database size={15} />} onClick={() => setDatasetGuideOpen(true)}>{t("Dataset guide")}</Button>
+          <CancelBtn />
+          <OkBtn />
+        </div>
+      )}
       destroyOnHidden
     >
       <div className="new-dataset-body">
@@ -68,7 +95,7 @@ export function NewDatasetDialog() {
                   onDoubleClick={() => { choose(type); if (name.trim() || !named) openNewDatasetSheet(type, (named ? name : guide.types[type].name).trim()); }}
                 >
                   <span className="new-dataset-type-name"><DatasetTypeSymbol type={type} />{guide.types[type].name}</span>
-                  <small>{guide.types[type].summary}</small>
+                  <small>{t(typeHints[type])}</small>
                 </button>
               ))}
             </div>

@@ -144,6 +144,7 @@ The settings of the right-hand panel and where the tree was shown. Only settings
 | `layout_scale_x`, `layout_scale_y` | Scaling factor, horizontal and vertical (the circular and unrooted layouts use one factor for both). Default 1. |
 | `radial_rotation`, `radial_arc`, `radial_clockwise` | Circular layout: rotation and arc in degrees, and the direction. Default 40, 350, true. |
 | `rectangular_rotation`, `rectangular_layout_style`, `invert_tree` | Rectangular layout: rotation in degrees, normal, slanted or rounded (rounded corners), and whether the tree is drawn upside down. Default 0, normal, false. |
+| `show_root_branch` | Whether the short line before the root is drawn (rooted trees in the rectangular layout). Default true. |
 | `unrooted_rotation` | Unrooted layout: rotation in degrees. Default 0. |
 | `board_rotation` | Rotation of the whole drawing in steps of 90 degrees. Default 0. |
 | `collapsed_style` | How a collapsed clade's triangle is drawn: normal or isosceles. Default normal. |
@@ -248,10 +249,10 @@ One table per legend shown on the canvas, in drawing order. Legends and entries 
 | `name` | The legend's title. Several legends may have the same name. |
 | `show_name` | Whether the title is drawn above the entries. A hidden title takes no room, and no divider is drawn under it. Default true. |
 | `enabled` | `false` for a legend hidden with its eye button in the sidebar; it is not drawn or exported. Written only when false. Default true. |
-| `x`, `y` | Position on the canvas, in pixels. Default 24, 72. |
+| `x`, `y` | Position on the canvas, in pixels. Default 24, 72. A legend that would lie outside the canvas is drawn at its edge, with part of it showing. |
 | `show_border`, `border_color`, `border_width` | The frame around the legend. Default false, #6b756b, 1. |
 | `show_divider` | A line under the title. Default false. |
-| `background_color` | Default #ffffff. |
+| `show_background`, `background_color` | The fill behind the legend. When false, the tree shows through. Default true, #ffffff. |
 | `title_color`, `title_size` | Default #1f2621, 20. |
 | `text_color`, `text_size` | Text of the entries. Default #242a25, 16. |
 | `symbol_size`, `category_gap` | Size of the symbols and the space between entries, in pixels. Default 16, 7. |
@@ -264,9 +265,9 @@ One table per legend shown on the canvas, in drawing order. Legends and entries 
 | Column | Meaning |
 |---|---|
 | `label` | Required: the entry's text. |
-| `shape` | square, circle, triangle, diamond or star. Default square. |
+| `shape` | square, circle, triangle, diamond, star, line (a horizontal line) or dashed_line. Default square. |
 | `fill_color` | Symbol color. |
-| `stroke_color`, `stroke_width` | Symbol outline. Default #4a554b, 1. |
+| `stroke_color`, `stroke_width` | Symbol outline. Default #4a554b, 1. Lines are drawn in `fill_color`, `stroke_width` thick, and have no outline. |
 
 #### Example
 

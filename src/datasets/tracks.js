@@ -35,20 +35,6 @@ function takesAlignedSpace(dataset, attachEnabled) {
   return !(attachEnabled && datasetAttachedToLabels(dataset));
 }
 
-export function datasetTrackSlotCount(datasets = [], attachEnabled = false) {
-  return datasets.reduce((sum, dataset) => !takesAlignedSpace(dataset, attachEnabled) ? sum : (
-    sum + datasetTrackMarginSlots(dataset) + (
-      dataset.type === "HEATMAP"
-        ? Math.max(dataset.columns?.length || 0, 1)
-        : dataset.type === "BAR"
-          ? barTrackSlotCount(dataset)
-          : dataset.type === "BINARY"
-            ? Math.max(dataset.columns?.length || 0, 1)
-          : 1
-    )
-  ), 0);
-}
-
 export function datasetTrackMarginSlots(dataset) {
   if (!trackDatasetTypes.includes(dataset?.type)) return 0;
   const margin = heatmapConfigNumber(dataset.config?.general || {}, "margin_left", 0);

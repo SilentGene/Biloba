@@ -123,7 +123,7 @@ function CellChoiceEditor({ editing, setValue, finish, cancel, choices }) {
   );
 }
 
-function CellColorEditor({ editing, setValue, finish, cancel }) {
+function CellColorEditor({ outline, editing, setValue, finish, cancel }) {
   const inputRef = useRef(null);
   const pickingRef = useRef(editing.mode === "edit");
   const [open, setOpen] = useState(editing.mode === "edit");
@@ -144,6 +144,7 @@ function CellColorEditor({ editing, setValue, finish, cancel }) {
     <span className="dataset-sheet-editor dataset-sheet-color-editor">
       <ColorPicker
         size="small"
+        outline={outline}
         open={open}
         onOpenChange={onOpenChange}
         value={isSheetColor(editing.value) ? editing.value : undefined}
@@ -242,7 +243,9 @@ export function useCellKinds(sheet, { tipNames } = {}) {
       title: issue?.message,
       content: swatch ? (
         <>
-          <span className="dataset-sheet-swatch" style={{ background: value }} aria-hidden="true" />
+          {kind.outline
+            ? <span className="dataset-sheet-swatch dataset-sheet-swatch--outline" style={{ borderColor: value }} aria-hidden="true" />
+            : <span className="dataset-sheet-swatch" style={{ background: value }} aria-hidden="true" />}
           <span className="dataset-sheet-text">{value}</span>
         </>
       ) : null
@@ -251,7 +254,7 @@ export function useCellKinds(sheet, { tipNames } = {}) {
 
   const editorFor = useCallback((props) => {
     const kind = kinds[props.editing.column];
-    if (kind?.kind === "color") return <CellColorEditor {...props} />;
+    if (kind?.kind === "color") return <CellColorEditor {...props} outline={kind.outline} />;
     const choices = choicesFor(kind, tipNames);
     if (choices?.length) return <CellChoiceEditor {...props} choices={choices} />;
     return null;

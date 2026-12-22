@@ -25,6 +25,7 @@ import { drawCladeHighlight, drawColoredRanges } from "../../../render/scene/cla
 import { createLeafLabelDrawing, drawTreeLabels } from "../../../render/scene/drawTreeLabels.js";
 import { createHoverLayer, createSceneRecorder } from "../../../render/scene/hoverLayer.js";
 import { drawScaleBar } from "../../../render/scene/scaleBar.js";
+import { exportTextLines, withFontStyles } from "../../../render/scene/exportText.js";
 import { drawNotes } from "../../../render/scene/notes.js";
 import { createScenePainter } from "../../../render/scene/painter.js";
 import { createNodeBarDrawing } from "../../../render/scene/nodeBars.js";
@@ -430,13 +431,14 @@ export function useSceneRenderer({
       applyHover(noHover);
       const svg = project.exportSVG({
         asString: true,
-        bounds: [bounds.minX, bounds.minY, bounds.width, bounds.height]
+        bounds: [bounds.minX, bounds.minY, bounds.width, bounds.height],
+        onExport: exportTextLines
       });
       applySearch({ searchLeafIds: search });
       applyHover(hover);
       // The highlights are back as they were, so the canvas needs no repaint.
       takeChangedRegions();
-      return svgWithBackground(svg, bounds);
+      return svgWithBackground(withFontStyles(svg), bounds);
     }
 
     applyView(latestRef.current);

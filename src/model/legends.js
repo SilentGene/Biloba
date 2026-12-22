@@ -17,6 +17,7 @@ import {
   heatmapConfigNumber,
   heatmapConfigValue
 } from "../datasets/config.js";
+import { labelSourceOptions } from "./settings.js";
 import { clampNumber } from "../utils/numbers.js";
 import { formatHeatmapValue, heatmapDatasetStats, heatmapGradientColorAtRatio } from "../datasets/tracks.js";
 import { msg, t } from "../i18nCore.js";
@@ -26,8 +27,18 @@ export const legendShapeOptions = [
   { value: "circle", label: msg("Circle") },
   { value: "triangle", label: msg("Triangle") },
   { value: "diamond", label: msg("Diamond") },
-  { value: "star", label: msg("Star") }
+  { value: "star", label: msg("Star") },
+  // Lines are drawn in the fill color, as thick as the stroke width; the stroke color is not used.
+  { value: "line", label: msg("Horizontal line") },
+  { value: "dashed_line", label: msg("Dashed line") }
 ];
+
+export function isLegendLine(shape) {
+  return shape === "line" || shape === "dashed_line";
+}
+
+// The thickness a category gets when it is switched to a line with a thinner (or no) outline.
+export const LEGEND_LINE_WIDTH = 2;
 
 export const legendAlignmentOptions = [
   { value: "left", label: msg("Left edges"), icon: AlignStartVertical },
@@ -68,6 +79,8 @@ export function normalizeLegend(legend = {}, index = 0) {
     y: Number.isFinite(Number(legend.y)) ? Number(legend.y) : LEGEND_DEFAULT_Y + index * 140,
     showBorder: legend.showBorder === true,
     showDivider: legend.showDivider === true,
+    // Without a background the tree shows through between the legend's text and symbols.
+    showBackground: legend.showBackground !== false,
     backgroundColor: String(legend.backgroundColor || "#ffffff"),
     borderColor: String(legend.borderColor || "#6b756b"),
     borderWidth: clampNumber(legend.borderWidth, 0, 12, 1),
@@ -100,6 +113,30 @@ export function legendDimensions(legend) {
     : 0;
   const dividerGap = !normalized.showTitle ? 0 : normalized.showDivider ? 10 : 5;
   return { width, height: padding * 2 + titleHeight + dividerGap + entriesHeight, padding, titleHeight, itemHeight, rowHeight, dividerGap };
+}
+
+// How much of a legend, in pixels, always shows at the edge of the canvas.
+export const LEGEND_MIN_VISIBLE = 40;
+
+// The legend moved as little as needed for part of it to lie inside the canvas; the same object when
+// it already does. Legends have canvas pixel positions, so one placed in a large window could
+// otherwise lie outside a smaller one, where panning and zooming cannot bring it back.
+export function keepLegendInView(legend, { width, height }) {
+  const normalized = normalizeLegend(legend);
+  const size = legendDimensions(normalized);
+  const place = (start, length, view) => {
+    const visible = Math.min(LEGEND_MIN_VISIBLE, length, view);
+    return Math.max(visible - length, Math.min(view - visible, start));
+  };
+  const x = place(normalized.x, size.width, width);
+  const y = place(normalized.y, size.height, height);
+  return x === legend.x && y === legend.y ? legend : { ...legend, x, y };
+}
+
+// All legends kept in view; the same array when none had to move.
+export function keepLegendsInView(legends, view) {
+  const placed = legends.map((legend) => keepLegendInView(legend, view));
+  return placed.some((legend, index) => legend !== legends[index]) ? placed : legends;
 }
 
 export function nextLegendPosition(legends = []) {
@@ -150,6 +187,42 @@ export function inferHeatmapLegendEntries(dataset) {
       strokeWidth
     };
   });
+}
+
+const supportLabelSources = ["bootstrap", "sh-alrt"];
+
+/**
+ * What a legend of the support values drawn as branch label symbols needs, or null when none are
+ * drawn: branch labels are off, show something else or are text, or the tree has no support values.
+ * @param {any} settings View settings.
+ * @param {Record<string, { values: number[] }>} [ranges] The tree's values per branch label source.
+ * @returns {{ name: string, entries: any[] } | null}
+ */
+export function supportLegendSource(settings, ranges = {}) {
+  const source = settings.nodeLabelSource;
+  if (!settings.showBootstrap || !supportLabelSources.includes(source)) return null;
+  // Nodes without a support value count as 0 in the ranges, so 0 alone means the tree has none.
+  if (!ranges[source]?.values?.some((value) => value !== 0)) return null;
+  const single = {
+    min: settings.nodeLabelMin,
+    max: settings.nodeLabelMax,
+    shape: settings.symbolShape,
+    fillColor: settings.symbolFillColor,
+    borderColor: settings.symbolBorderColor,
+    borderWidth: settings.symbolBorderWidth
+  };
+  const rules = settings.nodeLabelStyle === "different-symbols"
+    ? settings.symbolRules || []
+    : settings.nodeLabelStyle === "symbol" ? [single] : [];
+  const entries = rules.filter((rule) => rule.min <= rule.max).map((rule) => ({
+    label: rule.min === rule.max ? String(rule.min) : `${rule.min}\u2013${rule.max}`,
+    fillColor: rule.fillColor,
+    strokeColor: rule.borderColor,
+    strokeWidth: rule.borderWidth,
+    shape: rule.shape === "rectangle" ? "square" : rule.shape
+  }));
+  if (!entries.length) return null;
+  return { name: labelSourceOptions.find((option) => option.value === source).label, entries };
 }
 
 export function inferLegendFromDataset(dataset, index = 0, position = {}) {

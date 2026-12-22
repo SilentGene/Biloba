@@ -25,9 +25,11 @@ import { useSceneRenderer } from "./hooks/useSceneRenderer.js";
 import { useTimeAxis } from "./hooks/useTimeAxis.js";
 import { useNodeBars } from "./hooks/useNodeBars.js";
 import { useLanguage } from "../../i18n.jsx";
+import { keepLegendInView } from "../../model/legends.js";
 import { scaleBarForZoom } from "../../model/scaleBar.js";
 
 const noDatasets = [];
+const noLegends = [];
 
 export function TreeCanvas({
   cladeAnnotations = [],
@@ -39,7 +41,7 @@ export function TreeCanvas({
   branchStyles = [],
   labelStyles = [],
   nodeStyles = [],
-  legends = [],
+  legends: storedLegends = noLegends,
   notes = "",
   selectedTipId = null,
   searchLeafIds,
@@ -71,13 +73,13 @@ export function TreeCanvas({
   const {
     activeNodeSubmenu, canvasRef, canvasWrapRef, dragDepthRef, focusedLegend, focusedLegendMetrics,
     focusedTipIdRef, hoveredLeafId, hoveredLegendId, hoveredNodeId, hoveredScaleBar,
-    isDatasetDragActive, legendDragRef, nodeMenu, nodeMenuPosition, nodeMenuRef, panRef,
+    isDatasetDragActive, legendDragRef, legends, nodeMenu, nodeMenuPosition, nodeMenuRef, panRef,
     placeFloatingPanel, pointerStartRef, previousViewSizeRef, resizeFrameRef, scaleMenu,
     setActiveNodeSubmenu, setDatasetDragActive, setFocusedLegendId, setHoveredLeafId,
     setHoveredLegendId, setHoveredNodeId, setHoveredScaleBar, setNodeMenu, setNodeMenuPosition,
     setScaleMenu, setTooltip, setTooltipPosition, setViewSize, setViewport, tooltip, tooltipPosition,
-    tooltipRef, viewHeight, viewSize, viewSizeMeasured, viewWidth, viewport
-  } = useCanvasViewState({ legends });
+    tooltipRef, viewHeight, viewSizeMeasured, viewWidth, viewport
+  } = useCanvasViewState({ legends: storedLegends });
 
   const {
     autoFitKey, contentRotation, cx, cy, datasetTrackSpan, geometryLeafGap, geometryPositions,
@@ -85,7 +87,7 @@ export function TreeCanvas({
     isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance, outer, positions, radialInner,
     radialLayoutScale, radialOuter, rectHeight, rectLabelX, rectLeft, rectSlotCount, rectTop,
     rectWidth, showScale, unrootedScale
-  } = useLayoutGeometry({ datasets, legends, settings, showAllTipLabels, tree, viewHeight, viewWidth, zoom });
+  } = useLayoutGeometry({ datasets, settings, tree, zoom });
 
   const {
     currentRadialLeafAngularGap, geometryPoint, nodePoint, radialArcPointsAlong, radialDirection,
@@ -146,8 +148,7 @@ export function TreeCanvas({
   });
 
   useCanvasResize({
-    canvasRef, previousViewSizeRef, resizeFrameRef, setViewSize, setViewport, viewHeight, viewSize,
-    viewWidth
+    canvasRef, previousViewSizeRef, resizeFrameRef, setViewSize, setViewport
   });
 
   useFloatingPanels({
@@ -165,8 +166,8 @@ export function TreeCanvas({
 
   const { canvasPoint, fitViewport, getExportBounds, screenToWorld, shownViewport, zoomViewport } = useViewportFitting({
     autoFitKey, canvasRef, contentRotation, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
-    focusedTipIdRef, getContentBounds, incomingLinkByChildId, isRectangular, isUnrooted, leafLabelTargets,
-    legends, nodes, onViewportChange, onViewportMove, radialLayoutScale, rotateBoardPoint, scaleBarAtZoom, selectedTipId,
+    focusedTipIdRef, getContentBounds, incomingLinkByChildId, isRectangular, isUnrooted, leafGap, leafLabelTargets,
+    legends, nodes, onViewportChange, onViewportMove, radialLayoutScale, rectSlotCount, rectTop, rotateBoardPoint, scaleBarAtZoom, selectedTipId,
     setViewport, settings, showScale, viewHeight, viewKey, viewSizeMeasured, viewWidth, viewport
   });
 
@@ -178,11 +179,19 @@ export function TreeCanvas({
     showScale, viewport
   });
 
+  // A legend dragged past the edge is stored where it stops.
+  function moveLegend(legendId, position) {
+    const legend = legends.find((item) => item.id === legendId);
+    if (!legend) return;
+    const { x, y } = keepLegendInView({ ...legend, ...position }, { width: viewWidth, height: viewHeight });
+    onLegendChange?.(legendId, { x, y });
+  }
+
   const { onPointerDown, onPointerLeave, onPointerMove, onPointerUp, onWheel, updateHover } = usePointerInteraction({
     canvasPoint, hitLeafLabelAt, hitLegendAt, hitNodeAt, hitScaleBarAt, legendDragRef,
     // Called on a click, after the scene renderer below has run.
     datasetAt: (screenPoint) => sceneDatasetAt(screenPoint), onDatasetSelect,
-    onLegendChange, onLegendOpen, onLegendSelect, panRef, pointerStartRef, scaleBarValue, screenToWorld,
+    onLegendChange: moveLegend, onLegendOpen, onLegendSelect, panRef, pointerStartRef, scaleBarValue, screenToWorld,
     setActiveNodeSubmenu, setFocusedLegendId, setHoveredLeafId, setHoveredLegendId, setHoveredNodeId,
     setHoveredScaleBar, setNodeMenu, setScaleMenu, setTooltip, setViewport, viewport, zoomViewport
   });

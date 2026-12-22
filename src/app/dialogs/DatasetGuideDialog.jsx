@@ -1,6 +1,8 @@
 import { Button, Modal } from "antd";
 import { Fragment, useRef, useState } from "react";
 import { useLanguage } from "../../i18n.jsx";
+import { antPopupBaseZIndex } from "../../ui/ColorPicker.jsx";
+import { DatasetTypeSymbol } from "../../ui/DatasetTypeSymbols.jsx";
 import { datasetGuideText, guideTypeOrder, isColumnName } from "../../ui/datasetGuide/guideContent.js";
 import { guideExamples } from "../../ui/datasetGuide/guideExamples.js";
 import { GuideIllustration } from "../../ui/datasetGuide/GuideIllustration.jsx";
@@ -152,7 +154,8 @@ function IdsPage({ guide }) {
   );
 }
 
-// Preferences → Dataset guide: what datasets do, which kinds there are, and their file format.
+// Preferences → Dataset guide, also opened from "New dataset", which stays open below it (hence the
+// z-index): what datasets do, which kinds there are, and their file format.
 export function DatasetGuideDialog() {
   const { datasetGuideOpen, setDatasetGuideOpen } = useAppContext();
   const { language } = useLanguage();
@@ -172,6 +175,7 @@ export function DatasetGuideDialog() {
       footer={null}
       width={920}
       centered
+      zIndex={antPopupBaseZIndex + 10}
       onCancel={() => setDatasetGuideOpen(false)}
     >
       <div className="dataset-guide">
@@ -186,7 +190,8 @@ export function DatasetGuideDialog() {
                 aria-current={page === key ? "page" : undefined}
                 onClick={() => setPage(key)}
               >
-                {label}
+                {index >= 3 && <DatasetTypeSymbol type={key} />}
+                <span>{label}</span>
               </button>
             </Fragment>
           ))}

@@ -1,12 +1,12 @@
 (dataset-binary)=
 
-# Binary (presence/absence)
+# Binary
 
 `[[dataset.binary]]`
 
 One symbol per trait beside each leaf: filled when present, outlined when absent, left out when unknown. Good for genes or traits.
 
-![Binary (presence/absence)](../../_static/datasets/binary.svg)
+![Binary](../../_static/datasets/binary.svg)
 
 ## Settings
 

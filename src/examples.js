@@ -29,6 +29,22 @@ export const exampleFiles = [
     title: msg("HgcA gene tree with alignment"),
     description: msg("HgcA sequences from sediment metagenomes in a rectangular layout, colored by phylum, beside the aligned core motif"),
     load: () => import("../examples/showcase/HgcA_MSA.toml?raw").then((module) => module.default)
+  },
+  {
+    id: "methanogen-mags",
+    fileName: "methanogen_MAGs.toml",
+    leafCount: 50,
+    title: msg("Methanogen genomes and their metabolic potential"),
+    description: msg("Methanogen MAGs in a rectangular layout, colored by clade, beside the marker genes of each methanogenesis pathway"),
+    load: () => import("../examples/showcase/methanogen_MAGs.toml?raw").then((module) => module.default)
+  },
+  {
+    id: "bacteria-timetree",
+    fileName: "bacteria_timetree.toml",
+    leafCount: 83,
+    title: msg("Dated tree of Bacteria on the geological time scale"),
+    description: msg("Bacteria, mitochondria and plastids in a rectangular time tree, with node age intervals, branches colored by lifestyle, and the Great Oxidation Event"),
+    load: () => import("../examples/showcase/bacteria_timetree.toml?raw").then((module) => module.default)
   }
 ];
 

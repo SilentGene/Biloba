@@ -9,7 +9,7 @@ The same explanations are in the app under Preferences → Dataset guide.
 ## Using a dataset
 
 1. Open a tree first.
-2. Drag a dataset file onto the window, or click + next to Datasets in the left sidebar and choose "Import dataset file…"; "New dataset…" there starts an empty dataset of the type you pick.
+2. Drag a dataset file onto the window, or click + next to Datasets in the left sidebar and choose "Import dataset file…" in the window that opens. The same window starts an empty dataset of the type you pick.
 3. The dataset appears in the Datasets list. Click it to open a window with its settings, hide it with its eye button, or drag to reorder the tracks.
 4. To change the rows, edit the table below the settings in the dataset's window: a table like a spreadsheet, whose edits show on the tree at once, which takes rows pasted from Excel and marks values Biloba cannot read. To change the file itself, choose "Edit Dataset TOML manually"; errors point at the line to fix.
 5. Datasets are saved inside the project file, so they come back when you open the project.
@@ -25,7 +25,7 @@ The same explanations are in the app under Preferences → Dataset guide.
 | ![Colored strip](../../_static/datasets/colored_strip.svg) | [Colored strip](colored-strip.md) | A strip, line or bracket beside the leaf labels marking groups of leaves (habitat, taxonomy, cluster), with optional text. |
 | ![Heatmap](../../_static/datasets/heatmap.svg) | [Heatmap](heatmap.md) | A grid of colored cells beside the leaves, one column per sample or variable, colored by value. |
 | ![Bar chart](../../_static/datasets/bar.svg) | [Bar chart](bar.md) | Bars beside the leaves, one bar (or bar segment) per column, for values such as genome size or quality. |
-| ![Binary (presence/absence)](../../_static/datasets/binary.svg) | [Binary (presence/absence)](binary.md) | One symbol per trait beside each leaf: filled when present, outlined when absent, left out when unknown. Good for genes or traits. |
+| ![Binary](../../_static/datasets/binary.svg) | [Binary](binary.md) | One symbol per trait beside each leaf: filled when present, outlined when absent, left out when unknown. Good for genes or traits. |
 | ![Sequence alignment](../../_static/datasets/MSA.svg) | [Sequence alignment](msa.md) | A multiple sequence alignment beside the leaves, residues colored by scheme, with a consensus row, a conservation graph and a position ruler (rectangular layout only). |
 | ![Timescale](../../_static/datasets/timescale.svg) | [Timescale](timescale.md) | Named intervals of the time axis, such as geological periods, drawn as colored bands beside the axis or behind the tree. Drawn only while the time axis is shown (Time Tree section), and not in the unrooted layout. |
 

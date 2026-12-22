@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 00:43+1000\n"
+"POT-Creation-Date: 2026-12-22 17:25+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -49,23 +49,23 @@ msgstr "实时连接"
 msgid "Standalone server"
 msgstr "独立服务"
 
-#: ../../development/mcp.md:9
+#: ../../development/mcp.md:7
 msgid "What it operates"
 msgstr "操作的对象"
 
-#: ../../development/mcp.md:9
+#: ../../development/mcp.md:7
 msgid "The running desktop app: you see every change"
 msgstr "正在运行的桌面版：每处修改都看得到"
 
-#: ../../development/mcp.md:9
+#: ../../development/mcp.md:7
 msgid "Its own copy in memory, without a window"
 msgstr "它自己在内存中的副本，没有窗口"
 
-#: ../../development/mcp.md:10
+#: ../../development/mcp.md:7
 msgid "How it starts"
 msgstr "如何启动"
 
-#: ../../development/mcp.md:10
+#: ../../development/mcp.md:7
 msgid "Preferences → **AI connection** in the desktop app"
 msgstr "桌面版的 偏好设置 → **AI 连接**"
 
@@ -73,11 +73,11 @@ msgstr "桌面版的 偏好设置 → **AI 连接**"
 msgid "`npm run mcp` in the Biloba source folder"
 msgstr "在 Biloba 源码目录中运行 `npm run mcp`"
 
-#: ../../development/mcp.md:11
+#: ../../development/mcp.md:10
 msgid "Transport"
 msgstr "传输方式"
 
-#: ../../development/mcp.md:11
+#: ../../development/mcp.md:10
 msgid "HTTP on `127.0.0.1` (MCP Streamable HTTP)"
 msgstr "`127.0.0.1` 上的 HTTP（MCP Streamable HTTP）"
 
@@ -85,11 +85,11 @@ msgstr "`127.0.0.1` 上的 HTTP（MCP Streamable HTTP）"
 msgid "stdio"
 msgstr ""
 
-#: ../../development/mcp.md:12
+#: ../../development/mcp.md:11
 msgid "Undo"
 msgstr "撤销"
 
-#: ../../development/mcp.md:12
+#: ../../development/mcp.md:11
 msgid "Ctrl+Z in the app, or the `undo` tool"
 msgstr "app 中的 Ctrl+Z，或 `undo` 工具"
 
@@ -97,11 +97,11 @@ msgstr "app 中的 Ctrl+Z，或 `undo` 工具"
 msgid "The `undo` tool"
 msgstr "`undo` 工具"
 
-#: ../../development/mcp.md:13
+#: ../../development/mcp.md:12
 msgid "Changes on disk"
 msgstr "写入磁盘"
 
-#: ../../development/mcp.md:13
+#: ../../development/mcp.md:12
 msgid "Only through `save` and `export_image`"
 msgstr "只通过 `save` 和 `export_image`"
 
@@ -259,7 +259,7 @@ msgstr "工具"
 msgid "What it does"
 msgstr "作用"
 
-#: ../../development/mcp.md:89
+#: ../../development/mcp.md:87
 msgid "`get_session`"
 msgstr ""
 
@@ -271,7 +271,7 @@ msgid ""
 "intervals)"
 msgstr "打开的文件和树，当前文件的数据集（含匹配不到节点的 id）、图例、折叠和旋转的节点、备注，以及当前树是否按时间树显示（根年龄、单位和年龄区间）"
 
-#: ../../development/mcp.md:90
+#: ../../development/mcp.md:89
 msgid "`get_tree`"
 msgstr ""
 
@@ -282,7 +282,7 @@ msgid ""
 "trees"
 msgstr "树的内容：摘要、每个节点带 ref 的缩进大纲（时间树还有节点年龄）、末端列表或 Newick；大树分页返回"
 
-#: ../../development/mcp.md:91
+#: ../../development/mcp.md:90
 msgid "`find_nodes`"
 msgstr ""
 
@@ -290,7 +290,7 @@ msgstr ""
 msgid "Nodes by name, pattern, kind or support value"
 msgstr "按名称、模式、类型或支持值查找节点"
 
-#: ../../development/mcp.md:92
+#: ../../development/mcp.md:91
 msgid "`get_dataset`"
 msgstr ""
 
@@ -298,7 +298,7 @@ msgstr ""
 msgid "A dataset's full text and the ids that match no node"
 msgstr "数据集的完整文本以及匹配不到节点的 id"
 
-#: ../../development/mcp.md:93
+#: ../../development/mcp.md:92
 msgid "`get_style_rules`, `get_view_settings`"
 msgstr ""
 
@@ -306,7 +306,7 @@ msgstr ""
 msgid "The style rules and all view settings"
 msgstr "样式规则和全部视图设置"
 
-#: ../../development/mcp.md:94
+#: ../../development/mcp.md:93
 msgid "`screenshot`"
 msgstr ""
 
@@ -318,7 +318,7 @@ msgstr "绘图的 PNG 图片，供助手检查结果"
 msgid "**Files**"
 msgstr "**文件**"
 
-#: ../../development/mcp.md:100
+#: ../../development/mcp.md:98
 msgid "`open_file`"
 msgstr ""
 
@@ -326,7 +326,7 @@ msgstr ""
 msgid "Open a tree file or project by absolute path"
 msgstr "按绝对路径打开树文件或项目"
 
-#: ../../development/mcp.md:101
+#: ../../development/mcp.md:100
 msgid "`new_tree`"
 msgstr ""
 
@@ -334,7 +334,7 @@ msgstr ""
 msgid "Open a tree from Newick text"
 msgstr "从 Newick 文本打开一棵树"
 
-#: ../../development/mcp.md:102
+#: ../../development/mcp.md:101
 msgid "`select_tree`"
 msgstr ""
 
@@ -342,7 +342,7 @@ msgstr ""
 msgid "Make another open tree the active one"
 msgstr "把另一棵已打开的树设为当前树"
 
-#: ../../development/mcp.md:103
+#: ../../development/mcp.md:102
 msgid "`save`"
 msgstr ""
 
@@ -352,19 +352,21 @@ msgid ""
 "Nexus"
 msgstr "保存为项目（`.toml`）、嵌入项目的 Nexus、Newick 或 Nexus"
 
-#: ../../development/mcp.md:104
+#: ../../development/mcp.md:103
 msgid "`export_image`"
 msgstr ""
 
 #: ../../development/mcp.md:104
-msgid "Export the drawing as SVG, PNG, JPG or PDF"
-msgstr "把绘图导出为 SVG、PNG、JPG 或 PDF"
+msgid ""
+"Export the drawing as SVG, PNG, JPG or PDF (PNG and JPG are 3000 px wide "
+"at 300 dpi unless a width is given)"
+msgstr "把绘图导出为 SVG、PNG、JPG 或 PDF（PNG 和 JPG 默认宽 3000 px、300 dpi，也可指定宽度）"
 
 #: ../../development/mcp.md:106
 msgid "**Editing** (each call is one undo step)"
 msgstr "**编辑**（每次调用是一步撤销）"
 
-#: ../../development/mcp.md:110
+#: ../../development/mcp.md:108
 msgid "`reroot`"
 msgstr ""
 
@@ -372,7 +374,7 @@ msgstr ""
 msgid "Midpoint, MinVAR or MAD rerooting, or rerooting at a node"
 msgstr "Midpoint、MinVAR 或 MAD 重定根，或在某个节点处重定根"
 
-#: ../../development/mcp.md:111
+#: ../../development/mcp.md:110
 msgid "`prune`"
 msgstr ""
 
@@ -380,7 +382,7 @@ msgstr ""
 msgid "Remove a clade, or reduce the tree with Treemmer"
 msgstr "删除一个分支，或用 Treemmer 精简树"
 
-#: ../../development/mcp.md:112
+#: ../../development/mcp.md:111
 msgid "`style_nodes`"
 msgstr ""
 
@@ -390,7 +392,7 @@ msgid ""
 "dialogs on the canvas set them"
 msgstr "节点或整个分支的标签、符号和分支样式，与画布上的节点对话框相同"
 
-#: ../../development/mcp.md:113
+#: ../../development/mcp.md:112
 msgid "`set_clade_name`"
 msgstr ""
 
@@ -398,7 +400,7 @@ msgstr ""
 msgid "Name a clade and set how the name and the collapsed triangle look"
 msgstr "给分支命名，并设置名称和折叠三角形的外观"
 
-#: ../../development/mcp.md:114
+#: ../../development/mcp.md:113
 msgid "`collapse`, `rotate`"
 msgstr ""
 
@@ -406,7 +408,7 @@ msgstr ""
 msgid "Collapse or expand clades; swap the order of children"
 msgstr "折叠或展开分支；交换子节点的顺序"
 
-#: ../../development/mcp.md:115
+#: ../../development/mcp.md:114
 msgid "`add_colored_range`, `add_colored_strip`"
 msgstr ""
 
@@ -414,7 +416,7 @@ msgstr ""
 msgid "A colored box behind a clade, or a strip beside it"
 msgstr "分支背后的彩色方框，或分支旁边的色条"
 
-#: ../../development/mcp.md:116
+#: ../../development/mcp.md:115
 msgid "`replace_tip_labels`"
 msgstr ""
 
@@ -424,7 +426,7 @@ msgid ""
 "names)"
 msgstr "在显示的末端标签中查找替换（树保留原来的名称）"
 
-#: ../../development/mcp.md:117
+#: ../../development/mcp.md:116
 msgid "`set_style_rules`"
 msgstr ""
 
@@ -432,7 +434,7 @@ msgstr ""
 msgid "Styles for every leaf whose name matches a pattern"
 msgstr "为名称符合某个模式的所有末端设置样式"
 
-#: ../../development/mcp.md:118
+#: ../../development/mcp.md:117
 msgid "`add_dataset`, `update_dataset`, `remove_dataset`"
 msgstr ""
 
@@ -442,7 +444,7 @@ msgid ""
 "add or change rows, show or hide"
 msgstr "任意类型的数据集，来自 TOML 文本或文件；改名、修改设置、添加或修改行、显示或隐藏"
 
-#: ../../development/mcp.md:119
+#: ../../development/mcp.md:118
 msgid "`add_geological_timescale`"
 msgstr ""
 
@@ -452,7 +454,7 @@ msgid ""
 "dataset"
 msgstr "按时间树的年龄范围添加地质年代表（ICS），作为 timescale 数据集"
 
-#: ../../development/mcp.md:120
+#: ../../development/mcp.md:119
 msgid "`add_legend`, `update_legend`, `remove_legend`"
 msgstr ""
 
@@ -460,7 +462,7 @@ msgstr ""
 msgid "Legends, written by hand or inferred from a dataset"
 msgstr "图例，手写或从数据集推断"
 
-#: ../../development/mcp.md:121
+#: ../../development/mcp.md:120
 msgid "`set_view_settings`"
 msgstr ""
 
@@ -468,7 +470,7 @@ msgstr ""
 msgid "Layout, label sizes, colors and the other view settings"
 msgstr "布局、标签大小、颜色及其他视图设置"
 
-#: ../../development/mcp.md:122
+#: ../../development/mcp.md:121
 msgid "`set_notes`"
 msgstr ""
 
@@ -476,7 +478,7 @@ msgstr ""
 msgid "Write or add to the project's notes, and show them on the canvas or not"
 msgstr "写入或追加项目备注，并设置是否在画布上显示"
 
-#: ../../development/mcp.md:123
+#: ../../development/mcp.md:122
 msgid "`undo`, `redo`"
 msgstr ""
 
@@ -484,7 +486,7 @@ msgstr ""
 msgid "Undo or redo edits of the active file"
 msgstr "撤销或重做当前文件的编辑"
 
-#: ../../development/mcp.md:124
+#: ../../development/mcp.md:123
 msgid "`run_commands`"
 msgstr ""
 
@@ -563,7 +565,7 @@ msgstr "资源"
 msgid "Content"
 msgstr "内容"
 
-#: ../../development/mcp.md:146
+#: ../../development/mcp.md:144
 msgid "`biloba://docs/dataset-format`"
 msgstr ""
 
@@ -571,7 +573,7 @@ msgstr ""
 msgid "The dataset file format"
 msgstr "数据集文件格式"
 
-#: ../../development/mcp.md:147
+#: ../../development/mcp.md:146
 msgid "`biloba://docs/project-format`"
 msgstr ""
 
@@ -579,7 +581,7 @@ msgstr ""
 msgid "The project file format"
 msgstr "项目文件格式"
 
-#: ../../development/mcp.md:148
+#: ../../development/mcp.md:147
 msgid "`biloba://docs/time-trees`"
 msgstr ""
 
@@ -589,7 +591,7 @@ msgid ""
 "scale"
 msgstr "时间树：节点年龄、节点误差条、时间轴和地质年代表"
 
-#: ../../development/mcp.md:149
+#: ../../development/mcp.md:148
 msgid "`biloba://schema/view-settings`"
 msgstr ""
 
@@ -597,7 +599,7 @@ msgstr ""
 msgid "Every view setting with its type and allowed values"
 msgstr "每个视图设置及其类型和允许的取值"
 
-#: ../../development/mcp.md:150
+#: ../../development/mcp.md:149
 msgid "`biloba://examples/datasets/<file>.toml`"
 msgstr ""
 
@@ -649,7 +651,7 @@ msgstr "文件"
 msgid "What it holds"
 msgstr "内容"
 
-#: ../../development/mcp.md:165
+#: ../../development/mcp.md:163
 msgid "`src/automation/commands.js`"
 msgstr ""
 
@@ -659,7 +661,7 @@ msgid ""
 " result"
 msgstr "命令：每个命令读取编辑状态，返回新状态和结果"
 
-#: ../../development/mcp.md:166
+#: ../../development/mcp.md:165
 msgid "`src/automation/targets.js`"
 msgstr ""
 
@@ -667,7 +669,7 @@ msgstr ""
 msgid "Resolving node, tree, dataset and legend names"
 msgstr "解析节点、树、数据集和图例的名称"
 
-#: ../../development/mcp.md:167
+#: ../../development/mcp.md:166
 msgid "`src/automation/session.js`"
 msgstr ""
 
@@ -675,7 +677,7 @@ msgstr ""
 msgid "Running commands on an editor state with its undo history; `run_commands`"
 msgstr "在编辑状态及其撤销历史上运行命令；`run_commands`"
 
-#: ../../development/mcp.md:168
+#: ../../development/mcp.md:167
 msgid "`src/automation/tools.js`"
 msgstr ""
 
@@ -683,7 +685,7 @@ msgstr ""
 msgid "The MCP tool definitions (names, descriptions, JSON schemas)"
 msgstr "MCP 工具定义（名称、说明、JSON schema）"
 
-#: ../../development/mcp.md:169
+#: ../../development/mcp.md:168
 msgid "`src/automation/imageCommands.js`"
 msgstr ""
 
@@ -691,7 +693,7 @@ msgstr ""
 msgid "`screenshot` and `export_image`, for any host that can draw"
 msgstr "`screenshot` 和 `export_image`，供任何能画图的宿主使用"
 
-#: ../../development/mcp.md:170
+#: ../../development/mcp.md:169
 msgid "`src/automation/mcpProtocol.js`"
 msgstr ""
 
@@ -699,7 +701,7 @@ msgstr ""
 msgid "JSON-RPC handling for the live connection"
 msgstr "实时连接的 JSON-RPC 处理"
 
-#: ../../development/mcp.md:171
+#: ../../development/mcp.md:170
 msgid "`src/app/hooks/useAutomationBridge.js`"
 msgstr ""
 
@@ -709,7 +711,7 @@ msgid ""
 "server uses"
 msgstr "实时连接的页面端；也是独立服务使用的 render 模式"
 
-#: ../../development/mcp.md:172
+#: ../../development/mcp.md:171
 msgid "`src/app/dialogs/McpDialog.jsx`"
 msgstr ""
 
@@ -717,7 +719,7 @@ msgstr ""
 msgid "The AI connection dialog"
 msgstr "AI 连接对话框"
 
-#: ../../development/mcp.md:173
+#: ../../development/mcp.md:172
 msgid "`src-tauri/src/mcp.rs`"
 msgstr ""
 
@@ -727,7 +729,7 @@ msgid ""
 "messages to the page"
 msgstr "HTTP 端点：地址、`Host`/`Origin` 和令牌检查；把消息交给页面"
 
-#: ../../development/mcp.md:174
+#: ../../development/mcp.md:173
 msgid "`mcp/server.js`"
 msgstr ""
 
@@ -735,7 +737,7 @@ msgstr ""
 msgid "The standalone server (MCP SDK, stdio): file access, resources"
 msgstr "独立服务（MCP SDK，stdio）：文件访问、资源"
 
-#: ../../development/mcp.md:175
+#: ../../development/mcp.md:174
 msgid "`mcp/renderer.js`"
 msgstr ""
 
@@ -768,4 +770,7 @@ msgstr ""
 "中添加定义，在 `tests/automation.test.js` "
 "中添加测试；两个服务都会自动包含它。`tests/mcpProtocol.test.js` "
 "测试协议，`tests/imageCommands.test.js` 测试图片工具。用真实浏览器画图的测试只在要求时运行："
+
+#~ msgid "Export the drawing as SVG, PNG, JPG or PDF"
+#~ msgstr "把绘图导出为 SVG、PNG、JPG 或 PDF"
 

@@ -5,7 +5,8 @@ import { open, save } from "@tauri-apps/plugin-dialog";
 import { installNativeFileDrop } from "./nativeFileDrop.js";
 import { gitHubStorage } from "./githubStorage.js";
 import { isGitHubPath } from "./io/githubPaths.js";
-import { base64ToBytes, svgToPdfBytes } from "./render/pdf.js";
+import { svgToPdfBytes } from "./render/pdf.js";
+import { base64ToBytes } from "./render/pdfBytes.js";
 import { msg, t } from "./i18nCore.js";
 
 // Biloba's own web pages; the desktop side (open_project_page in src-tauri/src/lib.rs)
@@ -317,6 +318,8 @@ function tauriDesktopApi() {
       respond: (id, body) => invoke("mcp_respond", { id, body }),
       onRequest: (handler) => listen("mcp-request", (event) => handler(event.payload))
     },
+    // Outlines of installed fonts, for PDF text without a font (render/pdfGlyphs.js).
+    glyphOutlines: (characters, bold) => invoke("glyph_outlines", { characters, bold }),
     exportPdf: async (svgContent, fileName = "biloba-export.pdf") => {
       const path = await save({
         defaultPath: fileName,

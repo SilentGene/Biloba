@@ -119,6 +119,8 @@ export const defaultSettings = {
   rectangularLayoutStyle: "normal",
   collapsedStyle: "normal",
   invertTree: false,
+  // The short line before the root of a rooted tree (rectangular layout).
+  showRootBranch: true,
   unrootedRotation: 0,
   unrootedStyle: "equal-angle",
   useBranchLengths: true,

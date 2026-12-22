@@ -13,17 +13,31 @@ import React, { useEffect, useState } from "react";
 import { AppearanceControlRow } from "./controls.jsx";
 import { ColorPicker } from "../ColorPicker.jsx";
 import { colorToHex } from "../../utils/color.js";
-import { legendAlignmentOptions, legendShapeOptions, normalizeLegendEntry } from "../../model/legends.js";
+import { LEGEND_LINE_WIDTH, isLegendLine, legendAlignmentOptions, legendShapeOptions, normalizeLegendEntry } from "../../model/legends.js";
 import { translateOptions, useLanguage } from "../../i18n.jsx";
 
-// Choose the dataset a new legend is inferred from. `open` starts on `preferredDatasetId`.
-export function LegendInferenceDialog({ open, datasets = [], preferredDatasetId, onCancel, onConfirm }) {
+// The list value of the support values shown as branch label symbols; datasets are listed by id.
+const supportOption = "branch-label-support";
+
+// Choose the dataset, or the support values on the branches (`supportLegend`, null when not shown as
+// symbols), a new legend is inferred from. `open` starts on `preferredDatasetId`.
+export function LegendInferenceDialog({ open, datasets = [], supportLegend = null, preferredDatasetId, onCancel, onConfirm, onConfirmSupport }) {
   const { t } = useLanguage();
   const [datasetId, setDatasetId] = useState(null);
   useEffect(() => {
     if (!open) return;
-    setDatasetId(datasets.some((item) => item.id === preferredDatasetId) ? preferredDatasetId : datasets[0]?.id || null);
+    setDatasetId(datasets.some((item) => item.id === preferredDatasetId) ? preferredDatasetId : datasets[0]?.id || (supportLegend ? supportOption : null));
   }, [open]); // eslint-disable-line react-hooks/exhaustive-deps -- chosen once, when it opens
+  const options = datasets.map((item) => ({
+    value: item.id,
+    label: `${item.name} · ${item.type} · ${t("{count} values", { count: item.items || item.matched || item.rows?.length || 0 })}`
+  }));
+  if (supportLegend) {
+    options.push({
+      value: supportOption,
+      label: `${t(supportLegend.name)} · ${t("Branch Label")} · ${t("{count} categories", { count: supportLegend.entries.length })}`
+    });
+  }
   return (
     <Modal
       open={open}
@@ -31,7 +45,10 @@ export function LegendInferenceDialog({ open, datasets = [], preferredDatasetId,
       okText={t("Create legend")}
       cancelText={t("Cancel")}
       okButtonProps={{ disabled: !datasetId }}
-      onOk={() => datasetId && onConfirm(datasetId)}
+      onOk={() => {
+        if (datasetId === supportOption) onConfirmSupport();
+        else if (datasetId) onConfirm(datasetId);
+      }}
       onCancel={onCancel}
       destroyOnHidden
     >
@@ -41,10 +58,7 @@ export function LegendInferenceDialog({ open, datasets = [], preferredDatasetId,
           autoFocus
           value={datasetId}
           placeholder={t("Select a dataset")}
-          options={datasets.map((item) => ({
-            value: item.id,
-            label: `${item.name} · ${item.type} · ${t("{count} values", { count: item.items || item.matched || item.rows?.length || 0 })}`
-          }))}
+          options={options}
           onChange={setDatasetId}
         />
       </div>
@@ -128,7 +142,12 @@ export function LegendGroupEditor({ legend, onUpdate, onDelete }) {
           </div>
         )}
         <AppearanceControlRow label={t("Divider")}><Checkbox checked={legend.showDivider} onChange={(event) => patchLegend({ showDivider: event.target.checked })}>{t("Show")}</Checkbox></AppearanceControlRow>
-        <AppearanceControlRow label={t("Background")}><ColorPicker value={legend.backgroundColor} onChange={(value) => patchLegend({ backgroundColor: colorToHex(value, legend.backgroundColor) })} /></AppearanceControlRow>
+        <AppearanceControlRow label={t("Background")}><Checkbox checked={legend.showBackground} onChange={(event) => patchLegend({ showBackground: event.target.checked })}>{t("Show")}</Checkbox></AppearanceControlRow>
+        {legend.showBackground && (
+          <div className="legend-border-options" role="group" aria-label={t("Background settings")}>
+            <AppearanceControlRow label={t("Background color")}><ColorPicker value={legend.backgroundColor} onChange={(value) => patchLegend({ backgroundColor: colorToHex(value, legend.backgroundColor) })} /></AppearanceControlRow>
+          </div>
+        )}
         <AppearanceControlRow label={t("Title color")}><ColorPicker value={legend.titleColor} onChange={(value) => patchLegend({ titleColor: colorToHex(value, legend.titleColor) })} /></AppearanceControlRow>
         <AppearanceControlRow label={t("Title size")}><InputNumber min={8} max={72} value={legend.titleSize} onChange={(titleSize) => patchLegend({ titleSize })} /></AppearanceControlRow>
         <AppearanceControlRow label={t("Text color")}><ColorPicker value={legend.textColor} onChange={(value) => patchLegend({ textColor: colorToHex(value, legend.textColor) })} /></AppearanceControlRow>
@@ -166,9 +185,9 @@ export function LegendGroupEditor({ legend, onUpdate, onDelete }) {
             </div>
             <Input value={entry.label} aria-label={t("Category {number} label", { number: index + 1 })} onChange={(event) => patchEntry(entry.id, { label: event.target.value })} />
             <div className="legend-entry-style-row">
-              <Select value={entry.shape} options={translateOptions(legendShapeOptions, t)} onChange={(shape) => patchEntry(entry.id, { shape })} />
+              <Select value={entry.shape} options={translateOptions(legendShapeOptions, t)} onChange={(shape) => patchEntry(entry.id, isLegendLine(shape) ? { shape, strokeWidth: Math.max(entry.strokeWidth, LEGEND_LINE_WIDTH) } : { shape })} />
               <ColorPicker value={entry.fillColor} onChange={(value) => patchEntry(entry.id, { fillColor: colorToHex(value, entry.fillColor) })} />
-              <ColorPicker value={entry.strokeColor} onChange={(value) => patchEntry(entry.id, { strokeColor: colorToHex(value, entry.strokeColor) })} />
+              <ColorPicker outline disabled={isLegendLine(entry.shape)} value={entry.strokeColor} onChange={(value) => patchEntry(entry.id, { strokeColor: colorToHex(value, entry.strokeColor) })} />
               <InputNumber min={0} max={12} step={0.5} value={entry.strokeWidth} aria-label={t("Category {number} stroke width", { number: index + 1 })} onChange={(strokeWidth) => patchEntry(entry.id, { strokeWidth })} />
             </div>
           </div>

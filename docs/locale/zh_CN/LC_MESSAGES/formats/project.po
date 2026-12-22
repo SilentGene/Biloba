@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 00:43+1000\n"
+"POT-Creation-Date: 2026-12-22 16:26+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -94,7 +94,7 @@ msgstr "部分"
 msgid "What it keeps"
 msgstr "保存的内容"
 
-#: ../../formats/project.md:18 ../../formats/project.md:110
+#: ../../formats/project.md:16 ../../formats/project.md:110
 msgid "![Trees](../_static/project/trees.svg)"
 msgstr "![Trees](../_static/project/trees.svg)"
 
@@ -112,7 +112,7 @@ msgid ""
 " internal node names."
 msgstr "文件中的每棵树，以 Newick 文本和树名保存；clade 名称就是内部节点名。"
 
-#: ../../formats/project.md:19 ../../formats/project.md:136
+#: ../../formats/project.md:18 ../../formats/project.md:136
 msgid "![View settings](../_static/project/view.svg)"
 msgstr "![View settings](../_static/project/view.svg)"
 
@@ -130,11 +130,11 @@ msgid ""
 "defaults, and where the tree was on the canvas."
 msgstr "与默认值不同的布局、大小、颜色和分支标签符号，以及树在画布上的位置。"
 
-#: ../../formats/project.md:20 ../../formats/project.md:216
+#: ../../formats/project.md:19 ../../formats/project.md:217
 msgid "![Collapsed and rotated nodes](../_static/project/edits.svg)"
 msgstr "![Collapsed and rotated nodes](../_static/project/edits.svg)"
 
-#: ../../formats/project.md:20 ../../formats/project.md:216
+#: ../../formats/project.md:20 ../../formats/project.md:217
 msgid "Collapsed and rotated nodes"
 msgstr "折叠和旋转的节点"
 
@@ -148,11 +148,11 @@ msgid ""
 "children drawn in reverse order."
 msgstr "哪些 clade 被折叠成三角形，哪些节点的子节点按相反顺序绘制。"
 
-#: ../../formats/project.md:21 ../../formats/project.md:242
+#: ../../formats/project.md:20 ../../formats/project.md:243
 msgid "![Legend](../_static/project/legends.svg)"
 msgstr "![Legend](../_static/project/legends.svg)"
 
-#: ../../formats/project.md:21 ../../formats/project.md:242
+#: ../../formats/project.md:21 ../../formats/project.md:243
 msgid "Legend"
 msgstr "图例"
 
@@ -164,11 +164,11 @@ msgstr "[图例](#project-legends)"
 msgid "The legends drawn on the canvas, with their entries and position."
 msgstr "画布上的图例，包括其条目和位置。"
 
-#: ../../formats/project.md:22 ../../formats/project.md:291
+#: ../../formats/project.md:21 ../../formats/project.md:292
 msgid "![Datasets](../_static/project/datasets.svg)"
 msgstr "![Datasets](../_static/project/datasets.svg)"
 
-#: ../../formats/project.md:22 ../../formats/project.md:291
+#: ../../formats/project.md:22 ../../formats/project.md:292
 msgid "Datasets"
 msgstr "数据集"
 
@@ -182,11 +182,11 @@ msgid ""
 "those set by hand, is a dataset."
 msgstr "所有数据集，写法与数据集文件完全相同；所有样式（包括手动设置的）都是数据集。"
 
-#: ../../formats/project.md:23 ../../formats/project.md:314
+#: ../../formats/project.md:22 ../../formats/project.md:315
 msgid "![Notes](../_static/project/notes.svg)"
 msgstr "![Notes](../_static/project/notes.svg)"
 
-#: ../../formats/project.md:23 ../../formats/project.md:314
+#: ../../formats/project.md:23 ../../formats/project.md:315
 msgid "Notes"
 msgstr "备注"
 
@@ -228,22 +228,22 @@ msgid ""
 "the trees appear in the file. Required, with at least one tree."
 msgstr "文件中的每棵树，每棵树一行 `name = Newick`，按树在文件中的顺序排列。必须有，且至少包含一棵树。"
 
-#: ../../formats/project.md:112 ../../formats/project.md:218
-#: ../../formats/project.md:260
+#: ../../formats/project.md:112 ../../formats/project.md:219
+#: ../../formats/project.md:261
 msgid "Data format"
 msgstr "数据格式"
 
 #: ../../formats/project.md:114 ../../formats/project.md:140
-#: ../../formats/project.md:184 ../../formats/project.md:220
-#: ../../formats/project.md:246 ../../formats/project.md:264
+#: ../../formats/project.md:185 ../../formats/project.md:221
+#: ../../formats/project.md:247 ../../formats/project.md:265
 msgid "Meaning"
 msgstr "含义"
 
-#: ../../formats/project.md:116
+#: ../../formats/project.md:114
 msgid "key"
 msgstr "键"
 
-#: ../../formats/project.md:116
+#: ../../formats/project.md:114
 msgid ""
 "The tree's name. Quote it when it has characters other than letters, "
 "digits, `_` and `-` (`\"tree 2\"`). Names are unique: when a file has two"
@@ -252,11 +252,11 @@ msgstr ""
 "树名。含有字母、数字、`_` 和 `-` 以外的字符时要加引号（`\"tree 2\"`）。树名不能重复：一个文件中有两棵同名的树时，Biloba"
 " 把第二棵写成 `\"name (2)\"`。"
 
-#: ../../formats/project.md:117
+#: ../../formats/project.md:116
 msgid "value"
 msgstr "值"
 
-#: ../../formats/project.md:117
+#: ../../formats/project.md:116
 msgid ""
 "The Newick text, best as a 'literal string' so it needs no `\\` escapes. "
 "Biloba writes it as described in [Newick as Biloba writes it](#newick-as-"
@@ -265,7 +265,7 @@ msgstr ""
 "Newick 文本，最好写成 'literal string'（单引号字符串），这样不需要 `\\` 转义。Biloba 按照 [Biloba "
 "写出的 Newick](#newick-as-biloba-writes-it) 中的规则书写。"
 
-#: ../../formats/project.md:118
+#: ../../formats/project.md:117
 msgid "`[&R]` / `[&U]`"
 msgstr "`[&R]` / `[&U]`"
 
@@ -276,11 +276,11 @@ msgid ""
 "when its root has two children."
 msgstr "写在 Newick 文本开头：有根（矩形布局中会画出一小段根分支）或无根。两者都没有时，根节点有两个子节点的树视为有根。"
 
-#: ../../formats/project.md:119
+#: ../../formats/project.md:118
 msgid "clade names"
 msgstr "clade 名称"
 
-#: ../../formats/project.md:119
+#: ../../formats/project.md:118
 msgid ""
 "The internal node names in the Newick text, e.g. `DE_clade` above. How "
 "they look is set in a `node` dataset (see [Datasets](#project-datasets))."
@@ -294,9 +294,9 @@ msgid ""
 "whole numbers (`1`, `2`, ...), which come first, in numeric order."
 msgstr "TOML 读取器（包括 Biloba）按文件顺序保留键，但纯整数的键（`1`、`2` 等）除外，它们排在最前面，按数值排序。"
 
-#: ../../formats/project.md:123 ../../formats/project.md:191
-#: ../../formats/project.md:229 ../../formats/project.md:271
-#: ../../formats/project.md:297 ../../formats/project.md:316
+#: ../../formats/project.md:123 ../../formats/project.md:192
+#: ../../formats/project.md:230 ../../formats/project.md:272
+#: ../../formats/project.md:298 ../../formats/project.md:317
 msgid "Example"
 msgstr "示例"
 
@@ -311,15 +311,15 @@ msgid ""
 "are not listed use the default."
 msgstr "右侧面板中的设置，以及树显示的位置。只写出与 Biloba 默认值不同的设置；没有列出的设置使用默认值。"
 
-#: ../../formats/project.md:138 ../../formats/project.md:244
+#: ../../formats/project.md:138 ../../formats/project.md:245
 msgid "Settings"
 msgstr "设置"
 
-#: ../../formats/project.md:140 ../../formats/project.md:246
+#: ../../formats/project.md:140 ../../formats/project.md:247
 msgid "Setting"
 msgstr "设置项"
 
-#: ../../formats/project.md:142
+#: ../../formats/project.md:140
 msgid "`x`, `y`, `zoom`"
 msgstr "`x`, `y`, `zoom`"
 
@@ -333,7 +333,7 @@ msgstr ""
 "保存项目时树显示的位置：`x` 和 `y` 是以画布像素计的平移量（和图例的 `x`、`y` 一样），`zoom` 是缩放比例（1 = "
 "100%）。总会写出。三项不全时，打开后树会自动适应画布。"
 
-#: ../../formats/project.md:143
+#: ../../formats/project.md:142
 msgid "`layout`"
 msgstr "`layout`"
 
@@ -341,7 +341,7 @@ msgstr "`layout`"
 msgid "rectangular, radial (circular) or unrooted. Default rectangular."
 msgstr "rectangular（矩形）、radial（圆形）或 unrooted（无根）。默认 rectangular。"
 
-#: ../../formats/project.md:144
+#: ../../formats/project.md:143
 msgid "`layout_scale_x`, `layout_scale_y`"
 msgstr "`layout_scale_x`, `layout_scale_y`"
 
@@ -351,7 +351,7 @@ msgid ""
 "layouts use one factor for both). Default 1."
 msgstr "水平和垂直缩放系数（圆形和无根布局两者用同一个系数）。默认 1。"
 
-#: ../../formats/project.md:145
+#: ../../formats/project.md:144
 msgid "`radial_rotation`, `radial_arc`, `radial_clockwise`"
 msgstr "`radial_rotation`, `radial_arc`, `radial_clockwise`"
 
@@ -361,7 +361,7 @@ msgid ""
 "40, 350, true."
 msgstr "圆形布局：旋转角度和弧度（度），以及方向（顺时针）。默认 40、350、true。"
 
-#: ../../formats/project.md:146
+#: ../../formats/project.md:145
 msgid "`rectangular_rotation`, `rectangular_layout_style`, `invert_tree`"
 msgstr "`rectangular_rotation`, `rectangular_layout_style`, `invert_tree`"
 
@@ -372,11 +372,21 @@ msgid ""
 "normal, false."
 msgstr "矩形布局：旋转角度（度）、normal、slanted（斜线）或 rounded（圆角），以及是否上下翻转。默认 0、normal、false。"
 
+#: ../../formats/project.md:146
+msgid "`show_root_branch`"
+msgstr "`show_root_branch`"
+
+#: ../../formats/project.md:147
+msgid ""
+"Whether the short line before the root is drawn (rooted trees in the "
+"rectangular layout). Default true."
+msgstr "是否绘制根节点前的短横线（矩形布局中的有根树）。默认 true。"
+
 #: ../../formats/project.md:147
 msgid "`unrooted_rotation`"
 msgstr "`unrooted_rotation`"
 
-#: ../../formats/project.md:147
+#: ../../formats/project.md:148
 msgid "Unrooted layout: rotation in degrees. Default 0."
 msgstr "无根布局：旋转角度（度）。默认 0。"
 
@@ -384,7 +394,7 @@ msgstr "无根布局：旋转角度（度）。默认 0。"
 msgid "`board_rotation`"
 msgstr "`board_rotation`"
 
-#: ../../formats/project.md:148
+#: ../../formats/project.md:149
 msgid "Rotation of the whole drawing in steps of 90 degrees. Default 0."
 msgstr "整个图形的旋转，以 90 度为步长。默认 0。"
 
@@ -392,7 +402,7 @@ msgstr "整个图形的旋转，以 90 度为步长。默认 0。"
 msgid "`collapsed_style`"
 msgstr "`collapsed_style`"
 
-#: ../../formats/project.md:149
+#: ../../formats/project.md:150
 msgid ""
 "How a collapsed clade's triangle is drawn: normal or isosceles. Default "
 "normal."
@@ -402,7 +412,7 @@ msgstr "折叠 clade 的三角形画法：normal 或 isosceles（等腰）。默
 msgid "`use_branch_lengths`"
 msgstr "`use_branch_lengths`"
 
-#: ../../formats/project.md:150
+#: ../../formats/project.md:151
 msgid "false draws every branch the same length. Default true."
 msgstr "false 时所有分支画成相同长度。默认 true。"
 
@@ -410,7 +420,7 @@ msgstr "false 时所有分支画成相同长度。默认 true。"
 msgid "`show_labels`, `label_font`, `label_size`, `label_color`, `label_shift`"
 msgstr "`show_labels`, `label_font`, `label_size`, `label_color`, `label_shift`"
 
-#: ../../formats/project.md:151
+#: ../../formats/project.md:152
 msgid ""
 "Leaf labels: shown or not, font, size, color and shift in pixels. Default"
 " true, Arial, 12, #000000, 0."
@@ -420,7 +430,7 @@ msgstr "末端标签：是否显示、字体、大小、颜色和位移（像素
 msgid "`align_tips`, `guide_color`, `guide_width`"
 msgstr "`align_tips`, `guide_color`, `guide_width`"
 
-#: ../../formats/project.md:152
+#: ../../formats/project.md:153
 msgid ""
 "Align the leaf labels, and the color and width of the dashed guide lines "
 "to them. Default true, #5b5b5b, 0.5."
@@ -430,7 +440,7 @@ msgstr "对齐末端标签，以及连到标签的虚线引导线的颜色和宽
 msgid "`sample_tip_labels`"
 msgstr "`sample_tip_labels`"
 
-#: ../../formats/project.md:153
+#: ../../formats/project.md:154
 msgid ""
 "Above 1,000 leaves only every n-th leaf label is drawn; false draws every"
 " label. Default true."
@@ -440,7 +450,7 @@ msgstr "超过 1,000 个末端时只画每第 n 个末端标签；false 时画�
 msgid "`branch_color`, `branch_width`"
 msgstr "`branch_color`, `branch_width`"
 
-#: ../../formats/project.md:154
+#: ../../formats/project.md:155
 msgid "Branch line color and width. Default #000000, 1."
 msgstr "分支线的颜色和宽度。默认 #000000、1。"
 
@@ -448,7 +458,7 @@ msgstr "分支线的颜色和宽度。默认 #000000、1。"
 msgid "`leaf_sorting`"
 msgstr "`leaf_sorting`"
 
-#: ../../formats/project.md:155
+#: ../../formats/project.md:156
 msgid "sorted, reverse-sorted or not-sorted. Default sorted."
 msgstr "sorted、reverse-sorted 或 not-sorted。默认 sorted。"
 
@@ -456,7 +466,7 @@ msgstr "sorted、reverse-sorted 或 not-sorted。默认 sorted。"
 msgid "`ring_gap`"
 msgstr "`ring_gap`"
 
-#: ../../formats/project.md:156
+#: ../../formats/project.md:157
 msgid "Gap between dataset tracks, in pixels. Default 13."
 msgstr "数据集轨道之间的间距（像素）。默认 13。"
 
@@ -464,7 +474,7 @@ msgstr "数据集轨道之间的间距（像素）。默认 13。"
 msgid "`show_scale`, `scale_bar_value`"
 msgstr "`show_scale`, `scale_bar_value`"
 
-#: ../../formats/project.md:157
+#: ../../formats/project.md:158
 msgid ""
 "The scale bar, and its length in branch length units (default: chosen "
 "automatically). It is hidden while the time axis is shown. Default true."
@@ -474,7 +484,7 @@ msgstr "比例尺，以及它以分支长度为单位的长度（默认自动选
 msgid "`show_notes`"
 msgstr "`show_notes`"
 
-#: ../../formats/project.md:158
+#: ../../formats/project.md:159
 msgid ""
 "true draws the project's notes in the canvas's bottom-left corner (and in"
 " exports). Default false."
@@ -484,7 +494,7 @@ msgstr "true 时在画布左下角（以及导出图中）显示项目备注。�
 msgid "`show_bootstrap`"
 msgstr "`show_bootstrap`"
 
-#: ../../formats/project.md:159
+#: ../../formats/project.md:160
 msgid "Draw branch labels at all. Default true."
 msgstr "是否绘制分支标签。默认 true。"
 
@@ -492,7 +502,7 @@ msgstr "是否绘制分支标签。默认 true。"
 msgid "`node_label_source`"
 msgstr "`node_label_source`"
 
-#: ../../formats/project.md:160
+#: ../../formats/project.md:161
 msgid ""
 "Which node value branch labels show: bootstrap (a support value, or a "
 "BEAST `posterior` / MrBayes `prob` when the node has none), sh-alrt, "
@@ -507,7 +517,7 @@ msgstr ""
 msgid "`node_label_decimals`"
 msgstr "`node_label_decimals`"
 
-#: ../../formats/project.md:161
+#: ../../formats/project.md:162
 msgid ""
 "Decimal places of numeric branch labels. Default: branch lengths with 4, "
 "node ages with up to 4 significant digits, support values as written."
@@ -517,7 +527,7 @@ msgstr "数值型分支标签的小数位数。默认：分支长度 4 位，节
 msgid "`node_label_style`"
 msgstr "`node_label_style`"
 
-#: ../../formats/project.md:162
+#: ../../formats/project.md:163
 msgid ""
 "text, symbol or different-symbols (symbols chosen by value, see "
 "[`[view.branch_label]`](#project-branch-label)). Default text."
@@ -529,7 +539,7 @@ msgstr ""
 msgid "`node_label_min`, `node_label_max`"
 msgstr "`node_label_min`, `node_label_max`"
 
-#: ../../formats/project.md:163
+#: ../../formats/project.md:164
 msgid "Only values in this range are shown. Default 0, 100."
 msgstr "只显示这个范围内的值。默认 0、100。"
 
@@ -541,7 +551,7 @@ msgstr ""
 "`node_label_color`, `node_label_size`, `node_label_position`, "
 "`node_label_offset`"
 
-#: ../../formats/project.md:164
+#: ../../formats/project.md:165
 msgid ""
 "Branch label text: color, size, position along the branch in percent, and"
 " shift across it in pixels. Default #000000, 10, 50, 0."
@@ -555,7 +565,7 @@ msgstr ""
 "`symbol_shape`, `symbol_fill_color`, `symbol_border_color`, "
 "`symbol_border_width`, `symbol_size`"
 
-#: ../../formats/project.md:165
+#: ../../formats/project.md:166
 msgid ""
 "The symbol of the symbol style: circle, triangle, star or rectangle, and "
 "its colors and sizes. Default circle, #A1A1A1, #000000, 1, 4."
@@ -573,7 +583,7 @@ msgstr ""
 "`leaf_symbol_border_color`, `leaf_symbol_border_width`, "
 "`leaf_symbol_size`"
 
-#: ../../formats/project.md:166
+#: ../../formats/project.md:167
 msgid "A symbol at every leaf. Default true, circle, #000000, #000000, 0, 2."
 msgstr "每个末端上的符号。默认 true、circle、#000000、#000000、0、2。"
 
@@ -587,7 +597,7 @@ msgstr ""
 "`internal_symbol_fill_color`, `internal_symbol_border_color`, "
 "`internal_symbol_border_width`, `internal_symbol_size`"
 
-#: ../../formats/project.md:167
+#: ../../formats/project.md:168
 msgid ""
 "A symbol at every internal node. Default false, circle, #000000, #000000,"
 " 0, 2."
@@ -597,7 +607,7 @@ msgstr "每个内部节点上的符号。默认 false、circle、#000000、#0000
 msgid "`branch_lengths_are_time`"
 msgstr "`branch_lengths_are_time`"
 
-#: ../../formats/project.md:168
+#: ../../formats/project.md:169
 msgid ""
 "Whether branch lengths are time: auto (when the tree has node age "
 "intervals such as BEAST's `height_95%_HPD` or MCMCTree's `95%`, or all "
@@ -613,7 +623,7 @@ msgstr ""
 msgid "`time_scale_mode`, `time_scale_factor`, `time_root_age`"
 msgstr "`time_scale_mode`、`time_scale_factor`、`time_root_age`"
 
-#: ../../formats/project.md:169
+#: ../../formats/project.md:170
 msgid ""
 "How node ages are shown: factor multiplies them by `time_scale_factor` "
 "(for example 100 when MCMCTree's time unit is 100 million years); root-"
@@ -627,7 +637,7 @@ msgstr ""
 msgid "`time_direction`, `time_offset`, `time_unit`"
 msgstr "`time_direction`、`time_offset`、`time_unit`"
 
-#: ../../formats/project.md:170
+#: ../../formats/project.md:171
 msgid ""
 "age counts back from the youngest leaf, which is `time_offset`; date "
 "counts forward, the youngest leaf being `time_offset` (a year such as "
@@ -641,7 +651,7 @@ msgstr ""
 msgid "`show_time_axis`, `time_axis_position`"
 msgstr "`show_time_axis`、`time_axis_position`"
 
-#: ../../formats/project.md:171
+#: ../../formats/project.md:172
 msgid ""
 "The axis along the branch length direction: node ages for time trees, "
 "distance from the root for other trees. Not drawn in the unrooted and "
@@ -657,7 +667,7 @@ msgstr ""
 msgid "`time_axis_interval`, `time_axis_minor_ticks`, `time_axis_decimals`"
 msgstr "`time_axis_interval`、`time_axis_minor_ticks`、`time_axis_decimals`"
 
-#: ../../formats/project.md:172
+#: ../../formats/project.md:173
 msgid ""
 "Distance between labelled ticks (default: chosen automatically), the "
 "number of unlabelled ticks between two of them, and the decimal places of"
@@ -671,7 +681,7 @@ msgid ""
 "`time_axis_title`"
 msgstr "`time_axis_font_size`、`time_axis_color`、`time_axis_line_width`、`time_axis_title`"
 
-#: ../../formats/project.md:173
+#: ../../formats/project.md:174
 msgid ""
 "The axis's text size, color, line width and title (default: the time unit"
 " for time trees). Default 10, #000000, 1, empty."
@@ -683,7 +693,7 @@ msgid ""
 "`time_grid_width`, `time_grid_minor`"
 msgstr "`show_time_grid`、`time_grid_style`、`time_grid_color`、`time_grid_width`、`time_grid_minor`"
 
-#: ../../formats/project.md:174
+#: ../../formats/project.md:175
 msgid ""
 "Lines across the tree at the axis's ticks (circles in the circular "
 "layout), drawn with the axis: style (`\"solid\"`, `\"dashed\"`, or "
@@ -699,7 +709,7 @@ msgstr ""
 msgid "`show_node_bars`, `node_bar_source`, `node_bar_tips`"
 msgstr "`show_node_bars`、`node_bar_source`、`node_bar_tips`"
 
-#: ../../formats/project.md:175
+#: ../../formats/project.md:176
 msgid ""
 "Node bars of time trees: each node's age interval drawn across the node. "
 "`node_bar_source` is the attribute holding the intervals (default: chosen"
@@ -717,7 +727,7 @@ msgid ""
 "`node_bar_thickness`, `node_bar_border_color`, `node_bar_border_width`"
 msgstr "`node_bar_style`、`node_bar_color`、`node_bar_opacity`、`node_bar_thickness`、`node_bar_border_color`、`node_bar_border_width`"
 
-#: ../../formats/project.md:176
+#: ../../formats/project.md:177
 msgid ""
 "bar draws a filled bar of `node_bar_thickness` pixels with an optional "
 "border; error-bar draws a line with end caps `node_bar_thickness` long, "
@@ -731,15 +741,15 @@ msgstr ""
 msgid "`background`"
 msgstr "`background`"
 
-#: ../../formats/project.md:177
+#: ../../formats/project.md:178
 msgid "Canvas background color. Default #ffffff."
 msgstr "画布背景色。默认 #ffffff。"
 
-#: ../../formats/project.md:180
+#: ../../formats/project.md:181
 msgid "`[view.branch_label]`"
 msgstr "`[view.branch_label]`"
 
-#: ../../formats/project.md:182
+#: ../../formats/project.md:183
 msgid ""
 "The Branch Label section of the right-hand panel. `source` is the node "
 "value the symbols show (`bootstrap` by default, always written). Each "
@@ -751,15 +761,15 @@ msgstr ""
 "symbols 样式的每条符号规则是一张 `[view.branch_label.rules.N]` 表，从 1 开始按顺序编号。没有规则时使用 "
 "Biloba 的默认规则。"
 
-#: ../../formats/project.md:184 ../../formats/project.md:220
+#: ../../formats/project.md:185 ../../formats/project.md:221
 msgid "Key"
 msgstr "键"
 
-#: ../../formats/project.md:186
+#: ../../formats/project.md:185
 msgid "`min`, `max`"
 msgstr "`min`, `max`"
 
-#: ../../formats/project.md:186
+#: ../../formats/project.md:187
 msgid "The values the rule applies to."
 msgstr "规则适用的数值范围。"
 
@@ -767,7 +777,7 @@ msgstr "规则适用的数值范围。"
 msgid "`shape`"
 msgstr "`shape`"
 
-#: ../../formats/project.md:187
+#: ../../formats/project.md:188
 msgid "circle, triangle, star or rectangle."
 msgstr "circle、triangle、star 或 rectangle。"
 
@@ -775,7 +785,7 @@ msgstr "circle、triangle、star 或 rectangle。"
 msgid "`fill_color`, `border_color`"
 msgstr "`fill_color`, `border_color`"
 
-#: ../../formats/project.md:188
+#: ../../formats/project.md:189
 msgid "Fill and outline color."
 msgstr "填充色和边框颜色。"
 
@@ -783,25 +793,25 @@ msgstr "填充色和边框颜色。"
 msgid "`border_width`, `size`"
 msgstr "`border_width`, `size`"
 
-#: ../../formats/project.md:189
+#: ../../formats/project.md:190
 msgid "Outline width and symbol size, in pixels."
 msgstr "边框宽度和符号大小（像素）。"
 
-#: ../../formats/project.md:212
+#: ../../formats/project.md:213
 msgid "Edits `[edits]`"
 msgstr "编辑 `[edits]`"
 
-#: ../../formats/project.md:214
+#: ../../formats/project.md:215
 msgid ""
 "The collapsed and rotated nodes, for every tree of the file. Optional, "
 "and so is each key."
 msgstr "文件中每棵树折叠和旋转的节点。可选，每个键也都可选。"
 
-#: ../../formats/project.md:222
+#: ../../formats/project.md:221
 msgid "`collapsed`"
 msgstr "`collapsed`"
 
-#: ../../formats/project.md:222
+#: ../../formats/project.md:223
 msgid "Nodes whose clade is drawn as a triangle."
 msgstr "其分支画成三角形的节点。"
 
@@ -809,11 +819,11 @@ msgstr "其分支画成三角形的节点。"
 msgid "`rotated`"
 msgstr "`rotated`"
 
-#: ../../formats/project.md:223
+#: ../../formats/project.md:224
 msgid "Nodes whose children are drawn in reverse order."
 msgstr "子节点按相反顺序绘制的节点。"
 
-#: ../../formats/project.md:225
+#: ../../formats/project.md:226
 msgid ""
 "Both are lists of nodes named by leaves (see [How nodes are named](#how-"
 "nodes-are-named)). A node named by two leaves counts in a tree only where"
@@ -825,7 +835,7 @@ msgstr ""
 "两者都是用叶子指明的节点列表（见[节点如何命名](#how-nodes-are-"
 "named)）。用两个叶子指明的节点，只在某棵树里有同一个分支（即这两个叶子是它的第一个和最后一个叶子）时才对那棵树生效；如果这两个叶子跨越一个更大的分支（拓扑不同），这棵树就不包含它。这一点与数据集的行不同：数据集的行在每棵树中都使用两个叶子的最近共同祖先。"
 
-#: ../../formats/project.md:227
+#: ../../formats/project.md:228
 #, python-brace-format
 msgid ""
 "Clade names are not listed here: they are the internal node names in "
@@ -836,21 +846,21 @@ msgstr ""
 "clade 名称不在这里列出：它们是 `[trees]` 中的内部节点名。名称和折叠三角形的样式在数据集中设置：名称用 `node` 数据集的 "
 "`label_*` 列，三角形用 `branch` 数据集的 `triangle_*` 列（见 {doc}`dataset/index`）。"
 
-#: ../../formats/project.md:238
+#: ../../formats/project.md:239
 msgid "Legends `[[legends]]`"
 msgstr "图例 `[[legends]]`"
 
-#: ../../formats/project.md:240
+#: ../../formats/project.md:241
 msgid ""
 "One table per legend shown on the canvas, in drawing order. Legends and "
 "entries have no ids in the file."
 msgstr "画布上的每个图例一张表，按绘制顺序排列。文件中的图例和条目都没有 id。"
 
-#: ../../formats/project.md:248
+#: ../../formats/project.md:247
 msgid "`name`"
 msgstr "`name`"
 
-#: ../../formats/project.md:248
+#: ../../formats/project.md:249
 msgid "The legend's title. Several legends may have the same name."
 msgstr "图例标题。多个图例可以同名。"
 
@@ -858,7 +868,7 @@ msgstr "图例标题。多个图例可以同名。"
 msgid "`show_name`"
 msgstr "`show_name`"
 
-#: ../../formats/project.md:249
+#: ../../formats/project.md:250
 msgid ""
 "Whether the title is drawn above the entries. A hidden title takes no "
 "room, and no divider is drawn under it. Default true."
@@ -868,7 +878,7 @@ msgstr "是否在条目上方显示标题。隐藏的标题不占空间，下面
 msgid "`enabled`"
 msgstr "`enabled`"
 
-#: ../../formats/project.md:250
+#: ../../formats/project.md:251
 msgid ""
 "`false` for a legend hidden with its eye button in the sidebar; it is not"
 " drawn or exported. Written only when false. Default true."
@@ -878,15 +888,17 @@ msgstr "图例在侧栏中用眼睛按钮隐藏时为 `false`，此时不绘制�
 msgid "`x`, `y`"
 msgstr "`x`, `y`"
 
-#: ../../formats/project.md:251
-msgid "Position on the canvas, in pixels. Default 24, 72."
-msgstr "在画布上的位置（像素）。默认 24、72。"
+#: ../../formats/project.md:252
+msgid ""
+"Position on the canvas, in pixels. Default 24, 72. A legend that would "
+"lie outside the canvas is drawn at its edge, with part of it showing."
+msgstr "在画布上的位置（像素）。默认 24、72。如果图例会落在画布之外，就画在画布边缘，并露出一部分。"
 
 #: ../../formats/project.md:252
 msgid "`show_border`, `border_color`, `border_width`"
 msgstr "`show_border`, `border_color`, `border_width`"
 
-#: ../../formats/project.md:252
+#: ../../formats/project.md:253
 msgid "The frame around the legend. Default false, #6b756b, 1."
 msgstr "图例的边框。默认 false、#6b756b、1。"
 
@@ -894,23 +906,25 @@ msgstr "图例的边框。默认 false、#6b756b、1。"
 msgid "`show_divider`"
 msgstr "`show_divider`"
 
-#: ../../formats/project.md:253
+#: ../../formats/project.md:254
 msgid "A line under the title. Default false."
 msgstr "标题下的分隔线。默认 false。"
 
 #: ../../formats/project.md:254
-msgid "`background_color`"
-msgstr "`background_color`"
+msgid "`show_background`, `background_color`"
+msgstr "`show_background`, `background_color`"
 
-#: ../../formats/project.md:254
-msgid "Default #ffffff."
-msgstr "默认 #ffffff。"
+#: ../../formats/project.md:255
+msgid ""
+"The fill behind the legend. When false, the tree shows through. Default "
+"true, #ffffff."
+msgstr "图例的背景填充。为 false 时会透出后面的树。默认 true、#ffffff。"
 
 #: ../../formats/project.md:255
 msgid "`title_color`, `title_size`"
 msgstr "`title_color`, `title_size`"
 
-#: ../../formats/project.md:255
+#: ../../formats/project.md:256
 msgid "Default #1f2621, 20."
 msgstr "默认 #1f2621、20。"
 
@@ -918,7 +932,7 @@ msgstr "默认 #1f2621、20。"
 msgid "`text_color`, `text_size`"
 msgstr "`text_color`, `text_size`"
 
-#: ../../formats/project.md:256
+#: ../../formats/project.md:257
 msgid "Text of the entries. Default #242a25, 16."
 msgstr "条目文字。默认 #242a25、16。"
 
@@ -926,7 +940,7 @@ msgstr "条目文字。默认 #242a25、16。"
 msgid "`symbol_size`, `category_gap`"
 msgstr "`symbol_size`, `category_gap`"
 
-#: ../../formats/project.md:257
+#: ../../formats/project.md:258
 msgid ""
 "Size of the symbols and the space between entries, in pixels. Default 16,"
 " 7."
@@ -936,13 +950,13 @@ msgstr "符号大小和条目间距（像素）。默认 16、7。"
 msgid "`sep`"
 msgstr "`sep`"
 
-#: ../../formats/project.md:258
+#: ../../formats/project.md:259
 msgid ""
 "Column separator of `data`, as in a dataset (`'\\s'` when left out; "
 "Biloba writes tabs)."
 msgstr "`data` 的列分隔符，与数据集相同（不写时为 `'\\s'`；Biloba 写出时用制表符）。"
 
-#: ../../formats/project.md:262
+#: ../../formats/project.md:263
 msgid ""
 "`data` holds the entries as a table. The first non-empty line is the "
 "header row; its columns may come in any order and any case. Every further"
@@ -952,27 +966,29 @@ msgstr ""
 "`data` 以表格形式保存图例条目。第一个非空行是表头，各列顺序和大小写不限。之后每个非空行是一个条目；空单元格使用默认值。以 `#` "
 "开头的行也是条目，不是注释。"
 
-#: ../../formats/project.md:264
+#: ../../formats/project.md:265
 msgid "Column"
 msgstr "列"
 
-#: ../../formats/project.md:266
+#: ../../formats/project.md:265
 msgid "`label`"
 msgstr "`label`"
 
-#: ../../formats/project.md:266
+#: ../../formats/project.md:267
 msgid "Required: the entry's text."
 msgstr "必填：条目的文字。"
 
-#: ../../formats/project.md:267
-msgid "square, circle, triangle, diamond or star. Default square."
-msgstr "square、circle、triangle、diamond 或 star。默认 square。"
+#: ../../formats/project.md:268
+msgid ""
+"square, circle, triangle, diamond, star, line (a horizontal line) or "
+"dashed_line. Default square."
+msgstr "square、circle、triangle、diamond、star、line（横线）或 dashed_line（虚线）。默认 square。"
 
 #: ../../formats/project.md:268
 msgid "`fill_color`"
 msgstr "`fill_color`"
 
-#: ../../formats/project.md:268
+#: ../../formats/project.md:269
 msgid "Symbol color."
 msgstr "符号颜色。"
 
@@ -980,15 +996,17 @@ msgstr "符号颜色。"
 msgid "`stroke_color`, `stroke_width`"
 msgstr "`stroke_color`, `stroke_width`"
 
-#: ../../formats/project.md:269
-msgid "Symbol outline. Default #4a554b, 1."
-msgstr "符号边框。默认 #4a554b、1。"
+#: ../../formats/project.md:270
+msgid ""
+"Symbol outline. Default #4a554b, 1. Lines are drawn in `fill_color`, "
+"`stroke_width` thick, and have no outline."
+msgstr "符号的轮廓。默认 #4a554b、1。横线和虚线用 `fill_color` 绘制，粗细为 `stroke_width`，没有轮廓。"
 
-#: ../../formats/project.md:287
+#: ../../formats/project.md:288
 msgid "Datasets `[[dataset.<type>]]`"
 msgstr "数据集 `[[dataset.<type>]]`"
 
-#: ../../formats/project.md:289
+#: ../../formats/project.md:290
 #, python-brace-format
 msgid ""
 "One table per dataset, exactly as in a dataset file (see "
@@ -999,7 +1017,7 @@ msgstr ""
 "每个数据集一张表，写法与数据集文件完全相同（见 {doc}`dataset/index`）：`name`、各项设置、`sep` 和 "
 "`data`。它们写在最后，按绘制顺序排列，读取时按在文件中出现的顺序（不同类型的数据集交替出现时也是如此）。"
 
-#: ../../formats/project.md:293
+#: ../../formats/project.md:294
 msgid ""
 "Every style is a dataset. The node dialogs on the canvas write into "
 "`Manual leaf labels`, `Manual node symbols`, `Manual branch styles`, "
@@ -1012,21 +1030,21 @@ msgstr ""
 "strips`；工具栏中的样式规则是 `Label style rules` 和 `Symbol style "
 "rules`。它们的行用末端指明节点，因此显示每棵树时都会重新匹配。"
 
-#: ../../formats/project.md:294
+#: ../../formats/project.md:295
 msgid ""
 "Only the rows that match one of the trees are kept, except in an `MSA`, "
 "which keeps every sequence (its consensus counts them all)."
 msgstr "只保留能匹配到某棵树的行；`MSA` 例外，它保留所有序列（一致序列要统计全部序列）。"
 
-#: ../../formats/project.md:295
+#: ../../formats/project.md:296
 msgid "`enabled = false` hides a dataset."
 msgstr "`enabled = false` 表示隐藏该数据集。"
 
-#: ../../formats/project.md:310
+#: ../../formats/project.md:311
 msgid "Notes `notes`"
 msgstr "备注 `notes`"
 
-#: ../../formats/project.md:312
+#: ../../formats/project.md:313
 msgid ""
 "Free text about the project, written in the left sidebar's Notes. The "
 "only top-level key; optional. `show_notes = true` in `[view]` draws the "
@@ -1035,11 +1053,11 @@ msgstr ""
 "关于项目的自由文本，在左侧边栏的“备注”中填写。这是唯一的顶层键，可选。`[view]` 中的 `show_notes = true` "
 "会用深灰色把备注显示在画布左下角（以及导出图中）。"
 
-#: ../../formats/project.md:324
+#: ../../formats/project.md:325
 msgid "Newick as Biloba writes it"
 msgstr "Biloba 写出的 Newick"
 
-#: ../../formats/project.md:326
+#: ../../formats/project.md:327
 msgid ""
 "The same rules apply to exported Newick files, to Nexus trees and to the "
 "`[trees]` lines of a project, so other tree viewers such as FigTree read "
@@ -1048,13 +1066,13 @@ msgstr ""
 "导出的 Newick 文件、Nexus 里的树和项目的 `[trees]` 行都遵循相同的规则，这样 FigTree "
 "等其他树查看器能读出分支长度、支持值和内部节点名称："
 
-#: ../../formats/project.md:328
+#: ../../formats/project.md:329
 msgid ""
 "An internal node's name (its clade name in Biloba) is its label: "
 "`(B:0.1,C:0.1)INT1:0.1`."
 msgstr "内部节点的名称（Biloba 里的分支名）就是它的标签：`(B:0.1,C:0.1)INT1:0.1`。"
 
-#: ../../formats/project.md:329
+#: ../../formats/project.md:330
 msgid ""
 "When no internal node of a tree has a name, support values are the "
 "labels: `(B:0.1,C:0.1)90:0.1` (also `76.5/88` for SH-aLRT/UFBoot)."
@@ -1062,7 +1080,7 @@ msgstr ""
 "一棵树里没有任何内部节点有名称时，支持值作为标签：`(B:0.1,C:0.1)90:0.1`（SH-aLRT/UFBoot 也可写成 "
 "`76.5/88`）。"
 
-#: ../../formats/project.md:330
+#: ../../formats/project.md:331
 msgid ""
 "When any internal node has a name, every support value of that tree is "
 "written as an attribute after the name and before the branch length: "
@@ -1072,7 +1090,7 @@ msgstr ""
 "只要有一个内部节点有名称，这棵树的所有支持值都写成名称之后、分支长度之前的属性：`(B:0.1,C:0.1)INT1[&support=90]:0.1`；没有名称的节点写成"
 " `(D,E)[&support=88]`。"
 
-#: ../../formats/project.md:331
+#: ../../formats/project.md:332
 msgid ""
 "Other attributes read from the tree (`[&posterior=0.98,...]`) are kept in"
 " the same `[&...]`; values with spaces or punctuation are `\"quoted\"`."
@@ -1080,7 +1098,7 @@ msgstr ""
 "从树中读到的其他属性（`[&posterior=0.98,...]`）保留在同一个 `[&...]` 里；含空格或标点的值写成 "
 "`\"quoted\"`。"
 
-#: ../../formats/project.md:332
+#: ../../formats/project.md:333
 msgid ""
 "Labels are quoted only when they have spaces or one of `( ) [ ] ' : ; , "
 "\"`, with `'single quotes'` and `''` for a quote inside: `'E. coli "
@@ -1089,7 +1107,7 @@ msgstr ""
 "只有含空格或 `( ) [ ] ' : ; , \"` 之一的标签才加引号，用 `'single quotes'`，内部的单引号写成 "
 "`''`：`'E. coli K-12'`、`'it''s'`。"
 
-#: ../../formats/project.md:334
+#: ../../formats/project.md:335
 msgid ""
 "Biloba reads these and also: `\"double quoted\"` labels, `:0.1[90]` "
 "(support after the branch length), NHX `[&&NHX:name=INT1:B=90]` (`name` "
@@ -1100,29 +1118,29 @@ msgstr ""
 "`[&&NHX:name=INT1:B=90]`（`name` 作为节点名，`B` 作为支持值），以及同一节点上的多个 "
 "`[...]`（MrBayes），它们会被合并。"
 
-#: ../../formats/project.md:336
+#: ../../formats/project.md:337
 msgid "How nodes are named"
 msgstr "节点如何命名"
 
-#: ../../formats/project.md:338
+#: ../../formats/project.md:339
 msgid ""
 "Nodes are named by the leaves of the tree, so `[edits]` fit every tree of"
 " the file however it is written (child order, re-saved by another "
 "program):"
 msgstr "节点用树的叶子来命名，所以无论树怎么写（子节点顺序不同、被其他程序重新保存），`[edits]` 都能对应到文件中的每棵树："
 
-#: ../../formats/project.md:340
+#: ../../formats/project.md:341
 msgid "a leaf by its name: `[ \"Beta\" ]`"
 msgstr "叶子用它的名字：`[ \"Beta\" ]`"
 
-#: ../../formats/project.md:341
+#: ../../formats/project.md:342
 msgid ""
 "an internal node by two leaves whose closest common ancestor it is "
 "(Biloba writes the first and last leaf below the node): `[ \"Delta\", "
 "\"Epsilon\" ]`"
 msgstr "内部节点用两个以它为最近共同祖先的叶子（Biloba 写出该节点下的第一个和最后一个叶子）：`[ \"Delta\", \"Epsilon\" ]`"
 
-#: ../../formats/project.md:343
+#: ../../formats/project.md:344
 msgid ""
 "A node that leaves cannot name — when a leaf name is empty or appears "
 "twice, or a node has a single child — is written with Biloba's internal "
@@ -1132,20 +1150,26 @@ msgstr ""
 "无法用叶子命名的节点（叶子名为空或重复，或节点只有一个子节点）用 Biloba 的内部编号来写，例如 `\"n-12\"`。这只适用于完全相同的 "
 "Newick 文本。"
 
-#: ../../formats/project.md:345
+#: ../../formats/project.md:346
 msgid ""
 "When a project is opened, nodes that name nothing in any of its trees are"
 " skipped, and Biloba says how many in the status bar."
 msgstr "打开项目时，在任何一棵树中都指不到节点的条目会被跳过，Biloba 会在状态栏中报告跳过了多少个。"
 
-#: ../../formats/project.md:347
+#: ../../formats/project.md:348
 msgid "Nexus projects"
 msgstr "Nexus 项目"
 
-#: ../../formats/project.md:349
+#: ../../formats/project.md:350
 msgid ""
 "A project can also be saved as Nexus (`.nex`), for programs that only "
 "read Nexus. The trees are in a normal `TREES` block, and the project "
 "itself is in a private block:"
 msgstr "项目也可以保存为 Nexus（`.nex`），供只能读取 Nexus 的程序使用。树放在普通的 `TREES` 块里，项目本身放在一个私有块中："
+
+#~ msgid "Default #ffffff."
+#~ msgstr "默认 #ffffff。"
+
+#~ msgid "Symbol outline. Default #4a554b, 1."
+#~ msgstr "符号边框。默认 #4a554b、1。"
 

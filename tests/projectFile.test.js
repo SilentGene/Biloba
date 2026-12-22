@@ -314,6 +314,15 @@ test("a hidden legend is written as enabled = false and read back hidden; shown 
   assert.deepEqual(read.legends.map((legend) => [legend.title, legend.enabled]), [["Shown", true], ["Hidden", false]]);
 });
 
+test("a legend without a background is written as show_background = false; the background is on by default", () => {
+  const base = readProjectToml(fixture("project.toml"));
+  const { showBackground, ...unset } = base.legends[0];
+  assert.equal(showBackground, true);
+  const text = projectToToml({ ...base, legends: [{ ...base.legends[0], showBackground: false }, unset] });
+  assert.match(text, /^show_background = false\nbackground_color = "#ffffff"$/m);
+  assert.deepEqual(readProjectToml(text).legends.map((legend) => legend.showBackground), [false, true]);
+});
+
 test("hand-written legends: show_name defaults to true, data columns in any order, empty cells take defaults", () => {
   const read = readProjectToml(`[trees]
 t = '(A,B);'
@@ -334,6 +343,14 @@ Fill_Color,label
     ["Red one", "#ff0000", "square"],
     ["Plain", "#FFFFFF", "square"]
   ]);
+});
+
+test("a legend's line symbols are written and read back", () => {
+  const base = readProjectToml(fixture("project.toml"));
+  const entry = { ...base.legends[0].entries[0], shape: "line", strokeWidth: 3 };
+  const text = projectToToml({ ...base, legends: [{ ...base.legends[0], entries: [entry, { ...entry, label: "two", shape: "dashed_line" }] }] });
+  assert.match(text, /^one\tline\t#000000\t#4a554b\t3$/m);
+  assert.deepEqual(readProjectToml(text).legends[0].entries.map((read) => [read.shape, read.strokeWidth]), [["line", 3], ["dashed_line", 3]]);
 });
 
 test("a legend data table needs a label column and known columns", () => {

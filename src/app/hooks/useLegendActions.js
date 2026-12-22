@@ -1,16 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   createManualLegend,
   inferLegendFromDataset,
   legendDimensions,
   nextLegendPosition,
-  normalizeLegend
+  normalizeLegend,
+  supportLegendSource
 } from "../../model/legends.js";
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
 import { t } from "../../i18nCore.js";
 
 // Adding, inferring, editing, deleting and aligning legends.
-export function useLegendActions({ datasets, legends, selectedDataset, setLegends, setStatus }) {
+export function useLegendActions({ datasets, legends, nodeLabelRanges, selectedDataset, setLegends, setStatus, settings }) {
   const [selectedLegendId, setSelectedLegendId] = useState(null);
   // The legend whose settings dialog (LegendSettingsDialog) is open, or null.
   const [settingsLegendId, setSettingsLegendId] = useState(null);
@@ -18,6 +19,9 @@ export function useLegendActions({ datasets, legends, selectedDataset, setLegend
   useEffect(() => {
     if (selectedLegendId && !legends.some((legend) => legend.id === selectedLegendId)) setSelectedLegendId(legends[0]?.id || null);
   }, [legends, selectedLegendId]);
+
+  // The support values shown as branch label symbols, offered beside the datasets; null when none are.
+  const supportLegend = useMemo(() => supportLegendSource(settings, nodeLabelRanges), [nodeLabelRanges, settings]);
 
   // A click on a legend in the sidebar or on the canvas: choose it and open its settings.
   function selectLegendForEditing(legendId) {
@@ -42,6 +46,15 @@ export function useLegendActions({ datasets, legends, selectedDataset, setLegend
     setLegends((items) => [...items, legend]);
     selectLegendForEditing(legend.id);
     setStatus(t("Added a legend inferred from {name}", { name: sourceDataset.name }));
+  }
+
+  function addSupportLegend() {
+    if (!supportLegend) return;
+    const name = t(supportLegend.name);
+    const legend = normalizeLegend({ title: name, entries: supportLegend.entries, ...nextLegendPosition(legends) }, legends.length);
+    setLegends((items) => [...items, legend]);
+    selectLegendForEditing(legend.id);
+    setStatus(t("Added a legend inferred from {name}", { name }));
   }
 
   function updateLegend(legendId, patch) {
@@ -99,7 +112,7 @@ export function useLegendActions({ datasets, legends, selectedDataset, setLegend
   }
 
   return {
-    addInferredLegend, addManualLegend, alignLegends, deleteLegend, selectedLegendId,
-    selectLegendForEditing, setSelectedLegendId, setSettingsLegendId, settingsLegendId, toggleLegendVisibility, updateLegend
+    addInferredLegend, addManualLegend, addSupportLegend, alignLegends, deleteLegend, selectedLegendId,
+    selectLegendForEditing, setSelectedLegendId, setSettingsLegendId, settingsLegendId, supportLegend, toggleLegendVisibility, updateLegend
   };
 }

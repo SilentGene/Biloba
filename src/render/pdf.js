@@ -1,4 +1,5 @@
 import { t } from "../i18nCore.js";
+import { embedTextFonts } from "./pdfFonts.js";
 // PDF export: the drawing's SVG to PDF bytes (jsPDF + svg2pdf.js, loaded when first needed).
 
 function svgExportSize(svgElement) {
@@ -54,19 +55,11 @@ export async function svgToPdfBytes(svgContent) {
     compress: true,
     putOnlyUsedFonts: true
   });
-  await pdf.svg(svgElement, { x: 0, y: 0, width: pageWidth, height: pageHeight });
-  return new Uint8Array(pdf.output("arraybuffer"));
-}
-
-export function bytesToBase64(bytes) {
-  let binary = "";
-  for (let start = 0; start < bytes.length; start += 0x8000) {
-    binary += String.fromCharCode(...bytes.subarray(start, start + 0x8000));
+  const releaseFonts = await embedTextFonts(pdf, svgElement, window.biloba?.glyphOutlines);
+  try {
+    await pdf.svg(svgElement, { x: 0, y: 0, width: pageWidth, height: pageHeight });
+  } finally {
+    releaseFonts();
   }
-  return btoa(binary);
-}
-
-export function base64ToBytes(base64) {
-  const binary = atob(base64);
-  return Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  return new Uint8Array(pdf.output("arraybuffer"));
 }
