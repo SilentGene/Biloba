@@ -7,8 +7,8 @@ authors:
 title: "Biloba"
 abstract: "An offline desktop viewer and annotator for phylogenetic trees."
 # version and date-released are set by scripts/sync-version.js when `npm version` runs.
-version: "0.6.3"
-date-released: 2026-12-20
+version: "0.7.0"
+date-released: 2026-12-22
 license: AGPL-3.0-only
 url: "https://github.com/SilentGene/Biloba"
 repository-code: "https://github.com/SilentGene/Biloba"
