@@ -21,6 +21,7 @@ function sanitizeSvgForPdf(svgElement) {
   const attributesWhereNoneIsInvalid = [
     "stroke-width",
     "stroke-linecap",
+    "stroke-linejoin",
     "font-family",
     "font-weight",
     "font-size",
