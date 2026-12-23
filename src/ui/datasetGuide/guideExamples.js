@@ -88,6 +88,21 @@ GCA_001234\t1\t0\t-1
 GCA_005678\t0\t1\t1
 """
 `,
+  gene_order: `[[dataset.gene_order]]
+name = "nif cluster"
+anchor = "nifH"
+gene_colors = { nifH = "#d62728", nifD = "#1f77b4", nifK = "#2ca02c" }
+sep = "\\t"
+data = """
+id\tgene\tstart\tend\tstrand\tdirection\tcolor
+GCA_001234\tnifH\t1200\t2080\tforward
+GCA_001234\tnifD\t2190\t3640\tforward
+GCA_001234\tnifK\t3700\t5260\tforward
+GCA_005678\tnifK\t48100\t49650\treverse\t-1
+GCA_005678\tnifD\t49720\t51170\treverse
+GCA_005678\tnifH\t51300\t52180\treverse\t\t#ff9896
+"""
+`,
   timescale: `[[dataset.timescale]]
 name = "Cenozoic periods"
 band_height = 16

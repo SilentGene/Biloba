@@ -1,6 +1,8 @@
 // A small drawing of what each dataset type adds to a tree: the same five-tip tree, plus the
 // dataset's effect. Purely illustrative (fixed colors, no real data).
 
+import { geneOutline } from "../../datasets/geneOrder.js";
+
 const tips = [18, 38, 58, 78, 98];
 const labelX = 112;
 
@@ -110,6 +112,30 @@ const drawings = {
         )))}
         {[0.95, 0.9, 0.95, 0.5, 0.75, 0.85].map((value, column) => (
           <rect key={column} x={trackX + column * 10 + 1} y={116 - value * 10} width="8" height={value * 10} fill="#aaaaaa" />
+        ))}
+      </>
+    );
+  },
+  // Three genes lined up by the red one; one cluster has its last two genes the other way round.
+  gene_order: () => {
+    const clusters = [
+      [[8, 18, 1, 0], [28, 22, 1, 1], [52, 12, 1, 2]],
+      [[8, 18, 1, 0], [28, 22, 1, 1], [52, 12, 1, 2]],
+      [[0, 7, -1, 2], [8, 18, 1, 0], [28, 22, 1, 1]],
+      [[8, 18, 1, 0], [28, 12, -1, 2], [42, 22, -1, 1]],
+      [[8, 18, 1, 0], [28, 22, 1, 1]]
+    ];
+    const colors = ["#d62728", "#1f77b4", "#ffbf00"];
+    return (
+      <>
+        <BaseTree />
+        {clusters.map((genes, row) => (
+          <g key={tips[row]} stroke="#000" strokeWidth="0.5">
+            <path d={`M${trackX + genes[0][0]} ${tips[row]} H${trackX + genes.at(-1)[0] + genes.at(-1)[1]}`} stroke="#808080" strokeWidth="1" />
+            {genes.map(([x, width, strand, color]) => (
+              <polygon key={x} fill={colors[color]} points={geneOutline("block_arrow", trackX + x, trackX + x + width, tips[row], 11, strand).map((point) => point.map((value) => Number(value.toFixed(2))).join(",")).join(" ")} />
+            ))}
+          </g>
         ))}
       </>
     );

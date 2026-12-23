@@ -20,7 +20,8 @@ it, with a number when there are several of one type; point at a symbol to see i
 color says what the datasets do:
 
 - green: they style the tree itself (`leaf_label`, `node`, `branch`, `colored_range`);
-- violet: tracks drawn beside the leaves (`colored_strip`, `heatmap`, `bar`, `binary`, `MSA`);
+- violet: tracks drawn beside the leaves (`colored_strip`, `heatmap`, `bar`, `binary`, `gene_order`,
+  `MSA`);
 - amber: the time axis (`timescale`).
 
 Hand-made styles and style rules are datasets too, so they show as well. The desktop app reads

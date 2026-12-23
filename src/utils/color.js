@@ -67,3 +67,26 @@ export function mixColors(left, right, ratio) {
     blue: a.blue + (b.blue - a.blue) * t
   });
 }
+
+// Category colors: the color picker's preset (without black and white) or a color-blind-safe set
+// (Okabe and Ito); past their end, hues a golden angle apart.
+export const categoryPalettes = {
+  preset: DS_SCALE_CATEGORY10_COLORS.slice(2),
+  colorBlind: ["#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7", "#000000"]
+};
+
+function hslHex(hue, saturation, lightness) {
+  const a = saturation * Math.min(lightness, 1 - lightness);
+  const channel = (n) => {
+    const k = (n + hue / 30) % 12;
+    const value = lightness - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    return Math.round(255 * value).toString(16).padStart(2, "0");
+  };
+  return `#${channel(0)}${channel(8)}${channel(4)}`;
+}
+
+export function paletteColor(palette, index) {
+  if (index < palette.length) return palette[index];
+  const extra = index - palette.length;
+  return hslHex((extra * 137.508) % 360, 0.62, extra % 2 ? 0.43 : 0.57);
+}

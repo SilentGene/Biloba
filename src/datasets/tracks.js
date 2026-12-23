@@ -7,14 +7,18 @@ import {
 } from "./config.js";
 import { arrayMax, arrayMin, clampNumber } from "../utils/numbers.js";
 import { colorToRgb, mixColors } from "../utils/color.js";
+import { geneTrackWidth } from "./geneOrder.js";
 import { msaTrackWidth } from "./msa.js";
 
 // Dataset types drawn as tracks beside the tips (not in the unrooted layout).
-export const trackDatasetTypes = ["HEATMAP", "COLORED_STRIP", "BAR", "BINARY", "MSA"];
+export const trackDatasetTypes = ["HEATMAP", "COLORED_STRIP", "BAR", "BINARY", "GENE_ORDER", "MSA"];
 
-/** Whether a dataset can be drawn in a layout: tracks not in unrooted, alignments only in rectangular. */
+/** Track types drawn only in the rectangular layout. */
+export const rectangularOnlyTypes = ["GENE_ORDER", "MSA"];
+
+/** Whether a dataset can be drawn in a layout: tracks not in unrooted, alignments and gene orders only in rectangular. */
 export function datasetShownInLayout(dataset, layout) {
-  if (dataset?.type === "MSA") return layout === "rectangular";
+  if (rectangularOnlyTypes.includes(dataset?.type)) return layout === "rectangular";
   // Timescales go with the time axis, which the unrooted layout does not have.
   if (dataset?.type === "TIMESCALE") return layout !== "unrooted";
   return !(layout === "unrooted" && trackDatasetTypes.includes(dataset?.type));
@@ -157,6 +161,7 @@ export function datasetTrackPixelSpan(datasets = [], ringGap, leafGap, attachEna
     if (dataset.type === "COLORED_STRIP") return sum + margin + coloredStripTrackWidth(dataset);
     if (dataset.type === "BAR") return sum + margin + barDatasetTrackWidth(dataset, ringGap);
     if (dataset.type === "BINARY") return sum + margin + binaryDatasetTrackWidth(dataset, leafGap);
+    if (dataset.type === "GENE_ORDER") return sum + margin + geneTrackWidth(dataset);
     if (dataset.type === "MSA") return sum + margin + msaTrackWidth(dataset, leafGap);
     return sum + margin + ringGap;
   }, 0);

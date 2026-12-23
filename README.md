@@ -233,7 +233,11 @@ A dataset adds information to the tree. Click a type for its columns and setting
       <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/timescale.html"><b>Timescales</b></a> <code>timescale</code><br>
       <sub>Named intervals of time, such as geological periods, as colored bands along the time axis of a time tree.</sub>
     </td>
-    <td></td>
+    <td align="center">
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/gene-order.html"><img src="docs/_static/datasets/gene_order.svg" alt="Gene order dataset" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/formats/dataset/gene-order.html"><b>Gene order</b></a> <code>gene_order</code><br>
+      <sub>Each leaf's gene cluster as a row of arrows, lined up by a gene of your choice.</sub>
+    </td>
     <td></td>
   </tr>
 </table>

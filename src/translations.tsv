@@ -1121,3 +1121,17 @@ Show values as colored cells	用彩色格子表示数值	用彩色格子表示�
 Show values as bars	用柱子的长短表示数值	用長條的長短表示數值	値を棒の長さで表示	값을 막대로 표시	Muestra valores como barras	Affichez les valeurs en barres	Werte als Balken zeigen
 Show which genes or traits are present	显示基因或性状的有无	顯示基因或性狀的有無	遺伝子や形質の有無を表示	유전자나 형질의 유무 표시	Muestra qué genes o rasgos están presentes	Affichez les gènes ou traits présents	Vorhandene Gene oder Merkmale zeigen
 Show geological periods on the time axis	在时间轴上显示地质年代	在時間軸上顯示地質年代	時間軸に地質年代を表示	시간축에 지질 시대 표시	Muestra períodos geológicos en el eje temporal	Affichez les périodes géologiques sur l’axe du temps	Geologische Perioden auf der Zeitachse zeigen
+Compare gene clusters as rows of arrows	以一排排箭头比较基因簇	以一排排箭頭比較基因簇	遺伝子クラスターを矢印の列で比較	유전자 클러스터를 화살표 줄로 비교	Compara grupos de genes como filas de flechas	Comparez des groupes de gènes sous forme de flèches	Gencluster als Pfeilreihen vergleichen
+Gene orders are shown only in the Rectangular layout	基因排列仅在矩形布局中显示	基因排列僅在矩形版面中顯示	遺伝子の並びは矩形レイアウトでのみ表示されます	유전자 배열은 직사각형 레이아웃에서만 표시됩니다	El orden de genes solo se muestra en el diseño rectangular	L’ordre des gènes ne s’affiche que dans la disposition rectangulaire	Genreihenfolgen werden nur im rechteckigen Layout angezeigt
+the {key} of {id} is empty	{id} 的 {key} 为空	{id} 的 {key} 為空	{id} の {key} が空です	{id}의 {key}이(가) 비어 있습니다	{key} de {id} está vacío	{key} est vide pour {id}	{key} von {id} ist leer
+direction "{value}" for {id} differs from an earlier row of {id}; a cluster has one direction	{id} 的 direction “{value}”与 {id} 前面的行不一致；一个基因簇只能有一个方向	{id} 的 direction「{value}」與 {id} 前面的列不一致；一個基因簇只能有一個方向	{id} の direction「{value}」が {id} の前の行と異なります。クラスターの向きは 1 つだけです	{id}의 direction "{value}"이(가) {id}의 앞 행과 다릅니다. 클러스터의 방향은 하나여야 합니다	direction "{value}" de {id} difiere de una fila anterior de {id}; un grupo tiene una sola dirección	direction « {value} » de {id} diffère d’une ligne précédente de {id} ; un groupe n’a qu’une direction	direction „{value}“ für {id} weicht von einer früheren Zeile von {id} ab; ein Cluster hat nur eine Richtung
+Block arrow	带箭头的矩形	帶箭頭的矩形	ブロック矢印	블록 화살표	Flecha de bloque	Flèche pleine	Blockpfeil
+Arrow	箭头	箭頭	矢印	화살표	Flecha	Flèche	Pfeil
+Anchor gene	锚点基因	錨點基因	基準遺伝子	기준 유전자	Gen de referencia	Gène d’ancrage	Ankergen
+Genes	基因	基因	遺伝子	유전자	Genes	Gènes	Gene
+Center line	中线	中線	中心線	중심선	Línea central	Ligne centrale	Mittellinie
+Show center line	显示中线	顯示中線	中心線を表示	중심선 표시	Mostrar línea central	Afficher la ligne centrale	Mittellinie anzeigen
+Axis and scale	坐标轴与比例尺	座標軸與比例尺	軸とスケール	축과 축척	Eje y escala	Axe et échelle	Achse und Maßstab
+X axis for each cluster	为每个基因簇显示 x 轴	為每個基因簇顯示 x 軸	クラスターごとに x 軸を表示	클러스터마다 x축 표시	Eje x para cada grupo	Axe x pour chaque groupe	X-Achse für jeden Cluster
+Axis font size	坐标轴字号	座標軸字級	軸の文字サイズ	축 글자 크기	Tamaño de letra del eje	Taille du texte de l’axe	Schriftgröße der Achse
+Show scale bar	显示比例尺	顯示比例尺	スケールバーを表示	축척 막대 표시	Mostrar barra de escala	Afficher l’échelle	Maßstab anzeigen

@@ -14,6 +14,7 @@ export const datasetTypeKinds = [
   ["heatmap", "track"],
   ["bar", "track"],
   ["binary", "track"],
+  ["gene_order", "track"],
   ["MSA", "track"],
   ["timescale", "time"]
 ];

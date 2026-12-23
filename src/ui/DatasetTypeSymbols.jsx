@@ -80,6 +80,13 @@ const drawings = {
       <circle cx="8" cy="13" r="2.3" fill="currentColor" stroke="none" />
     </>
   ),
+  // Two gene clusters: arrows on a line.
+  gene_order: (
+    <>
+      <path d="M1 4.5h14M1 11.5h14" strokeWidth="1" />
+      <path d="M1.5 2.2h3.5l2.5 2.3-2.5 2.3h-3.5zM9 2.2h3l2.5 2.3-2.5 2.3h-3zM14.5 9.2h-6l-2.5 2.3 2.5 2.3h6z" fill="currentColor" stroke="none" />
+    </>
+  ),
   // Three sequences, each a line with residues on it; a missing circle is a gap.
   MSA: (
     <>

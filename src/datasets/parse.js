@@ -3,6 +3,7 @@ import { contentWithoutByteOrderMark, datasetLines, readDatasetTable } from "./t
 import { datasetDataBlock, datasetRootOf, datasetTable, splitDatasetDocuments } from "./toml.js";
 import { symbolShapeOptions } from "../model/settings.js";
 import { msaAlignmentLength, parseAlignedFasta } from "./msa.js";
+import { geneColor, readGeneDirection, readGeneStrand } from "./geneOrder.js";
 import { msg, t } from "../i18nCore.js";
 
 export const leafLabelTomlRoot = "leaf_label";
@@ -25,6 +26,8 @@ export const barTomlRoot = "bar";
 
 export const binaryTomlRoot = "binary";
 
+export const geneOrderTomlRoot = "gene_order";
+
 export const msaTomlRoot = "MSA";
 
 export const timescaleTomlRoot = "timescale";
@@ -41,6 +44,7 @@ export function datasetTypeColor(type, index = 0) {
   if (type === "COLORED_STRIP") return "#356638";
   if (type === "BAR") return "#1f77b4";
   if (type === "BINARY") return "#f8766d";
+  if (type === "GENE_ORDER") return "#1f77b4";
   if (type === "MSA") return "#7a5195";
   if (type === "TIMESCALE") return "#c08a2d";
   return ["#d79a27", "#3b8bbf", "#b3528b", "#6d6bb8"][index % 4];
@@ -134,6 +138,17 @@ export function describeDataset(content) {
       config: parsed.config
     };
   }
+  if (isGeneOrderDataset(content)) {
+    const parsed = parseGeneOrderDataset(content);
+    return {
+      type: "GENE_ORDER",
+      name: parsed.config.general.name,
+      items: parsed.rows.length,
+      color: parsed.rows.length ? geneColor(parsed, parsed.rows[0].gene) : datasetTypeColor("GENE_ORDER"),
+      rows: parsed.rows,
+      config: parsed.config
+    };
+  }
   if (isMsaDataset(content)) {
     const parsed = parseMsaDataset(content);
     return {
@@ -196,6 +211,12 @@ export const datasetConfigSections = {
   },
   binary: {
     symbol: listed("shape", "size_factor", "border_width", "border_color", "color_palette", "spacing_factor"),
+    label: labelKey
+  },
+  gene_order: {
+    gene: listed("anchor", "shape", "gene_colors", "track_width", "height_factor", "border_width", "border_color"),
+    line: listed("show_midline", "midline_color", "midline_width"),
+    axis: listed("show_axis", "axis_font_size", "show_scale"),
     label: labelKey
   },
   colored_strip: {
@@ -273,6 +294,10 @@ export function isBarDataset(content) {
 
 export function isBinaryDataset(content) {
   return datasetRootOf(content) === binaryTomlRoot;
+}
+
+export function isGeneOrderDataset(content) {
+  return datasetRootOf(content) === geneOrderTomlRoot;
 }
 
 export function isMsaDataset(content) {
@@ -650,6 +675,57 @@ export function parseColoredStripDataset(content) {
   };
 }
 
+// Gene clusters: one row per gene, all rows of one tip make its cluster. start and end are positions
+// in base pairs, both included, in either order. direction turns the whole cluster, so the rows of
+// a tip may not disagree about it.
+export function parseGeneOrderDataset(content) {
+  const config = parseDatasetConfig(content, geneOrderTomlRoot);
+  const rows = [];
+  const directions = new Map();
+  for (const record of parseDatasetTable(content, geneOrderTomlRoot)) {
+    const { row, lineNumber, fileLine, sourceLine } = record;
+    const id = row.id;
+    if (!id) throw rowError(geneOrderTomlRoot, record, t("the id column is empty"));
+    if (!hasDatasetValue(row, "gene")) throw rowError(geneOrderTomlRoot, record, t("the {key} of {id} is empty", { key: "gene", id }));
+    const number = (key) => {
+      const value = Number(row[key]);
+      if (!hasDatasetValue(row, key) || !Number.isFinite(value)) {
+        throw rowError(geneOrderTomlRoot, record, t("{key} \"{value}\" for {id} must be a number", { key, value: row[key] ?? "", id }));
+      }
+      return value;
+    };
+    const ends = [number("start"), number("end")];
+    const strand = readGeneStrand(row.strand);
+    if (!strand) {
+      throw rowError(geneOrderTomlRoot, record, t("{key} \"{value}\" for {id} must be one of {choices}", { key: "strand", value: row.strand ?? "", id, choices: "forward, reverse, 1, -1" }));
+    }
+    let direction;
+    if (hasDatasetValue(row, "direction")) {
+      direction = readGeneDirection(row.direction);
+      if (!direction) {
+        throw rowError(geneOrderTomlRoot, record, t("{key} \"{value}\" for {id} must be one of {choices}", { key: "direction", value: row.direction, id, choices: "1, -1" }));
+      }
+      if (directions.has(id) && directions.get(id) !== direction) {
+        throw rowError(geneOrderTomlRoot, record, t("direction \"{value}\" for {id} differs from an earlier row of {id}; a cluster has one direction", { value: row.direction, id }));
+      }
+      directions.set(id, direction);
+    }
+    rows.push({
+      id,
+      gene: row.gene,
+      start: Math.min(...ends),
+      end: Math.max(...ends),
+      strand,
+      ...(direction ? { direction } : {}),
+      ...(hasDatasetValue(row, "color") ? { color: row.color } : {}),
+      lineNumber,
+      fileLine,
+      sourceLine
+    });
+  }
+  return { rows, config };
+}
+
 // An alignment: data holds aligned sequences in FASTA form (no table, so no sep).
 export function parseMsaDataset(content) {
   const config = parseDatasetConfig(content, msaTomlRoot);
@@ -711,6 +787,7 @@ export const datasetRootByType = {
   COLORED_STRIP: coloredStripTomlRoot,
   BAR: barTomlRoot,
   BINARY: binaryTomlRoot,
+  GENE_ORDER: geneOrderTomlRoot,
   MSA: msaTomlRoot,
   TIMESCALE: timescaleTomlRoot
 };

@@ -2,6 +2,7 @@ import { Checkbox, Modal } from "antd";
 import { useState } from "react";
 import { barColorPalette, binaryColorPalette } from "../../datasets/config.js";
 import { datasetEditableText } from "../../datasets/editing.js";
+import { geneColor } from "../../datasets/geneOrder.js";
 import { datasetElementSetting, setDatasetElementSetting } from "../../datasets/elementSettings.js";
 import { readSkipDatasetElementWarning, writeSkipDatasetElementWarning } from "../../state/preferences.js";
 import { useLanguage } from "../../i18n.jsx";
@@ -44,7 +45,9 @@ export function useDatasetConfig({ datasets, setStatus, updateEditor }) {
             ? barColorPalette(nextConfig.bar)[0] || current.color
             : current.type === "BINARY"
               ? binaryColorPalette(nextConfig.symbol)[0] || current.color
-              : current.color,
+              : current.type === "GENE_ORDER" && nextRows?.length
+                ? geneColor({ rows: nextRows, config: nextConfig }, nextRows[0].gene)
+                : current.color,
         sourceContent: null
       };
       const nextDataset = {

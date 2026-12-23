@@ -8,7 +8,7 @@ import { msg, t } from "../i18nCore.js";
 //
 // kind: "id" | "text" | "number" | "color" | "enum" | "bool"
 // For numbers: min / max (inclusive), above (exclusive lower bound), integer.
-// values: the choices of an enum; caseSensitive when parse.js compares them exactly.
+// values: the choices of an enum (accepts: other spellings of them); caseSensitive when parse.js compares them exactly.
 // strict: parse.js refuses the dataset when the value is wrong (an error); otherwise a wrong value
 // is ignored or read as missing (a warning).
 // Matrix types (heatmap, bar, binary) take any further column as a data column of `valueKind`.
@@ -137,6 +137,18 @@ export const sheetSchemas = {
     valueKind: { kind: "enum", values: ["1", "0", "-1"] },
     starter: ["id", "column_1", "column_2"]
   },
+  gene_order: {
+    tree: true,
+    columns: [nodeId, ...columns([
+      ["gene", text, { required: true, strict: true }],
+      ["start", number, { required: true, strict: true }],
+      ["end", number, { required: true, strict: true }],
+      ["strand", { kind: "enum", values: ["forward", "reverse"], accepts: ["1", "-1", "+1", "+", "-"] }, { required: true, strict: true }],
+      ["direction", { kind: "enum", values: ["1", "-1"], accepts: ["+1"] }, { strict: true }],
+      ["color", color]
+    ])],
+    starter: ["id", "gene", "start", "end", "strand", "direction"]
+  },
   timescale: {
     tree: false,
     columns: [
@@ -154,7 +166,7 @@ export const sheetSchemas = {
 };
 
 // The types the table editor opens (an alignment is FASTA text, not a table).
-export const sheetTypeOrder = ["leaf_label", "node", "branch", "colored_range", "colored_strip", "heatmap", "bar", "binary", "timescale"];
+export const sheetTypeOrder = ["leaf_label", "node", "branch", "colored_range", "colored_strip", "heatmap", "bar", "binary", "gene_order", "timescale"];
 
 export function sheetSchema(root) {
   return sheetSchemas[root] || null;
@@ -218,7 +230,8 @@ export function sheetCellIssue(root, columnName, value, id = "") {
   if (!column) return null;
   if (!cell) {
     if (column.kind === "id") return null;
-    if (column.required) return { level: "error", message: t("{key} \"{value}\" for {id} must be a number", { key: column.key, value: "", id }) };
+    if (column.required && column.kind === "number") return { level: "error", message: t("{key} \"{value}\" for {id} must be a number", { key: column.key, value: "", id }) };
+    if (column.required) return { level: "error", message: t("the {key} of {id} is empty", { key: column.key, id }) };
     return null;
   }
   const level = column.strict ? "error" : "warning";
@@ -236,7 +249,7 @@ export function sheetCellIssue(root, columnName, value, id = "") {
     return null;
   }
   if (column.kind === "enum" || column.kind === "bool") {
-    const choices = column.kind === "bool" ? ["true", "false", "yes", "no", "1", "0", "y", "n"] : column.values;
+    const choices = column.kind === "bool" ? ["true", "false", "yes", "no", "1", "0", "y", "n"] : [...column.values, ...(column.accepts || [])];
     const found = column.caseSensitive ? choices.includes(cell) : choices.some((choice) => choice.toLowerCase() === cell.toLowerCase());
     if (found) return null;
     if (column.data) return Number.isFinite(Number(cell)) ? null : { level: "warning", message: t("{key} \"{value}\" for {id} must be a number", values) };

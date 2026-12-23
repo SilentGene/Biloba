@@ -133,6 +133,26 @@ const enSettings = {
     ["color_palette", "Colors of the columns, in order, as a list. Default: #f8766d, #d89000, #39b600, #00bfc4."],
     ...enColumnLabels("the column names"),
   ],
+  gene_order: [
+    enMargin,
+    ["anchor", "Name of the gene the clusters are lined up by. A cluster without direction is turned so this gene points right; leaves without the gene start at the left of the track. With several copies, the first in the table counts. Default: none, every cluster starts at the left."],
+    ["shape", "block_arrow (a rectangle with an arrow head), arrow (a thin shaft with a wide head) or triangle (an isosceles triangle). All point the way the gene is read. Default block_arrow."],
+    ["gene_colors", "Colors by gene name, as an inline table: { nifH = \"#d94432\", nifD = \"#3957a1\" }. Genes not listed get a color from the palette, in the order they first appear."],
+    ["track_width", "Width of the track in pixels; the longest row fills it and all rows share its scale. Default 400."],
+    ["height_factor", "Height of the genes relative to the leaf spacing (a spacing above 40 pixels counts as 40); never higher than the spacing. Default 0.6."],
+    ["border_width", "Outline width of the genes in pixels; 0 draws none. Default 0.5."],
+    ["border_color", "Outline color of the genes. Default #000000."],
+    ["show_midline", "true draws a line through the middle of each cluster. Default true."],
+    ["midline_color", "Color of that line. Default #808080."],
+    ["midline_width", "Width of that line in pixels. Default 1."],
+    ["show_axis", "true draws an x axis under each cluster with its positions in the genome; they count down when the cluster is turned round. Default false."],
+    ["axis_font_size", "Size of the axis numbers; made smaller when a row is too low. Default 7."],
+    ["show_scale", "true draws one scale bar for all rows below the last leaf. Default true."],
+    ["show_labels", "true writes the gene names in the genes, where they fit. Default true."],
+    ["label_font_size", "Largest size of the gene names. Default 9."],
+    ["label_color", "Color of the gene names when label_color_auto is off. Default #000000."],
+    ["label_color_auto", "true picks black or white text so it stands out on the gene. Default true."],
+  ],
   MSA: [
     enMargin,
     ["color_scheme", "Residue colors: auto (nucleotide for DNA/RNA, else clustal), none, clustal, zappo, taylor, hydrophobicity, helix, strand, turn, buried, nucleotide or custom. Default auto."],
@@ -294,6 +314,26 @@ const zhCNSettings = {
     ["border_width", "符号边框宽度（像素）。默认 1。"],
     ["color_palette", "各列依次使用的颜色列表。默认：#f8766d、#d89000、#39b600、#00bfc4。"],
     ...zhCNColumnLabels("列名"),
+  ],
+  gene_order: [
+    zhCNMargin,
+    ["anchor", "用来对齐各基因簇的锚点基因名。没有填 direction 的基因簇会自动转向，使这个基因朝右；没有这个基因的末端从轨道左侧画起。有多个拷贝时以表中第一个为准。默认不设，所有基因簇左对齐。"],
+    ["shape", "block_arrow（带箭头的矩形）、arrow（细杆宽头的箭头）或 triangle（等腰三角形），都指向基因的转录方向。默认 block_arrow。"],
+    ["gene_colors", "按基因名指定颜色，写成内联表：{ nifH = \"#d94432\", nifD = \"#3957a1\" }。没有列出的基因按首次出现的顺序从调色板取色。"],
+    ["track_width", "轨道宽度（像素）；最长的一行占满轨道，所有行使用同一比例。默认 400。"],
+    ["height_factor", "基因高度相对于末端间距的倍数（间距超过 40 像素时按 40 计算），不会超过末端间距。默认 0.6。"],
+    ["border_width", "基因的边框宽度（像素）；0 表示不画边框。默认 0.5。"],
+    ["border_color", "基因的边框颜色。默认 #000000。"],
+    ["show_midline", "true 时画一条穿过每个基因簇中间的线。默认 true。"],
+    ["midline_color", "中线的颜色。默认 #808080。"],
+    ["midline_width", "中线的宽度（像素）。默认 1。"],
+    ["show_axis", "true 时在每个基因簇下方画出 x 轴，标出它在基因组中的位置；基因簇反转时数字从大到小。默认 false。"],
+    ["axis_font_size", "坐标轴数字的大小；行高不够时会缩小。默认 7。"],
+    ["show_scale", "true 时在最后一个末端下方画一条所有行共用的比例尺。默认 true。"],
+    ["show_labels", "true 时在基因里写出放得下的基因名。默认 true。"],
+    ["label_font_size", "基因名的最大字号。默认 9。"],
+    ["label_color", "关闭 label_color_auto 时基因名的颜色。默认 #000000。"],
+    ["label_color_auto", "true 时自动选用黑色或白色文字，使它在基因上清楚可见。默认 true。"],
   ],
   MSA: [
     zhCNMargin,
@@ -457,6 +497,26 @@ const zhTWSettings = {
     ["color_palette", "各欄依序使用的顏色清單。預設：#f8766d、#d89000、#39b600、#00bfc4。"],
     ...zhTWColumnLabels("欄名"),
   ],
+  gene_order: [
+    zhTWMargin,
+    ["anchor", "用來對齊各基因簇的錨點基因名稱。沒有填 direction 的基因簇會自動轉向，使這個基因朝右；沒有這個基因的末端從軌道左側畫起。有多個拷貝時以表中第一個為準。預設不設，所有基因簇靠左對齊。"],
+    ["shape", "block_arrow（帶箭頭的矩形）、arrow（細桿寬頭的箭頭）或 triangle（等腰三角形），都指向基因的轉錄方向。預設 block_arrow。"],
+    ["gene_colors", "依基因名稱指定顏色，寫成行內表：{ nifH = \"#d94432\", nifD = \"#3957a1\" }。沒有列出的基因依首次出現的順序從調色盤取色。"],
+    ["track_width", "軌道寬度（像素）；最長的一列佔滿軌道，所有列使用同一比例。預設 400。"],
+    ["height_factor", "基因高度相對於末端間距的倍數（間距超過 40 像素時以 40 計算），不會超過末端間距。預設 0.6。"],
+    ["border_width", "基因的框線寬度（像素）；0 表示不畫框線。預設 0.5。"],
+    ["border_color", "基因的框線顏色。預設 #000000。"],
+    ["show_midline", "true 時畫一條穿過每個基因簇中間的線。預設 true。"],
+    ["midline_color", "中線的顏色。預設 #808080。"],
+    ["midline_width", "中線的寬度（像素）。預設 1。"],
+    ["show_axis", "true 時在每個基因簇下方畫出 x 軸，標出它在基因組中的位置；基因簇反轉時數字由大到小。預設 false。"],
+    ["axis_font_size", "座標軸數字的大小；列高不夠時會縮小。預設 7。"],
+    ["show_scale", "true 時在最後一個末端下方畫一條所有列共用的比例尺。預設 true。"],
+    ["show_labels", "true 時在基因裡寫出放得下的基因名稱。預設 true。"],
+    ["label_font_size", "基因名稱的最大字級。預設 9。"],
+    ["label_color", "關閉 label_color_auto 時基因名稱的顏色。預設 #000000。"],
+    ["label_color_auto", "true 時自動選用黑色或白色文字，使它在基因上清楚可見。預設 true。"],
+  ],
   MSA: [
     zhTWMargin,
     ["color_scheme", "殘基配色：auto（DNA/RNA 用 nucleotide，其他用 clustal）、none、clustal、zappo、taylor、hydrophobicity、helix、strand、turn、buried、nucleotide 或 custom。預設 auto。"],
@@ -532,7 +592,7 @@ const en = {
     paragraphs: ["The id column says which leaves or nodes a row is about. What it may contain depends on the dataset type:"],
     head: ["id", "Means", "Used by"],
     rows: [
-      ["GCA_001234", "The leaf with this name (upper/lower case does not matter for heatmap, bar and binary).", "All types but timescale"],
+      ["GCA_001234", "The leaf with this name (upper/lower case does not matter for heatmap, bar, binary and gene order).", "All types but timescale"],
       ["LeafA|LeafB", "The clade whose closest common ancestor joins the two leaves. Leaf label and colored strip use all leaves in it; node, branch and colored range use the ancestor node.", "Leaf label, node, branch, colored range, colored strip"],
       ["CONTAINS==GCA", "Every leaf whose name contains GCA.", "Leaf label, node, branch, colored range, colored strip"],
       ["NOT_CONTAINS==GCA", "Every leaf whose name does not contain GCA.", "Leaf label, node, branch, colored range, colored strip"],
@@ -542,7 +602,7 @@ const en = {
       ["CONTAINS_I==ref", "_I before == ignores upper/lower case (works with every pattern above). Patterns compare with the names in the tree file, not with changed labels.", "Leaf label, node, branch, colored range, colored strip"],
       ["n-150", "Biloba's own number for a node (leaf label and colored strip use the leaves below it). Only fits the exact same tree text; prefer LeafA|LeafB.", "Leaf label, node, branch, colored range, colored strip"],
     ],
-    note: "Heatmap, bar, binary and sequence alignment rows must name a single leaf exactly. Timescale rows name intervals of the time axis, not leaves.",
+    note: "Heatmap, bar, binary, gene order and sequence alignment rows must name a single leaf exactly. Timescale rows name intervals of the time axis, not leaves.",
   },
   types: {
     leaf_label: {
@@ -641,6 +701,21 @@ const en = {
       ],
       settings: enSettings.binary,
     },
+    gene_order: {
+      name: "Gene order",
+      summary: "The gene cluster of each leaf as a row of arrows at their positions in the genome, lined up by a gene of your choice (rectangular layout only). For comparing operons and other gene clusters.",
+      columnsNote: "One row per gene; all rows of a leaf make its cluster. The direction and color columns are optional, the others are required. Use tabs between columns, so empty cells keep their place.",
+      columns: [
+        ["id", "Leaf name, repeated for every gene of the leaf."],
+        ["gene", "Gene name. Genes of one name share a color."],
+        ["start", "First base of the gene in its genome or contig."],
+        ["end", "Last base. Either of start and end may be the larger one; only strand says which way the gene points."],
+        ["strand", "forward or reverse; 1 and -1, or + and -, also work."],
+        ["direction", "1 draws the leaf's whole cluster as it is, -1 turns it round, for clusters on the reverse strand. One row of the leaf is enough. When empty: 1, or whichever makes the anchor gene point right."],
+        ["color", "Color of this gene only, instead of its name's color."],
+      ],
+      settings: enSettings.gene_order,
+    },
     MSA: {
       name: "Sequence alignment",
       summary: "A multiple sequence alignment beside the leaves, residues colored by scheme, with a consensus row, a conservation graph and a position ruler (rectangular layout only).",
@@ -709,7 +784,7 @@ const zhCN = {
     paragraphs: ["id 列说明这一行对应哪些末端或节点。能写什么取决于数据集类型："],
     head: ["id", "含义", "适用于"],
     rows: [
-      ["GCA_001234", "名称为此的末端（热图、柱状图和二分数据不区分大小写）。", "除时间标尺外的所有类型"],
+      ["GCA_001234", "名称为此的末端（热图、柱状图、二分数据和基因排列不区分大小写）。", "除时间标尺外的所有类型"],
       ["LeafA|LeafB", "这两个末端的最近共同祖先所代表的 clade。末端标签和色带作用于其中所有末端；节点符号、分支样式和色块作用于这个祖先节点。", "末端标签、节点符号、分支样式、色块、色带"],
       ["CONTAINS==GCA", "名称包含 GCA 的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
       ["NOT_CONTAINS==GCA", "名称不包含 GCA 的所有末端。", "末端标签、节点符号、分支样式、色块、色带"],
@@ -719,7 +794,7 @@ const zhCN = {
       ["CONTAINS_I==ref", "在 == 前加 _I 表示不区分大小写（以上每种写法都可用）。匹配的是树文件里的原始名称，不是改过的标签。", "末端标签、节点符号、分支样式、色块、色带"],
       ["n-150", "Biloba 内部的节点编号（末端标签和色带作用于其下的末端）。只适用于完全相同的树文本；尽量用 LeafA|LeafB。", "末端标签、节点符号、分支样式、色块、色带"],
     ],
-    note: "热图、柱状图、二分数据和序列比对的每一行必须准确写出一个末端名称。时间标尺的每一行表示时间轴上的一个区间，不对应末端。",
+    note: "热图、柱状图、二分数据、基因排列和序列比对的每一行必须准确写出一个末端名称。时间标尺的每一行表示时间轴上的一个区间，不对应末端。",
   },
   types: {
     leaf_label: {
@@ -818,6 +893,21 @@ const zhCN = {
       ],
       settings: zhCNSettings.binary,
     },
+    gene_order: {
+      name: "基因排列",
+      summary: "在每个末端旁把它的基因簇画成一排箭头，位置与基因组中一致，并可按指定的基因对齐（仅矩形布局）。用于比较操纵子等基因簇。",
+      columnsNote: "每行一个基因，同一末端的所有行组成它的基因簇。direction 和 color 列可以省略，其他列必须填写。请用制表符分隔各列，这样空单元格不会错位。",
+      columns: [
+        ["id", "末端名称，该末端的每个基因都要写。"],
+        ["gene", "基因名。同名基因颜色相同。"],
+        ["start", "基因在基因组或 contig 中的第一个碱基。"],
+        ["end", "最后一个碱基。start 和 end 谁大都可以；基因朝向只由 strand 决定。"],
+        ["strand", "forward 或 reverse；也可以写 1 和 -1，或 + 和 -。"],
+        ["direction", "1 表示按原样画该末端的整个基因簇，-1 表示把它整个反转，用于位于反义链的基因簇。在该末端的任意一行填写即可。留空时为 1；设了锚点基因时，则取使锚点朝右的方向。"],
+        ["color", "只用于这一个基因的颜色，代替按基因名得到的颜色。"],
+      ],
+      settings: zhCNSettings.gene_order,
+    },
     MSA: {
       name: "序列比对",
       summary: "在末端旁画多序列比对，残基按配色方案着色，下方有一致序列和保守性柱状图，上方有位置标尺（仅矩形布局）。",
@@ -888,7 +978,7 @@ const zhTW = {
     paragraphs: ["id 欄說明這一列對應哪些末端或節點。能寫什麼取決於資料集類型："],
     head: ["id", "含義", "適用於"],
     rows: [
-      ["GCA_001234", "名稱為此的末端（熱圖、長條圖和二分資料不分大小寫）。", "除時間標尺外的所有類型"],
+      ["GCA_001234", "名稱為此的末端（熱圖、長條圖、二分資料和基因排列不分大小寫）。", "除時間標尺外的所有類型"],
       ["LeafA|LeafB", "這兩個末端的最近共同祖先所代表的 clade。末端標籤和色帶作用於其中所有末端；節點符號、分支樣式和色塊作用於這個祖先節點。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
       ["CONTAINS==GCA", "名稱包含 GCA 的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
       ["NOT_CONTAINS==GCA", "名稱不包含 GCA 的所有末端。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
@@ -898,7 +988,7 @@ const zhTW = {
       ["CONTAINS_I==ref", "在 == 前加 _I 表示不分大小寫（以上每種寫法都可用）。比對的是樹檔案裡的原始名稱，不是改過的標籤。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
       ["n-150", "Biloba 內部的節點編號（末端標籤和色帶作用於其下的末端）。只適用於完全相同的樹文字；盡量用 LeafA|LeafB。", "末端標籤、節點符號、分支樣式、色塊、色帶"],
     ],
-    note: "熱圖、長條圖、二分資料和序列比對的每一列必須準確寫出一個末端名稱。時間標尺的每一列表示時間軸上的一個區間，不對應末端。",
+    note: "熱圖、長條圖、二分資料、基因排列和序列比對的每一列必須準確寫出一個末端名稱。時間標尺的每一列表示時間軸上的一個區間，不對應末端。",
   },
   types: {
     leaf_label: { ...zhCN.types.leaf_label, settings: zhTWSettings.leaf_label, name: "末端標籤", summary: "改變末端標籤的樣子：顏色、背景、大小、粗體/斜體，或替換文字。", columns: [["font_size", "標籤大小，大於 0 的數字。"], ["font_style", "Normal、Bold、Italic 或 Bold-Italic。"], ["font_color", "文字顏色，例如 #d62728。"], ["background_color", "標籤背景色。"], ["new_label", "用來取代末端名稱顯示的文字。用 <i>…</i> 包住的文字顯示為斜體，例如 CdhD <i>Methanosarcina</i>。"]] },
@@ -915,6 +1005,22 @@ const zhTW = {
       columns: [["id", "末端名稱。"], ["其他任意欄", "一組長條；儲存格是數字。"]],
     },
     binary: { ...zhCN.types.binary, settings: zhTWSettings.binary, name: "二分資料", summary: "每個末端旁每個性狀畫一個符號：有為實心，無為空心，未知則不畫。適合基因或性狀的有無。", columns: [["id", "末端名稱。"], ["其他任意欄", "一個性狀：1 = 實心符號，0 = 空心，-1 = 不畫。"]] },
+    gene_order: {
+      ...zhCN.types.gene_order,
+      name: "基因排列",
+      summary: "在每個末端旁把它的基因簇畫成一排箭頭，位置與基因組中一致，並可依指定的基因對齊（僅矩形版面）。用於比較操縱子等基因簇。",
+      columnsNote: "每列一個基因，同一末端的所有列組成它的基因簇。direction 和 color 欄可以省略，其他欄位必須填寫。請用定位字元分隔各欄，這樣空儲存格不會錯位。",
+      columns: [
+        ["id", "末端名稱，該末端的每個基因都要寫。"],
+        ["gene", "基因名稱。同名基因顏色相同。"],
+        ["start", "基因在基因組或 contig 中的第一個鹼基。"],
+        ["end", "最後一個鹼基。start 和 end 誰大都可以；基因朝向只由 strand 決定。"],
+        ["strand", "forward 或 reverse；也可以寫 1 和 -1，或 + 和 -。"],
+        ["direction", "1 表示照原樣畫該末端的整個基因簇，-1 表示把它整個反轉，用於位於反義股的基因簇。在該末端的任意一列填寫即可。留空時為 1；設了錨點基因時，則取使錨點朝右的方向。"],
+        ["color", "只用於這一個基因的顏色，代替依基因名稱得到的顏色。"],
+      ],
+      settings: zhTWSettings.gene_order,
+    },
     MSA: {
       ...zhCN.types.MSA,
       settings: zhTWSettings.MSA,
@@ -961,7 +1067,7 @@ const withSep = (guide, language) => ({
 
 const guides = { en: withSep(en, "en"), "zh-CN": withSep(zhCN, "zh-CN"), "zh-TW": withSep(zhTW, "zh-TW") };
 
-export const guideTypeOrder = ["leaf_label", "node", "branch", "colored_range", "colored_strip", "heatmap", "bar", "binary", "MSA", "timescale"];
+export const guideTypeOrder = ["leaf_label", "node", "branch", "colored_range", "colored_strip", "heatmap", "bar", "binary", "gene_order", "MSA", "timescale"];
 
 // First cells of the data format tables that describe rows or columns instead of naming them. They are
 // found by their English text: every language lists the same entries in the same order.

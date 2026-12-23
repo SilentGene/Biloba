@@ -5,9 +5,10 @@ import { useLanguage } from "../../i18n.jsx";
 import { sheetColumn, sheetSchema } from "../../datasets/columnSchema.js";
 import { ColorByValueIcon, ColumnAppendIcon } from "./sheetIcons.jsx";
 import {
-  addColumn, categoryPalettes, clearRange, colorByValue, colorGroup, deleteColumns, deleteRows, fillDown,
+  addColumn, clearRange, colorByValue, colorGroup, deleteColumns, deleteRows, fillDown,
   idColumnIndex, insertRows, renameColumn
 } from "../../datasets/sheetEdits.js";
+import { categoryPalettes } from "../../utils/color.js";
 
 // The table editor's column tools, "Color by value" and the right-click menu.
 

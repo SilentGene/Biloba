@@ -41,7 +41,8 @@ export function barAxisFontSize(dataset) {
   return Math.max(1, heatmapConfigNumber(dataset.config?.label || {}, "label_font_size", 10));
 }
 
-function niceStep(max, count) {
+/** A round step (1, 2, 2.5, 5 × 10ⁿ) that splits `max` into at most `count` parts. */
+export function niceStep(max, count) {
   const rough = max / Math.max(count, 1);
   const power = 10 ** Math.floor(Math.log10(rough));
   const fraction = rough / power;
@@ -62,7 +63,7 @@ function stepDecimals(step) {
  * label's extent along the axis (`labelSpan(text)`) plus `gap` must fit between two ticks
  * `length` pixels apart at full scale. Returns [{ value, fraction, label }].
  */
-export function barAxisTicks(max, length, { percent = false, labelSpan = () => 0, gap = 4, maxCount = 5 } = {}) {
+export function barAxisTicks(max, length, { percent = false, labelSpan = /** @type {(text: string) => number} */ (() => 0), gap = 4, maxCount = 5 } = {}) {
   if (!(max > 0) || !(length > 0)) return [];
   let ticks = [];
   for (let count = maxCount; count >= 1; count -= 1) {

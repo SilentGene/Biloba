@@ -109,7 +109,7 @@ test("a new dataset from an empty sheet", () => {
   for (const root of sheetTypeOrder) {
     let sheet = emptySheet(root);
     assert.deepEqual(sheet.columns, sheetSchemas[root].starter);
-    const values = { id: "Tip_A", start: "10", end: "5", level: "1" };
+    const values = { id: "Tip_A", start: "10", end: "5", level: "1", gene: "nifH", strand: "forward" };
     sheet = sheet.columns.reduce((current, name, index) => setCell(current, 0, index, values[name] ?? (index === 0 ? "Tip_A" : "")), sheet);
     const text = newDatasetText(sheet, "My \"set\"");
     const info = describeDataset(text);
@@ -227,7 +227,7 @@ test("add all tips adds the missing ones in tree order", () => {
 function oneRow(root, column, value) {
   const schema = sheetSchemas[root];
   const columns = ["id", column];
-  const values = { start: "10", end: "5" };
+  const values = { start: "10", end: "5", gene: "nifH", strand: "forward" };
   for (const required of schema.columns.filter((spec) => spec.required && spec.kind !== "id")) {
     if (!columns.includes(required.key)) columns.push(required.key);
   }

@@ -252,12 +252,12 @@ export const automationTools = [
   // Datasets and legends
   {
     name: "add_dataset",
-    description: "Add datasets to the active file from TOML text or a dataset file: one or more [[dataset.<type>]] tables (types leaf_label, node, branch, colored_range, colored_strip, heatmap, bar, binary, MSA, timescale). Read the resource biloba://docs/dataset-format for the format and biloba://examples/datasets/… for examples. Reports ids that match no node.",
+    description: "Add datasets to the active file from TOML text or a dataset file: one or more [[dataset.<type>]] tables (types leaf_label, node, branch, colored_range, colored_strip, heatmap, bar, binary, gene_order, MSA, timescale). Read the resource biloba://docs/dataset-format for the format and biloba://examples/datasets/… for examples. Reports ids that match no node.",
     inputSchema: object({ toml: { type: "string" }, path: { type: "string" } })
   },
   {
     name: "update_dataset",
-    description: "Change a dataset: toml replaces its whole text (same type); name renames it; settings sets settings (null removes one); set_rows adds rows or changes the given cells of rows with the same id ({ id, <column>: value }); remove_rows removes rows by id; shown switches it on/off; position moves it (1 = first; later datasets draw over earlier ones). Nothing changes if the result is not a valid dataset.",
+    description: "Change a dataset: toml replaces its whole text (same type); name renames it; settings sets settings (null removes one); set_rows adds rows or changes the given cells of rows with the same id ({ id, <column>: value }); remove_rows removes rows by id (a gene_order dataset has several rows per leaf: the rows given for a leaf replace all of its rows, and remove_rows removes all of them); shown switches it on/off; position moves it (1 = first; later datasets draw over earlier ones). Nothing changes if the result is not a valid dataset.",
     inputSchema: object({
       dataset: { type: "string", description: "Dataset id or name." },
       toml: { type: "string" },

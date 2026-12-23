@@ -1,6 +1,6 @@
 import { ConfigProvider, Segmented, Switch, Tooltip } from "antd";
 import {
-  Activity, ChartColumn, Columns3, Dna, Ellipsis, GitBranch, Grid2x2, Grid3x3, Hash, Heading, Info, Layers, Palette, RectangleVertical,
+  Activity, ArrowBigRight, ChartColumn, Columns3, Dna, Ellipsis, GitBranch, Grid2x2, Grid3x3, Hash, Heading, Info, Layers, Minus, Palette, RectangleVertical, Ruler,
   Shapes, SlidersHorizontal, Square, SquareDashed, Tag, Type
 } from "lucide-react";
 import { CompactRow } from "./controls.jsx";
@@ -22,6 +22,7 @@ import { addColoredStripSections } from "./datasetSections/coloredStrip.jsx";
 import { addHeatmapSections } from "./datasetSections/heatmap.jsx";
 import { addBarSections } from "./datasetSections/bar.jsx";
 import { addBinarySections } from "./datasetSections/binary.jsx";
+import { addGeneOrderSections } from "./datasetSections/geneOrder.jsx";
 import { addMsaSections } from "./datasetSections/msa.jsx";
 import { addTimescaleSections } from "./datasetSections/timescale.jsx";
 import { useLanguage } from "../../i18n.jsx";
@@ -45,6 +46,9 @@ const sectionIcons = {
   title: Heading,
   band: Layers,
   grid: Grid2x2,
+  gene: ArrowBigRight,
+  line: Minus,
+  axis: Ruler,
   alignment: Dna,
   highlight: Ellipsis,
   consensus: Activity
@@ -127,6 +131,7 @@ export function DatasetEditorPanel({ dataset, onConfigChange, elementMode, onEle
   addHeatmapSections(context);
   addBarSections(context);
   addBinarySections(context);
+  addGeneOrderSections(context);
   addMsaSections(context);
   addTimescaleSections(context);
 

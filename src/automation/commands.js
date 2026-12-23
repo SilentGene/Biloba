@@ -937,7 +937,9 @@ function splitCells(line, sep) {
 }
 
 /** The data table with rows set (replacing rows of the same id) and removed. */
-function editedDataTable(table, setRows = [], removeIds = []) {
+// `clusters`: a tip has several rows (gene_order), so the rows given for a tip replace all of its rows
+// as a whole, where its first row was.
+function editedDataTable(table, setRows = [], removeIds = [], { clusters = false } = {}) {
   const sep = table.sep === undefined ? "\\s" : String(table.sep);
   const lines = String(table.data ?? "").split(/\r?\n/);
   const headerIndex = lines.findIndex((line) => line.trim() && !line.trimStart().startsWith("#"));
@@ -946,26 +948,54 @@ function editedDataTable(table, setRows = [], removeIds = []) {
   const joiner = sep === "\\s" ? "\t" : sep;
   const body = lines.slice(headerIndex + 1);
   const rowId = (line) => splitCells(line, sep)[0]?.trim();
-  const removed = new Set(removeIds.map(String));
-  let kept = body.filter((line) => !(line.trim() && !line.trimStart().startsWith("#") && removed.has(rowId(line))));
-  const removedCount = body.length - kept.length;
-  let added = 0;
-  let replaced = 0;
-  for (const [index, row] of setRows.entries()) {
+  // One row of set_rows as a line of the table; cells it does not give come from `existing`.
+  const rowLine = (row, index, existing = []) => {
     if (!row || row.id === undefined || row.id === null || row.id === "") fail(`set_rows[${index}] needs an id.`);
     const unknown = Object.keys(row).filter((key) => !headers.includes(key));
     if (unknown.length) fail(`set_rows[${index}] has columns this dataset does not have: ${unknown.join(", ")}. Its columns: ${headers.join(", ")}.`);
-    const existingIndex = kept.findIndex((line) => line.trim() && !line.trimStart().startsWith("#") && rowId(line) === String(row.id));
-    const existing = existingIndex >= 0 ? splitCells(kept[existingIndex], sep) : [];
-    const cells = headers.map((header, column) => {
+    return headers.map((header, column) => {
       if (!(header in row)) return existing[column] ?? "";
       const value = row[header] === null ? "" : String(row[header]);
       if (/[\r\n]/.test(value) || value.includes(joiner) || (sep === "\\s" && /\s/.test(value))) {
         fail(`set_rows[${index}].${header} contains the column separator; ${sep === "\\s" ? "this dataset separates columns by spaces, so a cell cannot hold spaces (change sep to \"\\t\" with update_dataset toml)" : "remove it"}.`);
       }
       return value;
+    }).join(joiner);
+  };
+  const removed = new Set(removeIds.map(String));
+  let kept = body.filter((line) => !(line.trim() && !line.trimStart().startsWith("#") && removed.has(rowId(line))));
+  const removedCount = body.length - kept.length;
+  let added = 0;
+  let replaced = 0;
+  if (clusters) {
+    /** @type {Map<string, string[]>} */
+    const written = new Map();
+    setRows.forEach((row, index) => {
+      const line = rowLine(row, index);
+      const id = String(row.id);
+      written.set(id, [...(written.get(id) || []), line]);
     });
-    const line = cells.join(joiner);
+    const placed = new Set();
+    let oldRows = 0;
+    kept = kept.flatMap((line) => {
+      const id = line.trim() && !line.trimStart().startsWith("#") ? rowId(line) : null;
+      if (id === null || !written.has(id)) return [line];
+      oldRows += 1;
+      if (placed.has(id)) return [];
+      placed.add(id);
+      return written.get(id);
+    });
+    const newLines = [...written].filter(([id]) => !placed.has(id)).flatMap(([, rows]) => rows);
+    let end = kept.length;
+    while (end > 0 && !kept[end - 1].trim()) end -= 1;
+    kept.splice(end, 0, ...newLines);
+    return { data: [...lines.slice(0, headerIndex + 1), ...kept].join("\n"), added: newLines.length, replaced: oldRows, removed: removedCount };
+  }
+  for (const [index, row] of setRows.entries()) {
+    if (!row?.id) rowLine(row, index);
+    const existingIndex = kept.findIndex((line) => line.trim() && !line.trimStart().startsWith("#") && rowId(line) === String(row.id));
+    const existing = existingIndex >= 0 ? splitCells(kept[existingIndex], sep) : [];
+    const line = rowLine(row, index, existing);
     if (existingIndex >= 0) {
       kept = kept.map((item, position) => (position === existingIndex ? line : item));
       replaced += 1;
@@ -1007,7 +1037,7 @@ function updateDataset(present, args) {
     }
     if (args.set_rows !== undefined || args.remove_rows !== undefined) {
       if (root === "MSA") fail("An MSA dataset's data is an alignment; replace it with toml.");
-      const edited = editedDataTable(table, args.set_rows || [], args.remove_rows || []);
+      const edited = editedDataTable(table, args.set_rows || [], args.remove_rows || [], { clusters: root === "gene_order" });
       table.data = edited.data;
       Object.assign(changes, { rows_added: edited.added, rows_replaced: edited.replaced, rows_removed: edited.removed });
     }

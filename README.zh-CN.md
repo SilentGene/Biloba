@@ -226,6 +226,15 @@ D	87.21
       <sub>叶子旁的序列比对，按残基着色，并显示一致序列和保守性。</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center">
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/gene-order.html"><img src="docs/_static/datasets/gene_order.svg" alt="基因排列数据集" width="230"></a><br>
+      <a href="https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/gene-order.html"><b>基因排列</b></a> <code>gene_order</code><br>
+      <sub>把每个叶子的基因簇画成一排箭头，并按选定的基因对齐。</sub>
+    </td>
+    <td></td>
+    <td></td>
+  </tr>
 </table>
 
 数据集文件是纯文本的 TOML。每个数据集是一个 `[[dataset.<type>]]` 表，包含名称、设置、列分隔符和数据表；一个文件可以包含多个数据集：

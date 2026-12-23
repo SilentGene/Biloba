@@ -31,7 +31,7 @@ export function datasetDocs() {
   const anchors = {
     leaf_label: "dataset-leaf-label", node: "dataset-node", branch: "dataset-branch",
     colored_range: "dataset-colored-range", colored_strip: "dataset-colored-strip",
-    heatmap: "dataset-heatmap", bar: "dataset-bar", binary: "dataset-binary", MSA: "dataset-msa",
+    heatmap: "dataset-heatmap", bar: "dataset-bar", binary: "dataset-binary", gene_order: "dataset-gene-order", MSA: "dataset-msa",
     timescale: "dataset-timescale",
   };
 
@@ -133,6 +133,13 @@ export function datasetDocs() {
     ], [
       "The Time Tree section makes such a dataset from the International Chronostratigraphic Chart of the International Commission on Stratigraphy (ICS, CC BY 4.0): choose the ranks (eon, era, period, epoch, age) and click Add as dataset. The ages must be ages before present in Ma (set Unit to Ma). It keeps the intervals that reach into the tree's ages, with the chart's colors and codes as `short_label`, the coarsest rank farthest from the tree.",
       "“时间树”分区可以用国际地层委员会（ICS）的国际年代地层表（CC BY 4.0）生成这样的数据集：选择层级（宙、代、纪、世、期）后点“添加为数据集”。年龄必须是以 Ma 为单位的距今年龄（把“单位”设为 Ma）。它只保留与树的年龄范围有交集的区间，颜色用年代表的颜色，`short_label` 用年代表的代号，最粗的层级离树最远。",
+    ]],
+    gene_order: [[
+      "All rows are drawn at one scale, so lengths can be compared between leaves. Genes that overlap are drawn over each other where they are. A leaf has one cluster: genes on different contigs have no common positions and cannot share a row.",
+      "所有行使用同一比例，因此可以在末端之间比较长度。重叠的基因按实际位置叠画。每个末端只有一个基因簇：不同 contig 上的基因没有共同的坐标，不能画在同一行。",
+    ], [
+      "Colors, from strongest to weakest: the `color` column of a row, `gene_colors`, the palette. To explain the colors, make a legend from the dataset: it lists every gene name.",
+      "颜色的优先级从高到低：该行的 `color` 列、`gene_colors`、调色板。需要说明颜色时，可以从这个数据集生成图例，它会列出每个基因名。",
     ]],
     MSA: [[
       "`data` holds aligned sequences in FASTA form instead of a table, so there is no `sep`. A line starting with `>` names a sequence (a leaf name); the lines up to the next `>` are its residues, spaces dropped. `-`, `.` and `~` are gaps. Lines starting with `#` are ignored. All sequences must be equally long, and a name may appear once.",

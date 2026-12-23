@@ -3359,6 +3359,13 @@ textarea {
   font-size: 12px;
 }
 
+/* Gene order datasets: the shapes in the list of gene shapes. */
+.gene-shape-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 /* Bar and binary datasets: the color (and shape) of each data column, by name. */
 .dataset-column-styles {
   display: grid;

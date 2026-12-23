@@ -8,7 +8,7 @@ export const datasetDocDir = "docs/formats/dataset";
 /** File name (without .md) of each dataset type's page. */
 export const datasetTypePages = {
   leaf_label: "leaf-label", node: "node", branch: "branch", colored_range: "colored-range",
-  colored_strip: "colored-strip", heatmap: "heatmap", bar: "bar", binary: "binary", MSA: "msa",
+  colored_strip: "colored-strip", heatmap: "heatmap", bar: "bar", binary: "binary", gene_order: "gene-order", MSA: "msa",
   timescale: "timescale"
 };
 

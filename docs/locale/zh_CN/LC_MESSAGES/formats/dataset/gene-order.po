@@ -1,0 +1,333 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Heyu Lin
+# This file is distributed under the same license as the Biloba package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Biloba 0.7.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 02:33+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../formats/dataset/gene-order.md:3 ../../formats/dataset/gene-order.md:9
+msgid "Gene order"
+msgstr "基因排列"
+
+#: ../../formats/dataset/gene-order.md:5
+msgid "`[[dataset.gene_order]]`"
+msgstr "`[[dataset.gene_order]]`"
+
+#: ../../formats/dataset/gene-order.md:7
+msgid ""
+"The gene cluster of each leaf as a row of arrows at their positions in "
+"the genome, lined up by a gene of your choice (rectangular layout only). "
+"For comparing operons and other gene clusters."
+msgstr "在每个末端旁把它的基因簇画成一排箭头，位置与基因组中一致，并可按指定的基因对齐（仅矩形布局）。用于比较操纵子等基因簇。"
+
+#: ../../formats/dataset/gene-order.md:9
+msgid "![Gene order](../../_static/datasets/gene_order.svg)"
+msgstr "![Gene order](../../_static/datasets/gene_order.svg)"
+
+#: ../../formats/dataset/gene-order.md:11
+msgid ""
+"All rows are drawn at one scale, so lengths can be compared between "
+"leaves. Genes that overlap are drawn over each other where they are. A "
+"leaf has one cluster: genes on different contigs have no common positions"
+" and cannot share a row."
+msgstr ""
+"所有行使用同一比例，因此可以在末端之间比较长度。重叠的基因按实际位置叠画。每个末端只有一个基因簇：不同 contig "
+"上的基因没有共同的坐标，不能画在同一行。"
+
+#: ../../formats/dataset/gene-order.md:13
+msgid ""
+"Colors, from strongest to weakest: the `color` column of a row, "
+"`gene_colors`, the palette. To explain the colors, make a legend from the"
+" dataset: it lists every gene name."
+msgstr "颜色的优先级从高到低：该行的 `color` 列、`gene_colors`、调色板。需要说明颜色时，可以从这个数据集生成图例，它会列出每个基因名。"
+
+#: ../../formats/dataset/gene-order.md:15
+msgid "Settings"
+msgstr "设置"
+
+#: ../../formats/dataset/gene-order.md:17
+msgid "Setting"
+msgstr "设置项"
+
+#: ../../formats/dataset/gene-order.md:17
+#: ../../formats/dataset/gene-order.md:43
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../formats/dataset/gene-order.md:19
+msgid "`margin_left`"
+msgstr "`margin_left`"
+
+#: ../../formats/dataset/gene-order.md:19
+msgid ""
+"Empty space before the track, in multiples of the gap between tracks (for"
+" example 0.5). Default 0."
+msgstr "轨道前面留出的空白，以轨道间距为单位（例如 0.5）。默认 0。"
+
+#: ../../formats/dataset/gene-order.md:20
+msgid "`anchor`"
+msgstr "`anchor`"
+
+#: ../../formats/dataset/gene-order.md:20
+msgid ""
+"Name of the gene the clusters are lined up by. A cluster without "
+"direction is turned so this gene points right; leaves without the gene "
+"start at the left of the track. With several copies, the first in the "
+"table counts. Default: none, every cluster starts at the left."
+msgstr ""
+"用来对齐各基因簇的锚点基因名。没有填 direction "
+"的基因簇会自动转向，使这个基因朝右；没有这个基因的末端从轨道左侧画起。有多个拷贝时以表中第一个为准。默认不设，所有基因簇左对齐。"
+
+#: ../../formats/dataset/gene-order.md:21
+msgid "`shape`"
+msgstr "`shape`"
+
+#: ../../formats/dataset/gene-order.md:21
+msgid ""
+"block_arrow (a rectangle with an arrow head), arrow (a thin shaft with a "
+"wide head) or triangle (an isosceles triangle). All point the way the "
+"gene is read. Default block_arrow."
+msgstr ""
+"block_arrow（带箭头的矩形）、arrow（细杆宽头的箭头）或 triangle（等腰三角形），都指向基因的转录方向。默认 "
+"block_arrow。"
+
+#: ../../formats/dataset/gene-order.md:22
+msgid "`gene_colors`"
+msgstr "`gene_colors`"
+
+#: ../../formats/dataset/gene-order.md:22
+#, python-brace-format
+msgid ""
+"Colors by gene name, as an inline table: { nifH = \"#d94432\", nifD = "
+"\"#3957a1\" }. Genes not listed get a color from the palette, in the "
+"order they first appear."
+msgstr ""
+"按基因名指定颜色，写成内联表：{ nifH = \"#d94432\", nifD = \"#3957a1\" "
+"}。没有列出的基因按首次出现的顺序从调色板取色。"
+
+#: ../../formats/dataset/gene-order.md:23
+msgid "`track_width`"
+msgstr "`track_width`"
+
+#: ../../formats/dataset/gene-order.md:23
+msgid ""
+"Width of the track in pixels; the longest row fills it and all rows share"
+" its scale. Default 400."
+msgstr "轨道宽度（像素）；最长的一行占满轨道，所有行使用同一比例。默认 400。"
+
+#: ../../formats/dataset/gene-order.md:24
+msgid "`height_factor`"
+msgstr "`height_factor`"
+
+#: ../../formats/dataset/gene-order.md:24
+msgid ""
+"Height of the genes relative to the leaf spacing (a spacing above 40 "
+"pixels counts as 40); never higher than the spacing. Default 0.6."
+msgstr "基因高度相对于末端间距的倍数（间距超过 40 像素时按 40 计算），不会超过末端间距。默认 0.6。"
+
+#: ../../formats/dataset/gene-order.md:25
+msgid "`border_width`"
+msgstr "`border_width`"
+
+#: ../../formats/dataset/gene-order.md:25
+msgid "Outline width of the genes in pixels; 0 draws none. Default 0.5."
+msgstr "基因的边框宽度（像素）；0 表示不画边框。默认 0.5。"
+
+#: ../../formats/dataset/gene-order.md:26
+msgid "`border_color`"
+msgstr "`border_color`"
+
+#: ../../formats/dataset/gene-order.md:26
+msgid "Outline color of the genes. Default #000000."
+msgstr "基因的边框颜色。默认 #000000。"
+
+#: ../../formats/dataset/gene-order.md:27
+msgid "`show_midline`"
+msgstr "`show_midline`"
+
+#: ../../formats/dataset/gene-order.md:27
+msgid "true draws a line through the middle of each cluster. Default true."
+msgstr "true 时画一条穿过每个基因簇中间的线。默认 true。"
+
+#: ../../formats/dataset/gene-order.md:28
+msgid "`midline_color`"
+msgstr "`midline_color`"
+
+#: ../../formats/dataset/gene-order.md:28
+msgid "Color of that line. Default #808080."
+msgstr "中线的颜色。默认 #808080。"
+
+#: ../../formats/dataset/gene-order.md:29
+msgid "`midline_width`"
+msgstr "`midline_width`"
+
+#: ../../formats/dataset/gene-order.md:29
+msgid "Width of that line in pixels. Default 1."
+msgstr "中线的宽度（像素）。默认 1。"
+
+#: ../../formats/dataset/gene-order.md:30
+msgid "`show_axis`"
+msgstr "`show_axis`"
+
+#: ../../formats/dataset/gene-order.md:30
+msgid ""
+"true draws an x axis under each cluster with its positions in the genome;"
+" they count down when the cluster is turned round. Default false."
+msgstr "true 时在每个基因簇下方画出 x 轴，标出它在基因组中的位置；基因簇反转时数字从大到小。默认 false。"
+
+#: ../../formats/dataset/gene-order.md:31
+msgid "`axis_font_size`"
+msgstr "`axis_font_size`"
+
+#: ../../formats/dataset/gene-order.md:31
+msgid "Size of the axis numbers; made smaller when a row is too low. Default 7."
+msgstr "坐标轴数字的大小；行高不够时会缩小。默认 7。"
+
+#: ../../formats/dataset/gene-order.md:32
+msgid "`show_scale`"
+msgstr "`show_scale`"
+
+#: ../../formats/dataset/gene-order.md:32
+msgid "true draws one scale bar for all rows below the last leaf. Default true."
+msgstr "true 时在最后一个末端下方画一条所有行共用的比例尺。默认 true。"
+
+#: ../../formats/dataset/gene-order.md:33
+msgid "`show_labels`"
+msgstr "`show_labels`"
+
+#: ../../formats/dataset/gene-order.md:33
+msgid "true writes the gene names in the genes, where they fit. Default true."
+msgstr "true 时在基因里写出放得下的基因名。默认 true。"
+
+#: ../../formats/dataset/gene-order.md:34
+msgid "`label_font_size`"
+msgstr "`label_font_size`"
+
+#: ../../formats/dataset/gene-order.md:34
+msgid "Largest size of the gene names. Default 9."
+msgstr "基因名的最大字号。默认 9。"
+
+#: ../../formats/dataset/gene-order.md:35
+msgid "`label_color`"
+msgstr "`label_color`"
+
+#: ../../formats/dataset/gene-order.md:35
+msgid "Color of the gene names when label_color_auto is off. Default #000000."
+msgstr "关闭 label_color_auto 时基因名的颜色。默认 #000000。"
+
+#: ../../formats/dataset/gene-order.md:36
+msgid "`label_color_auto`"
+msgstr "`label_color_auto`"
+
+#: ../../formats/dataset/gene-order.md:36
+msgid "true picks black or white text so it stands out on the gene. Default true."
+msgstr "true 时自动选用黑色或白色文字，使它在基因上清楚可见。默认 true。"
+
+#: ../../formats/dataset/gene-order.md:37
+msgid "`sep`"
+msgstr "`sep`"
+
+#: ../../formats/dataset/gene-order.md:37
+msgid ""
+"Column separator: '\\s' (any spaces and tabs), \"\\t\", \",\" or \";\". "
+"Default '\\s'."
+msgstr "列分隔符：'\\s'（任意空格和制表符）、\"\\t\"、\",\" 或 \";\"。默认 '\\s'。"
+
+#: ../../formats/dataset/gene-order.md:39
+msgid "Data format"
+msgstr "数据格式"
+
+#: ../../formats/dataset/gene-order.md:41
+msgid ""
+"One row per gene; all rows of a leaf make its cluster. The direction and "
+"color columns are optional, the others are required. Use tabs between "
+"columns, so empty cells keep their place."
+msgstr ""
+"每行一个基因，同一末端的所有行组成它的基因簇。direction 和 color "
+"列可以省略，其他列必须填写。请用制表符分隔各列，这样空单元格不会错位。"
+
+#: ../../formats/dataset/gene-order.md:43
+msgid "Column"
+msgstr "列"
+
+#: ../../formats/dataset/gene-order.md:45
+msgid "`id`"
+msgstr "`id`"
+
+#: ../../formats/dataset/gene-order.md:45
+msgid "Leaf name, repeated for every gene of the leaf."
+msgstr "末端名称，该末端的每个基因都要写。"
+
+#: ../../formats/dataset/gene-order.md:46
+msgid "`gene`"
+msgstr "`gene`"
+
+#: ../../formats/dataset/gene-order.md:46
+msgid "Gene name. Genes of one name share a color."
+msgstr "基因名。同名基因颜色相同。"
+
+#: ../../formats/dataset/gene-order.md:47
+msgid "`start`"
+msgstr "`start`"
+
+#: ../../formats/dataset/gene-order.md:47
+msgid "First base of the gene in its genome or contig."
+msgstr "基因在基因组或 contig 中的第一个碱基。"
+
+#: ../../formats/dataset/gene-order.md:48
+msgid "`end`"
+msgstr "`end`"
+
+#: ../../formats/dataset/gene-order.md:48
+msgid ""
+"Last base. Either of start and end may be the larger one; only strand "
+"says which way the gene points."
+msgstr "最后一个碱基。start 和 end 谁大都可以；基因朝向只由 strand 决定。"
+
+#: ../../formats/dataset/gene-order.md:49
+msgid "`strand`"
+msgstr "`strand`"
+
+#: ../../formats/dataset/gene-order.md:49
+msgid "forward or reverse; 1 and -1, or + and -, also work."
+msgstr "forward 或 reverse；也可以写 1 和 -1，或 + 和 -。"
+
+#: ../../formats/dataset/gene-order.md:50
+msgid "`direction`"
+msgstr "`direction`"
+
+#: ../../formats/dataset/gene-order.md:50
+msgid ""
+"1 draws the leaf's whole cluster as it is, -1 turns it round, for "
+"clusters on the reverse strand. One row of the leaf is enough. When "
+"empty: 1, or whichever makes the anchor gene point right."
+msgstr ""
+"1 表示按原样画该末端的整个基因簇，-1 表示把它整个反转，用于位于反义链的基因簇。在该末端的任意一行填写即可。留空时为 "
+"1；设了锚点基因时，则取使锚点朝右的方向。"
+
+#: ../../formats/dataset/gene-order.md:51
+msgid "`color`"
+msgstr "`color`"
+
+#: ../../formats/dataset/gene-order.md:51
+msgid "Color of this gene only, instead of its name's color."
+msgstr "只用于这一个基因的颜色，代替按基因名得到的颜色。"
+
+#: ../../formats/dataset/gene-order.md:53
+msgid "Example file `gene_order.toml`"
+msgstr "示例文件 `gene_order.toml`"
+

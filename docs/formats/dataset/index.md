@@ -26,6 +26,7 @@ The same explanations are in the app under Preferences → Dataset guide.
 | ![Heatmap](../../_static/datasets/heatmap.svg) | [Heatmap](heatmap.md) | A grid of colored cells beside the leaves, one column per sample or variable, colored by value. |
 | ![Bar chart](../../_static/datasets/bar.svg) | [Bar chart](bar.md) | Bars beside the leaves, one bar (or bar segment) per column, for values such as genome size or quality. |
 | ![Binary](../../_static/datasets/binary.svg) | [Binary](binary.md) | One symbol per trait beside each leaf: filled when present, outlined when absent, left out when unknown. Good for genes or traits. |
+| ![Gene order](../../_static/datasets/gene_order.svg) | [Gene order](gene-order.md) | The gene cluster of each leaf as a row of arrows at their positions in the genome, lined up by a gene of your choice (rectangular layout only). For comparing operons and other gene clusters. |
 | ![Sequence alignment](../../_static/datasets/MSA.svg) | [Sequence alignment](msa.md) | A multiple sequence alignment beside the leaves, residues colored by scheme, with a consensus row, a conservation graph and a position ruler (rectangular layout only). |
 | ![Timescale](../../_static/datasets/timescale.svg) | [Timescale](timescale.md) | Named intervals of the time axis, such as geological periods, drawn as colored bands beside the axis or behind the tree. Drawn only while the time axis is shown (Time Tree section), and not in the unrooted layout. |
 
@@ -68,7 +69,7 @@ The id column says which leaves or nodes a row is about. What it may contain dep
 
 | id | Means | Used by |
 |---|---|---|
-| `GCA_001234` | The leaf with this name (upper/lower case does not matter for heatmap, bar and binary). | All types but timescale |
+| `GCA_001234` | The leaf with this name (upper/lower case does not matter for heatmap, bar, binary and gene order). | All types but timescale |
 | `LeafA\|LeafB` | The clade whose closest common ancestor joins the two leaves. Leaf label and colored strip use all leaves in it; node, branch and colored range use the ancestor node. | Leaf label, node, branch, colored range, colored strip |
 | `CONTAINS==GCA` | Every leaf whose name contains GCA. | Leaf label, node, branch, colored range, colored strip |
 | `NOT_CONTAINS==GCA` | Every leaf whose name does not contain GCA. | Leaf label, node, branch, colored range, colored strip |
@@ -78,7 +79,7 @@ The id column says which leaves or nodes a row is about. What it may contain dep
 | `CONTAINS_I==ref` | _I before == ignores upper/lower case (works with every pattern above). Patterns compare with the names in the tree file, not with changed labels. | Leaf label, node, branch, colored range, colored strip |
 | `n-150` | Biloba's own number for a node (leaf label and colored strip use the leaves below it). Only fits the exact same tree text; prefer LeafA\|LeafB. | Leaf label, node, branch, colored range, colored strip |
 
-Heatmap, bar, binary and sequence alignment rows must name a single leaf exactly. Timescale rows name intervals of the time axis, not leaves.
+Heatmap, bar, binary, gene order and sequence alignment rows must name a single leaf exactly. Timescale rows name intervals of the time axis, not leaves.
 
 Patterns (`CONTAINS==` to `REGEX==`) compare with the leaf names in the tree file, not with labels changed by `new_label`. An empty pattern text or an invalid regular expression matches nothing. Leaf labels and strips use every leaf in a clade; node symbols, branch styles and ranges use the clade's node.
 
@@ -109,6 +110,7 @@ colored-strip
 heatmap
 bar
 binary
+gene-order
 msa
 timescale
 time-trees

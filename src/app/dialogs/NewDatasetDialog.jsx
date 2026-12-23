@@ -24,6 +24,7 @@ const typeHints = {
   heatmap: msg("Show values as colored cells"),
   bar: msg("Show values as bars"),
   binary: msg("Show which genes or traits are present"),
+  gene_order: msg("Compare gene clusters as rows of arrows"),
   timescale: msg("Show geological periods on the time axis")
 };
 

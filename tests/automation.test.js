@@ -191,6 +191,19 @@ test("datasets: add from TOML, edit rows and settings, hide, move, remove", asyn
   await assert.rejects(session.run("add_dataset", { toml: "a = 1" }), /not a Biloba dataset/);
 });
 
+test("set_rows replaces a leaf's whole gene cluster", async () => {
+  const { session } = await withTree();
+  const toml = `[[dataset.gene_order]]\nname = "Genes"\nsep = "\\t"\ndata = """\nid\tgene\tstart\tend\tstrand\nA\tx\t1\t9\tforward\n# B next\nB\tx\t1\t9\tforward\nA\ty\t11\t19\treverse\nC\tx\t1\t9\tforward\n"""\n`;
+  await session.run("add_dataset", { toml });
+  const gene = (id, name, start) => ({ id, gene: name, start, end: start + 5, strand: "forward" });
+  const result = await session.run("update_dataset", {
+    dataset: "Genes", set_rows: [gene("A", "p", 1), gene("D", "s", 1), gene("A", "q", 11), gene("A", "r", 21)], remove_rows: ["C"]
+  });
+  assert.deepEqual(session.present.datasets[0].rows.map((row) => `${row.id}:${row.gene}`), ["A:p", "A:q", "A:r", "B:x", "D:s"]);
+  assert.deepEqual([result.changes.rows_replaced, result.changes.rows_added, result.changes.rows_removed], [2, 1, 1]);
+  await assert.rejects(session.run("update_dataset", { dataset: "Genes", set_rows: [{ gene: "p" }] }), /needs an id/);
+});
+
 test("style rules, legends, view settings and tip label replacement", async () => {
   const { session } = await withTree();
   const rules = await session.run("set_style_rules", { rules: [{ match: "CONTAINS==D", font_color: "#ff0000", node_shape: "star" }, { match: "A", font_style: "Bold" }] });

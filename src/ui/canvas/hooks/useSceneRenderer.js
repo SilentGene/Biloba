@@ -4,6 +4,7 @@ import { arrayMax } from "../../../utils/numbers.js";
 import { createBarDrawing } from "../../../render/scene/bars.js";
 import { createBarLabelDrawing } from "../../../render/scene/barLabels.js";
 import { createBinaryDrawing } from "../../../render/scene/binary.js";
+import { createGeneOrderDrawing } from "../../../render/scene/geneOrder.js";
 import { createCollapsedMarkerDrawing } from "../../../render/scene/collapsedMarkers.js";
 import { createColoredRangeDrawing } from "../../../render/scene/coloredRanges.js";
 import { createColoredStripDrawing } from "../../../render/scene/coloredStrips.js";
@@ -209,6 +210,11 @@ export function useSceneRenderer({
       radialLeafAngularGap, radialTrackPoint, radialTrackRadiusAtOffset, settings
     });
 
+    const { drawGeneOrderDataset } = createGeneOrderDrawing({
+      addContent, drawLine, drawText, heatmapRowForLeaf, isRectangular, leafGap, leafHeatmapRowMap, leaves,
+      positions, rectDatasetStartX, rectHeight, rectPoint, rectTop, scope, settings
+    });
+
     const { drawMsaDataset } = createMsaDrawing({
       addContent, isRectangular, leafGap, leaves, positions, rectDatasetStartX, rectPoint, scope, settings
     });
@@ -217,7 +223,7 @@ export function useSceneRenderer({
 
     const { drawDatasetTracks, drawNodeHalo } = createTrackDrawing({
       addContent, datasets, drawBarDataset, drawBinaryDataset, drawColoredStripDataset,
-      drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap,
+      drawGeneOrderDataset, drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap,
       markDataset: datasetHits.mark, outer, rectDatasetStartX, rectHeight, rectTop, scope, settings
     });
 

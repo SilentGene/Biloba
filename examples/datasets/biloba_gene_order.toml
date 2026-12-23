@@ -1,0 +1,49 @@
+[[dataset.gene_order]]
+name = "nif cluster"
+
+# The clusters are lined up by this gene. A cluster without a direction is turned so it points right.
+anchor = "nifH"
+
+# block_arrow, arrow or triangle
+shape = "block_arrow"
+
+# Colors by gene name; genes not listed get a color from the palette.
+gene_colors = { nifH = "#d62728", nifD = "#1f77b4", nifK = "#2ca02c" }
+
+track_width = 420     # pixels, shared by all rows
+height_factor = 0.7   # height of the genes relative to the leaf spacing
+show_midline = true
+show_axis = false     # true: an x axis with genome positions under each cluster
+show_scale = true
+
+sep = "\t"
+
+# One row per gene; the rows of a leaf make its cluster.
+# strand: forward / reverse (or 1 / -1)
+# direction: 1 or -1, turns the whole cluster of the leaf (one row is enough)
+# color: this gene only
+data = """
+id	gene	start	end	strand	direction	color
+Leaf_A	nifH	12040	12930	forward
+Leaf_A	nifD	13060	14510	forward
+Leaf_A	nifK	14580	16140	forward
+Leaf_A	nifE	16400	17800	forward
+# On the reverse strand, turned round because of the anchor.
+Leaf_B	nifE	880200	881590	reverse
+Leaf_B	nifK	881850	883400	reverse
+Leaf_B	nifD	883470	884920	reverse
+Leaf_B	nifH	885050	885940	reverse
+# direction = 1 keeps this one as it lies in the genome.
+Leaf_C	nifK	4100	5650	reverse	1
+Leaf_C	nifD	5720	7170	reverse
+Leaf_C	nifH	7300	8190	reverse
+# A second copy of nifH, in its own color.
+Leaf_D	nifQ	300	860	reverse
+Leaf_D	nifH	1010	1900	forward
+Leaf_D	nifH	2050	2940	forward		#ff9896
+Leaf_D	nifD	3080	4530	forward
+Leaf_D	nifK	4600	6150	forward
+# Without the anchor gene: drawn from the left of the track.
+Leaf_E	nifE	500	1900	forward
+Leaf_E	nifN	1960	3330	forward
+"""

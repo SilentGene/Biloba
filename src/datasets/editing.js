@@ -97,6 +97,11 @@ export function datasetEditableText(dataset, rowsOverride) {
   } else if (["HEATMAP", "BAR", "BINARY"].includes(dataset.type)) {
     headers = ["id", ...(dataset.columns || [])];
     values = rows.map((row) => [row.id, ...(dataset.columns || []).map((column) => row.values?.[column])]);
+  } else if (dataset.type === "GENE_ORDER") {
+    // The optional columns only when a row uses them.
+    const optional = ["direction", "color"].filter((key) => rows.some((row) => row[key] !== undefined));
+    headers = ["id", "gene", "start", "end", "strand", ...optional];
+    values = rows.map((row) => [row.id, row.gene, row.start, row.end, row.strand < 0 ? "reverse" : "forward", ...optional.map((key) => row[key])]);
   } else if (dataset.type === "TIMESCALE") {
     headers = ["id", "start", "end", "color", "short_label", "level"];
     values = rows.map((row) => [row.id, row.start, row.end, row.color, row.shortLabel, row.level]);

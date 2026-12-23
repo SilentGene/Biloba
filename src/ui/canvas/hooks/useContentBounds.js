@@ -1,5 +1,6 @@
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../../datasets/config.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
+import { geneScaleExtent } from "../../../datasets/geneOrder.js";
 import { msaExtraExtent } from "../../../datasets/msa.js";
 import { barAxisFontSize, barAxisPosition } from "../../../datasets/barAxis.js";
 
@@ -48,6 +49,13 @@ export function useContentBounds({
   function msaBoundsPadding(side) {
     return datasets.reduce((max, dataset) => (
       dataset.type === "MSA" ? Math.max(max, msaExtraExtent(dataset, leafGap)[side]) : max
+    ), 0);
+  }
+
+  // Gene orders draw one scale bar below the last tip.
+  function geneScaleBoundsPadding() {
+    return datasets.reduce((max, dataset) => (
+      dataset.type === "GENE_ORDER" ? Math.max(max, geneScaleExtent(dataset, leafGap)) : max
     ), 0);
   }
 
@@ -157,7 +165,7 @@ export function useContentBounds({
         rectLeft - 12,
         rectTop - 52 - Math.max(heatmapColnameBoundsPadding("top"), msaBoundsPadding("top"), barAxisBoundsPadding("top")),
         rectDatasetStartX + datasetTrackSpan + 64,
-        rectTop + rectHeight + 24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"), barAxisBoundsPadding("bottom"))
+        rectTop + rectHeight + 24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"), barAxisBoundsPadding("bottom"), geneScaleBoundsPadding())
       );
     } else if (isUnrooted) {
       nodes.forEach((node) => addBox(node.x - 16, node.y - 16, node.x + 16, node.y + 16));
