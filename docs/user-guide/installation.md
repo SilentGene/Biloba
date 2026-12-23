@@ -52,6 +52,24 @@ with your password. If macOS says the app is *damaged*, only the Terminal comman
 The Windows installers are not signed either. If Windows shows *Windows protected your PC*, click
 **More info**, then **Run anyway**.
 
+### Opening files from the file manager
+
+Double-click a tree or project file to open it in Biloba, or right-click it and choose **Open with**
+→ **Biloba**. If Biloba is already running, the file opens in that window; a file that is already
+open is shown, not opened twice. While a dialog is waiting for an answer, the file opens after you
+close it.
+
+- **Windows**: the `-setup.exe` installer makes Biloba the default program for tree files (`.nwk`,
+  `.newick`, `.tree`, `.tre`, `.treefile`, `.contree`, `.nhx`, `.trees`, `.nex`, `.nexus`, `.nxs`,
+  `.phyloxml`, `.nexml`) only where no other program is; elsewhere, and for `.toml` projects,
+  Biloba is listed under **Open with**. The `.msi` only adds Biloba to **Open with**.
+- **macOS**: the same types, and `.toml`, `.txt`, `.xml` and `.json`, list Biloba under
+  **Open With**. To always use it, choose **Get Info** → **Open with** → **Change All…**.
+- **Linux**: the `.deb` and `.rpm` packages register the tree files and `.biloba.toml`
+  projects. The AppImage registers nothing with the system.
+
+A file can also be named on the command line, on Windows for example `biloba.exe tree.nwk`.
+
 ### Updates
 
 The desktop app checks for a newer version a few seconds after it starts and shows a small

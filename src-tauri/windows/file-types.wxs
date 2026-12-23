@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File types in the .msi (tauri.windows.conf.json, wix.fragmentPaths): Biloba is listed under
+     "Open with" and no default program is changed. The -setup.exe has the same types in
+     file-types.nsh. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="BilobaFileTypes" Guid="B6D2A1E4-6C0F-4B7B-9C55-0E5B7F3A9D21">
+        <RegistryValue Root="HKLM" Key="Software\Classes\Biloba.Tree" Type="string" Value="Phylogenetic tree" KeyPath="yes" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Biloba.Tree\DefaultIcon" Type="string" Value="[INSTALLDIR]biloba.exe,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Biloba.Tree\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]biloba.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Biloba.Project" Type="string" Value="Biloba project" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Biloba.Project\DefaultIcon" Type="string" Value="[INSTALLDIR]biloba.exe,0" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\Biloba.Project\shell\open\command" Type="string" Value="&quot;[INSTALLDIR]biloba.exe&quot; &quot;%1&quot;" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.nwk\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.newick\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.tree\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.tre\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.treefile\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.contree\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.nhx\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.trees\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.nex\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.nexus\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.nxs\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.phyloxml\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.nexml\OpenWithProgids" Name="Biloba.Tree" Type="string" Value="" />
+        <RegistryValue Root="HKLM" Key="Software\Classes\.toml\OpenWithProgids" Name="Biloba.Project" Type="string" Value="" />
+      </Component>
+    </DirectoryRef>
+  </Fragment>
+</Wix>

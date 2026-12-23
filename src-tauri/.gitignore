@@ -5,4 +5,3 @@
 
 # Biloba project documents accidentally saved beside the Tauri sources
 *.biloba.toml
-*.biloba

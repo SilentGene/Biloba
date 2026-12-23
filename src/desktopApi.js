@@ -28,14 +28,14 @@ const importFilters = {
   phyloxml: [{ name: msg("phyloXML trees"), extensions: ["phyloxml", "xml"] }],
   nexml: [{ name: msg("NeXML trees"), extensions: ["nexml", "xml"] }],
   phyjson: [{ name: msg("phyJSON trees"), extensions: ["json"] }],
-  project: [{ name: msg("Biloba project"), extensions: ["toml", "biloba"] }],
+  project: [{ name: msg("Biloba project"), extensions: ["toml"] }],
   dataset: [{ name: msg("Biloba dataset"), extensions: ["toml"] }]
 };
 
 const allImportFilters = [
   {
     name: msg("Biloba supported files"),
-    extensions: ["nwk", "newick", "tree", "treefile", "nex", "nexus", "phyloxml", "nexml", "xml", "json", "toml", "biloba", "txt"]
+    extensions: ["nwk", "newick", "tree", "treefile", "nex", "nexus", "phyloxml", "nexml", "xml", "json", "toml", "txt"]
   }
 ];
 
@@ -239,6 +239,10 @@ function tauriDesktopApi() {
       const normalizedPaths = normalizePaths(paths);
       return normalizedPaths.length ? readFilesAnywhere(normalizedPaths, github) : [];
     },
+    // Files opened from the system: double-clicked, "Open with", command line
+    // (src-tauri/src/open_files.rs). onOpenFiles tells that paths wait, takeOpenFiles fetches them.
+    onOpenFiles: (handler) => listen("open-files", () => handler()),
+    takeOpenFiles: () => invoke("take_open_files"),
     droppedFilePaths: () => [],
     readDropped: (paths) => invoke("read_file_payloads", { paths }),
     writeTextFile: (path, content) => writeTextAnywhere(path, content, github),
@@ -246,7 +250,7 @@ function tauriDesktopApi() {
       const path = targetPath || await save({
         defaultPath: await defaultSavePath(fileName),
         filters: [
-          { name: t("Biloba project"), extensions: ["toml", "biloba"] },
+          { name: t("Biloba project"), extensions: ["toml"] },
           { name: t("All files"), extensions: ["*"] }
         ]
       });
@@ -454,7 +458,7 @@ function browserFileApi() {
     saveProject: (content, targetPath = null, fileName = "untitled.biloba.toml") => saveBrowserFile(content, {
       fileName,
       targetPath,
-      filters: [{ name: t("Biloba project"), extensions: ["toml", "biloba"] }]
+      filters: [{ name: t("Biloba project"), extensions: ["toml"] }]
     }),
     exportNexusProject: (content, fileName = "untitled.biloba.nex") => saveBrowserFile(content, {
       fileName,

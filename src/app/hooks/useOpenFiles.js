@@ -96,13 +96,18 @@ export function useOpenFiles({
     updateEditor((present) => ({ ...present, activeTreeId: tab.id }), { preserveDirty: true });
   }
 
-  // Opens a file of Recent or a collection; one that is already open is shown, not opened twice.
+  // Opens a file of Recent or a collection.
   async function openLibraryFile(path) {
     const example = findExample(path);
     if (example) {
       await openExample(example);
       return;
     }
+    await openFilePath(path);
+  }
+
+  // Opens a file by its path; one that is already open is shown, not opened twice.
+  async function openFilePath(path) {
     setLibraryOpen(false);
     const key = filePathKey(path);
     const openFile = fileTabs.find((file) => file.trees.some((tree) => tree.filePath && filePathKey(tree.filePath) === key));
@@ -180,6 +185,6 @@ export function useOpenFiles({
   }
 
   return {
-    onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openLibraryFile, readDroppedFiles, showOpenFile
+    onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openFilePath, openLibraryFile, readDroppedFiles, showOpenFile
   };
 }

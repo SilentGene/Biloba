@@ -15,5 +15,82 @@
         "hiddenTitle": true
       }
     ]
+  },
+  "bundle": {
+    "fileAssociations": [
+      {
+        "name": "Biloba project or dataset",
+        "ext": [
+          "toml"
+        ],
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "name": "Newick tree",
+        "ext": [
+          "nwk",
+          "newick",
+          "tree",
+          "tre",
+          "treefile",
+          "contree",
+          "nhx",
+          "trees"
+        ],
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "name": "Nexus tree",
+        "ext": [
+          "nex",
+          "nexus",
+          "nxs"
+        ],
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "name": "phyloXML tree",
+        "ext": [
+          "phyloxml"
+        ],
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "name": "NeXML tree",
+        "ext": [
+          "nexml"
+        ],
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "name": "Tree in a text file",
+        "ext": [
+          "txt"
+        ],
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "name": "Tree in an XML file",
+        "ext": [
+          "xml"
+        ],
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "name": "phyJSON tree",
+        "ext": [
+          "json"
+        ],
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ]
   }
 }

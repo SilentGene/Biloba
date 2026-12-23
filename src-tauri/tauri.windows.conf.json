@@ -1,0 +1,18 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "windows": {
+      "nsis": {
+        "installerHooks": "windows/file-types.nsh"
+      },
+      "wix": {
+        "fragmentPaths": [
+          "windows/file-types.wxs"
+        ],
+        "componentRefs": [
+          "BilobaFileTypes"
+        ]
+      }
+    }
+  }
+}

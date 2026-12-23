@@ -52,6 +52,7 @@ import { useNodeMenu } from "./hooks/useNodeMenu.js";
 import { useShortcuts } from "./hooks/useShortcuts.js";
 import { useFileSwitchCleanup } from "./hooks/useFileSwitchCleanup.js";
 import { useStyleRules } from "./hooks/useStyleRules.js";
+import { useSystemOpenFiles } from "./hooks/useSystemOpenFiles.js";
 import { useAutomationBridge } from "./hooks/useAutomationBridge.js";
 import { useAppUpdates } from "./hooks/useAppUpdates.js";
 import { StyleRulesWindow } from "./layout/StyleRulesWindow.jsx";
@@ -149,7 +150,7 @@ export function App() {
     gitHubAvailable, gitHubDialog, openFromGitHub, openGitHubDialog, saveToGitHub, setGitHubDialog
   } = useGitHubStorage({ importPayloads, saveProjectToGitHub, setOpenMenu, setStatus });
   const {
-    onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openLibraryFile, readDroppedFiles, showOpenFile
+    onDragOver, onDrop, openDatasetFiles, openFiles, openFilesAs, openFilePath, openLibraryFile, readDroppedFiles, showOpenFile
   } = useOpenFiles({
     activeTreeId, fileTabs, importPayloads, openGitHubDialog, selectedTreeByFileRef, setLibraryOpen, setOpenMenu,
     setStatus, showCanvasError, updateEditor
@@ -171,6 +172,7 @@ export function App() {
     activeTree, collapsedNodes, datasets, newick, rotatedNodes,
     setOpenMenu, setStatus, showCanvasWarning, t, treeSource, treeStats, updateEditor
   });
+  useSystemOpenFiles({ busy: Boolean(treeTask), openFilePath });
   const {
     applyAutoCollapse, collapseDialog, collapseDraft, collapsePreview, collapseTips, collapseTopological,
     selectCollapseAction, setCollapseDialog, setCollapseDraft

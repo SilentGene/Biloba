@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- File types for Linux desktops, which do not know tree files (tauri.linux.conf.json). -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/x-newick">
+    <comment>Newick tree</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.nwk"/>
+    <glob pattern="*.newick"/>
+    <glob pattern="*.tree"/>
+    <glob pattern="*.tre"/>
+    <glob pattern="*.treefile"/>
+    <glob pattern="*.contree"/>
+    <glob pattern="*.nhx"/>
+    <glob pattern="*.trees"/>
+  </mime-type>
+  <mime-type type="text/x-nexus">
+    <comment>Nexus tree</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.nex"/>
+    <glob pattern="*.nexus"/>
+    <glob pattern="*.nxs"/>
+  </mime-type>
+  <mime-type type="application/x-phyloxml+xml">
+    <comment>phyloXML tree</comment>
+    <sub-class-of type="application/xml"/>
+    <glob pattern="*.phyloxml"/>
+  </mime-type>
+  <mime-type type="application/x-nexml+xml">
+    <comment>NeXML tree</comment>
+    <sub-class-of type="application/xml"/>
+    <glob pattern="*.nexml"/>
+  </mime-type>
+  <mime-type type="application/x-biloba-project">
+    <comment>Biloba project</comment>
+    <sub-class-of type="text/plain"/>
+    <glob pattern="*.biloba.toml"/>
+  </mime-type>
+</mime-info>

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 20:02+1000\n"
+"POT-Creation-Date: 2026-12-24 01:33+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -213,10 +213,62 @@ msgstr ""
 "**仍要运行**。"
 
 #: ../../user-guide/installation.md:55
+msgid "Opening files from the file manager"
+msgstr "从文件管理器打开文件"
+
+#: ../../user-guide/installation.md:57
+msgid ""
+"Double-click a tree or project file to open it in Biloba, or right-click "
+"it and choose **Open with** → **Biloba**. If Biloba is already running, "
+"the file opens in that window; a file that is already open is shown, not "
+"opened twice. While a dialog is waiting for an answer, the file opens "
+"after you close it."
+msgstr ""
+"双击树文件或项目文件即可用 Biloba 打开，也可以右键点击文件，选择**打开方式** → **Biloba**。如果 Biloba "
+"已在运行，文件会在该窗口中打开；已经打开的文件会直接切换过去，不会重复打开。如果有对话框正在等待回答，文件会在对话框关闭后打开。"
+
+#: ../../user-guide/installation.md:62
+msgid ""
+"**Windows**: the `-setup.exe` installer makes Biloba the default program "
+"for tree files (`.nwk`, `.newick`, `.tree`, `.tre`, `.treefile`, "
+"`.contree`, `.nhx`, `.trees`, `.nex`, `.nexus`, `.nxs`, `.phyloxml`, "
+"`.nexml`) only where no other program is; elsewhere, and for `.toml` "
+"projects, Biloba is listed under **Open with**. The `.msi` only adds "
+"Biloba to **Open with**."
+msgstr ""
+"**Windows**：`-setup.exe` 安装程序只在没有其他默认程序时，才把 Biloba "
+"设为树文件（`.nwk`、`.newick`、`.tree`、`.tre`、`.treefile`、`.contree`、`.nhx`、`.trees`、`.nex`、`.nexus`、`.nxs`、`.phyloxml`、`.nexml`）"
+"的默认程序；其他情况以及 `.toml` 项目，Biloba 会列在**打开方式**中。`.msi` 只把 Biloba "
+"加入**打开方式**。"
+
+#: ../../user-guide/installation.md:66
+msgid ""
+"**macOS**: the same types, and `.toml`, `.txt`, `.xml` and `.json`, list "
+"Biloba under **Open With**. To always use it, choose **Get Info** → "
+"**Open with** → **Change All…**."
+msgstr ""
+"**macOS**：上述类型以及 `.toml`、`.txt`、`.xml` 和 `.json` 的**打开方式**中都会列出 "
+"Biloba。要始终使用它，请选择**显示简介** → **打开方式** → **全部更改…**。"
+
+#: ../../user-guide/installation.md:68
+msgid ""
+"**Linux**: the `.deb` and `.rpm` packages register the tree files and "
+"`.biloba.toml` projects. The AppImage registers nothing with the system."
+msgstr ""
+"**Linux**：`.deb` 和 `.rpm` 安装包会注册树文件和 `.biloba.toml` 项目。AppImage "
+"不会在系统中注册任何类型。"
+
+#: ../../user-guide/installation.md:71
+msgid ""
+"A file can also be named on the command line, on Windows for example "
+"`biloba.exe tree.nwk`."
+msgstr "也可以在命令行中指定文件，例如在 Windows 上：`biloba.exe tree.nwk`。"
+
+#: ../../user-guide/installation.md:73
 msgid "Updates"
 msgstr "更新"
 
-#: ../../user-guide/installation.md:57
+#: ../../user-guide/installation.md:75
 msgid ""
 "The desktop app checks for a newer version a few seconds after it starts "
 "and shows a small notice when one exists; Preferences → Check for Updates"
@@ -226,11 +278,11 @@ msgstr ""
 "桌面版启动几秒后会检查是否有新版本，有新版本时显示一个小提示；也可以通过 偏好设置 → Check for Updates "
 "再次检查。更新在应用内下载和安装，完成后 Biloba 会自动重启。"
 
-#: ../../user-guide/installation.md:61
+#: ../../user-guide/installation.md:79
 msgid "Web version"
 msgstr "网页版"
 
-#: ../../user-guide/installation.md:63
+#: ../../user-guide/installation.md:81
 msgid ""
 "The same app also runs in a browser, with nothing to install: "
 "[silentgene.github.io/Biloba/app](https://silentgene.github.io/Biloba/app/)."

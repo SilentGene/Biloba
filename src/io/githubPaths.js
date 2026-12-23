@@ -38,7 +38,7 @@ export function parentRepoFolder(path) {
 }
 
 const openableExtensions = [
-  ".toml", ".biloba", ".nwk", ".newick", ".tree", ".treefile", ".tre", ".nex", ".nexus", ".nxs",
+  ".toml", ".nwk", ".newick", ".tree", ".treefile", ".tre", ".nex", ".nexus", ".nxs",
   ".phyloxml", ".nexml", ".xml", ".json", ".txt"
 ];
 

@@ -39,7 +39,7 @@ export function inferImportFormat(file, selectedFormat) {
   const lower = `${file.name}${file.ext}`.toLowerCase();
   const trimmed = file.content.trim();
   if (hasBilobaNexusBlock(file.content)) return "biloba-nexus";
-  if (lower.endsWith(".toml") || lower.endsWith(".biloba")) return "toml";
+  if (lower.endsWith(".toml")) return "toml";
   if (lower.endsWith(".nex") || lower.endsWith(".nexus") || trimmed.toLowerCase().startsWith("#nexus")) return "nexus";
   if (lower.endsWith(".phyloxml") || trimmed.includes("<phyloxml") || trimmed.includes("<phylogeny")) return "phyloxml";
   if (lower.endsWith(".nexml") || trimmed.includes("<nex:nexml") || trimmed.includes("<nexml")) return "nexml";

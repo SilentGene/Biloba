@@ -1,0 +1,65 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "bundle": {
+    "fileAssociations": [
+      {
+        "name": "Newick tree",
+        "ext": [
+          "nwk",
+          "newick",
+          "tree",
+          "tre",
+          "treefile",
+          "contree",
+          "nhx",
+          "trees"
+        ],
+        "mimeType": "text/x-newick"
+      },
+      {
+        "name": "Nexus tree",
+        "ext": [
+          "nex",
+          "nexus",
+          "nxs"
+        ],
+        "mimeType": "text/x-nexus"
+      },
+      {
+        "name": "phyloXML tree",
+        "ext": [
+          "phyloxml"
+        ],
+        "mimeType": "application/x-phyloxml+xml"
+      },
+      {
+        "name": "NeXML tree",
+        "ext": [
+          "nexml"
+        ],
+        "mimeType": "application/x-nexml+xml"
+      },
+      {
+        "name": "Biloba project",
+        "ext": [
+          "biloba.toml"
+        ],
+        "mimeType": "application/x-biloba-project"
+      }
+    ],
+    "linux": {
+      "deb": {
+        "desktopTemplate": "linux/biloba.desktop",
+        "files": {
+          "/usr/share/mime/packages/biloba.xml": "linux/biloba-mime.xml"
+        }
+      },
+      "rpm": {
+        "desktopTemplate": "linux/biloba.desktop",
+        "files": {
+          "/usr/share/mime/packages/biloba.xml": "linux/biloba-mime.xml"
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ mod github;
 mod glyphs;
 mod library;
 mod mcp;
+mod open_files;
 
 use serde::Serialize;
 use std::{fs, path::Path};
@@ -18,7 +19,7 @@ struct FilePayload {
 // other kind of file means a compromised page cannot overwrite programs, scripts or settings.
 pub(crate) const TEXT_EXTENSIONS: &[&str] = &[
   "nwk", "newick", "tree", "trees", "treefile", "tre", "txt", "nex", "nexus", "nxs", "xml", "phyloxml",
-  "nexml", "json", "toml", "biloba", "svg", "csv", "tsv",
+  "nexml", "json", "toml", "svg", "csv", "tsv",
 ];
 // zip: a library archive (Library window → Export).
 const BINARY_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "pdf", "zip"];
@@ -92,9 +93,15 @@ fn read_file_payload(path: String) -> Result<FilePayload, String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-  tauri::Builder::default()
+  let builder = tauri::Builder::default();
+  // Starting Biloba again (a double-clicked file) hands over to the window that is open. Left out
+  // of development builds, which would otherwise hand over to an installed Biloba and quit.
+  #[cfg(all(any(windows, target_os = "linux"), not(debug_assertions)))]
+  let builder = builder.plugin(tauri_plugin_single_instance::init(open_files::started_again));
+  builder
     .plugin(tauri_plugin_dialog::init())
     .manage(mcp::McpState::default())
+    .manage(open_files::OpenFiles::from_command_line())
     .setup(|app| {
       if cfg!(debug_assertions) {
         app.handle().plugin(
@@ -115,6 +122,7 @@ pub fn run() {
     })
     .invoke_handler(tauri::generate_handler![
       read_file_payloads,
+      open_files::take_open_files,
       write_text_file,
       write_binary_file,
       open_project_page,
@@ -144,8 +152,14 @@ pub fn run() {
       mcp::mcp_free_port,
       mcp::mcp_respond
     ])
-    .run(tauri::generate_context!())
-    .expect("error while running tauri application");
+    .build(tauri::generate_context!())
+    .expect("error while building tauri application")
+    .run(|_app, _event| {
+      #[cfg(target_os = "macos")]
+      if let tauri::RunEvent::Opened { urls } = _event {
+        open_files::opened(_app, urls);
+      }
+    });
 }
 
 #[cfg(test)]

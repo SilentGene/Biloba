@@ -459,7 +459,7 @@ function selectTree(present, args) {
 }
 
 const saveFormats = {
-  project: { fileFormat: "toml", extensions: ["toml", "biloba"] },
+  project: { fileFormat: "toml", extensions: ["toml"] },
   nexus_project: { fileFormat: "biloba-nexus", extensions: ["nex", "nexus", "nxs"] },
   newick: { fileFormat: "newick", extensions: ["nwk", "newick", "tree", "trees", "treefile", "tre", "txt"] },
   nexus: { fileFormat: "nexus", extensions: ["nex", "nexus", "nxs", "trees"] }

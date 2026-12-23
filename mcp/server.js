@@ -35,7 +35,7 @@ const packageInfo = JSON.parse(await fs.readFile(path.join(root, "package.json")
 // As TEXT_EXTENSIONS in src-tauri/src/lib.rs.
 const writableExtensions = new Set([
   "nwk", "newick", "tree", "trees", "treefile", "tre", "txt", "nex", "nexus", "nxs", "xml", "phyloxml",
-  "nexml", "json", "toml", "biloba", "svg", "csv", "tsv"
+  "nexml", "json", "toml", "svg", "csv", "tsv"
 ]);
 // As BINARY_EXTENSIONS there.
 const binaryExtensions = new Set(["png", "jpg", "jpeg", "pdf"]);
