@@ -29,6 +29,8 @@
   <a href="LICENSE"><img alt="许可证：AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
 </p>
 
+https://github.com/user-attachments/assets/8f42c582-1378-4acd-80fa-a1d994c06c1c
+
 - **到处都能用**：Windows、macOS 和 Linux 桌面应用，同一个应用也能在浏览器里运行。
 - **数据属于你自己**：树和数据集都在你自己的电脑上处理，从不经过服务器；只有当你把它们保存到自己的 GitHub 时才会离开你的电脑。
 - **可以把工作存在 GitHub**：在你自己的（私有或公开）GitHub 仓库中打开和保存树与项目，每次保存都是一次提交。

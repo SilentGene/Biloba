@@ -29,6 +29,8 @@
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
 </p>
 
+https://github.com/user-attachments/assets/8f42c582-1378-4acd-80fa-a1d994c06c1c
+
 - **Runs everywhere**: a desktop app for Windows, macOS and Linux, and the same app in a web browser.
 - **Your data stays yours**: trees and datasets are handled on your own computer, never on a server; they leave it only when you save them to your GitHub.
 - **Keeps your work in GitHub if you like**: open and save trees and projects in your own (private) GitHub repository, with every save a commit.
