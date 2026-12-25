@@ -55,6 +55,7 @@ import { useStyleRules } from "./hooks/useStyleRules.js";
 import { useSystemOpenFiles } from "./hooks/useSystemOpenFiles.js";
 import { useAutomationBridge } from "./hooks/useAutomationBridge.js";
 import { useAppUpdates } from "./hooks/useAppUpdates.js";
+import { useShowWindow } from "./hooks/useShowWindow.js";
 import { StyleRulesWindow } from "./layout/StyleRulesWindow.jsx";
 
 export function App() {
@@ -217,6 +218,8 @@ export function App() {
   const {
     checkForUpdates, checkOnStart, installUpdate, noticeHolder, setCheckOnStart, setUpdateDialogOpen, update, updateDialogOpen
   } = useAppUpdates({ t });
+
+  useShowWindow();
 
   // Everything the layout and dialog components read from the app.
   const appContext = {

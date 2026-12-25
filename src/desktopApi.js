@@ -239,6 +239,8 @@ function tauriDesktopApi() {
       const normalizedPaths = normalizePaths(paths);
       return normalizedPaths.length ? readFilesAnywhere(normalizedPaths, github) : [];
     },
+    // The desktop window stays hidden until the interface is drawn (src-tauri/src/lib.rs).
+    showWindow: () => invoke("show_main_window"),
     // Files opened from the system: double-clicked, "Open with", command line
     // (src-tauri/src/open_files.rs). onOpenFiles tells that paths wait, takeOpenFiles fetches them.
     onOpenFiles: (handler) => listen("open-files", () => handler()),

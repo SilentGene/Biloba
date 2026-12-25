@@ -5,7 +5,12 @@ mod mcp;
 mod open_files;
 
 use serde::Serialize;
-use std::{fs, path::Path};
+use std::{
+  fs,
+  path::Path,
+  sync::atomic::{AtomicBool, Ordering},
+};
+use tauri::Manager;
 
 #[derive(Serialize)]
 struct FilePayload {
@@ -91,6 +96,66 @@ fn read_file_payload(path: String) -> Result<FilePayload, String> {
   })
 }
 
+// The window starts hidden (tauri.conf.json), because an empty one would show while the webview
+// starts and the page loads. The page asks for it once the interface is drawn.
+fn reveal_main_window(app: &tauri::AppHandle) {
+  static REVEALED: AtomicBool = AtomicBool::new(false);
+  if REVEALED.swap(true, Ordering::SeqCst) {
+    return;
+  }
+  if let Some(window) = app.get_webview_window("main") {
+    #[cfg(windows)]
+    see_through::end(&window);
+    let _ = window.show();
+    let _ = window.set_focus();
+  }
+}
+
+// WebView2 draws nothing in a hidden (or cloaked) window, which would then be empty for a moment
+// after it is shown. So on Windows the window is shown at once, but fully transparent, until the
+// interface is drawn.
+#[cfg(windows)]
+mod see_through {
+  use tauri::WebviewWindow;
+  use windows::Win32::{
+    Foundation::COLORREF,
+    UI::WindowsAndMessaging::{
+      GetWindowLongPtrW, SetLayeredWindowAttributes, SetWindowLongPtrW, ShowWindow, GWL_EXSTYLE, LWA_ALPHA, SW_SHOW,
+      WS_EX_LAYERED,
+    },
+  };
+
+  const LAYERED: isize = WS_EX_LAYERED.0 as isize;
+
+  // Shown with ShowWindow, not window.show(), which would set the window's styles again.
+  pub fn start(window: &WebviewWindow) {
+    let Ok(hwnd) = window.hwnd() else { return };
+    // SAFETY: plain calls on this process's own window.
+    unsafe {
+      SetWindowLongPtrW(hwnd, GWL_EXSTYLE, GetWindowLongPtrW(hwnd, GWL_EXSTYLE) | LAYERED);
+      if SetLayeredWindowAttributes(hwnd, COLORREF(0), 0, LWA_ALPHA).is_ok() {
+        let _ = ShowWindow(hwnd, SW_SHOW);
+      }
+    }
+  }
+
+  pub fn end(window: &WebviewWindow) {
+    let Ok(hwnd) = window.hwnd() else { return };
+    // SAFETY: as above.
+    unsafe {
+      SetWindowLongPtrW(hwnd, GWL_EXSTYLE, GetWindowLongPtrW(hwnd, GWL_EXSTYLE) & !LAYERED);
+    }
+  }
+}
+
+#[tauri::command]
+fn show_main_window(app: tauri::AppHandle) {
+  reveal_main_window(&app);
+}
+
+// Shows the window anyway when the page takes long (a slow disk, a development build) or fails.
+const REVEAL_AT_LATEST: std::time::Duration = std::time::Duration::from_secs(4);
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   let builder = tauri::Builder::default();
@@ -118,9 +183,19 @@ pub fn run() {
         app.handle().plugin(tauri_plugin_updater::Builder::new().build())?;
         app.handle().plugin(tauri_plugin_process::init())?;
       }
+      #[cfg(windows)]
+      if let Some(window) = app.get_webview_window("main") {
+        see_through::start(&window);
+      }
+      let handle = app.handle().clone();
+      std::thread::spawn(move || {
+        std::thread::sleep(REVEAL_AT_LATEST);
+        reveal_main_window(&handle);
+      });
       Ok(())
     })
     .invoke_handler(tauri::generate_handler![
+      show_main_window,
       read_file_payloads,
       open_files::take_open_files,
       write_text_file,
