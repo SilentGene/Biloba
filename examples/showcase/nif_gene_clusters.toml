@@ -1,8 +1,8 @@
 # Biloba project file
 notes = '''
 Nitrogen fixation (nif) gene clusters of 50 bacteria, lined up by nifH.
-Tree: GTDB R232 bac120, pruned to these genomes; taxonomy after GTDB (Pseudomonadota shown by class); completeness: CheckM2.
-Genes: NCBI annotation, about 5 kb upstream and 12 kb downstream of the nifH next to nifD. A nitrogenase component 1 gene behind nifE is named nifN, P-II genes nifI.
+Tree: GTDB R232 bac120, pruned.
+Genes: NCBI annotation, ~5 kb upstream and 12 kb downstream of the nifH next to nifD.
 '''
 
 [trees]
