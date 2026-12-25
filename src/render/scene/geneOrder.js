@@ -5,9 +5,9 @@ import {
   geneLabelBox,
   geneOutline,
   geneRowMetrics,
-  geneScaleBar,
   geneScaleFontSize,
   geneScaleOffset,
+  geneScaleTicks,
   geneShowsScale,
   geneStyle,
   geneTrackLayout,
@@ -21,7 +21,7 @@ const minLabelFontSize = 4;
 const capHeight = 0.72;
 
 // Gene clusters beside the tips (rectangular layout only): per tip a row of genes at one scale, the
-// line they lie on, their axis, and one scale bar below the last tip.
+// line they lie on, their axis, and one scale bar along the track below the last tip.
 export function createGeneOrderDrawing({
   addContent, drawLine, drawText, heatmapRowForLeaf, isRectangular, leafGap, leafHeatmapRowMap, leaves,
   positions, rectDatasetStartX, rectPoint, rowsBottom, scope, settings
@@ -78,16 +78,16 @@ export function createGeneOrderDrawing({
   }
 
   function drawScaleBar(left, scale, span) {
-    const bar = geneScaleBar(span);
-    if (!bar) return;
     const y = rowsBottom + geneScaleOffset(leafGap);
-    const right = left + bar.length * scale;
     const line = { strokeColor: ink, strokeWidth: 1, strokeCap: "butt", opacity: 1 };
-    drawLine([left, y], [right, y], line);
-    drawLine([left, y - 3], [left, y + 3], line);
-    drawLine([right, y - 3], [right, y + 3], line);
-    drawText(bar.label, [(left + right) / 2, y + 4 + geneScaleFontSize], {
-      fillColor: ink, fontFamily: settings.labelFont, fontSize: geneScaleFontSize, justification: "center"
+    drawLine([left, y], [left + span * scale, y], line);
+    geneScaleTicks(span, span * scale, (text) => textWidth(text, geneScaleFontSize)).forEach((tick) => {
+      const x = left + tick.left * scale;
+      drawLine([x, y - 3], [x, y + 3], line);
+      if (!tick.label) return;
+      drawText(tick.label, [x, y + 4 + geneScaleFontSize], {
+        fillColor: ink, fontFamily: settings.labelFont, fontSize: geneScaleFontSize, justification: "center"
+      });
     });
   }
 

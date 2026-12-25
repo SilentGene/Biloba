@@ -6,9 +6,10 @@ import { datasetEditableText } from "../src/datasets/editing.js";
 import { sheetCellIssue } from "../src/datasets/columnSchema.js";
 import { datasetShownInLayout, datasetTrackPixelSpan } from "../src/datasets/tracks.js";
 import {
-  geneAnchor, geneAxisTicks, geneClusters, geneColor, geneOutline, geneRowMetrics, geneScaleBar, geneStyle, geneTrackLayout
+  geneAnchor, geneAxisTicks, geneClusters, geneColor, geneOutline, geneRowMetrics, geneScaleTicks, geneStyle, geneTrackLayout
 } from "../src/datasets/geneOrder.js";
 import { inferLegendFromDataset } from "../src/model/legends.js";
+import { createGeneOrderDrawing } from "../src/render/scene/geneOrder.js";
 import { categoryPalettes } from "../src/utils/color.js";
 
 const header = "id\tgene\tstart\tend\tstrand\tdirection\tcolor";
@@ -145,10 +146,23 @@ test("outlines point the way the gene is read and stay between its ends", () => 
   }
 });
 
-test("scale bar lengths are round", () => {
-  assert.deepEqual(geneScaleBar(5200), { length: 2000, label: "2 kb" });
-  assert.deepEqual(geneScaleBar(900), { length: 200, label: "200 bp" });
-  assert.equal(geneScaleBar(0), null);
+test("the scale bar has round ticks along the whole track", () => {
+  const labelSpan = (label) => label.length * 6;
+  const labels = (span, length) => geneScaleTicks(span, length, labelSpan).map((tick) => tick.label);
+  assert.deepEqual(labels(5200, 420), ["0", "1", "2", "3", "4", "5 kb"]);
+  assert.deepEqual(labels(900, 420), ["0", "200", "400", "600", "800 bp"]);
+  assert.deepEqual(labels(2.4e6, 420), ["0", "0.5", "1", "1.5", "2 Mb"]);
+  for (const span of [1, 7, 999, 1000, 5200, 48000, 3.3e6]) {
+    for (const length of [20, 60, 420, 2000]) {
+      const ticks = geneScaleTicks(span, length, labelSpan);
+      assert.equal(ticks[0].left, 0);
+      assert.ok(ticks.at(-1).left <= span && ticks.at(-1).left >= span / 2, `${span} over ${length}`);
+      assert.match(ticks.at(-1).label, /^[\d.]+ (bp|kb|Mb)$/);
+    }
+  }
+  // Too narrow for every number: only the last tick keeps its label.
+  assert.deepEqual(labels(5200, 20), ["", "5 kb"]);
+  assert.deepEqual(geneScaleTicks(0, 420, labelSpan), []);
 });
 
 test("drawn only in the rectangular layout, as wide as track_width", () => {
@@ -156,6 +170,24 @@ test("drawn only in the rectangular layout, as wide as track_width", () => {
   assert.equal(datasetShownInLayout(info, "rectangular"), true);
   assert.equal(datasetShownInLayout(info, "circular"), false);
   assert.equal(datasetTrackPixelSpan([info], 30, 18), 250);
+});
+
+test("show_labels decides whether the gene names are written", () => {
+  const namesDrawn = (settings) => {
+    const names = [];
+    const info = dataset([["T1", "nifH", 1, 900, "1"], ["T1", "nifD", 1000, 1900, "1"]], settings);
+    createGeneOrderDrawing({
+      addContent() {}, drawLine() {}, drawText: (name) => names.push(name),
+      heatmapRowForLeaf: (leaf, rows) => rows.get(leaf.id),
+      leafHeatmapRowMap: ({ rows }) => new Map(rows.map((row) => [row.id, row])),
+      isRectangular: true, leafGap: 20, leaves: [{ id: "T1" }], positions: new Map([["T1", {}]]),
+      rectDatasetStartX: 0, rectPoint: () => [0, 0], rowsBottom: 0, settings: { labelFont: "Arial" },
+      scope: { Path: class {}, PointText: class { bounds = { width: 200 }; } }
+    }).drawGeneOrderDataset(info, 0);
+    return names;
+  };
+  assert.deepEqual(namesDrawn("show_scale = false"), ["nifH", "nifD"]);
+  assert.deepEqual(namesDrawn("show_scale = false\nshow_labels = false"), []);
 });
 
 test("the table editor checks gene order cells as the parser does", () => {

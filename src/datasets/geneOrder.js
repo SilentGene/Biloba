@@ -254,12 +254,34 @@ export function geneShowsScale(dataset) {
   return heatmapConfigBoolean(dataset.config?.axis || {}, "show_scale", true);
 }
 
-/** The scale bar shared by all rows: a round length of about a fifth of the track. */
-export function geneScaleBar(span) {
-  if (!(span > 0)) return null;
-  const length = Math.max(1, Math.round(niceStep(span, 5)));
-  const [unit, name] = length >= 1e6 ? [1e6, "Mb"] : length >= 1000 ? [1000, "kb"] : [1, "bp"];
-  return { length, label: `${shortNumber(length, unit)} ${name}` };
+/**
+ * The ticks of the scale bar shared by all rows, which runs along the whole track: round distances
+ * from its left end, the last one with the unit. Where the numbers do not fit, only the last tick has one.
+ * @param {number} span Bases across the track.
+ * @param {number} length The track's width in pixels.
+ * @param {(text: string) => number} labelSpan Width of a tick's label, in pixels.
+ * @returns {{ left: number, label: string }[]} `left`: bases from the left end.
+ */
+export function geneScaleTicks(span, length, labelSpan) {
+  if (!(span > 0)) return [];
+  const [unit, name] = span >= 1e6 ? [1e6, "Mb"] : span >= 1000 ? [1000, "kb"] : [1, "bp"];
+  const gap = 5;
+  const ticksFor = (count) => {
+    const step = Math.max(1, Math.round(niceStep(span, count)));
+    const last = Math.floor(span / step);
+    const ticks = Array.from({ length: last + 1 }, (_, index) => ({
+      left: index * step,
+      label: `${shortNumber(index * step, unit)}${index === last ? ` ${name}` : ""}`
+    }));
+    return { ticks, spacing: (step / span) * length };
+  };
+  for (let count = 8; count >= 2; count -= 1) {
+    const { ticks, spacing } = ticksFor(count);
+    if (ticks.length < 2) break;
+    if (ticks.every((tick) => labelSpan(tick.label) + gap <= spacing)) return ticks;
+  }
+  const { ticks } = ticksFor(2);
+  return ticks.map((tick, index) => (index === ticks.length - 1 ? tick : { ...tick, label: "" }));
 }
 
 /** Where the scale bar's line is, below the last tip. */

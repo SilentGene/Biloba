@@ -23,7 +23,7 @@ function GeneShapeOption({ shape, label }) {
 }
 
 // Settings of a gene order dataset: the gene the clusters are lined up by, the shape and color of
-// the genes, the line and axis of each cluster and the gene names.
+// the genes, the gene names, and the line and axis of each cluster.
 export function addGeneOrderSections({ config, dataset, flag, marginControl, sections, showToggle, update, t }) {
   if (dataset.type !== "GENE_ORDER") return;
   const defaults = geneOrderDefaults;
@@ -76,6 +76,17 @@ export function addGeneOrderSections({ config, dataset, flag, marginControl, sec
       )
     },
     {
+      key: "label", label: t("Gene names"), toggle: showToggle("label", "show_labels", true, t("Show gene names")), children: (
+        <>
+          <CompactRow label={t("Text")}>
+            <DatasetNumberInput label={t("Font size")} value={config("label", "label_font_size", defaults.label_font_size)} min={1} max={200} suffix="px" onChange={(value) => update("label", "label_font_size", value)} />
+            <DatasetSwatch label={t("Color")} value={config("label", "label_color", defaults.label_color)} onChange={(value) => update("label", "label_color", value)} />
+          </CompactRow>
+          <DatasetToggleRow label={t("Automatic text color")} checked={autoColor} onChange={(checked) => update("label", "label_color_auto", checked)} />
+        </>
+      )
+    },
+    {
       key: "colors", label: t("Colors"), children: <DatasetColumnStyles columns={genes} palette={palette} onPaletteChange={changeColors} />
     },
     {
@@ -92,17 +103,6 @@ export function addGeneOrderSections({ config, dataset, flag, marginControl, sec
           <DatasetToggleRow label={t("X axis for each cluster")} checked={showAxis} onChange={(checked) => update("axis", "show_axis", checked)} />
           {showAxis && <DatasetNumberControl label={t("Axis font size")} value={config("axis", "axis_font_size", defaults.axis_font_size)} min={1} max={100} suffix="px" onChange={(value) => update("axis", "axis_font_size", value)} />}
           <DatasetToggleRow label={t("Show scale bar")} checked={flag("axis", "show_scale", true)} onChange={(checked) => update("axis", "show_scale", checked)} />
-        </>
-      )
-    },
-    {
-      key: "label", label: t("Labels"), toggle: showToggle("label", "show_labels", true, t("Show labels")), children: (
-        <>
-          <CompactRow label={t("Text")}>
-            <DatasetNumberInput label={t("Font size")} value={config("label", "label_font_size", defaults.label_font_size)} min={1} max={200} suffix="px" onChange={(value) => update("label", "label_font_size", value)} />
-            <DatasetSwatch label={t("Color")} value={config("label", "label_color", defaults.label_color)} onChange={(value) => update("label", "label_color", value)} />
-          </CompactRow>
-          <DatasetToggleRow label={t("Automatic text color")} checked={autoColor} onChange={(checked) => update("label", "label_color_auto", checked)} />
         </>
       )
     }
