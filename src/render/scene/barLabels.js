@@ -6,7 +6,7 @@ import { labelOffsetFromConfig } from "./labelOffset.js";
 export function createBarLabelDrawing({
   drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular, offsetLabelPoint,
   radialHeatmapBoundaryAngle, radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX,
-  rectTop, settings
+  rowsTop, settings
 }) {
   function drawBarValueLabel(dataset, value, point, fillColor, options = {}) {
     const valueConfig = dataset.config?.value || {};
@@ -60,7 +60,7 @@ export function createBarLabelDrawing({
     const centerOffset = trackOffset + trackWidth / 2;
     if (isRectangular) {
       const x = rectDatasetStartX + centerOffset;
-      drawAlignedHeatmapColumnName(text, x, rectTop - 8 - clearance, "top", { fillColor, fontSize, offset, rotation });
+      drawAlignedHeatmapColumnName(text, x, rowsTop - 8 - clearance, "top", { fillColor, fontSize, offset, rotation });
       return;
     }
     const radius = radialTrackRadiusAtOffset(centerOffset, 0);

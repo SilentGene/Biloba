@@ -6,18 +6,18 @@ import { polar, radialLeafAngularGap } from "../../../layout/radial.js";
 export function usePointMapping({
   contentRotation, cx, cy, geometryLeafGap, geometryRectSlotCount, geometryUnrootedScale,
   isRectangular, isRooted, isSlanted, isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance,
-  positions, radialInner, radialLayoutScale, radialOuter, rectLeft, rectSlotCount, rectTop,
+  positions, radialInner, radialLayoutScale, radialOuter, rectHeight, rectLeft, rectSlotCount, rectTop,
   rectWidth, settings, tree, unrootedScale
 }) {
   return useMemo(() => createPointMapping({
     contentRotation, cx, cy, geometryLeafGap, geometryRectSlotCount, geometryUnrootedScale,
     isRectangular, isRooted, isSlanted, isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance,
-    positions, radialInner, radialLayoutScale, radialOuter, rectLeft, rectSlotCount, rectTop,
+    positions, radialInner, radialLayoutScale, radialOuter, rectHeight, rectLeft, rectSlotCount, rectTop,
     rectWidth, settings, tree, unrootedScale
   }), [
     contentRotation, cx, cy, geometryLeafGap, geometryRectSlotCount, geometryUnrootedScale,
     isRectangular, isRooted, isSlanted, isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance,
-    positions, radialInner, radialLayoutScale, radialOuter, rectLeft, rectSlotCount, rectTop,
+    positions, radialInner, radialLayoutScale, radialOuter, rectHeight, rectLeft, rectSlotCount, rectTop,
     rectWidth, settings, tree, unrootedScale
   ]);
 }
@@ -25,7 +25,7 @@ export function usePointMapping({
 export function createPointMapping({
   contentRotation, cx, cy, geometryLeafGap, geometryRectSlotCount, geometryUnrootedScale,
   isRectangular, isRooted, isSlanted, isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance,
-  positions, radialInner, radialLayoutScale, radialOuter, rectLeft, rectSlotCount, rectTop,
+  positions, radialInner, radialLayoutScale, radialOuter, rectHeight, rectLeft, rectSlotCount, rectTop,
   rectWidth, settings, tree, unrootedScale
 }) {
   function transformAroundCenter([x, y], rotation = 0, scaleX = 1, scaleY = 1) {
@@ -163,9 +163,15 @@ export function createPointMapping({
     return { start, end };
   }
 
+  // The heights the first and the last row are drawn at: what is placed above or below all tips
+  // (track titles, scale bars) starts from these, as rectTop and rectHeight are before the scaling.
+  const [rowsTop, rowsBottom] = [rectTop, rectTop + rectHeight].map((y) => (
+    isRectangular ? transformAroundCenter([rectLeft, y], 0, settings.layoutScaleX, settings.layoutScaleY)[1] : y
+  ));
+
   return {
     currentRadialLeafAngularGap, geometryPoint, nodePoint, radialArcPointsAlong, radialDirection,
     radialPoint, radialPointAtRadius, radialRadiusForPos, rectPoint, rectangularAncestorBranch,
-    rotateBoardPoint, transformAroundCenter, unrootedPoint
+    rotateBoardPoint, rowsBottom, rowsTop, transformAroundCenter, unrootedPoint
   };
 }

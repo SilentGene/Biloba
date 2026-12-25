@@ -24,7 +24,7 @@ const capHeight = 0.72;
 // line they lie on, their axis, and one scale bar below the last tip.
 export function createGeneOrderDrawing({
   addContent, drawLine, drawText, heatmapRowForLeaf, isRectangular, leafGap, leafHeatmapRowMap, leaves,
-  positions, rectDatasetStartX, rectHeight, rectPoint, rectTop, scope, settings
+  positions, rectDatasetStartX, rectPoint, rowsBottom, scope, settings
 }) {
   // Text widths at 100 px, measured once per text (gene names repeat in every row).
   const widths = new Map();
@@ -80,7 +80,7 @@ export function createGeneOrderDrawing({
   function drawScaleBar(left, scale, span) {
     const bar = geneScaleBar(span);
     if (!bar) return;
-    const y = rectTop + rectHeight + geneScaleOffset(leafGap);
+    const y = rowsBottom + geneScaleOffset(leafGap);
     const right = left + bar.length * scale;
     const line = { strokeColor: ink, strokeWidth: 1, strokeCap: "butt", opacity: 1 };
     drawLine([left, y], [right, y], line);

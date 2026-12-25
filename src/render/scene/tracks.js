@@ -15,7 +15,7 @@ import { msaTrackWidth } from "../../datasets/msa.js";
 export function createTrackDrawing({
   addContent, datasets, drawBarDataset, drawBinaryDataset, drawColoredStripDataset,
   drawGeneOrderDataset, drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap,
-  markDataset = (_dataset, draw) => draw(), outer, rectDatasetStartX, rectHeight, rectTop, scope, settings
+  markDataset = (_dataset, draw) => draw(), outer, rectDatasetStartX, rowsBottom, rowsTop, scope, settings
 }) {
   const attachEnabled = !isUnrooted && !(isRectangular && settings.invertTree);
 
@@ -75,8 +75,8 @@ export function createTrackDrawing({
         });
       } else {
         drawLine(
-          [rectDatasetStartX + trackOffset, rectTop],
-          [rectDatasetStartX + trackOffset, rectTop + rectHeight],
+          [rectDatasetStartX + trackOffset, rowsTop],
+          [rectDatasetStartX + trackOffset, rowsBottom],
           {
             strokeColor: dataset.color,
             strokeWidth: 8,

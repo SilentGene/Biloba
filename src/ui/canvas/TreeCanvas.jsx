@@ -92,11 +92,11 @@ export function TreeCanvas({
   const {
     currentRadialLeafAngularGap, geometryPoint, nodePoint, radialArcPointsAlong, radialDirection,
     radialPoint, radialPointAtRadius, radialRadiusForPos, rectPoint, rectangularAncestorBranch,
-    rotateBoardPoint, transformAroundCenter, unrootedPoint
+    rotateBoardPoint, rowsBottom, rowsTop, transformAroundCenter, unrootedPoint
   } = usePointMapping({
     contentRotation, cx, cy, geometryLeafGap, geometryRectSlotCount, geometryUnrootedScale,
     isRectangular, isRooted, isSlanted, isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance,
-    positions, radialInner, radialLayoutScale, radialOuter, rectLeft, rectSlotCount, rectTop,
+    positions, radialInner, radialLayoutScale, radialOuter, rectHeight, rectLeft, rectSlotCount, rectTop,
     rectWidth, settings, tree, unrootedScale
   });
 
@@ -160,8 +160,8 @@ export function TreeCanvas({
   const { collapsedDescriptionGeometry, getContentBounds } = useContentBounds({
     cladeAnnotations, collapsedMarkerPoints, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
     datasets, isRectangular, isUnrooted, leafGap, leafLabelTargets, links, nodeMeta, nodeSymbolStyle, nodes,
-    radialLayoutScale, rectDatasetStartX, rectHeight, rectLeft, rectTop, rectangularAncestorBranch,
-    nodeBars, rotateBoardPoint, settings, timeAxis, viewHeight, viewWidth
+    radialLayoutScale, rectDatasetStartX, rectLeft, rectangularAncestorBranch,
+    nodeBars, rotateBoardPoint, rowsBottom, rowsTop, settings, timeAxis, viewHeight, viewWidth
   });
 
   const { canvasPoint, fitViewport, getExportBounds, screenToWorld, shownViewport, zoomViewport } = useViewportFitting({
@@ -224,8 +224,8 @@ export function TreeCanvas({
     isUnrooted, labelRadius, labelStyleForNode, labelStyles, leafGap, leafLabelGeometry,
     leafLabelTargets, leaves, legends, links, maxDistance, nodeLabelValue, nodeMeta, nodeStyles,
     nodeSymbolStyle, nodes, notes, onNodeMenuAction, outer, positions, radialDirection, radialInner,
-    radialLayoutScale, radialOuter, rectAlignedLabelX, rectDatasetStartX, rectHeight, rectLabelX,
-    rectLeft, rectPoint, rectTop, rectWidth, rectangularAncestorBranch, refEl, scaleBarLength,
+    radialLayoutScale, radialOuter, rectAlignedLabelX, rectDatasetStartX, rectLabelX,
+    rectLeft, rectPoint, rectWidth, rectangularAncestorBranch, refEl, rowsBottom, rowsTop, scaleBarLength,
     scaleBarValue, scaleMenu, searchLeafIds, selectedTipId, selectedTipIds, setViewport, settings,
     nodeBars, radialPointAtRadius, shouldDrawNodeLabel, showScale, timeAxis, transformAroundCenter, tree, unrootedScale, viewHeight,
     // Where the view is going when a fit is pending, so the new scene is painted there at once.
