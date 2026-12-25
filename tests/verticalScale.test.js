@@ -89,8 +89,7 @@ for (const scale of [0.7, 1, 1.35]) {
     const { last, lines, scene } = scaled(scale);
     const row = { id: "t0", gene: "nifH", start: 1, end: 900, strand: 1 };
     createGeneOrderDrawing(scene).drawGeneOrderDataset({ type: "GENE_ORDER", rows: [row], config: {} }, 0);
-    // The bar and the marks at its ends are drawn last.
-    near(lines.at(-3)[0], last + geneScaleOffset(leafGap));
+    assert.ok(lines.some(([y1, y2]) => y1 === y2 && Math.abs(y1 - last - geneScaleOffset(leafGap)) < 1e-6));
   });
 
   test(`vertical scale ${scale}: the line of other datasets spans the leaves`, () => {

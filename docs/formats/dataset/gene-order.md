@@ -29,7 +29,7 @@ Colors, from strongest to weakest: the `color` column of a row, `gene_colors`, t
 | `midline_width` | Width of that line in pixels. Default 1. |
 | `show_axis` | true draws an x axis under each cluster with its positions in the genome; they count down when the cluster is turned round. Default false. |
 | `axis_font_size` | Size of the axis numbers; made smaller when a row is too low. Default 7. |
-| `show_scale` | true draws one scale bar for all rows below the last leaf. Default true. |
+| `show_scale` | true draws one scale bar for all rows below the last leaf, along the whole track. Default true. |
 | `show_labels` | true writes the gene names in the genes, where they fit. Default true. |
 | `label_font_size` | Largest size of the gene names. Default 9. |
 | `label_color` | Color of the gene names when label_color_auto is off. Default #000000. |
