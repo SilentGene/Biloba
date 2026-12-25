@@ -8,7 +8,7 @@ export function createHeatmapCellDrawing({ addContent, drawRadialProjectedCell, 
     const rowSpacing = heatmapRowSpacing(cellConfig);
     const shape = String(heatmapConfigValue(cellConfig, "shape", "rectangle")).toLowerCase();
     const widthFactor = Math.max(0.1, heatmapConfigNumber(cellConfig, "width_factor", 1));
-    const baseHeight = Math.max(4, leafGap - rowSpacing);
+    const baseHeight = Math.max(Math.min(4, leafGap), leafGap - rowSpacing);
     const maxTangentialWidth = options.trackRadius
       ? Math.max(4, options.trackRadius * radialLeafAngularGap() - rowSpacing)
       : Infinity;

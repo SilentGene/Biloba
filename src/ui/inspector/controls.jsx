@@ -187,12 +187,13 @@ export function PtInput({ value, min = 1, step = 1, onChange }) {
   );
 }
 
+// Finer steps below 1x, where half a step is a big change.
 export function ScaleInput({ value, onChange }) {
   return (
     <InputNumber
       value={value}
-      min={1}
-      step={0.5}
+      min={0.1}
+      step={value < 1 ? 0.1 : 0.5}
       changeOnWheel
       formatter={(input) => `${input ?? 1}x`}
       parser={(input) => input?.replace("x", "") || "1"}

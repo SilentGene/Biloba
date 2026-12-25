@@ -86,7 +86,7 @@ export function TreeCanvas({
     geometryRectSlotCount, geometryUnrootedScale, invertedRectLabelX, isRectangular, isSlanted,
     isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance, outer, positions, radialInner,
     radialLayoutScale, radialOuter, rectHeight, rectLabelX, rectLeft, rectSlotCount, rectTop,
-    rectWidth, showScale, unrootedScale
+    rectWidth, rowGap, showScale, unrootedScale
   } = useLayoutGeometry({ datasets, settings, tree, zoom });
 
   const {
@@ -159,7 +159,7 @@ export function TreeCanvas({
 
   const { collapsedDescriptionGeometry, getContentBounds } = useContentBounds({
     cladeAnnotations, collapsedMarkerPoints, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
-    datasets, isRectangular, isUnrooted, leafGap, leafLabelTargets, links, nodeMeta, nodeSymbolStyle, nodes,
+    datasets, isRectangular, isUnrooted, leafGap: rowGap, leafLabelTargets, links, nodeMeta, nodeSymbolStyle, nodes,
     radialLayoutScale, rectDatasetStartX, rectLeft, rectangularAncestorBranch,
     nodeBars, rotateBoardPoint, rowsBottom, rowsTop, settings, timeAxis, viewHeight, viewWidth
   });
@@ -221,7 +221,7 @@ export function TreeCanvas({
     cladeAnnotations, cladeLabelBounds, collapsedDescriptionGeometry, collapsedMarkerPoints,
     coloredRanges, contentRotation, cx, cy, datasetTrackBaseRadius, datasets, fitViewport,
     getExportBounds, highlightedIds, highlightedLeafIds, hoveredNodeId, hoveredScaleBar, hoveredTriangleMeta, incomingBranchOneThirdPoint, isRectangular, isRooted,
-    isUnrooted, labelRadius, labelStyleForNode, labelStyles, leafGap, leafLabelGeometry,
+    isUnrooted, labelRadius, labelStyleForNode, labelStyles, leafGap: rowGap, leafLabelGeometry,
     leafLabelTargets, leaves, legends, links, maxDistance, nodeLabelValue, nodeMeta, nodeStyles,
     nodeSymbolStyle, nodes, notes, onNodeMenuAction, outer, positions, radialDirection, radialInner,
     radialLayoutScale, radialOuter, rectAlignedLabelX, rectDatasetStartX, rectLabelX,

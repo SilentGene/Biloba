@@ -50,7 +50,7 @@ export function heatmapCellBodyWidth(dataset, leafGap) {
   const rowSpacing = heatmapRowSpacing(cellConfig);
   const shape = String(heatmapConfigValue(cellConfig, "shape", "rectangle")).toLowerCase();
   const widthFactor = Math.max(0.1, heatmapConfigNumber(cellConfig, "width_factor", 1));
-  const height = Math.max(4, leafGap - rowSpacing);
+  const height = Math.max(Math.min(4, leafGap), leafGap - rowSpacing);
   return ["rectangle", "rectangle_rounded"].includes(shape)
     ? Math.max(4, height * widthFactor)
     : height;
@@ -94,7 +94,7 @@ export function coloredStripTrackWidth(dataset) {
 export function binarySymbolMetrics(dataset, leafGap) {
   const symbolConfig = dataset.config?.symbol || {};
   const sizeFactor = Math.max(0.05, heatmapConfigNumber(symbolConfig, "size_factor", 1));
-  const size = Math.max(4, Math.min(leafGap * sizeFactor, leafGap * 2.4));
+  const size = Math.max(Math.min(4, leafGap), Math.min(leafGap * sizeFactor, leafGap * 2.4));
   const spacingFactor = Math.max(0, heatmapConfigNumber(symbolConfig, "spacing_factor", 0.2));
   return {
     size,

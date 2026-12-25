@@ -84,7 +84,12 @@ export function useLayoutGeometry({ datasets, settings, tree, zoom }) {
 
   const geometryLeafGap = geometryRectHeight / Math.max(geometryRectSlotCount - 1, 1);
 
-  const datasetTrackSpan = datasetTrackPixelSpan(datasets, settings.ringGap, leafGap, attachEnabled);
+  // The height a row of the dataset tracks may take. Rows closer than normal (a vertical scaling
+  // factor below 1) make the tracks lower, or they would cover each other; rows further apart do
+  // not make them higher.
+  const rowGap = isRectangular ? leafGap * Math.min(1, settings.layoutScaleY || 1) : leafGap;
+
+  const datasetTrackSpan = datasetTrackPixelSpan(datasets, settings.ringGap, rowGap, attachEnabled);
 
   const unrootedExtent = useMemo(() => {
     if (!unrooted.positions.size) return 1;
@@ -115,6 +120,6 @@ export function useLayoutGeometry({ datasets, settings, tree, zoom }) {
     geometryRectSlotCount, geometryUnrootedScale, invertedRectLabelX, isRectangular, isSlanted,
     isUnrooted, layout, leafGap, leaves, maxDepth, maxDistance, outer, positions, radialInner,
     radialLayoutScale, radialOuter, rectHeight, rectLabelX, rectLeft, rectSlotCount, rectTop,
-    rectWidth, showScale, unrootedScale
+    rectWidth, rowGap, showScale, unrootedScale
   };
 }
