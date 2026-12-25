@@ -47,7 +47,8 @@ where it is.
 The Library starts with one collection, **Examples**: projects that come with Biloba, to see what
 it can do or to start from. An example opens as an untitled copy: Save asks where to keep it, so
 the example itself never changes. Examples is an ordinary collection: rename it, add your own
-files to it, or delete it, and it does not come back. The web version shows Examples too, but
+files to it, or delete it. When an update of Biloba brings new examples, all examples are put back
+into it once, also those you deleted. The web version shows Examples too, but
 cannot change it; making and changing collections needs the desktop app.
 
 - **Create**: click **+** beside *Collections*, type a name and press Enter. A new collection goes

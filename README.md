@@ -77,6 +77,14 @@ Click a tree to open it in the web version, with every dataset, legend and setti
       <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
     </td>
   </tr>
+  <tr>
+    <td align="center" valign="top" colspan="2">
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/nif_gene_clusters.toml"><img src="docs/_static/examples/nif_gene_clusters.jpg" alt="Nitrogen fixation gene clusters across Bacteria" width="800"></a><br>
+      <b>Nitrogen fixation gene clusters across Bacteria</b><br>
+      <sub>The gene clusters around <i>nifH</i> in 50 bacterial genomes, lined up by that gene, beside taxonomy, genome completeness and GC content.</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/nif_gene_clusters.toml"><img alt="Open in the web version" src="https://img.shields.io/badge/%E2%96%B6%20Open-web%20version-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/nif_gene_clusters.toml"><code>nif_gene_clusters.toml</code></a>
+    </td>
+  </tr>
 </table>
 
 ## 📸 Screenshots

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 02:26+1000\n"
+"POT-Creation-Date: 2026-12-25 17:52+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -132,59 +132,60 @@ msgid ""
 "with Biloba, to see what it can do or to start from. An example opens as "
 "an untitled copy: Save asks where to keep it, so the example itself never"
 " changes. Examples is an ordinary collection: rename it, add your own "
-"files to it, or delete it, and it does not come back. The web version "
-"shows Examples too, but cannot change it; making and changing collections"
-" needs the desktop app."
+"files to it, or delete it. When an update of Biloba brings new examples, "
+"all examples are put back into it once, also those you deleted. The web "
+"version shows Examples too, but cannot change it; making and changing "
+"collections needs the desktop app."
 msgstr ""
 "树库一开始有一个分类：**示例**，里面是 Biloba "
-"自带的项目，可以用来了解它能做什么，或者在此基础上开始。示例会作为一个未命名的副本打开：保存时会询问存放位置，所以示例本身不会被改动。“示例”是一个普通的分类：可以改名、加入你自己的文件，也可以删除，删除后不会再出现。网页版也显示“示例”，但不能修改；建立和修改分类需要桌面版。"
+"自带的项目，可以用来了解它能做什么，或者在此基础上开始。示例会作为一个未命名的副本打开：保存时会询问存放位置，所以示例本身不会被改动。“示例”是一个普通的分类：可以改名、加入你自己的文件，也可以删除。当 Biloba 的更新带来新示例时，所有示例（包括你删除过的）会重新放回这个分类一次。网页版也显示“示例”，但不能修改；建立和修改分类需要桌面版。"
 
-#: ../../user-guide/library.md:53
+#: ../../user-guide/library.md:54
 msgid ""
 "**Create**: click **+** beside *Collections*, type a name and press "
 "Enter. A new collection goes to the end of the list."
 msgstr "**新建**：点 *分类* 旁边的 **+**，输入名称后按 Enter。新分类排在列表末尾。"
 
-#: ../../user-guide/library.md:55
+#: ../../user-guide/library.md:56
 msgid ""
 "**Reorder**: drag a collection by the handle at its left. With the handle"
 " focused, the arrow keys move it up and down."
 msgstr "**调整顺序**：按住分类左侧的拖动柄拖动。拖动柄获得焦点时，也可以用上下方向键移动。"
 
-#: ../../user-guide/library.md:57
+#: ../../user-guide/library.md:58
 msgid ""
 "**Rename**: double-click the collection, or use the pencil button above "
 "its files."
 msgstr "**重命名**：双击分类，或点它的文件列表上方的铅笔按钮。"
 
-#: ../../user-guide/library.md:58
+#: ../../user-guide/library.md:59
 msgid ""
 "**Delete**: the bin button above its files. Only the list goes; the files"
 " stay on disk."
 msgstr "**删除**：点文件列表上方的垃圾桶按钮。只删除这个列表，磁盘上的文件不受影响。"
 
-#: ../../user-guide/library.md:59
+#: ../../user-guide/library.md:60
 msgid "**Add files**, in any of these ways:"
 msgstr "**添加文件**，以下方式任选："
 
-#: ../../user-guide/library.md:60
+#: ../../user-guide/library.md:61
 msgid ""
 "**Add files** above the list picks files on disk without opening them. "
 "Their number of leaves shows once they have been opened."
 msgstr "列表上方的 **添加文件** 直接从磁盘选择文件，不必先打开。文件打开过一次之后才会显示末端数。"
 
-#: ../../user-guide/library.md:62
+#: ../../user-guide/library.md:63
 msgid ""
 "**Add to collection** (the folder with a +) of a file in Recent or in "
 "another collection lists every collection with a checkbox, and has a "
 "field to make a new one."
 msgstr "“最近”或其他分类中的文件，点它的 **添加到分类**（带 + 的文件夹图标），会列出所有分类及其勾选框，也可以在这里新建分类。"
 
-#: ../../user-guide/library.md:64
+#: ../../user-guide/library.md:65
 msgid "Drag a file from the list on the right onto a collection on the left."
 msgstr "把右侧列表中的文件拖到左侧的某个分类上。"
 
-#: ../../user-guide/library.md:65
+#: ../../user-guide/library.md:66
 msgid ""
 "The files open now are listed at the top of the Library window, and each "
 "one that has been saved can be added with its **Add to collection** "
@@ -192,22 +193,22 @@ msgid ""
 "it first."
 msgstr "树库窗口顶部列出当前打开的文件，保存过的文件都可以用它的 **添加到分类** 按钮加入分类。从未保存过的文件在磁盘上还没有位置，需要先保存。"
 
-#: ../../user-guide/library.md:68
+#: ../../user-guide/library.md:69
 msgid "**Remove a file**: the **×** of its row in the collection."
 msgstr "**移除文件**：点它在分类中那一行的 **×**。"
 
-#: ../../user-guide/library.md:70
+#: ../../user-guide/library.md:71
 msgid ""
 "The collections column shows the other collections a file is in. Opening "
 "or saving a file updates its date and number of leaves in every "
 "collection that holds it."
 msgstr "“分类”一列显示文件还属于哪些其他分类。打开或保存一个文件时，所有包含它的分类都会更新它的日期和末端数。"
 
-#: ../../user-guide/library.md:73
+#: ../../user-guide/library.md:74
 msgid "Search"
 msgstr "搜索"
 
-#: ../../user-guide/library.md:75
+#: ../../user-guide/library.md:76
 msgid ""
 "The box at the top of the Library's left column searches every file of "
 "Recent and of the collections, each once. A file is found when every word"
@@ -221,7 +222,7 @@ msgstr ""
 "而言）出现在它的备注中，这个文件就会被找到；不区分大小写。按文件名找到的文件排在前面；在备注中找到的，会在文件名下方显示匹配处前后的文字。点击左栏中的任一列表，或按"
 " Esc，即可结束搜索。"
 
-#: ../../user-guide/library.md:81
+#: ../../user-guide/library.md:82
 msgid ""
 "The notes searched are those saved in the file: projects are read when "
 "you start typing, each time the Library is opened, and only their start, "
@@ -233,11 +234,11 @@ msgstr ""
 "搜索的是文件中保存的备注：每次打开树库后开始输入时，才会读取各个项目，而且只读文件开头存放备注的部分，所以带有大树的项目不会被整个读入。上次保存之后新写的备注暂时搜不到。GitHub"
 " 仓库中的文件，以及网页版中除示例以外的所有文件，只能按文件名搜索。"
 
-#: ../../user-guide/library.md:86
+#: ../../user-guide/library.md:87
 msgid "Moved or deleted files"
 msgstr "移动或删除过的文件"
 
-#: ../../user-guide/library.md:88
+#: ../../user-guide/library.md:89
 msgid ""
 "When the Library is shown, it checks that its files still exist. A file "
 "that is gone is marked *File not found*. **Locate file** (the magnifier) "
@@ -249,11 +250,11 @@ msgstr ""
 "**重新定位文件**（放大镜按钮）选择它现在的位置，“最近”和所有分类都会改用新位置。GitHub "
 "仓库中的文件不做检查；打开一个已被删除的文件时会报错。"
 
-#: ../../user-guide/library.md:93
+#: ../../user-guide/library.md:94
 msgid "Backup and import"
 msgstr "备份与导入"
 
-#: ../../user-guide/library.md:95
+#: ../../user-guide/library.md:96
 msgid ""
 "**Backup library**, at the bottom right of the Library window, puts your "
 "trees and collections in one zip file, to back them up or move them to "
@@ -264,7 +265,7 @@ msgstr ""
 "文件，用于备份或迁移到另一台电脑。勾选要备份的分类，默认全部勾选。这个 zip 文件名为 "
 "`Biloba_library_<日期>.zip`，其中包含："
 
-#: ../../user-guide/library.md:99
+#: ../../user-guide/library.md:100
 msgid ""
 "a `library` folder with a copy of every tree and project file of those "
 "collections, each once, even when it is in several of them. Files with "
@@ -274,11 +275,11 @@ msgstr ""
 "一个 `library` "
 "文件夹：这些分类中每个进化树和项目文件的副本，同一个文件即使在多个分类中也只复制一次。来自不同文件夹的同名文件会被编号：`tree.nwk`、`tree-2.nwk`。"
 
-#: ../../user-guide/library.md:102
+#: ../../user-guide/library.md:103
 msgid "`library.json` beside it, listing the collections and their files."
 msgstr "旁边的 `library.json`：记录这些分类及其中的文件。"
 
-#: ../../user-guide/library.md:104
+#: ../../user-guide/library.md:105
 msgid ""
 "Examples are copied too, and so are files in a GitHub repository, which "
 "are downloaded while you are signed in to GitHub. A file that cannot be "
@@ -291,11 +292,11 @@ msgstr ""
 "GitHub 上的文件）不会放入 zip，在列表中保留原来的路径。导入后，所有被复制的文件都是你电脑上的文件，包括原来的示例和 GitHub "
 "文件。"
 
-#: ../../user-guide/library.md:109
+#: ../../user-guide/library.md:110
 msgid "Automatic backups"
 msgstr "自动备份"
 
-#: ../../user-guide/library.md:111
+#: ../../user-guide/library.md:112
 msgid ""
 "The same dialog can back up the library on a schedule. It is off until "
 "you switch on **Back up automatically**; the first time, Biloba asks for "
@@ -304,7 +305,7 @@ msgstr ""
 "同一个对话框也可以定期备份 Library。默认关闭，打开 **Back up "
 "automatically**（自动备份）后才会备份；首次打开时，Biloba 会请你选择存放备份的文件夹。然后选择："
 
-#: ../../user-guide/library.md:114
+#: ../../user-guide/library.md:115
 msgid ""
 "**How often**: every day, every 3 days, every week or every month. The "
 "first backup is made at once; later ones when one is due, at start or "
@@ -313,7 +314,7 @@ msgstr ""
 "**How often**（频率）：每天、每 3 天、每周或每月。第一次备份会立即进行；之后每当到期时，在启动时或 Biloba "
 "运行期间（每小时检查一次）进行备份。"
 
-#: ../../user-guide/library.md:116
+#: ../../user-guide/library.md:117
 msgid ""
 "**Delete old backups**: after 3, 5, 10 or 30 cycles, or never. Biloba "
 "keeps that many of the newest automatic backups in the folder and deletes"
@@ -322,7 +323,7 @@ msgstr ""
 "**Delete old backups**（删除历史备份）：3、5、10 或 30 个周期后，或从不。Biloba "
 "会在文件夹中保留相应数量的最新自动备份，并删除更早的备份。"
 
-#: ../../user-guide/library.md:119
+#: ../../user-guide/library.md:120
 msgid ""
 "An automatic backup holds the collections ticked in this dialog (a "
 "collection you make later is ticked) and is named "
@@ -335,36 +336,36 @@ msgstr ""
 "`Biloba_library_backup_<日期>.zip`。Biloba 只会删除这种文件名的文件，你自己保存的 zip "
 "文件和文件夹中的其他文件都不会被改动。如果备份失败（例如文件夹已被删除），Biloba 会提示一次，并在下次启动时重试。"
 
-#: ../../user-guide/library.md:125
+#: ../../user-guide/library.md:126
 msgid ""
 "**Import library** reads such a zip file and asks what to do with its "
 "collections:"
 msgstr "**Import library**（导入 Library）读取这样的 zip 文件，并询问如何处理其中的分类："
 
-#: ../../user-guide/library.md:127
+#: ../../user-guide/library.md:128
 msgid ""
 "**Append** adds them after your collections; a collection whose name you "
 "already use gets a number, as `Paper (2)`."
 msgstr "**Append**（追加）：把它们加在你现有分类之后；与已有分类同名的会加上编号，如 `Paper (2)`。"
 
-#: ../../user-guide/library.md:129
+#: ../../user-guide/library.md:130
 msgid ""
 "**Overwrite** removes your current collections first. Only the lists go; "
 "the files on disk are not touched."
 msgstr "**Overwrite**（覆盖）：先移除你现有的分类。只移除列表，磁盘上的文件不会被改动。"
 
-#: ../../user-guide/library.md:132
+#: ../../user-guide/library.md:133
 msgid ""
 "Then pick a folder: the trees are put in a new folder inside it, named "
 "after the zip file, and the imported collections point at them there. "
 "Nothing already on disk is overwritten."
 msgstr "然后选择一个文件夹：进化树会放进其中新建的、以 zip 文件命名的文件夹里，导入的分类指向那里的文件。磁盘上已有的文件不会被覆盖。"
 
-#: ../../user-guide/library.md:135
+#: ../../user-guide/library.md:136
 msgid "Where collections are kept"
 msgstr "分类保存在哪里"
 
-#: ../../user-guide/library.md:137
+#: ../../user-guide/library.md:138
 msgid ""
 "The desktop app keeps collections in `library.json` in its settings "
 "folder. The path is shown at the bottom of the Library; click it to show "
@@ -375,39 +376,39 @@ msgstr ""
 "桌面版把分类保存在设置文件夹中的 `library.json` 里。路径显示在树库底部，点击即可在文件管理器中显示这个文件。它是普通的 JSON "
 "文件，可以备份或复制到另一台电脑；请在关闭 Biloba 之后再复制，因为每次改动后 Biloba 都会重写这个文件。"
 
-#: ../../user-guide/library.md:142
+#: ../../user-guide/library.md:143
 msgid "System"
 msgstr "系统"
 
-#: ../../user-guide/library.md:142
+#: ../../user-guide/library.md:143
 msgid "Folder"
 msgstr "文件夹"
 
-#: ../../user-guide/library.md:144
+#: ../../user-guide/library.md:145
 msgid "Windows"
 msgstr "Windows"
 
-#: ../../user-guide/library.md:144
+#: ../../user-guide/library.md:145
 msgid "`%APPDATA%\\com.biloba.desktop`"
 msgstr "`%APPDATA%\\com.biloba.desktop`"
 
-#: ../../user-guide/library.md:145
+#: ../../user-guide/library.md:146
 msgid "macOS"
 msgstr "macOS"
 
-#: ../../user-guide/library.md:145
+#: ../../user-guide/library.md:146
 msgid "`~/Library/Application Support/com.biloba.desktop`"
 msgstr "`~/Library/Application Support/com.biloba.desktop`"
 
-#: ../../user-guide/library.md:146
+#: ../../user-guide/library.md:147
 msgid "Linux"
 msgstr "Linux"
 
-#: ../../user-guide/library.md:146
+#: ../../user-guide/library.md:147
 msgid "`~/.config/com.biloba.desktop`"
 msgstr "`~/.config/com.biloba.desktop`"
 
-#: ../../user-guide/library.md:148
+#: ../../user-guide/library.md:149
 msgid ""
 "If the file cannot be read, for example after a hand edit that broke it, "
 "Biloba starts a new library, with only the Examples collection, and keeps"
@@ -416,7 +417,7 @@ msgstr ""
 "如果这个文件无法读取（比如手动编辑时改坏了），Biloba 会新建一个只有“示例”分类的树库，并把原文件改名为 `library-"
 "unreadable-<number>.json` 留在同一文件夹中。"
 
-#: ../../user-guide/library.md:152
+#: ../../user-guide/library.md:153
 msgid ""
 "Recent is stored separately and holds at most twenty files. The web "
 "version keeps no collections: it has Recent and the Examples collection "

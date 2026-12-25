@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { exampleCollectionId, exampleCollectionName, exampleLibraryFiles, findExample, isExamplePath } from "../../examples.js";
+import { exampleCollectionName, findExample, isExamplePath } from "../../examples.js";
 import { useLanguage } from "../../i18n.jsx";
 import { t } from "../../i18nCore.js";
+import { hasNewExamples, rememberExamples, restoreExamples } from "../../exampleUpdates.js";
 import { isGitHubPath } from "../../io/githubPaths.js";
 import { isProjectPath } from "../../io/librarySearch.js";
 import { projectDatasetTypes } from "../../io/projectDatasetTypes.js";
@@ -39,8 +40,7 @@ import {
 // The library a new user starts with: one collection, Examples, holding the examples of
 // examples.js. Its name is translated when it is made; after that it is the user's.
 function examplesLibrary() {
-  const library = addCollection(emptyLibrary(), t(exampleCollectionName), { id: exampleCollectionId });
-  return addFilesToCollection(library, exampleCollectionId, exampleLibraryFiles());
+  return restoreExamples(emptyLibrary(), t(exampleCollectionName));
 }
 
 // Tauri rejects with the Rust error text, a plain string.
@@ -86,6 +86,11 @@ export function useLibrary({ showCanvasError, showCanvasWarning, setStatus }) {
         setLibrary(loaded);
         setLibraryPath(result.path || "");
         setLibraryStatus("ready");
+        // An update that brought new examples puts all of them back into the Examples collection.
+        if (result.content == null) rememberExamples();
+        else if (hasNewExamples()) {
+          changeLibrary((current) => restoreExamples(current, t(exampleCollectionName)), rememberExamples);
+        }
         if (result.setAside) {
           showCanvasWarning(
             t("The library could not be read, so a new one was started"),
@@ -107,17 +112,21 @@ export function useLibrary({ showCanvasError, showCanvasWarning, setStatus }) {
   }, []);
 
   // Applies a change (a function of io/library.js) and saves the result; writes run one after
-  // another so the last change is the one kept.
-  function changeLibrary(change) {
+  // another so the last change is the one kept. onSaved is called once the library holds the change.
+  function changeLibrary(change, onSaved) {
     if (!storage || statusRef.current !== "ready") return false;
     const current = libraryRef.current;
     const next = change(current);
-    if (next === current) return false;
+    if (next === current) {
+      onSaved?.();
+      return false;
+    }
     libraryRef.current = next;
     setLibrary(next);
     const text = serializeLibrary(next);
     writeQueueRef.current = writeQueueRef.current
       .then(() => storage.write(text))
+      .then(() => onSaved?.())
       .catch((error) => showCanvasError(t("Could not save the library: {message}", { message: errorText(error) })));
     return true;
   }

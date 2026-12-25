@@ -2,7 +2,8 @@ import { msg } from "./i18nCore.js";
 
 // The examples that come with Biloba: the files of the Examples collection, which the Library
 // starts with (useLibrary). The desktop app creates it only while there is no library.json yet, so
-// it is an ordinary collection the user may rename or delete; the web version, which keeps no
+// it is an ordinary collection the user may rename or delete; a version that adds examples puts
+// them all back once (exampleUpdates.js); the web version, which keeps no
 // collections, always shows it. A collection names an example by the path "example:<id>". Each is
 // loaded only when opened (a separate chunk of the build) and opened without a path, like an
 // `?open=` link: it is not added to Recent, and Ctrl+S asks where to save a copy. leafCount (the
@@ -45,6 +46,14 @@ export const exampleFiles = [
     title: msg("Dated tree of Bacteria on the geological time scale"),
     description: msg("Bacteria, mitochondria and plastids in a rectangular time tree, with node age intervals, branches colored by lifestyle, and the Great Oxidation Event"),
     load: () => import("../examples/showcase/bacteria_timetree.toml?raw").then((module) => module.default)
+  },
+  {
+    id: "nif-gene-clusters",
+    fileName: "nif_gene_clusters.toml",
+    leafCount: 50,
+    title: msg("Nitrogen fixation gene clusters across Bacteria"),
+    description: msg("Bacterial genomes in a rectangular layout, with their gene clusters lined up by nifH, beside taxonomy, genome completeness and GC content"),
+    load: () => import("../examples/showcase/nif_gene_clusters.toml?raw").then((module) => module.default)
   }
 ];
 

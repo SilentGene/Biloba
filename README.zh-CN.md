@@ -77,6 +77,14 @@ Windows、macOS 和 Linux 的安装包在 [Releases 页面](https://github.com/S
       <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/methanogen_MAGs.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/methanogen_MAGs.toml"><code>methanogen_MAGs.toml</code></a>
     </td>
   </tr>
+  <tr>
+    <td align="center" valign="top" colspan="2">
+      <p><a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/nif_gene_clusters.toml"><img src="docs/_static/examples/nif_gene_clusters.jpg" alt="细菌固氮基因簇" width="800"></a><br>
+      <b>细菌固氮基因簇</b><br>
+      <sub>50 个细菌基因组中 <i>nifH</i> 上下游的基因簇，以该基因对齐，并展示分类、基因组完整度和 GC 含量。</sub></p>
+      <a href="https://silentgene.github.io/Biloba/app/?open=examples/showcase/nif_gene_clusters.toml"><img alt="在网页版中打开" src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80-%E7%BD%91%E9%A1%B5%E7%89%88-2f6f9f?style=flat-square" align="absmiddle"></a> <a href="examples/showcase/nif_gene_clusters.toml"><code>nif_gene_clusters.toml</code></a>
+    </td>
+  </tr>
 </table>
 
 ## 📸 界面截图
