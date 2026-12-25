@@ -4933,6 +4933,12 @@ textarea {
   text-decoration: underline dotted;
 }
 
+.dataset-sheet-go-to {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .dataset-sheet-status-error {
   color: #b03030;
 }

@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Button, Checkbox, Dropdown, Input, Modal, Radio, Select, Tooltip } from "antd";
+import { Button, Checkbox, Dropdown, Input, InputNumber, Modal, Popover, Radio, Select, Tooltip } from "antd";
 import { useLanguage } from "../../i18n.jsx";
 import { sheetColumn, sheetSchema } from "../../datasets/columnSchema.js";
 import { ColorByValueIcon, ColumnAppendIcon } from "./sheetIcons.jsx";
@@ -72,6 +72,60 @@ export function ColorByValueButton({ api, onOpen }) {
     <Tooltip title={t("Give every distinct value of a column its own color")} mouseEnterDelay={0.5}>
       <Button type="text" size="small" className="dataset-sheet-tool" icon={<ColorByValueIcon />} onClick={onOpen}>{t("Color by value")}</Button>
     </Tooltip>
+  );
+}
+
+// Asks for a row number and selects that row's cell in the active column. Opened from the status
+// line or with Ctrl+G in the table.
+export function GoToRowButton({ api, open, onOpenChange }) {
+  const { t } = useLanguage();
+  const inputRef = useRef(null);
+  const count = api.sheet.rows.length;
+  const [value, setValue] = useState(null);
+
+  function close() {
+    onOpenChange(false);
+    api.focusGrid();
+  }
+
+  function go() {
+    if (!Number.isFinite(value)) return;
+    // A number past either end goes to the first or last row.
+    const cell = { row: Math.min(Math.max(1, Math.round(value)), count) - 1, column: api.selection.focus.column };
+    api.setSelection({ anchor: cell, focus: cell, reveal: true });
+    close();
+  }
+
+  function onKeyDown(event) {
+    if (event.key !== "Enter" && event.key !== "Escape") return;
+    // Neither key may reach the dataset's window, which Escape would close.
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === "Enter") go();
+    else close();
+  }
+
+  return (
+    <Popover
+      trigger="click"
+      placement="topLeft"
+      open={open}
+      onOpenChange={onOpenChange}
+      afterOpenChange={(shown) => {
+        if (!shown) return;
+        setValue(null);
+        inputRef.current?.focus();
+      }}
+      destroyOnHidden
+      content={(
+        <div className="dataset-sheet-go-to" onKeyDown={onKeyDown}>
+          <InputNumber ref={inputRef} size="small" controls={false} precision={0} value={value} placeholder={`1–${count}`} aria-label={t("Go to row")} onChange={setValue} />
+          <Button size="small" type="primary" disabled={!Number.isFinite(value)} onClick={go}>{t("Go")}</Button>
+        </div>
+      )}
+    >
+      <button type="button" title="Ctrl+G" disabled={!count}>{t("Go to row")}</button>
+    </Popover>
   );
 }
 

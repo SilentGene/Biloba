@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.6.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 10:16+1000\n"
+"POT-Creation-Date: 2026-12-25 23:41+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -52,7 +52,8 @@ msgid ""
 "give it a name; the table opens with the type's columns and no rows. "
 "**Import dataset file…** in the same window opens a dataset file instead."
 msgstr ""
-"**新数据集**：点击 *数据集* 旁边的 **+**。选一个类型（分为树的样式、末端旁的轨道和时间轴三组）并起个名字；表格打开时带有该类型的列，没有数据行。同一窗口里的 "
+"**新数据集**：点击 *数据集* 旁边的 "
+"**+**。选一个类型（分为树的样式、末端旁的轨道和时间轴三组）并起个名字；表格打开时带有该类型的列，没有数据行。同一窗口里的 "
 "**导入数据集文件…** 用来打开已有的数据集文件。"
 
 #: ../../user-guide/dataset-table.md:17
@@ -102,87 +103,102 @@ msgstr "按键"
 msgid "What they do"
 msgstr "作用"
 
-#: ../../user-guide/dataset-table.md:37
+#: ../../user-guide/dataset-table.md:35
 msgid "Arrow keys, Tab, Enter"
 msgstr "方向键、Tab、Enter"
 
-#: ../../user-guide/dataset-table.md:37
+#: ../../user-guide/dataset-table.md:35
 msgid "Move the selection (with Shift: Tab and Enter go back)"
 msgstr "移动选区（按住 Shift 时，Tab 和 Enter 往回移动）"
 
-#: ../../user-guide/dataset-table.md:38
+#: ../../user-guide/dataset-table.md:35
 msgid "Shift+arrow keys"
 msgstr "Shift+方向键"
 
-#: ../../user-guide/dataset-table.md:38
+#: ../../user-guide/dataset-table.md:35
 msgid "Grow the selection"
 msgstr "扩大选区"
 
-#: ../../user-guide/dataset-table.md:39
+#: ../../user-guide/dataset-table.md:35
 msgid "Ctrl+arrow keys, Ctrl+Home, Ctrl+End"
 msgstr "Ctrl+方向键、Ctrl+Home、Ctrl+End"
 
-#: ../../user-guide/dataset-table.md:39
+#: ../../user-guide/dataset-table.md:35
 msgid "Go to the edge of the table"
 msgstr "跳到表格边缘"
 
-#: ../../user-guide/dataset-table.md:40
+#: ../../user-guide/dataset-table.md:35
 msgid "Typing"
 msgstr "直接输入"
 
-#: ../../user-guide/dataset-table.md:40
+#: ../../user-guide/dataset-table.md:35
 msgid "Replaces the cell's value"
 msgstr "替换单元格中的值"
 
-#: ../../user-guide/dataset-table.md:41
+#: ../../user-guide/dataset-table.md:35
 msgid "F2 or double-click"
 msgstr "F2 或双击"
 
-#: ../../user-guide/dataset-table.md:41
+#: ../../user-guide/dataset-table.md:35
 msgid "Edits the value that is there"
 msgstr "编辑单元格中已有的值"
 
-#: ../../user-guide/dataset-table.md:42
+#: ../../user-guide/dataset-table.md:35
 msgid "Enter / Tab, Esc"
 msgstr "Enter / Tab、Esc"
 
-#: ../../user-guide/dataset-table.md:42
+#: ../../user-guide/dataset-table.md:35
 msgid "Keep the edit and move on / leave it"
 msgstr "保留编辑并移到下一格 / 放弃编辑"
 
-#: ../../user-guide/dataset-table.md:43
+#: ../../user-guide/dataset-table.md:35
 msgid "Delete, Backspace"
 msgstr "Delete、Backspace"
 
-#: ../../user-guide/dataset-table.md:43
+#: ../../user-guide/dataset-table.md:35
 msgid "Clear the selected cells"
 msgstr "清空选中的单元格"
 
-#: ../../user-guide/dataset-table.md:44
+#: ../../user-guide/dataset-table.md:35
 msgid "Ctrl+C, Ctrl+X, Ctrl+V"
 msgstr "Ctrl+C、Ctrl+X、Ctrl+V"
 
-#: ../../user-guide/dataset-table.md:44
+#: ../../user-guide/dataset-table.md:35
 msgid "Copy, cut and paste"
 msgstr "复制、剪切和粘贴"
 
-#: ../../user-guide/dataset-table.md:45
+#: ../../user-guide/dataset-table.md:35
 msgid "Ctrl+D"
 msgstr "Ctrl+D"
 
-#: ../../user-guide/dataset-table.md:45
+#: ../../user-guide/dataset-table.md:35
 msgid "Fill down: copy the top row of the selection into the rows below it"
 msgstr "向下填充：把选区第一行复制到下面的各行"
 
-#: ../../user-guide/dataset-table.md:46
+#: ../../user-guide/dataset-table.md:35
+msgid "Ctrl+G"
+msgstr "Ctrl+G"
+
+#: ../../user-guide/dataset-table.md:35
+msgid "Go to a row by its number"
+msgstr "按行号跳到某一行"
+
+#: ../../user-guide/dataset-table.md:35
 msgid "Ctrl+Z, Ctrl+Y"
 msgstr "Ctrl+Z、Ctrl+Y"
 
-#: ../../user-guide/dataset-table.md:46
+#: ../../user-guide/dataset-table.md:35
 msgid "Undo and redo inside the table"
 msgstr "在表格内撤销和重做"
 
-#: ../../user-guide/dataset-table.md:48
+#: ../../user-guide/dataset-table.md:49
+msgid ""
+"**Go to row** in the status bar under the table does the same as Ctrl+G: "
+"type a row number and press Enter to select that row in the current "
+"column."
+msgstr "表格下方状态栏里的 **跳到行** 与 Ctrl+G 相同：输入行号后按 Enter，选中该行在当前列的单元格。"
+
+#: ../../user-guide/dataset-table.md:52
 msgid ""
 "Above the table are buttons to undo and redo, add a row at the end, "
 "insert rows above the selection and delete the selected rows. A right "
@@ -190,11 +206,11 @@ msgid ""
 "below."
 msgstr "表格上方有撤销、重做、在末尾添加一行、在选区上方插入行和删除选中行的按钮。在单元格或列名上单击右键会打开一个菜单，包含这些操作以及下面介绍的工具。"
 
-#: ../../user-guide/dataset-table.md:52
+#: ../../user-guide/dataset-table.md:56
 msgid "Pasting"
 msgstr "粘贴"
 
-#: ../../user-guide/dataset-table.md:54
+#: ../../user-guide/dataset-table.md:58
 msgid ""
 "Copied cells are pasted with the selected cell as their top-left corner, "
 "and the table grows when the block reaches past its last row. When the "
@@ -209,11 +225,11 @@ msgstr ""
 "列，或者所有名称都是该类型的列），会按名称对应各列，顺序不限；表格中没有的名称会添加为新列，Biloba "
 "不读取的列会列出来。没有表头时，超出最后一列的单元格会被舍弃；但在 heatmap、bar 和 binary 数据集中，它们会成为新的数据列。"
 
-#: ../../user-guide/dataset-table.md:61
+#: ../../user-guide/dataset-table.md:65
 msgid "Filling"
 msgstr "填充"
 
-#: ../../user-guide/dataset-table.md:63
+#: ../../user-guide/dataset-table.md:67
 msgid ""
 "The small square at the bottom right of the selection is the fill handle."
 " Drag it down, up or sideways to repeat the selected cells over the cells"
@@ -221,7 +237,7 @@ msgid ""
 "beside it has values."
 msgstr "选区右下角的小方块是填充柄。向下、向上或向两侧拖动它，会把选中的单元格重复填到拖过的单元格中。双击填充柄会一直向下填充，直到旁边一列没有值为止。"
 
-#: ../../user-guide/dataset-table.md:67
+#: ../../user-guide/dataset-table.md:71
 msgid ""
 "**Color by value** (in the toolbar and the right-click menu) gives every "
 "distinct value of one column its own color in a color column, for example"
@@ -233,11 +249,11 @@ msgstr ""
 "**按值配色**（在工具栏和右键菜单中）会为某一列的每个不同取值在颜色列中分配一种颜色，例如每个门一种颜色。可以选择预设调色板或色盲友好的调色板；除非勾选"
 " **替换表格中已有的颜色**，表格中已有的颜色会保留。在颜色单元格上，右键菜单还可以把这个颜色用到标签相同的每一行。"
 
-#: ../../user-guide/dataset-table.md:73
+#: ../../user-guide/dataset-table.md:77
 msgid "Columns"
 msgstr "列"
 
-#: ../../user-guide/dataset-table.md:75
+#: ../../user-guide/dataset-table.md:79
 msgid ""
 "**Add column** adds one of the type's optional columns that the table "
 "does not have yet. In heatmap, bar and binary datasets it adds a data "
@@ -248,11 +264,11 @@ msgstr ""
 "**添加列** 会添加该类型中表格还没有的可选列。在 heatmap、bar 和 binary "
 "数据集中，它会添加一个数据列；数据列可以在列名的右键菜单中重命名和删除。`id` 列以及每一行都必需的列不能删除。"
 
-#: ../../user-guide/dataset-table.md:80
+#: ../../user-guide/dataset-table.md:84
 msgid "What the table checks"
 msgstr "表格会检查什么"
 
-#: ../../user-guide/dataset-table.md:82
+#: ../../user-guide/dataset-table.md:86
 msgid ""
 "Cells show their values the way Biloba reads them: color cells with a "
 "swatch, columns with a fixed set of values (font styles, shapes, "
@@ -263,7 +279,7 @@ msgstr ""
 "读取的方式显示值：颜色单元格带色块，只有固定几种取值的列（字体样式、形状、`true`/`false`）可以从列表中选择。在 `id` "
 "列中输入时，会提示当前显示的树的末端名称。"
 
-#: ../../user-guide/dataset-table.md:86
+#: ../../user-guide/dataset-table.md:90
 msgid ""
 "A value that Biloba would refuse, so that the dataset cannot be applied, "
 "is marked as an error; a value that would be ignored is marked as a "
@@ -274,11 +290,11 @@ msgstr ""
 "Biloba "
 "会拒绝、导致数据集无法应用的值会标为错误；会被忽略的值会标为警告。把鼠标指向标出的单元格可以看到原因。表格下方的状态栏会统计错误和警告的数目；点击数目会跳到下一个，并显示问题所在。"
 
-#: ../../user-guide/dataset-table.md:91
+#: ../../user-guide/dataset-table.md:95
 msgid "The table and the tree"
 msgstr "表格与树"
 
-#: ../../user-guide/dataset-table.md:93
+#: ../../user-guide/dataset-table.md:97
 msgid ""
 "A dot before a row's number shows whether the row matches a leaf or clade"
 " of the shown tree, and the toolbar counts the rows that match. **Add all"
@@ -288,7 +304,7 @@ msgstr ""
 "行号前的圆点表示这一行是否匹配当前显示的树上的某个末端或 clade，工具栏会统计匹配的行数。**添加所有末端** "
 "会按树中的顺序，为每个还没有行的末端添加一行，只剩其他列需要填写。"
 
-#: ../../user-guide/dataset-table.md:97
+#: ../../user-guide/dataset-table.md:101
 msgid ""
 "In the table of a new dataset, while **Show on tree** is on, the tree is "
 "drawn with the table as it is, a moment after each edit, before the "

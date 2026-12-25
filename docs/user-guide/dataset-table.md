@@ -43,7 +43,11 @@ scrolls sideways.
 | Delete, Backspace | Clear the selected cells |
 | Ctrl+C, Ctrl+X, Ctrl+V | Copy, cut and paste |
 | Ctrl+D | Fill down: copy the top row of the selection into the rows below it |
+| Ctrl+G | Go to a row by its number |
 | Ctrl+Z, Ctrl+Y | Undo and redo inside the table |
+
+**Go to row** in the status bar under the table does the same as Ctrl+G: type a row number and
+press Enter to select that row in the current column.
 
 Above the table are buttons to undo and redo, add a row at the end, insert rows above the
 selection and delete the selected rows. A right click on a cell or column name opens a menu

@@ -8,7 +8,7 @@ import { normalizeRange } from "./sheetLayout.js";
 import { SheetGrid } from "./SheetGrid.jsx";
 import { useSheetHistory } from "./useSheetHistory.js";
 import { useCellKinds } from "./cellKinds.jsx";
-import { AddColumnButton, ColorByValueButton, ColorByValueDialog, RenameColumnDialog, useSheetContextMenu } from "./SheetMenus.jsx";
+import { AddColumnButton, ColorByValueButton, ColorByValueDialog, GoToRowButton, RenameColumnDialog, useSheetContextMenu } from "./SheetMenus.jsx";
 import { RowAppendIcon, RowDeleteIcon, RowInsertAboveIcon } from "./sheetIcons.jsx";
 
 const start = { row: 0, column: 0 };
@@ -107,11 +107,22 @@ export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolba
   const api = { sheet, commit, selection, setSelection, range, showNotice, focusGrid };
   const [colorOpen, setColorOpen] = useState(false);
   const [renaming, setRenaming] = useState(null);
+  const [goToOpen, setGoToOpen] = useState(false);
   const { onContextMenu, menuNode } = useSheetContextMenu(api, { onColorByValue: () => setColorOpen(true), onRename: setRenaming });
   const rowsSelected = range.bottom - range.top + 1;
 
+  function onKeyDown(event) {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === "g") {
+      event.preventDefault();
+      event.stopPropagation();
+      if (sheet.rows.length) setGoToOpen(true);
+      return;
+    }
+    keepTableKeys(event);
+  }
+
   return (
-    <div className="dataset-sheet" onKeyDown={keepTableKeys}>
+    <div className="dataset-sheet" onKeyDown={onKeyDown}>
       <div className="dataset-sheet-toolbar" role="toolbar">
         <ToolButton icon={<Undo2 size={16} strokeWidth={1.8} />} label={t("Undo")} onClick={() => { undo(); focusGrid(); }} disabled={!canUndo} />
         <ToolButton icon={<Redo2 size={16} strokeWidth={1.8} />} label={t("Redo")} onClick={() => { redo(); focusGrid(); }} disabled={!canRedo} />
@@ -151,6 +162,7 @@ export default function DatasetSheetEditor({ initialSheet, onSheetChange, toolba
       <RenameColumnDialog column={renaming} api={api} onClose={() => setRenaming(null)} />
       <div className="dataset-sheet-status">
         <span>{t("{rows} rows × {columns} columns", { rows: rowsWithData, columns: sheet.columns.length })}</span>
+        <GoToRowButton api={api} open={goToOpen} onOpenChange={setGoToOpen} />
         {cells.errors > 0 && (
           <button type="button" className="dataset-sheet-status-error" onClick={() => goToIssue("error")}>
             {cells.errors === 1 ? t("1 error") : t("{count} errors", { count: cells.errors })}
