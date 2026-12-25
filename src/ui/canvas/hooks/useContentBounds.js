@@ -8,7 +8,7 @@ import { barAxisFontSize, barAxisPosition } from "../../../datasets/barAxis.js";
 export function useContentBounds({
   cladeAnnotations, collapsedMarkerPoints, cx, cy, datasetTrackBaseRadius, datasetTrackSpan,
   datasets, isRectangular, isUnrooted, leafGap, leafLabelTargets, links, nodeMeta, nodeSymbolStyle, nodes,
-  radialLayoutScale, rectDatasetStartX, rectHeight, rectLeft, rectTop, rectangularAncestorBranch,
+  radialLayoutScale, rectDatasetStartX, rectLeft, rectangularAncestorBranch, rowsBottom, rowsTop,
   nodeBars = null, rotateBoardPoint, settings, timeAxis = null, viewHeight, viewWidth
 }) {
   function heatmapColnameBoundsPadding(position) {
@@ -163,9 +163,9 @@ export function useContentBounds({
     if (isRectangular) {
       addBox(
         rectLeft - 12,
-        rectTop - 52 - Math.max(heatmapColnameBoundsPadding("top"), msaBoundsPadding("top"), barAxisBoundsPadding("top")),
+        rowsTop - 52 - Math.max(heatmapColnameBoundsPadding("top"), msaBoundsPadding("top"), barAxisBoundsPadding("top")),
         rectDatasetStartX + datasetTrackSpan + 64,
-        rectTop + rectHeight + 24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"), barAxisBoundsPadding("bottom"), geneScaleBoundsPadding())
+        rowsBottom + 24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"), barAxisBoundsPadding("bottom"), geneScaleBoundsPadding())
       );
     } else if (isUnrooted) {
       nodes.forEach((node) => addBox(node.x - 16, node.y - 16, node.x + 16, node.y + 16));

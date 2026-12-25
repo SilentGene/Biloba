@@ -16,7 +16,7 @@ export function createHeatmapDrawing({
   drawRadialHeatmapColumnName, drawRectangularHeatmapCell, heatmapRowForLeaf, isRectangular,
   isUnrooted, leafGap, leafHeatmapRowMap, leaves, positions, radialDirection,
   radialHeatmapBoundaryAngle, radialLeafAngularGap, radialTrackPoint, radialTrackRadiusAtOffset,
-  rectDatasetStartX, rectHeight, radialLeafStartRadius, rectLeafStartX, rectPoint, rectTop, scope, settings
+  rectDatasetStartX, radialLeafStartRadius, rectLeafStartX, rectPoint, rowsBottom, rowsTop, scope, settings
 }) {
   function drawHeatmapBackground(dataset, trackStart, trackWidth) {
     const backgroundColor = String(heatmapConfigValue(dataset.config?.general || {}, "background_color", "") || "").trim();
@@ -60,8 +60,8 @@ export function createHeatmapDrawing({
     if (isRectangular) {
       const x = rectDatasetStartX + centerOffset;
       const boundaryY = position === "bottom"
-        ? rectTop + rectHeight + distance
-        : rectTop - distance;
+        ? rowsBottom + distance
+        : rowsTop - distance;
       drawAlignedHeatmapColumnName(column, x, boundaryY, position, {
         fillColor,
         fontSize,

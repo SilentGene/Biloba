@@ -30,7 +30,7 @@ export function rectangularBarAxisExtent(fontSize) {
 export function createBarDrawing({
   addContent, drawBarColumnLabel, drawBarValueLabel, drawHeatmapBackground, drawLine,
   drawRadialAnnularSector, drawText, heatmapRowForLeaf, leafGap, leafHeatmapRowMap, leaves, positions,
-  rectDatasetStartX, rectHeight, rectPoint, rectTop, scope, settings
+  rectDatasetStartX, rectPoint, rowsBottom, rowsTop, scope, settings
 }) {
   function drawRectangularBarSegment(x, y, width, height, fillColor, borderWidth, borderColor) {
     if (width <= 0 || height <= 0) return;
@@ -138,11 +138,11 @@ export function createBarDrawing({
     const axisPosition = barAxisPosition(dataset);
     // A title above a top axis keeps clear of its numbers.
     const titlePlacement = showAxis && rowsExtent && axisPosition === "top"
-      ? { clearance: Math.max(0, rectTop - 8 - (rowsExtent.top - rectangularBarAxisExtent(axisFontSize) - 4)) }
+      ? { clearance: Math.max(0, rowsTop - 8 - (rowsExtent.top - rectangularBarAxisExtent(axisFontSize) - 4)) }
       : {};
     drawHeatmapBackground(dataset, trackStart, trackSpan);
     if (showGrid && rowsExtent) drawRectangularBarGrid(panels, trackWidth, axisFontSize, rowsExtent, showBaseline ? trackStart : null);
-    if (showBaseline) drawLine([rectDatasetStartX + trackStart, rectTop], [rectDatasetStartX + trackStart, rectTop + rectHeight], {
+    if (showBaseline) drawLine([rectDatasetStartX + trackStart, rowsTop], [rectDatasetStartX + trackStart, rowsBottom], {
       strokeColor: borderColor,
       strokeWidth: Math.max(0.6, borderWidth || 0.8),
       opacity: 0.42,

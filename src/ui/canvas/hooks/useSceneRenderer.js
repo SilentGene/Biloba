@@ -50,7 +50,7 @@ export function useSceneRenderer({
   labelStyleForNode, labelStyles, leafGap, leafLabelGeometry, leafLabelTargets, leaves, legends,
   links, maxDistance, nodeBars = null, nodeLabelValue, nodeMeta, nodeStyles, nodeSymbolStyle, nodes, notes = "", onNodeMenuAction,
   outer, positions, radialDirection, radialInner, radialLayoutScale, radialOuter, rectAlignedLabelX,
-  rectDatasetStartX, rectHeight, rectLabelX, rectLeft, rectPoint, rectTop, rectWidth,
+  rectDatasetStartX, rectLabelX, rectLeft, rectPoint, rectWidth, rowsBottom, rowsTop,
   radialPointAtRadius, rectangularAncestorBranch, refEl, scaleBarLength, scaleBarValue, scaleMenu, searchLeafIds = noSearch,
   selectedTipId, selectedTipIds, setViewport, settings, shouldDrawNodeLabel, showScale, timeAxis = null, transformAroundCenter, tree,
   unrootedScale, viewHeight, viewSizeMeasured = true, viewWidth, viewport, visibleLabelEvery, zoom, zoomViewport
@@ -170,13 +170,13 @@ export function useSceneRenderer({
       drawRadialHeatmapColumnName, drawRectangularHeatmapCell, heatmapRowForLeaf, isRectangular,
       isUnrooted, leafGap, leafHeatmapRowMap, leaves, positions, radialDirection,
       radialHeatmapBoundaryAngle, radialLeafAngularGap, radialTrackPoint, radialTrackRadiusAtOffset,
-      radialLeafStartRadius, rectDatasetStartX, rectHeight, rectLeafStartX, rectPoint, rectTop, scope, settings
+      radialLeafStartRadius, rectDatasetStartX, rectLeafStartX, rectPoint, rowsBottom, rowsTop, scope, settings
     });
 
     const { drawBarColumnLabel, drawBarValueLabel, drawTrackTitle } = createBarLabelDrawing({
       drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular, offsetLabelPoint,
       radialHeatmapBoundaryAngle, radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX,
-      rectTop, settings
+      rowsTop, settings
     });
 
     const {
@@ -200,7 +200,7 @@ export function useSceneRenderer({
     const { drawRadialBarSegment, drawRectangularBarDataset } = createBarDrawing({
       addContent, drawBarColumnLabel, drawBarValueLabel, drawHeatmapBackground, drawLine,
       drawRadialAnnularSector, drawText, heatmapRowForLeaf, leafGap, leafHeatmapRowMap, leaves, positions,
-      rectDatasetStartX, rectHeight, rectPoint, rectTop, scope, settings
+      rectDatasetStartX, rectPoint, rowsBottom, rowsTop, scope, settings
     });
 
     const { drawBarDataset } = createRadialBarDrawing({
@@ -212,7 +212,7 @@ export function useSceneRenderer({
 
     const { drawGeneOrderDataset } = createGeneOrderDrawing({
       addContent, drawLine, drawText, heatmapRowForLeaf, isRectangular, leafGap, leafHeatmapRowMap, leaves,
-      positions, rectDatasetStartX, rectHeight, rectPoint, rectTop, scope, settings
+      positions, rectDatasetStartX, rectPoint, rowsBottom, scope, settings
     });
 
     const { drawMsaDataset } = createMsaDrawing({
@@ -224,7 +224,7 @@ export function useSceneRenderer({
     const { drawDatasetTracks, drawNodeHalo } = createTrackDrawing({
       addContent, datasets, drawBarDataset, drawBinaryDataset, drawColoredStripDataset,
       drawGeneOrderDataset, drawHeatmapDataset, drawLine, drawMsaDataset, drawRadialRing, isRectangular, isUnrooted, leafGap,
-      markDataset: datasetHits.mark, outer, rectDatasetStartX, rectHeight, rectTop, scope, settings
+      markDataset: datasetHits.mark, outer, rectDatasetStartX, rowsBottom, rowsTop, scope, settings
     });
 
     const { drawBranchesAndNodes, drawLink, drawNodeSymbol } = createBranchAndNodeDrawing({
@@ -485,7 +485,7 @@ export function useSceneRenderer({
       painter.dispose();
       scope.remove();
     };
-  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rectHeight, rectTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, viewSizeMeasured, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft, timeAxis, nodeBars]);
+  }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rowsBottom, rowsTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, viewSizeMeasured, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft, timeAxis, nodeBars]);
 
   useEffect(() => {
     sceneRef.current?.viewChanged(latestRef.current);
