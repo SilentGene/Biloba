@@ -3,8 +3,10 @@ import { collectLeaves, collectTree, countLeaves } from "../model/tree.js";
 import { timeTreeInfo } from "../model/timeTree.js";
 import { newickProblem } from "./newickCheck.js";
 import { readNexusTrees } from "./nexusTrees.js";
+import { readPhyloXmlTrees } from "./phyloXml.js";
 import { rerootTree } from "./rerootTree.js";
 import { displaySupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
+import { treeXmlForReader } from "./treeXml.js";
 import { t } from "../i18nCore.js";
 
 /**
@@ -172,7 +174,9 @@ export function convertTreeFileToTabs(file, format) {
     }));
   }
 
-  const trees = format === "nexus" ? readNexusTrees(file.content) : read(file.content, format).map((tree) => ({ name: "", rooted: null, tree }));
+  const trees = format === "nexus" ? readNexusTrees(file.content)
+    : format === "phyloxml" ? readPhyloXmlTrees(file.content)
+    : read(treeXmlForReader(file.content, format), format).map((tree) => ({ name: "", rooted: null, tree }));
   if (!trees.length) throw new Error(t("No {format} tree found", { format }));
   return trees.map(({ name, rooted, tree: phyloTree }, index) => {
     const newick = checkedNewick(writeNewickTree(phyloTree), treeLabel(index, trees.length));
@@ -183,7 +187,7 @@ export function convertTreeFileToTabs(file, format) {
       filePath: file.path,
       fileFormat: format,
       newick,
-      // Same rule as Newick text: an [&R] / [&U] mark wins, else rooted when the root has two children.
+      // Same rule as Newick text: an [&R] / [&U] mark (phyloXML: `rooted`) wins, else rooted when the root has two children.
       // A tree with node age intervals is rooted whatever it is marked (MCMCTree writes UTREE).
       rooted: (rooted ?? phyloTree.root.children.length === 2) || isRecognisedTimeTree(newick)
     };

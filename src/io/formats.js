@@ -1,5 +1,6 @@
 import { contentWithoutByteOrderMark } from "../datasets/table.js";
 import { isBilobaDataset, isColoredRangeDataset, isLeafLabelDataset, isNodeDataset } from "../datasets/parse.js";
+import { hasXmlElement } from "./treeXml.js";
 import { msg } from "../i18nCore.js";
 
 export const importFormats = [
@@ -41,8 +42,8 @@ export function inferImportFormat(file, selectedFormat) {
   if (hasBilobaNexusBlock(file.content)) return "biloba-nexus";
   if (lower.endsWith(".toml")) return "toml";
   if (lower.endsWith(".nex") || lower.endsWith(".nexus") || trimmed.toLowerCase().startsWith("#nexus")) return "nexus";
-  if (lower.endsWith(".phyloxml") || trimmed.includes("<phyloxml") || trimmed.includes("<phylogeny")) return "phyloxml";
-  if (lower.endsWith(".nexml") || trimmed.includes("<nex:nexml") || trimmed.includes("<nexml")) return "nexml";
+  if (lower.endsWith(".phyloxml") || hasXmlElement(trimmed, "phyloxml") || hasXmlElement(trimmed, "phylogeny")) return "phyloxml";
+  if (lower.endsWith(".nexml") || hasXmlElement(trimmed, "nexml")) return "nexml";
   if (lower.endsWith(".json") || trimmed.startsWith("{")) return "phyjson";
   if (isLeafLabelDataset(file.content) || isNodeDataset(file.content) || isColoredRangeDataset(file.content)) return "dataset";
   return "newick";

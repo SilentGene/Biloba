@@ -74,17 +74,27 @@ export function treeWithSaveableEdits(source, labelStyles = [], rotatedNodeIds =
   return phyloTree;
 }
 
-export function treeToPhyloXml(phyloTree) {
+// phyloXML asks for the `rooted` mark; without it a rooted tree whose root has three children would
+// be read back as unrooted.
+export function treeToPhyloXml(phyloTree, { name: treeName = "", rooted = true } = {}) {
   const cladeXml = (node, indent = "    ") => {
     const children = [];
     const support = nodeSupport(node);
-    if (node.label !== undefined && node.label !== support) children.push(`${indent}  <name>${xmlEscape(node.label)}</name>`);
+    // A confidence is one number, so support such as "76.5/88" is kept as the clade's name if it has none.
+    const isPair = support !== undefined && !Number.isFinite(Number(support));
+    const name = node.label !== undefined && node.label !== support ? node.label : isPair ? support : undefined;
+    if (name !== undefined) children.push(`${indent}  <name>${xmlEscape(name)}</name>`);
     if (Number.isFinite(node.branchLength)) children.push(`${indent}  <branch_length>${node.branchLength}</branch_length>`);
-    if (support !== undefined && Number.isFinite(Number(support))) children.push(`${indent}  <confidence type="support">${support}</confidence>`);
+    if (support !== undefined && name !== support) children.push(`${indent}  <confidence type="support">${support}</confidence>`);
+    // Other confidence values, as phylojs names them when it reads phyloXML.
+    Object.entries(node.annotation || {}).forEach(([key, value]) => {
+      if (!key.startsWith("confidence_")) return;
+      children.push(`${indent}  <confidence type="${xmlEscape(key.slice("confidence_".length))}">${xmlEscape(value)}</confidence>`);
+    });
     node.children.forEach((child) => children.push(cladeXml(child, `${indent}  `)));
     return `${indent}<clade>\n${children.join("\n")}\n${indent}</clade>`;
   };
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<phyloxml xmlns="http://www.phyloxml.org">\n  <phylogeny>\n${cladeXml(phyloTree.root)}\n  </phylogeny>\n</phyloxml>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<phyloxml xmlns="http://www.phyloxml.org">\n  <phylogeny rooted="${rooted}">\n${treeName ? `    <name>${xmlEscape(treeName)}</name>\n` : ""}${cladeXml(phyloTree.root)}\n  </phylogeny>\n</phyloxml>\n`;
 }
 
 export function treeToNeXml(phyloTree) {
@@ -101,7 +111,7 @@ export function treeToNeXml(phyloTree) {
     node.children.forEach((child) => walk(child, node));
   };
   walk(phyloTree.root);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<nex:nexml xmlns:nex="http://www.nexml.org/2009" version="0.9">\n  <trees id="trees1">\n    <tree id="tree1">\n${nodes.join("\n")}\n${edges.join("\n")}\n    </tree>\n  </trees>\n</nex:nexml>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<nex:nexml xmlns="http://www.nexml.org/2009" xmlns:nex="http://www.nexml.org/2009" version="0.9">\n  <trees id="trees1">\n    <tree id="tree1">\n${nodes.join("\n")}\n${edges.join("\n")}\n    </tree>\n  </trees>\n</nex:nexml>\n`;
 }
 
 export function treeToPhyJson(phyloTree) {

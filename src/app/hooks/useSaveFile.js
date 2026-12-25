@@ -90,7 +90,7 @@ export function useSaveFile({
           content = writeMultiTreeNexus(editedFileTrees);
           break;
         case "phyloxml":
-          content = treeToPhyloXml(phyloTree);
+          content = treeToPhyloXml(phyloTree, { name: activeTree.name, rooted: activeTree.rooted === true });
           break;
         case "nexml":
           content = treeToNeXml(phyloTree);
