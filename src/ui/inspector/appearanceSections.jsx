@@ -31,6 +31,7 @@ import {
   tipLabelSamplingInfo,
   tipLabelSamplingThreshold
 } from "../../model/settings.js";
+import { radialVariantOf, radialVariants } from "../../layout/radial.js";
 import { nodeLabelSourceHasRange } from "../../model/tree.js";
 import { clampNumber, coerceNumber } from "../../utils/numbers.js";
 import { msg, translateOptions, useLanguage } from "../../i18n.jsx";
@@ -54,9 +55,24 @@ export function LayoutControls({ settings, update }) {
     <Form layout="vertical" className="appearance-form">
       {settings.layout === "radial" && (
         <>
-          <AppearanceControlRow label={t("Scaling factor")}>
-            <ScaleInput value={settings.layoutScaleX} onChange={updateUniformScale} />
-          </AppearanceControlRow>
+          <FieldPair items={[
+            { label: t("Scaling factor"), children: <ScaleInput value={settings.layoutScaleX} onChange={updateUniformScale} /> },
+            {
+              label: t("Variants"),
+              children: (
+                // onSelect, not onChange: choosing the shown variant again undoes a changed rotation.
+                <Select
+                  value={radialVariantOf(settings)}
+                  options={[
+                    { value: "normal", label: t("Normal") },
+                    { value: "semicircle", label: t("Semicircle") },
+                    { value: "threeQuarter", label: t("3/4 circle") }
+                  ]}
+                  onSelect={(variant) => update(radialVariants[variant])}
+                />
+              )
+            }
+          ]} />
           <FieldPair items={[
             { label: t("Rotation"), children: <DegreeInput value={settings.radialRotation} min={-360} step={10} onChange={(radialRotation) => update({ radialRotation })} /> },
             { label: t("Arc"), children: <DegreeInput value={settings.radialArc} min={10} max={360} step={10} onChange={(radialArc) => update({ radialArc })} /> }

@@ -1,6 +1,28 @@
 import { arrayMax, arrayMin, coerceNumber } from "../utils/numbers.js";
 import { defaultSettings } from "../model/settings.js";
 
+// Ready-made shapes of the circular layout. The rotation is the direction of the arc's middle
+// (0° = right, growing clockwise), so the tips spread half the arc to either side of it.
+export const radialVariants = {
+  normal: {
+    radialRotation: defaultSettings.radialRotation,
+    radialArc: defaultSettings.radialArc,
+    radialClockwise: defaultSettings.radialClockwise
+  },
+  // The upper half, tips from left to right.
+  semicircle: { radialRotation: -90, radialArc: 180, radialClockwise: true },
+  // All but the upper right quarter, tips from the top counterclockwise to the right.
+  threeQuarter: { radialRotation: -225, radialArc: 270, radialClockwise: false }
+};
+
+// The variant is not a setting of its own: the arc tells it, also after the shape was turned.
+export function radialVariantOf(settings) {
+  const arc = coerceNumber(settings.radialArc, defaultSettings.radialArc);
+  if (arc === radialVariants.semicircle.radialArc) return "semicircle";
+  if (arc === radialVariants.threeQuarter.radialArc) return "threeQuarter";
+  return "normal";
+}
+
 export function assignPolar(root, settings = defaultSettings) {
   const leaves = [];
   const positions = new Map();
