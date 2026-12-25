@@ -4,7 +4,7 @@ name = "nif cluster"
 # The clusters are lined up by this gene. A cluster without a direction is turned so it points right.
 anchor = "nifH"
 
-# block_arrow, arrow or triangle
+# block_arrow, arrow, swallowtail, triangle or rectangle (no direction)
 shape = "block_arrow"
 
 # Colors by gene name; genes not listed get a color from the palette.
@@ -12,6 +12,7 @@ gene_colors = { nifH = "#d62728", nifD = "#1f77b4", nifK = "#2ca02c" }
 
 track_width = 420     # pixels, shared by all rows
 height_factor = 0.7   # height of the genes relative to the leaf spacing
+split_overlaps = false # true: overlapping genes one above the other
 show_midline = true
 show_axis = false     # true: an x axis with genome positions under each cluster
 show_scale = true

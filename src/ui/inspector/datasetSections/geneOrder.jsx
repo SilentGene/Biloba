@@ -7,7 +7,9 @@ import { msg } from "../../../i18n.jsx";
 const shapeLabels = [
   ["block_arrow", msg("Block arrow")],
   ["arrow", msg("Arrow")],
-  ["triangle", msg("Triangle")]
+  ["swallowtail", msg("Swallowtail")],
+  ["triangle", msg("Triangle")],
+  ["rectangle", msg("Rectangle")]
 ];
 
 // A gene of each shape before its name.
@@ -68,6 +70,7 @@ export function addGeneOrderSections({ config, dataset, flag, marginControl, sec
             />
           </AppearanceControlRow>
           <DatasetNumberControl label={t("Height factor")} value={config("gene", "height_factor", defaults.height_factor)} min={0.05} max={10} step={0.05} onChange={(value) => update("gene", "height_factor", value)} />
+          <DatasetToggleRow label={t("Separate overlapping genes")} checked={flag("gene", "split_overlaps", false)} onChange={(checked) => update("gene", "split_overlaps", checked)} />
           <CompactRow label={t("Border")}>
             <DatasetNumberInput label={t("Border width")} value={config("gene", "border_width", defaults.border_width)} min={0} step={0.5} suffix="px" onChange={(value) => update("gene", "border_width", value)} />
             <DatasetSwatch label={t("Border color")} outline value={config("gene", "border_color", defaults.border_color)} onChange={(value) => update("gene", "border_color", value)} />

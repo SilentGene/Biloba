@@ -214,7 +214,7 @@ export const datasetConfigSections = {
     label: labelKey
   },
   gene_order: {
-    gene: listed("anchor", "shape", "gene_colors", "track_width", "height_factor", "border_width", "border_color"),
+    gene: listed("anchor", "shape", "gene_colors", "track_width", "height_factor", "split_overlaps", "border_width", "border_color"),
     line: listed("show_midline", "midline_color", "midline_width"),
     axis: listed("show_axis", "axis_font_size", "show_scale"),
     label: labelKey

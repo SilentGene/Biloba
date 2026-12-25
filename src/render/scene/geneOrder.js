@@ -3,6 +3,7 @@ import {
   geneClusters,
   geneColorMap,
   geneLabelBox,
+  geneLanePlace,
   geneOutline,
   geneRowMetrics,
   geneScaleFontSize,
@@ -119,11 +120,12 @@ export function createGeneOrderDrawing({
         const geneLeft = left + gene.left * scale;
         const geneRight = geneLeft + gene.width * scale;
         const fillColor = gene.row.color || colors.get(gene.row.gene);
+        const place = geneLanePlace(style, gene, centerY, height);
         drawGene(
-          geneOutline(style.shape, geneLeft, geneRight, centerY, height, gene.strand),
-          fillColor, style, Math.min(height, geneRight - geneLeft)
+          geneOutline(style.shape, geneLeft, geneRight, place.centerY, place.height, gene.strand),
+          fillColor, style, Math.min(place.height, geneRight - geneLeft)
         );
-        if (style.showLabels) drawGeneName(gene.row.gene, style, fillColor, geneLeft, geneRight, centerY, height, gene.strand);
+        if (style.showLabels) drawGeneName(gene.row.gene, style, fillColor, geneLeft, geneRight, place.centerY, place.height, gene.strand);
       });
       if (style.showAxis) drawClusterAxis(cluster, left, scale, centerY + height / 2 + 1, metrics);
     });

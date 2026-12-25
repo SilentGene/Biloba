@@ -6,7 +6,7 @@ import { datasetEditableText } from "../src/datasets/editing.js";
 import { sheetCellIssue } from "../src/datasets/columnSchema.js";
 import { datasetShownInLayout, datasetTrackPixelSpan } from "../src/datasets/tracks.js";
 import {
-  geneAnchor, geneAxisTicks, geneClusters, geneColor, geneOutline, geneRowMetrics, geneScaleTicks, geneStyle, geneTrackLayout
+  geneAnchor, geneAxisTicks, geneClusters, geneColor, geneLabelBox, geneLanePlace, geneOutline, geneRowMetrics, geneScaleTicks, geneStyle, geneTrackLayout
 } from "../src/datasets/geneOrder.js";
 import { inferLegendFromDataset } from "../src/model/legends.js";
 import { createGeneOrderDrawing } from "../src/render/scene/geneOrder.js";
@@ -135,7 +135,7 @@ test("genes stay slim where the leaves are far apart", () => {
 });
 
 test("outlines point the way the gene is read and stay between its ends", () => {
-  for (const shape of ["arrow", "block_arrow", "triangle"]) {
+  for (const shape of ["arrow", "block_arrow", "swallowtail", "triangle"]) {
     for (const [left, right] of [[0, 100], [0, 2]]) {
       const forward = geneOutline(shape, left, right, 0, 10, 1);
       const reverse = geneOutline(shape, left, right, 0, 10, -1);
@@ -195,4 +195,37 @@ test("the table editor checks gene order cells as the parser does", () => {
   assert.equal(sheetCellIssue("gene_order", "strand", "up", "T1").level, "error");
   assert.match(sheetCellIssue("gene_order", "gene", "", "T1").message, /gene of T1 is empty/);
   assert.equal(sheetCellIssue("gene_order", "direction", "", "T1"), null);
+});
+
+test("a rectangle looks the same on both strands; a swallowtail has a notch at its tail", () => {
+  const sorted = (points) => points.map(String).sort();
+  assert.deepEqual(sorted(geneOutline("rectangle", 0, 50, 0, 10, 1)), sorted(geneOutline("rectangle", 0, 50, 0, 10, -1)));
+  assert.deepEqual(geneLabelBox("rectangle", 0, 50, 10, -1), { center: 25, width: 50, height: 10 });
+  assert.deepEqual(geneOutline("swallowtail", 0, 50, 0, 10, 1).at(-1), [3, 0]);
+  assert.deepEqual(geneOutline("swallowtail", 0, 50, 0, 10, -1).at(-1), [47, 0]);
+  assert.equal(geneStyle(dataset([["T1", "a", 1, 9, "1"]], 'shape = "swallowtail"')).shape, "swallowtail");
+  assert.equal(geneStyle(dataset([["T1", "a", 1, 9, "1"]], 'shape = "rectangle"')).shape, "rectangle");
+});
+
+test("only genes that overlap get lanes, also in a turned cluster", () => {
+  const rows = [["T1", "a", 1, 100, "1"], ["T1", "b", 97, 200, "1"], ["T1", "c", 150, 300, "-1"], ["T1", "d", 301, 400, "1"], ["T1", "e", 500, 600, "1"], ["T1", "f", 510, 520, "1"], ["T1", "g", 515, 530, "1"]];
+  const lanes = (info) => Object.fromEntries(cluster(info, "T1").genes.map((gene) => [gene.row.gene, [gene.lane, gene.lanes]]));
+  assert.deepEqual(lanes(dataset(rows)), { a: [0, 2], b: [1, 2], c: [0, 2], d: [0, 1], e: [0, 3], f: [1, 3], g: [2, 3] });
+  const turned = lanes(dataset([[...rows[0], "-1"], ...rows.slice(1)]));
+  assert.deepEqual(turned.d, [0, 1]);
+  assert.notEqual(turned.a[0], turned.b[0]);
+  assert.notEqual(turned.b[0], turned.c[0]);
+});
+
+test("split_overlaps draws overlapping genes above each other inside the row", () => {
+  const rows = [["T1", "a", 1, 100, "1"], ["T1", "b", 50, 200, "1"], ["T1", "c", 201, 300, "1"]];
+  const places = (settings) => {
+    const info = dataset(rows, settings);
+    return cluster(info, "T1").genes.map((gene) => geneLanePlace(geneStyle(info), gene, 100, 20));
+  };
+  assert.deepEqual(places(""), Array(3).fill({ centerY: 100, height: 20 }));
+  const [a, b, c] = places("split_overlaps = true");
+  assert.ok(a.centerY + a.height / 2 <= b.centerY - b.height / 2);
+  assert.ok(a.centerY - a.height / 2 >= 90 && b.centerY + b.height / 2 <= 110);
+  assert.deepEqual(c, { centerY: 100, height: 20 });
 });

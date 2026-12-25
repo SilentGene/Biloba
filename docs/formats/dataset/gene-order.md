@@ -8,7 +8,7 @@ The gene cluster of each leaf as a row of arrows at their positions in the genom
 
 ![Gene order](../../_static/datasets/gene_order.svg)
 
-All rows are drawn at one scale, so lengths can be compared between leaves. Genes that overlap are drawn over each other where they are. A leaf has one cluster: genes on different contigs have no common positions and cannot share a row.
+All rows are drawn at one scale, so lengths can be compared between leaves. Genes that overlap are drawn over each other where they are, or one above the other with `split_overlaps`. A leaf has one cluster: genes on different contigs have no common positions and cannot share a row.
 
 Colors, from strongest to weakest: the `color` column of a row, `gene_colors`, the palette. To explain the colors, make a legend from the dataset: it lists every gene name.
 
@@ -18,10 +18,11 @@ Colors, from strongest to weakest: the `color` column of a row, `gene_colors`, t
 |---|---|
 | `margin_left` | Empty space before the track, in multiples of the gap between tracks (for example 0.5). Default 0. |
 | `anchor` | Name of the gene the clusters are lined up by. A cluster without direction is turned so this gene points right; leaves without the gene start at the left of the track. With several copies, the first in the table counts. Default: none, every cluster starts at the left. |
-| `shape` | block_arrow (a rectangle with an arrow head), arrow (a thin shaft with a wide head) or triangle (an isosceles triangle). All point the way the gene is read. Default block_arrow. |
+| `shape` | block_arrow (a rectangle with an arrow head), arrow (a thin shaft with a wide head), swallowtail (a block arrow with a notched tail), triangle (an isosceles triangle) or rectangle. All but rectangle point the way the gene is read. Default block_arrow. |
 | `gene_colors` | Colors by gene name, as an inline table: { nifH = "#d94432", nifD = "#3957a1" }. Genes not listed get a color from the palette, in the order they first appear. |
 | `track_width` | Width of the track in pixels; the longest row fills it and all rows share its scale. Default 400. |
 | `height_factor` | Height of the genes relative to the leaf spacing (a spacing above 40 pixels counts as 40); never higher than the spacing. Default 0.6. |
+| `split_overlaps` | true draws genes that overlap one above the other, each lower, instead of over each other. Genes that overlap none keep their full height. Default false. |
 | `border_width` | Outline width of the genes in pixels; 0 draws none. Default 0.5. |
 | `border_color` | Outline color of the genes. Default #000000. |
 | `show_midline` | true draws a line through the middle of each cluster. Default true. |

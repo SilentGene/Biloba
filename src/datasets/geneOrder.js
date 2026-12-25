@@ -6,7 +6,7 @@ import { arrayMax } from "../utils/numbers.js";
 // Gene orders: the gene cluster of each tip as a row of arrows at their positions in the genome.
 // Everything here is plain data, without the canvas; render/scene/geneOrder.js draws it.
 
-export const geneShapes = ["arrow", "block_arrow", "triangle"];
+export const geneShapes = ["arrow", "block_arrow", "swallowtail", "triangle", "rectangle"];
 
 /** Settings a dataset does not give. */
 export const geneOrderDefaults = {
@@ -108,6 +108,7 @@ export function geneStyle(dataset) {
   const shape = String(heatmapConfigValue(gene, "shape", defaults.shape)).toLowerCase();
   return {
     shape: geneShapes.includes(shape) ? shape : defaults.shape,
+    splitOverlaps: heatmapConfigBoolean(gene, "split_overlaps", false),
     heightFactor: Math.max(0.05, heatmapConfigNumber(gene, "height_factor", defaults.height_factor)),
     borderWidth: Math.max(0, heatmapConfigNumber(gene, "border_width", defaults.border_width)),
     borderColor: String(heatmapConfigValue(gene, "border_color", defaults.border_color) || defaults.border_color),
@@ -141,8 +142,32 @@ export function geneAnchor(dataset) {
  * @property {number} end Last base.
  * @property {number} width In bases.
  * @property {number | null} anchorLeft Bases from the cluster's left end to its anchor gene, null without one.
- * @property {{ row: GeneRow, left: number, width: number, strand: number }[]} genes From left to right.
+ * @property {{ row: GeneRow, left: number, width: number, strand: number, lane: number, lanes: number }[]} genes From
+ *   left to right. `lane` (0 is the top one) of `lanes`: where a gene goes when overlapping genes are separated.
  */
+
+// Puts genes that share bases into lanes, in place. Only genes that overlap, directly or through
+// others, share the row's height; a gene that overlaps none keeps all of it (one lane).
+function assignLanes(genes) {
+  let group = [];
+  let laneEnds = [];
+  let groupEnd = -Infinity;
+  const closeGroup = () => group.forEach((gene) => { gene.lanes = laneEnds.length; });
+  genes.forEach((gene) => {
+    if (gene.left >= groupEnd) {
+      closeGroup();
+      group = [];
+      laneEnds = [];
+    }
+    const free = laneEnds.findIndex((end) => end <= gene.left);
+    gene.lane = free < 0 ? laneEnds.length : free;
+    laneEnds[gene.lane] = gene.left + gene.width;
+    groupEnd = Math.max(groupEnd, laneEnds[gene.lane]);
+    group.push(gene);
+  });
+  closeGroup();
+  return genes;
+}
 
 /** @type {WeakMap<object, { anchor: string, clusters: GeneCluster[] }>} */
 const clustersByRows = new WeakMap();
@@ -177,9 +202,9 @@ export function geneClusters(dataset) {
       end,
       width: end - start + 1,
       anchorLeft: anchorRow ? leftOf(anchorRow) : null,
-      genes: genes
-        .map((row) => ({ row, left: leftOf(row), width: row.end - row.start + 1, strand: row.strand * direction }))
-        .sort((a, b) => a.left - b.left)
+      genes: assignLanes(genes
+        .map((row) => ({ row, left: leftOf(row), width: row.end - row.start + 1, strand: row.strand * direction, lane: 0, lanes: 1 }))
+        .sort((a, b) => a.left - b.left))
     };
   });
   clustersByRows.set(rows, { anchor, clusters });
@@ -212,6 +237,17 @@ export function geneRowMetrics(style, leafGap) {
   const axisHeight = 1 + tickLength + axisFontSize;
   const height = Math.max(leafGap * 0.05, Math.min(geneHeight, leafGap * 0.96 - axisHeight));
   return { geneHeight: height, geneShift: -axisHeight / 2, axisFontSize, tickLength };
+}
+
+/**
+ * The middle and height of a gene in its row: the whole gene height, or its lane when overlapping
+ * genes are separated.
+ * @returns {{ centerY: number, height: number }}
+ */
+export function geneLanePlace(style, gene, centerY, height) {
+  if (!style.splitOverlaps || gene.lanes < 2) return { centerY, height };
+  const laneHeight = height / gene.lanes;
+  return { centerY: centerY + (gene.lane - (gene.lanes - 1) / 2) * laneHeight, height: laneHeight * 0.92 };
 }
 
 /** A position or length without needless digits: 950, 12.5k, 1.204M. */
@@ -296,7 +332,7 @@ export function geneScaleExtent(dataset, leafGap) {
 
 /**
  * The outline of a gene between x = left and x = right, pointing right (strand 1) or left (-1).
- * A gene shorter than its arrow head is only the head.
+ * A gene shorter than its arrow head is only the head. A rectangle shows no direction.
  * @returns {number[][]}
  */
 export function geneOutline(shape, left, right, centerY, height, strand) {
@@ -304,7 +340,10 @@ export function geneOutline(shape, left, right, centerY, height, strand) {
   const half = height / 2;
   const width = right - left;
   if (shape === "triangle") return [[tail, centerY - half], [tip, centerY], [tail, centerY + half]];
-  const neck = tip - (strand < 0 ? -1 : 1) * geneHeadLength(shape, width, height);
+  if (shape === "rectangle") return [[tail, centerY - half], [tip, centerY - half], [tip, centerY + half], [tail, centerY + half]];
+  const pointing = strand < 0 ? -1 : 1;
+  const head = geneHeadLength(shape, width, height);
+  const neck = tip - pointing * head;
   if (shape === "arrow") {
     const shaft = half * geneShaftFactor;
     return [
@@ -312,10 +351,14 @@ export function geneOutline(shape, left, right, centerY, height, strand) {
       [neck, centerY + half], [neck, centerY + shaft], [tail, centerY + shaft]
     ];
   }
-  return [[tail, centerY - half], [neck, centerY - half], [tip, centerY], [neck, centerY + half], [tail, centerY + half]];
+  const block = [[tail, centerY - half], [neck, centerY - half], [tip, centerY], [neck, centerY + half], [tail, centerY + half]];
+  if (shape === "swallowtail") block.push([tail + pointing * head * geneNotchFactor, centerY]);
+  return block;
 }
 
 const geneShaftFactor = 0.56;
+// Depth of the swallowtail's notch, relative to its head.
+const geneNotchFactor = 0.6;
 
 function geneHeadLength(shape, width, height) {
   return Math.min(width, height * (shape === "arrow" ? 0.75 : 0.5));
@@ -332,7 +375,14 @@ export function geneLabelBox(shape, left, right, height, strand) {
     const room = width / 2;
     return { center: strand < 0 ? right - room / 2 : left + room / 2, width: room, height: height / 2 };
   }
+  if (shape === "rectangle") return { center: left + width / 2, width, height };
   const head = geneHeadLength(shape, width, height);
+  if (shape === "swallowtail") {
+    // Between the notch and the head, which are about as deep: the middle moves only a little.
+    const notch = head * geneNotchFactor;
+    const room = width - head * 0.6 - notch;
+    return { center: strand < 0 ? right - notch - room / 2 : left + notch + room / 2, width: room, height };
+  }
   // Letters may reach a little into the head.
   const room = width - head * 0.6;
   return {
