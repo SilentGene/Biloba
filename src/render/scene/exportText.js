@@ -31,7 +31,8 @@ export function exportTextLines(item, node) {
 }
 
 // Italic text has the weight "italic bold" in the scene, as paper.js has no font style of its own
-// (primitives.js buildText). paper writes that into font-weight, where SVG does not know it.
+// (primitives.js buildText). paper writes that into font-weight, where SVG does not know it; for a
+// group whose items all have that weight, into the group's.
 export function withFontStyles(svg) {
-  return svg.replace(/(<text\b[^>]*?) font-weight="italic ([^"]*)"/g, '$1 font-style="italic" font-weight="$2"');
+  return svg.replace(/(<(?:text|g)\b[^>]*?) font-weight="italic ([^"]*)"/g, '$1 font-style="italic" font-weight="$2"');
 }

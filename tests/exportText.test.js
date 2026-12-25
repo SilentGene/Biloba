@@ -58,3 +58,10 @@ test("italic text is exported with a font style, keeping its weight", () => {
     '<text x="1" font-style="italic" font-weight="normal">A</text><text font-style="italic" font-weight="bold">B</text><text font-weight="bold">C</text>'
   );
 });
+
+test("a name that is italic as a whole stays italic: paper writes its weight on the group", () => {
+  assert.equal(
+    withFontStyles('<g font-family="Arial" font-weight="italic normal" font-size="15"><text x="1">A</text></g>'),
+    '<g font-family="Arial" font-style="italic" font-weight="normal" font-size="15"><text x="1">A</text></g>'
+  );
+});
