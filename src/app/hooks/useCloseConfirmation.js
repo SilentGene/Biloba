@@ -8,11 +8,13 @@ export function useCloseConfirmation({
 }) {
   const [closeRequest, setCloseRequest] = useState(null);
 
-  const dirtyFiles = fileTabs.filter((file) => file.trees.some((tree) => tree.isDirty));
+  const dirtyFileNames = fileTabs
+    .filter((file) => file.trees.some((tree) => tree.isDirty))
+    .map((file) => file.trees[0].fileName || file.trees[0].name);
 
   const dirtyFileNamesRef = useRef([]);
 
-  dirtyFileNamesRef.current = dirtyFiles.map((file) => file.trees[0].fileName || file.trees[0].name);
+  dirtyFileNamesRef.current = dirtyFileNames;
 
   function fileIdOfTab(tab) {
     return tab.fileId || tab.id;
@@ -91,5 +93,5 @@ export function useCloseConfirmation({
     return () => window.removeEventListener("beforeunload", warnBeforeUnload);
   }, []);
 
-  return { closeRequest, confirmCloseWithoutSaving, requestCloseTreeTab, saveThenClose, setCloseRequest };
+  return { closeRequest, confirmCloseWithoutSaving, dirtyFileNames, requestCloseTreeTab, saveThenClose, setCloseRequest };
 }

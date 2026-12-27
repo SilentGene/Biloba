@@ -696,10 +696,6 @@ textarea {
   min-width: 26px;
 }
 
-.dataset-delete-button {
-  color: #7a5a56;
-}
-
 .dataset-icon-button:hover {
   border-color: #c8d9c3;
   color: var(--brand-green);
@@ -712,11 +708,6 @@ textarea {
   color: #9aa39a;
   background: transparent;
   cursor: not-allowed;
-}
-
-.dataset-delete-button:hover {
-  border-color: #e2c3bc;
-  color: #9f2f1d;
 }
 
 .dataset-warning ul {
@@ -1581,12 +1572,6 @@ textarea {
   overflow: hidden;
 }
 
-.canvas-wrap--scroll {
-  place-items: start center;
-  overflow: auto;
-  padding: 28px 0;
-}
-
 .canvas-wrap > .tree-canvas {
   display: block;
   width: 100%;
@@ -1813,13 +1798,6 @@ textarea {
   border-color: var(--brand-green-border);
   color: var(--brand-green);
   background: var(--brand-green-soft);
-}
-
-.canvas-wrap--scroll > .tree-canvas {
-  width: min(94%, 980px);
-  max-width: 980px;
-  height: auto;
-  flex: 0 0 auto;
 }
 
 .empty-workspace {
@@ -3621,27 +3599,6 @@ textarea {
 /* A line has no outline color. */
 .legend-entry-style-row .ant-color-picker-trigger-disabled {
   opacity: 0.4;
-}
-
-.slider-row {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.slider-row span {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-}
-
-.slider-row strong {
-  color: var(--brand-green);
-}
-
-.slider-row input {
-  width: 100%;
-  accent-color: var(--brand-green);
 }
 
 .toggle {

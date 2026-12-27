@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { createAutomationSession } from "../src/automation/session.js";
+import { createAutomationSession, memoryEditorStore } from "../src/automation/session.js";
+import { rerootNewickByMethod } from "../src/rerooting.js";
 import { AutomationError } from "../src/automation/targets.js";
 import { cachedNewickTree } from "../src/io/newick.js";
 import { datasetEffects } from "../src/datasets/effects.js";
@@ -343,4 +344,49 @@ test("time trees: time_tree summary, node ages, geological time scale, grid styl
   assert.equal(notTimed.shown_as_time_tree, false);
   assert.equal(notTimed.root_age, undefined);
   assert.equal((await plain.session.run("find_nodes", { query: "A" })).nodes[0].age, undefined);
+});
+
+test("a slow command does not overwrite what the user did meanwhile", async () => {
+  let meanwhile = () => {};
+  const store = memoryEditorStore();
+  const session = createAutomationSession({
+    store,
+    context: {
+      runTreeTask: async (_task, { newick: text }) => {
+        meanwhile();
+        return { newick: rerootNewickByMethod(text, "midpoint").newick };
+      }
+    }
+  });
+  await session.run("new_tree", { newick, name: "user" });
+  const userTree = session.present.activeTreeId;
+  await session.run("new_tree", { newick: "((X:1,Y:1):1,Z:5);", name: "ai" });
+  const aiTree = session.present.activeTreeId;
+  const newicks = () => session.present.treeTabs.map((tab) => tab.newick);
+  const before = newicks();
+  const reroot = { command: "reroot", args: { method: "midpoint" } };
+
+  meanwhile = () => store.dispatch({ type: "navigate", update: (present) => ({ ...present, activeTreeId: userTree }) });
+  await assert.rejects(session.run("reroot", reroot.args), /try again/);
+  assert.deepEqual(newicks(), before);
+
+  store.dispatch({ type: "navigate", update: (present) => ({ ...present, activeTreeId: aiTree }) });
+  meanwhile = () => store.dispatch({ type: "set", update: (present) => ({ ...present, notes: "typed" }) });
+  await assert.rejects(session.run("run_commands", { steps: [reroot] }), /try again/);
+  assert.equal(session.present.notes, "typed");
+  assert.deepEqual(newicks(), before);
+
+  // Notes and view settings do not stand in the way of a single command.
+  meanwhile = () => store.dispatch({ type: "set", update: (present) => ({ ...present, notes: "more" }) });
+  await session.run("reroot", reroot.args);
+  assert.equal(session.present.notes, "more");
+  assert.notEqual(newicks()[1], before[1]);
+});
+
+test("saving over a Nexus file keeps its other blocks", async () => {
+  const { session, disk } = memorySession({ "/t.nex": "#NEXUS\nbegin data;\nmatrix A AC B GT;\nend;\nbegin trees;\ntree t = [&R] (A:1,B:1);\nend;\n" });
+  await session.run("open_file", { path: "/t.nex" });
+  await session.run("save", {});
+  assert.match(disk.get("/t.nex"), /matrix A AC B GT;/);
+  assert.equal(disk.get("/t.nex").match(/begin trees/g).length, 1);
 });

@@ -26,6 +26,12 @@ async function readFile(fullPath) {
   return { path: fullPath, name, ext: extension(name), content: file.content };
 }
 
+// The file as it is now, to merge into before writing over it. The version is not remembered:
+// writeFile still has to notice when the file changed after it was opened.
+async function readCurrentText(fullPath) {
+  return (await invoke("github_read", parseGitHubPath(fullPath))).content;
+}
+
 async function writeFile(fullPath, content, { overwrite = false } = {}) {
   const location = parseGitHubPath(fullPath);
   if (!location) throw new Error(t("Not a GitHub file: {path}", { path: fullPath }));
@@ -53,6 +59,7 @@ export function gitHubStorage() {
     list: (repo, path = "") => invoke("github_list", { repo, path }),
     path: gitHubPath,
     readFile,
+    readCurrentText,
     readFiles: (paths) => Promise.all(paths.map(readFile)),
     writeFile
   };

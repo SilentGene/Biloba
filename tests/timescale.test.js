@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describeDataset } from "../src/datasets/parse.js";
 import { datasetEditableText } from "../src/datasets/editing.js";
-import { timescaleBlocks, timescaleRowsOutside, timescaleSettings } from "../src/datasets/timescale.js";
+import { timescaleBlocks, timescaleSettings } from "../src/datasets/timescale.js";
 import { datasetShownInLayout } from "../src/datasets/tracks.js";
 import { summarizeDatasetMatches } from "../src/datasets/matchSummary.js";
 import { circularAxisGeometry, rectangularAxisGeometry, timeAxisScale } from "../src/model/timeAxis.js";
@@ -60,7 +60,6 @@ test("timescales are not tracks and match no tips", () => {
   assert.equal(datasetShownInLayout(info, "radial"), true);
   const summary = summarizeDatasetMatches(info, cachedNewickTree("(A:1,B:1);"));
   assert.deepEqual([summary.matched, summary.unmatched], [4, 0]);
-  assert.deepEqual(timescaleRowsOutside(info, 30, 100).map((row) => row.id), ["Neogene", "Quaternary"]);
 });
 
 // An axis of ages from 0 (tips, distance 100) to 100 (root, distance 0), one pixel per unit.

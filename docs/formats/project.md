@@ -7,7 +7,7 @@ Projects are plain [TOML](https://toml.io) text and can be read and edited by ha
 ## Using a project
 
 1. Open a tree (Newick, Nexus, PhyloXML or NeXML) and work on it: change the view, collapse or rotate nodes, add datasets and legends, write notes.
-2. Choose Save As → TOML to save everything as a Biloba project. After that, Save (Ctrl+S) writes back to the same file.
+2. Choose Save As → TOML to save everything as a Biloba project. After that, Save (Ctrl+S) writes back to the same file. Before Save or Save As → NWK writes a tree file, which cannot hold these edits, Biloba lists what would be lost and offers to save a project instead.
 3. Open a project with Open, from the Library (Recent or a collection, see {doc}`../user-guide/library`), or by dragging it onto the window. It opens on its first tree, shown where it was when the project was saved.
 4. In the desktop app, Save As → Save project to GitHub keeps the project in your own GitHub repository (see {doc}`../development/github-storage`).
 

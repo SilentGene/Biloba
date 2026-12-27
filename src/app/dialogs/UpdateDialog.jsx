@@ -5,7 +5,7 @@ import { useAppContext } from "../AppContext.js";
 // renders it outside #root, so all its text goes through t().
 export function UpdateDialog() {
   const {
-    appVersion, checkOnStart, installUpdate, noticeHolder, setCheckOnStart, setUpdateDialogOpen, t, update, updateDialogOpen
+    appVersion, checkOnStart, dirtyFileNames, installUpdate, noticeHolder, setCheckOnStart, setUpdateDialogOpen, t, update, updateDialogOpen
   } = useAppContext();
   const { phase } = update;
   const downloading = phase === "downloading";
@@ -28,6 +28,13 @@ export function UpdateDialog() {
       <>
         <p>{t("Biloba {version} is available. You have {current}.", { version: update.version, current: appVersion })}</p>
         {update.notes && <div className="update-dialog-notes">{update.notes}</div>}
+        {!downloading && dirtyFileNames.length > 0 && (
+          <div>
+            <p>{t("These files have changes that are not saved:")}</p>
+            <ul>{dirtyFileNames.map((name, index) => <li key={index}>{name}</li>)}</ul>
+            <p>{t("Save or close them first: installing the update closes Biloba.")}</p>
+          </div>
+        )}
         {downloading && (
           <div className="update-dialog-progress">
             <Progress percent={percent} size="small" status="active" />
@@ -41,7 +48,7 @@ export function UpdateDialog() {
   const footer = phase === "available" || downloading
     ? [
       <Button key="later" onClick={close} disabled={downloading}>{t("Later")}</Button>,
-      <Button key="install" type="primary" onClick={installUpdate} loading={downloading}>{t("Install and restart")}</Button>
+      <Button key="install" type="primary" onClick={installUpdate} disabled={!downloading && dirtyFileNames.length > 0} loading={downloading}>{t("Install and restart")}</Button>
     ]
     : [<Button key="close" onClick={close}>{t("Close")}</Button>];
 

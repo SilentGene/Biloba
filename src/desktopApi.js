@@ -5,8 +5,9 @@ import { open, save } from "@tauri-apps/plugin-dialog";
 import { installNativeFileDrop } from "./nativeFileDrop.js";
 import { gitHubStorage } from "./githubStorage.js";
 import { isGitHubPath } from "./io/githubPaths.js";
+import { rememberBrowserFile } from "./io/browserFiles.js";
 import { svgToPdfBytes } from "./render/pdf.js";
-import { base64ToBytes } from "./render/pdfBytes.js";
+import { base64ToBytes, bytesToBase64 } from "./render/pdfBytes.js";
 import { msg, t } from "./i18nCore.js";
 
 // Biloba's own web pages; the desktop side (open_project_page in src-tauri/src/lib.rs)
@@ -114,10 +115,24 @@ function chooseBrowserFiles(format = "auto") {
   });
 }
 
+// A local file; read_file_payloads answers with an `error` in place of the text it could not read.
+async function readLocalFile(path) {
+  const [file] = await invoke("read_file_payloads", { paths: [path] });
+  if (file.error) throw new Error(file.error);
+  return file;
+}
+
+// Calls a command with bytes as they are: as a JSON argument they would become a list of numbers,
+// several times the size. The other arguments go in a header, which holds only ASCII (src-tauri/src/lib.rs).
+function invokeWithBytes(command, args, bytes) {
+  const header = bytesToBase64(new TextEncoder().encode(JSON.stringify(args)));
+  return invoke(command, bytes, { headers: { "Biloba-Args": header } });
+}
+
 // Local paths go to the file system, "github:…" paths to the user's GitHub repository.
 async function readFilesAnywhere(paths, github) {
-  return Promise.all(paths.map(async (path) => (
-    isGitHubPath(path) ? github.readFile(path) : (await invoke("read_file_payloads", { paths: [path] }))[0]
+  return Promise.all(paths.map((path) => (
+    isGitHubPath(path) ? github.readFile(path) : readLocalFile(path)
   )));
 }
 
@@ -151,12 +166,12 @@ function libraryStorage() {
         filters: [{ name: t("Biloba library"), extensions: ["zip"] }]
       });
       if (!path) return null;
-      await invoke("write_binary_file", { path, bytes: Array.from(bytes) });
+      await invokeWithBytes("write_binary_file", { path }, bytes);
       return path;
     },
     // Writes an automatic backup zip `name` (Biloba_library_backup_<date>.zip) into `folder` and
     // removes the oldest automatic backups there beyond `keep` (0: none); resolves to its path.
-    backup: (folder, name, bytes, keep) => invoke("library_backup", { folder, name, bytes: Array.from(bytes), keep }),
+    backup: (folder, name, bytes, keep) => invokeWithBytes("library_backup", { folder, name, keep }, bytes),
     // Picks a library zip and resolves to { path, bytes }, or null when cancelled.
     pickArchive: async () => {
       const [path] = normalizePaths(await open({
@@ -239,6 +254,10 @@ function tauriDesktopApi() {
       const normalizedPaths = normalizePaths(paths);
       return normalizedPaths.length ? readFilesAnywhere(normalizedPaths, github) : [];
     },
+    // The text of an open file as it is on disk now.
+    readCurrentText: async (path) => (isGitHubPath(path)
+      ? github.readCurrentText(path)
+      : (await readLocalFile(path)).content),
     // The desktop window stays hidden until the interface is drawn (src-tauri/src/lib.rs).
     showWindow: () => invoke("show_main_window"),
     // Files opened from the system: double-clicked, "Open with", command line
@@ -305,14 +324,14 @@ function tauriDesktopApi() {
         ]
       });
       if (!path) return null;
-      await invoke("write_binary_file", { path, bytes: dataUrlToBytes(dataUrl) });
+      await invokeWithBytes("write_binary_file", { path }, dataUrlToBytes(dataUrl));
       return path;
     },
     // Writes an image made by exportImageData (render/imageExport.js) to a path without asking
     // (AI connection: export_image).
     writeImageFile: async (path, image) => {
       if (image.encoding === "utf8") await invoke("write_text_file", { path, content: image.data });
-      else await invoke("write_binary_file", { path, bytes: base64ToBytes(image.data) });
+      else await invokeWithBytes("write_binary_file", { path }, base64ToBytes(image.data));
       return path;
     },
     // The live MCP endpoint (src-tauri/src/mcp.rs).
@@ -336,16 +355,16 @@ function tauriDesktopApi() {
       });
       if (!path) return null;
       const bytes = await svgToPdfBytes(svgContent);
-      await invoke("write_binary_file", { path, bytes });
+      await invokeWithBytes("write_binary_file", { path }, bytes);
       return path;
     }
   };
 }
 
 // Browser version (e.g. the GitHub Pages site). Where the File System Access API exists
-// (Chrome, Edge) files are opened and saved through handles, kept by file name for this
-// page session, so Ctrl+S and Recent work on the same file. Elsewhere opening uses an
-// <input type="file"> and saving downloads the file. The "path" of a browser file is its name.
+// (Chrome, Edge) files are opened and saved through handles, kept by "path" (io/browserFiles.js)
+// for this page session, so Ctrl+S and Recent work on the same file. Elsewhere opening uses an
+// <input type="file"> and saving downloads the file.
 const browserHandles = new Map();
 
 function hasFileSystemAccess() {
@@ -381,8 +400,8 @@ async function openBrowserFiles(format = "auto") {
     return chooseBrowserFiles(format);
   }
   return Promise.all(handles.map(async (handle) => {
-    browserHandles.set(handle.name, handle);
-    return browserFilePayload(await handle.getFile());
+    const path = await rememberBrowserFile(browserHandles, handle.name, handle);
+    return { ...(await browserFilePayload(await handle.getFile())), path };
   }));
 }
 
@@ -390,7 +409,7 @@ async function readBrowserFiles(paths) {
   return Promise.all(paths.map(async (path) => {
     const handle = browserHandles.get(path);
     if (!handle) throw new Error(t("{path} is no longer open in this browser tab; open it again", { path }));
-    return browserFilePayload(await handle.getFile());
+    return { ...(await browserFilePayload(await handle.getFile())), path };
   }));
 }
 
@@ -415,7 +434,7 @@ async function writeHandle(handle, data) {
 // Saves `data` (string, Uint8Array or Blob, or an async function returning one, called only
 // once the target is chosen) to `targetPath` when this tab holds a handle for it, otherwise
 // to a file the user picks, or as a download where pickers are missing or refused (they need a
-// recent click, which a slow export may outlast). Returns the saved name, or null if cancelled.
+// recent click, which a slow export may outlast). Returns the saved file's path, or null if cancelled.
 async function saveBrowserFile(data, { fileName, filters, mimeType = "text/plain", targetPath = null }) {
   const content = () => (typeof data === "function" ? data() : data);
   const knownHandle = targetPath ? browserHandles.get(targetPath) : null;
@@ -427,7 +446,7 @@ async function saveBrowserFile(data, { fileName, filters, mimeType = "text/plain
       if (error?.name !== "NotAllowedError") throw error;
     }
   }
-  const suggestedName = (targetPath || fileName || "untitled").split(/[\\/]/).pop();
+  const suggestedName = (knownHandle?.name || targetPath || fileName || "untitled").split(/[\\/]/).pop();
   if (hasFileSystemAccess()) {
     let handle = null;
     try {
@@ -438,13 +457,15 @@ async function saveBrowserFile(data, { fileName, filters, mimeType = "text/plain
     }
     if (handle) {
       await writeHandle(handle, await content());
-      browserHandles.set(handle.name, handle);
-      return handle.name;
+      // A tab without a handle (a dropped file) gives up its path for the file it is now saved to.
+      if (!knownHandle) browserHandles.delete(targetPath);
+      return rememberBrowserFile(browserHandles, handle.name, handle);
     }
   }
   const blob = await content();
   downloadBlob(blob instanceof Blob ? blob : new Blob([blob], { type: mimeType }), suggestedName);
-  return suggestedName;
+  // A download has no handle; its path must not be that of another open file.
+  return targetPath || (hasFileSystemAccess() ? rememberBrowserFile(browserHandles, suggestedName) : suggestedName);
 }
 
 function browserFileApi() {
@@ -455,7 +476,10 @@ function browserFileApi() {
     },
     openFiles: openBrowserFiles,
     readFiles: readBrowserFiles,
+    readCurrentText: async (path) => (await readBrowserFiles([path]))[0].content,
     droppedFilePaths: () => [],
+    // A path for a dropped file, which comes without a handle.
+    droppedFilePath: (name) => (hasFileSystemAccess() ? rememberBrowserFile(browserHandles, name) : name),
     writeTextFile: (path, content) => saveBrowserFile(content, { targetPath: path, filters: [anyFile] }),
     saveProject: (content, targetPath = null, fileName = "untitled.biloba.toml") => saveBrowserFile(content, {
       fileName,

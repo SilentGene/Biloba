@@ -1,13 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  applyManualLeafLabelEdits,
   isManualLeafLabelDataset,
   leafLabelDraftForTip,
   leafLabelRowFromDraft,
   leafLabelStyleFromRow,
   leafRowTargetId,
-  manualLeafLabelDatasetName,
-  upsertManualLeafLabelDataset
+  manualLeafLabelDatasetName
 } from "../src/datasets/manual.js";
 import { datasetEditableText } from "../src/datasets/editing.js";
 import { describeDataset } from "../src/datasets/parse.js";
@@ -15,6 +15,8 @@ import { describeDataset } from "../src/datasets/parse.js";
 const settings = { labelColor: "#222222", labelSize: 12 };
 const tipA = { id: "n-1", name: "Homo_sapiens", children: [] };
 const tipB = { id: "n-2", name: "Pan_troglodytes", children: [] };
+// The dataset with the row for one tip added.
+const withRow = (dataset, node, row, id) => applyManualLeafLabelEdits(dataset, [{ node, row }], id);
 const draft = { color: "#ff0000", background: "#fff5d6", text: "Homo_sapiens", bold: true, italic: false, sizeFactor: 1 };
 
 test("a leaf label draft becomes a leaf_label row named by the tip", () => {
@@ -52,16 +54,16 @@ test("the row gives the same label style as the style dialog did", () => {
 });
 
 test("the manual dataset is created once and keeps one row per tip", () => {
-  const first = upsertManualLeafLabelDataset(null, tipA, leafLabelRowFromDraft(tipA, draft, settings), "ds-1");
+  const first = withRow(null, tipA, leafLabelRowFromDraft(tipA, draft, settings), "ds-1");
   assert.equal(first.name, manualLeafLabelDatasetName);
   assert.equal(first.type, "LEAF_LABEL");
   assert.ok(isManualLeafLabelDataset(first));
 
-  const second = upsertManualLeafLabelDataset(first, tipB, leafLabelRowFromDraft(tipB, draft, settings));
+  const second = withRow(first, tipB, leafLabelRowFromDraft(tipB, draft, settings));
   assert.equal(second.id, "ds-1");
   assert.equal(second.items, 2);
 
-  const edited = upsertManualLeafLabelDataset({ ...second, enabled: false, sourceContent: "old" }, tipA,
+  const edited = withRow({ ...second, enabled: false, sourceContent: "old" }, tipA,
     leafLabelRowFromDraft(tipA, { ...draft, color: "#0000ff" }, settings));
   assert.equal(edited.items, 2);
   assert.deepEqual(edited.rows.map((row) => row.id), ["Pan_troglodytes", "Homo_sapiens"]);
@@ -71,8 +73,8 @@ test("the manual dataset is created once and keeps one row per tip", () => {
 });
 
 test("the manual dataset's TOML parses back to the same rows", () => {
-  let dataset = upsertManualLeafLabelDataset(null, tipA, leafLabelRowFromDraft(tipA, { ...draft, sizeFactor: 1.5 }, settings), "ds-1");
-  dataset = upsertManualLeafLabelDataset(dataset, tipB, leafLabelRowFromDraft(tipB, { ...draft, text: "Chimp", bold: false }, settings));
+  let dataset = withRow(null, tipA, leafLabelRowFromDraft(tipA, { ...draft, sizeFactor: 1.5 }, settings), "ds-1");
+  dataset = withRow(dataset, tipB, leafLabelRowFromDraft(tipB, { ...draft, text: "Chimp", bold: false }, settings));
   const info = describeDataset(datasetEditableText(dataset));
   assert.equal(info.type, "LEAF_LABEL");
   assert.equal(info.name, manualLeafLabelDatasetName);
@@ -107,7 +109,6 @@ import { projectToToml, readProjectToml } from "../src/io/projectFile.js";
 import { collectLeaves } from "../src/model/tree.js";
 import {
   cladeRowTargetId,
-  leafLabelStylesFromRows,
   leafLabelTextRow,
   manualLeafLabelRowForTip,
   withManualLeafLabelEdits
@@ -173,5 +174,4 @@ test("project files do not store the manual dataset's styles, and rebuild them f
   assert.equal(byName("A").color, "#ff0000");
   assert.equal(byName("D").text, "Dee");
   assert.ok(styles.every((style) => style.sourceDatasetId === read.datasets[0].id));
-  assert.equal(leafLabelStylesFromRows(read.datasets[0].rows, "x", parsed, settings).length, 3);
 });

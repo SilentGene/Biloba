@@ -81,21 +81,6 @@ export function createPointMapping({
     return radialLeafAngularGap(leaves.map((leaf) => positions.get(leaf.id)?.angle), settings.radialArc);
   }
 
-  function normalizeAngleDelta(startAngle, endAngle) {
-    let delta = endAngle - startAngle;
-    while (delta > Math.PI) delta -= Math.PI * 2;
-    while (delta < -Math.PI) delta += Math.PI * 2;
-    return delta;
-  }
-
-  function radialArcPoints(pos, startAngle, endAngle) {
-    const delta = normalizeAngleDelta(startAngle, endAngle);
-    const steps = Math.max(6, Math.ceil(Math.abs(delta) / (Math.PI / 36)));
-    return Array.from({ length: steps + 1 }, (_, index) => (
-      radialPointAt(pos, startAngle + (delta * index) / steps)
-    ));
-  }
-
   function radialArcPointsAlong(pos, startAngle, endAngle) {
     const delta = endAngle - startAngle;
     const steps = Math.max(6, Math.ceil(Math.abs(delta) / (Math.PI / 36)));

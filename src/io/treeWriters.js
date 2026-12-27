@@ -1,5 +1,6 @@
 import { annotationsFromNewick, applyCladeAnnotations } from "../cladeAnnotations.js";
 import { nodeSupport, parseNewickTree as readNewick, writeNewickTree } from "./newickText.js";
+import { replaceNexusTrees } from "./nexusTrees.js";
 import { t } from "../i18nCore.js";
 import { plainLabelText } from "../model/labelMarkup.js";
 
@@ -9,13 +10,15 @@ export function quoteNexusName(value) {
 }
 
 // Every tree of a file in one Nexus trees block (also used for a single tree), each marked
-// [&R] or [&U] as its tab is rooted or not (rooted when not given).
-export function writeMultiTreeNexus(namedTrees) {
+// [&R] or [&U] as its tab is rooted or not (rooted when not given). With the text of the file that
+// is written over, only its trees are replaced and its other blocks (an alignment, …) kept.
+export function writeMultiTreeNexus(namedTrees, original = null) {
   const lines = namedTrees.map(({ name, phyloTree, rooted }) => {
     const newickText = writeNewickTree(phyloTree).replace(/;$/, "");
     return `\ttree ${quoteNexusName(name)} = [&${rooted === false ? "U" : "R"}] ${newickText};`;
   });
-  return `#NEXUS\n\nbegin trees;\n${lines.join("\n")}\nend;`;
+  const block = `begin trees;\n${lines.join("\n")}\nend;`;
+  return /^\s*#nexus\b/i.test(original || "") ? replaceNexusTrees(original, block) : `#NEXUS\n\n${block}`;
 }
 
 /**
@@ -129,4 +132,15 @@ export function treeToPhyJson(phyloTree) {
   };
   const treeRoot = root(phyloTree.root);
   return `${JSON.stringify({ taxa, trees: [{ id: "tree1", root: treeRoot }] }, null, 2)}\n`;
+}
+
+/**
+ * The text of a tree in one of the formats that are written anew from the tree alone.
+ * @param {string} format phyloxml, nexml or phyjson.
+ * @param {any} phyloTree
+ * @param {{ name: string, rooted?: boolean }} tab
+ */
+export function writeTreeDocument(format, phyloTree, { name, rooted }) {
+  if (format === "phyloxml") return treeToPhyloXml(phyloTree, { name, rooted: rooted === true });
+  return format === "nexml" ? treeToNeXml(phyloTree) : treeToPhyJson(phyloTree);
 }

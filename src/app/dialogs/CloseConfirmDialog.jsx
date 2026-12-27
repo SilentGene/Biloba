@@ -5,10 +5,11 @@ import { useLanguage } from "../../i18n.jsx";
 // Asks before closing a file or the window with unsaved changes.
 export function CloseConfirmDialog() {
   const { t } = useLanguage();
-  const { closeRequest, confirmCloseWithoutSaving, saveThenClose, setCloseRequest } = useAppContext();
+  const { closeRequest, confirmCloseWithoutSaving, lossySave, saveThenClose, setCloseRequest } = useAppContext();
   return (
     <Modal
-      open={Boolean(closeRequest)}
+      // LossySaveDialog's question may come up while saving, and would open below this dialog.
+      open={Boolean(closeRequest) && !lossySave}
       title={closeRequest?.kind === "window" ? t("Quit with unsaved changes?") : t("Save changes before closing?")}
       onCancel={() => { if (!closeRequest?.saving) setCloseRequest(null); }}
       maskClosable={false}

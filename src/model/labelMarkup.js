@@ -22,11 +22,6 @@ export function labelRuns(text) {
   return runs;
 }
 
-/** Whether a label has italic markup. */
-export function hasLabelMarkup(text) {
-  return labelRuns(text).some((run) => run.italic);
-}
-
 /** The label as read, without its markup. */
 export function plainLabelText(text) {
   return labelRuns(text).map((run) => run.text).join("");

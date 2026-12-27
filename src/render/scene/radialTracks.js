@@ -5,10 +5,6 @@ export function createRadialTrackGeometry({
   addContent, cx, cy, datasetTrackBaseRadius, leaves, positions, radialLayoutScale, scope, settings,
   transformAroundCenter
 }) {
-  function radialTrackRadius(slot, offset = settings.ringGap / 2) {
-    return datasetTrackBaseRadius + slot * settings.ringGap + offset;
-  }
-
   function radialTrackRadiusAtOffset(trackOffset, offset = settings.ringGap / 2) {
     return datasetTrackBaseRadius + trackOffset + offset;
   }

@@ -26,19 +26,6 @@ export function colorToHex(value, fallback = "#000000") {
   return fallback;
 }
 
-export function colorToRgba(value, opacity, fallback = "#000000") {
-  const hex = colorToHex(value, fallback).trim();
-  const normalized = hex.startsWith("#") ? hex.slice(1) : hex;
-  const expanded = normalized.length === 3
-    ? normalized.split("").map((digit) => digit + digit).join("")
-    : normalized;
-  if (!/^[\da-f]{6}$/i.test(expanded)) return hex;
-  const red = Number.parseInt(expanded.slice(0, 2), 16);
-  const green = Number.parseInt(expanded.slice(2, 4), 16);
-  const blue = Number.parseInt(expanded.slice(4, 6), 16);
-  return `rgba(${red}, ${green}, ${blue}, ${clampNumber(opacity, 0, 1, 1)})`;
-}
-
 export function colorToRgb(value, fallback = "#000000") {
   const hex = colorToHex(value, fallback).trim();
   const normalized = hex.startsWith("#") ? hex.slice(1) : hex;

@@ -36,16 +36,12 @@ import {
   relocateRecentFile,
   writeRecentFiles
 } from "../../io/recentFiles.js";
+import { errorText } from "../../utils/errorText.js";
 
 // The library a new user starts with: one collection, Examples, holding the examples of
 // examples.js. Its name is translated when it is made; after that it is the user's.
 function examplesLibrary() {
   return restoreExamples(emptyLibrary(), t(exampleCollectionName));
-}
-
-// Tauri rejects with the Rust error text, a plain string.
-function errorText(error) {
-  return error?.message || String(error);
 }
 
 // What the Library window (LibraryDialog) and the start page show: the recent files and, in the

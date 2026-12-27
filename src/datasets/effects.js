@@ -135,7 +135,7 @@ export function datasetEffects({ datasets, tree, settings = {} }) {
   const coloredRanges = [];
   const cladeStyles = new Map();
   sources.forEach((dataset) => {
-    // Keyed by node, scope and kind, so a later row replaces an earlier one (as upsertScopedStyle).
+    // Keyed by node, scope and kind, so a later row replaces an earlier one.
     const styles = new Map();
     dataset.rows.forEach((row, rowIndex) => {
       const targets = rowTargets(dataset, row, indexes, leaves);

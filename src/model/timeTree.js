@@ -18,9 +18,6 @@ const intervalTolerance = 0.01;
 /** The share of internal nodes an attribute must be on to be offered as an interval source. */
 const intervalSourceShare = 0.5;
 
-/** branchLengthsAreTime setting values. */
-export const branchLengthsAreTimeValues = ["auto", "yes", "no"];
-
 /**
  * @typedef {object} IntervalSource
  * @property {string} key The attribute name, e.g. "height_95%_HPD".

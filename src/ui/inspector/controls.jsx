@@ -202,10 +202,6 @@ export function ScaleInput({ value, onChange }) {
   );
 }
 
-export function PanelColorPicker({ value, onChange }) {
-  return <ColorPicker value={value} showText size="small" onChange={onChange} />;
-}
-
 export function SymbolRuleControls({ rule, update, mode = "rule", title, onRemove, range }) {
   const { t } = useLanguage();
   const minValue = range?.min ?? 0;

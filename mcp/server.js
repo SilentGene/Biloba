@@ -23,11 +23,12 @@ import {
 import { viewSettingsSchema } from "../src/automation/commands.js";
 import { datasetDocDir, datasetDocPages, timeTreesPage } from "../src/automation/datasetDocPages.js";
 import { imageCommands } from "../src/automation/imageCommands.js";
-import { toolError, toolResult } from "../src/automation/mcpProtocol.js";
+import { standaloneInstructions, toolError, toolResult } from "../src/automation/mcpProtocol.js";
 import { createAutomationSession } from "../src/automation/session.js";
 import { AutomationError } from "../src/automation/targets.js";
 import { automationTools, imageTools } from "../src/automation/tools.js";
 import { createRenderer, RendererError } from "./renderer.js";
+import { replaceFile } from "./replaceFile.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const packageInfo = JSON.parse(await fs.readFile(path.join(root, "package.json"), "utf8"));
@@ -60,7 +61,7 @@ const host = {
     const extension = path.extname(target).slice(1).toLowerCase();
     if (!writableExtensions.has(extension)) throw new AutomationError(`Biloba does not write .${extension} files.`);
     try {
-      await fs.writeFile(target, content, "utf8");
+      await replaceFile(target, content);
     } catch (error) {
       throw new AutomationError(`Could not write ${target}: ${error.message}`);
     }
@@ -92,7 +93,7 @@ async function writeImage(filePath, image) {
   const target = checkImageTarget(filePath, image.format);
   if (image.encoding === "utf8") return host.writeText(target, image.data);
   try {
-    await fs.writeFile(target, Buffer.from(image.data, "base64"));
+    await replaceFile(target, Buffer.from(image.data, "base64"));
   } catch (error) {
     throw new AutomationError(`Could not write ${target}: ${error.message}`);
   }
@@ -132,13 +133,7 @@ const server = new Server(
   { name: "biloba", version: packageInfo.version },
   {
     capabilities: { tools: {}, resources: {} },
-    instructions: [
-      "Biloba views and annotates phylogenetic trees. Call get_session first, then get_tree (format outline) to see the tree and the refs that name its nodes; screenshot shows the drawing.",
-      "Every edit applies to the active file and is one undo step; run_commands makes several edits one step. Nothing is written to disk until save.",
-      "Styles, ranges and strips are datasets (TOML tables); read biloba://docs/dataset-format before writing dataset text.",
-      "Time trees (dated trees): get_session's time_tree tells whether the tree is shown as one; node ages, node bars, the time axis and grid are view settings (their meanings are in biloba://docs/project-format, where keys are written in snake_case), the geological time scale is add_geological_timescale; read biloba://docs/time-trees.",
-      "Save as project (.toml) to keep everything; open the saved project in the Biloba app to see it."
-    ].join(" ")
+    instructions: standaloneInstructions
   }
 );
 

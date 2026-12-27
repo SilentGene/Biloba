@@ -95,7 +95,7 @@ export function createNodeRefs(root) {
      */
     toDatasetToken(nodeId) {
       const ref = refById.get(String(nodeId));
-      if (!ref || ref.some((part) => part.includes("|"))) return String(nodeId);
+      if (!ref || (ref.length > 1 && ref.some((part) => part.includes("|")))) return String(nodeId);
       return ref.join("|");
     }
   };

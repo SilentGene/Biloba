@@ -130,3 +130,18 @@ test("the trees of a file share its collapsed nodes, and undo works across trees
   assert.equal(state.present.activeTreeId, "a2");
   assert.deepEqual(state.present.collapsedNodes, [["A", "B"]]);
 });
+
+test("an edit made while the file was being saved leaves it unsaved", () => {
+  const save = (state, savedPresent) => reduce(state, { type: "sync-tree-file", treeId: "a1", file: { filePath: "a.nwk" }, markSaved: true, savedPresent });
+  const dirty = (state) => state.present.treeTabs.find((item) => item.id === "a1").isDirty;
+  let state = start([tab("a1", "A"), tab("b1", "B")], "a1");
+  state = reduce(state, setNotes("saved"));
+  const written = state.present;
+  assert.equal(dirty(save(state, written)), false);
+  assert.equal(dirty(save(reduce(state, setNotes("later")), written)), true);
+  assert.equal(dirty(save(reduce(state, setNewick("a1", "(B,A);")), written)), true);
+  // Undone while saving: the state now shown is not the one in the file.
+  assert.equal(dirty(save(reduce(state, { type: "undo" }), written)), true);
+  // Working on another file meanwhile does not matter.
+  assert.equal(dirty(save(reduce(reduce(state, activate("b1")), setNotes("B's")), written)), false);
+});

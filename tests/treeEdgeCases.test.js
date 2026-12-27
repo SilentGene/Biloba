@@ -5,6 +5,7 @@ import { parseNewickTree } from "../src/io/newickText.js";
 import { writeMultiTreeNexus, writeNewickWithRooting } from "../src/io/treeWriters.js";
 import { buildTreeIndexes, collectLeaves } from "../src/model/tree.js";
 import { resolveDatasetNodeTargets } from "../src/datasets/matching.js";
+import { createDatasetRowLookup } from "../src/render/scene/datasetRows.js";
 import { assignPolar, assignUnrooted } from "../src/layout/radial.js";
 import { assignRectangular } from "../src/slantedLayout.js";
 import { createDefaultSettings } from "../src/model/settings.js";
@@ -30,7 +31,7 @@ test("a dataset row naming a repeated tip matches only one of them; patterns mat
   assert.deepEqual(resolveDatasetNodeTargets({ id: first.id }, indexes, tips), [first]);
 });
 
-test("dataset ids are tried as node id, then pattern, then tip pair, then tip name", () => {
+test("dataset ids are tried as node id, then pattern, then tip name, then tip pair", () => {
   const tree = cachedNewickTree("((A:1,B:1):1,(C:1,D:1):1);");
   const indexes = buildTreeIndexes(tree);
   const tips = collectLeaves(tree);
@@ -137,4 +138,15 @@ test("Treemmer without a seed uses Math.random; a seed must be an integer", (t) 
   assert.equal(Math.random.mock.callCount() > 0, true);
   assert.equal(a.length, 4);
   assert.throws(() => pruneNewickWithTreemmer(pruneTree, { targetTips: 4, seed: 1.5 }), /integer/);
+});
+
+test("a leaf name with | in it is matched whole", () => {
+  const tree = cachedNewickTree("((sp|P69905|HBA:1,gi|4:1):1,(C:1,D:1):1);");
+  const indexes = buildTreeIndexes(tree);
+  const tips = collectLeaves(tree);
+  for (const id of ["sp|P69905|HBA", "gi|4"]) {
+    assert.deepEqual(resolveDatasetNodeTargets({ id }, indexes, tips).map((node) => node.name), [id]);
+    const rows = createDatasetRowLookup({ tree }).coloredStripEntries({ rows: [{ id }] });
+    assert.deepEqual(rows.map((entry) => entry.leaves.map((leaf) => leaf.name)), [[id]]);
+  }
 });

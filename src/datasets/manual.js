@@ -11,9 +11,9 @@ import {
   defaultColoredStripWidth
 } from "./config.js";
 import { datasetTypeColor } from "./parse.js";
-import { buildTreeIndexes, collectLeaves, isNumericNodeLabel } from "../model/tree.js";
+import { isNumericNodeLabel } from "../model/tree.js";
 import { mergeDefinedStyleEntries } from "../model/styles.js";
-import { looksLikeLabelPattern, resolveDatasetLeafTargets } from "./matching.js";
+import { looksLikeLabelPattern } from "./matching.js";
 import { createNodeRefs } from "../io/nodeRefs.js";
 
 export const manualColoredRangeDatasetName = "Manual colored ranges";
@@ -336,27 +336,6 @@ export function cladeRowTargetId(tree, node) {
   return createNodeRefs(tree).toDatasetToken(node.id);
 }
 
-/**
- * The label styles leaf_label rows give a tree, tip by tip (later rows after earlier ones).
- * @param {any[]} rows
- * @param {string} datasetId
- * @param {any} tree The parsed tree the rows are matched to.
- */
-export function leafLabelStylesFromRows(rows, datasetId, tree, settings = {}) {
-  if (!tree || !rows.length) return [];
-  const leaves = collectLeaves(tree);
-  const indexes = buildTreeIndexes(tree);
-  const styles = [];
-  rows.forEach((row) => {
-    const targets = new Map(resolveDatasetLeafTargets(row, indexes, leaves).map((leaf) => [leaf.id, leaf]));
-    targets.forEach((leaf) => {
-      const style = leafLabelStyleFromRow(row, leaf.id, datasetId, settings);
-      if (style) styles.push(style);
-    });
-  });
-  return styles;
-}
-
 // Applies row edits ({ node, row } - row null removes the tip's row) to the manual leaf label
 // dataset (created when missing). Rows of the same tip (or clade) are replaced; drops
 // sourceContent so the dataset's TOML is rebuilt from its rows.
@@ -392,13 +371,6 @@ export function applyManualLeafLabelEdits(dataset, edits, id = crypto.randomUUID
     rows,
     items: rows.length
   };
-}
-
-// Adds the row for one tip to the manual leaf label dataset (created when missing),
-// replacing an earlier row for the same tip.
-export function upsertManualLeafLabelDataset(dataset, node, row, id = crypto.randomUUID()) {
-  if (!node || !row) return null;
-  return applyManualLeafLabelEdits(dataset, [{ node, row }], id);
 }
 
 /**

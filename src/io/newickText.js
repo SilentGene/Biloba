@@ -19,7 +19,10 @@ import { t } from "../i18nCore.js";
 
 const numberText = "[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?";
 const supportPattern = new RegExp(`^\\s*${numberText}(?:\\s*/\\s*${numberText})?\\s*$`, "i");
-const hybridPattern = /^(.*)#(?:H|LGT|R)?(\d+)$/;
+// The mark at the end of an unquoted label: a network node (#H1, #LGT1, #R1) or a branch mark (#1).
+// On a tip a bare number needs a space before it ("Human #1"), because names such as clone#3 are common.
+const nodeMarkPattern = /^(.*?)\s*#((?:H|LGT|R)?\d+)$/;
+const tipMarkPattern = /^(.*?)(?:\s*#((?:H|LGT|R)\d+)|\s+#(\d+))$/;
 
 /** True for a support value: a number, or two numbers such as IQ-TREE's "76.5/88". */
 export function isSupportText(value) {
@@ -82,7 +85,7 @@ export function parseNewickTree(source) {
 function readNodeText(text, start, node) {
   const length = text.length;
   let label = "";
-  let quoted = false;
+  let quotedEnd = 0;
   let lengthText = null;
   let index = start;
   while (index < length) {
@@ -104,19 +107,22 @@ function readNodeText(text, start, node) {
     } else if (char === "'" || char === "\"") {
       const value = readQuoted(text, index);
       label += value.text;
-      quoted = true;
+      quotedEnd = label.length;
       index = value.end;
     } else {
       label += char <= " " ? " " : char;
       index += 1;
     }
   }
-  label = label.trim();
-  const hybrid = quoted ? null : hybridPattern.exec(label);
-  if (hybrid) {
-    node.hybridID = Number(hybrid[2]);
-    label = hybrid[1];
+  const mark = label.includes("#", quotedEnd)
+    ? (node.children.length ? nodeMarkPattern : tipMarkPattern).exec(label.slice(quotedEnd).trimEnd())
+    : null;
+  if (mark) {
+    // Kept as written, "H1" or "1": phylojs only compares and copies it.
+    /** @type {any} */ (node).hybridID = mark[2] ?? mark[3];
+    label = label.slice(0, quotedEnd) + mark[1];
   }
+  label = label.trim();
   if (label) node.label = label;
   if (lengthText !== null) {
     const value = Number.parseFloat(lengthText);
@@ -291,7 +297,7 @@ export function nodeName(node) {
  */
 export function newickLabel(label) {
   const text = String(label);
-  if (text && !/[\s()[\]':;,"]/.test(text) && !hybridPattern.test(text)) return text;
+  if (text && !/[\s()[\]':;,"]/.test(text) && !nodeMarkPattern.test(text)) return text;
   return `'${text.replace(/'/g, "''")}'`;
 }
 
@@ -341,7 +347,10 @@ export function writeNewickTree(tree) {
       }
     }
     let text = label ? newickLabel(label) : "";
-    if (node.hybridID !== undefined) text += `#${node.hybridID}`;
+    if (node.hybridID !== undefined) {
+      const bareNumber = /^\d/.test(String(node.hybridID));
+      text += `${bareNumber && !node.children.length ? " " : ""}#${node.hybridID}`;
+    }
     text += attributesText(fields);
     if (Number.isFinite(node.branchLength)) text += `:${node.branchLength}`;
     return text;

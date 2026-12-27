@@ -70,6 +70,9 @@ export function resolveDatasetNodeTargets(row, indexes, tipNodes) {
   if (node) return [node];
   const labelPatternTargets = resolveDatasetLabelPattern(token, tipNodes);
   if (labelPatternTargets !== null) return labelPatternTargets;
+  // Names may hold a "|" themselves (UniProt "sp|P69905|HBA_HUMAN"), so a whole name comes first.
+  const leaf = indexes.tipLookup.get(token);
+  if (leaf) return [leaf];
   if (token.includes("|")) {
     const parts = token.split("|").map((value) => value.trim());
     if (parts.length !== 2 || !parts[0] || !parts[1]) return [];
@@ -79,8 +82,7 @@ export function resolveDatasetNodeTargets(row, indexes, tipNodes) {
     const lca = lcaForTips(leftLeaf, rightLeaf, indexes.parentById);
     return lca ? [lca] : [];
   }
-  const leaf = indexes.tipLookup.get(token);
-  return leaf ? [leaf] : [];
+  return [];
 }
 
 export function resolveDatasetLeafTargets(row, indexes, tipNodes) {

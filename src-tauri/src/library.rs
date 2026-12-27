@@ -61,17 +61,13 @@ fn read_library_at(dir: &Path) -> Result<LibraryRead, String> {
   Ok(LibraryRead { path: shown, content: None, set_aside: Some(aside.to_string_lossy().into_owned()) })
 }
 
-// Writes a temporary file first and then renames it over library.json, so a crash while
-// writing leaves the previous library in place.
+// A crash while writing leaves the previous library in place (replace_file).
 fn write_library_at(dir: &Path, content: &str) -> Result<(), String> {
   if !is_json(content) {
     return Err("Refusing to save the library: it is not JSON".to_string());
   }
   fs::create_dir_all(dir).map_err(|error| format!("Could not create {}: {error}", dir.display()))?;
-  let path = dir.join(FILE_NAME);
-  let temporary = dir.join(format!("{FILE_NAME}.tmp"));
-  fs::write(&temporary, content).map_err(|error| format!("Could not write {}: {error}", temporary.display()))?;
-  fs::rename(&temporary, &path).map_err(|error| format!("Could not write {}: {error}", path.display()))
+  crate::replace_file(&dir.join(FILE_NAME), content.as_bytes())
 }
 
 #[tauri::command]
@@ -350,7 +346,14 @@ fn backup_at(folder: &Path, name: &str, bytes: &[u8], keep: usize) -> Result<Str
 }
 
 #[tauri::command(async)]
-pub fn library_backup(folder: String, name: String, bytes: Vec<u8>, keep: usize) -> Result<String, String> {
+pub fn library_backup(request: tauri::ipc::Request<'_>) -> Result<String, String> {
+  #[derive(Deserialize)]
+  struct Args {
+    folder: String,
+    name: String,
+    keep: usize,
+  }
+  let (Args { folder, name, keep }, bytes) = crate::args_and_bytes(&request)?;
   backup_at(Path::new(&folder), &name, &bytes, keep)
 }
 
@@ -421,7 +424,6 @@ mod tests {
     assert_eq!(read_library_at(&dir).unwrap().content.as_deref(), Some("{\"collections\":[]}"));
     write_library_at(&dir, "{\"collections\":[{\"name\":\"Paper\"}]}").unwrap();
     assert_eq!(read_library_at(&dir).unwrap().content.as_deref(), Some("{\"collections\":[{\"name\":\"Paper\"}]}"));
-    assert!(!dir.join(format!("{FILE_NAME}.tmp")).exists());
     fs::remove_dir_all(&dir).unwrap();
   }
 

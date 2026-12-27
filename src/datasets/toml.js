@@ -1,4 +1,5 @@
-import { parse as parseToml, TomlError } from "smol-toml";
+import { TomlError } from "smol-toml";
+import { parseToml } from "../utils/parseToml.js";
 import { contentWithoutByteOrderMark, datasetLines } from "./table.js";
 import { t } from "../i18nCore.js";
 

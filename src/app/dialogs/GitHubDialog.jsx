@@ -11,7 +11,7 @@ import {
   repoFolderName
 } from "../../io/githubPaths.js";
 import { defaultExportFileName } from "../../io/exportFileName.js";
-import { t } from "../../i18n.jsx";
+import { errorText } from "../../utils/errorText.js";
 
 const locationStorageKey = "biloba.github.location";
 
@@ -30,10 +30,6 @@ function writeLastLocation(repo, folder) {
   } catch {
     // Remembering the folder is only a convenience.
   }
-}
-
-function errorText(error) {
-  return String(error?.message || error || t("Unknown error"));
 }
 
 // Open a file from, or save the project to, a GitHub repository.

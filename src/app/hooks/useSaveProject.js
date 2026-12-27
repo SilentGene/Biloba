@@ -4,25 +4,11 @@ import { projectFromEditor } from "../../state/projectEditor.js";
 import { totalTreeTabLeaves, totalTreeTabNodes } from "../../io/newick.js";
 import { defaultExportFileName } from "../../io/exportFileName.js";
 import { t } from "../../i18nCore.js";
+import { errorText } from "../../utils/errorText.js";
 
 // Saving the active file, with all its trees, as a Biloba project (TOML or Nexus).
-// The project with the tree's position on the canvas, as shown now, in its view settings.
-function withTreePosition(project, viewport) {
-  if (!viewport) return project;
-  const round = (value, digits) => Number(value.toFixed(digits));
-  return {
-    ...project,
-    settings: {
-      ...project.settings,
-      treeX: round(viewport.x, 1),
-      treeY: round(viewport.y, 1),
-      treeZoom: round(viewport.scale, 4)
-    }
-  };
-}
-
 export function useSaveProject({
-  activeTree, canvasViewportStore, currentFileTrees, dispatchEditor, editorState, rememberRecentFile, setStatus
+  activeTree, canvasViewportStore, currentFileTrees, dispatchEditor, editorState, rememberRecentFile, setStatus, showCanvasError
 }) {
   const [savingTreeIds, setSavingTreeIds] = useState(() => new Set());
 
@@ -45,22 +31,20 @@ export function useSaveProject({
 
   const fileTrees = () => (currentFileTrees.length ? currentFileTrees : [activeTree]);
 
-  // After saving, every tree of the file belongs to the saved project.
+  // After saving, every tree of the file belongs to the saved file, which goes to the recent ones.
   function markFileSaved(saved, fileFormat) {
     const savedName = saved.split(/[\\/]/).pop() || saved;
-    for (const tab of fileTrees()) {
+    const trees = fileTrees();
+    for (const tab of trees) {
       dispatchEditor({
         type: "sync-tree-file",
         treeId: tab.id,
         file: { fileName: savedName, filePath: saved, fileFormat },
-        markSaved: true
+        markSaved: true,
+        savedPresent: editorState.present
       });
     }
-    return savedName;
-  }
-
-  function fileCounts() {
-    return { nodeCount: totalTreeTabNodes(fileTrees()), leafCount: totalTreeTabLeaves(fileTrees()) };
+    rememberRecentFile({ path: saved, name: savedName }, fileFormat, { nodeCount: totalTreeTabNodes(trees), leafCount: totalTreeTabLeaves(trees) });
   }
 
   async function saveProject(forceSaveAs = false) {
@@ -68,18 +52,23 @@ export function useSaveProject({
       setStatus(t("Open a tree before saving a project"));
       return false;
     }
-    const project = withTreePosition(projectFromEditor(editorState.present, fileTrees()), canvasViewportStore?.get());
+    const project = projectFromEditor(editorState.present, fileTrees(), canvasViewportStore?.get());
     const existingProjectPath = activeTree.fileFormat === "toml" ? activeTree.filePath : null;
-    const saved = await withTreeSaving(activeTree.id, () => (
-      window.biloba?.saveProject(
-        projectToToml(project),
-        forceSaveAs ? null : existingProjectPath,
-        defaultExportFileName(activeTree, "toml")
-      )
-    ));
+    let saved;
+    try {
+      saved = await withTreeSaving(activeTree.id, () => (
+        window.biloba?.saveProject(
+          projectToToml(project),
+          forceSaveAs ? null : existingProjectPath,
+          defaultExportFileName(activeTree, "toml")
+        )
+      ));
+    } catch (error) {
+      showCanvasError(t("Could not save file: {message}", { message: errorText(error) }));
+      return false;
+    }
     if (saved) {
-      const savedName = markFileSaved(saved, "toml");
-      rememberRecentFile({ path: saved, name: savedName }, "toml", fileCounts());
+      markFileSaved(saved, "toml");
       setStatus(t("Saved project {saved}", { saved }));
     }
     return Boolean(saved);
@@ -89,13 +78,12 @@ export function useSaveProject({
   // Errors are thrown to the dialog. Later Ctrl+S saves back to the same file.
   async function saveProjectToGitHub(fullPath, overwrite) {
     if (!activeTree) return false;
-    const project = withTreePosition(projectFromEditor(editorState.present, fileTrees()), canvasViewportStore?.get());
+    const project = projectFromEditor(editorState.present, fileTrees(), canvasViewportStore?.get());
     const saved = await withTreeSaving(activeTree.id, () => (
       window.biloba?.github?.writeFile(fullPath, projectToToml(project), { overwrite })
     ));
     if (saved) {
-      const savedName = markFileSaved(saved, "toml");
-      rememberRecentFile({ path: saved, name: savedName }, "toml", fileCounts());
+      markFileSaved(saved, "toml");
       setStatus(t("Saved project {saved}", { saved }));
     }
     return Boolean(saved);
@@ -103,16 +91,15 @@ export function useSaveProject({
 
   async function saveNexusProject() {
     if (!activeTree) return;
-    const project = withTreePosition(projectFromEditor(editorState.present, fileTrees()), canvasViewportStore?.get());
+    const project = projectFromEditor(editorState.present, fileTrees(), canvasViewportStore?.get());
     const saved = await withTreeSaving(activeTree.id, () => (
       window.biloba?.exportNexusProject?.(projectToNexus(project), defaultExportFileName(activeTree, "nex"))
     ));
     if (saved) {
-      const savedName = markFileSaved(saved, "biloba-nexus");
-      rememberRecentFile({ path: saved, name: savedName }, "biloba-nexus", fileCounts());
+      markFileSaved(saved, "biloba-nexus");
       setStatus(t("Saved NEXUS project {saved}", { saved }));
     }
   }
 
-  return { saveNexusProject, saveProject, saveProjectToGitHub, savingTreeIds, withTreeSaving };
+  return { markFileSaved, saveNexusProject, saveProject, saveProjectToGitHub, savingTreeIds, withTreeSaving };
 }

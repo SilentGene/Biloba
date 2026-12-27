@@ -4,7 +4,7 @@
 // with Ctrl+Z like the user's own.
 
 import { historyForActiveFile } from "../state/editorHistory.js";
-import { editorHistoryReducer } from "../state/editorState.js";
+import { editorHistoryReducer, sameValue } from "../state/editorState.js";
 import { createDefaultSettings } from "../model/settings.js";
 import { commands } from "./commands.js";
 import { AutomationError, fail } from "./targets.js";
@@ -37,9 +37,23 @@ export function memoryEditorStore(initial = emptyEditorHistoryState()) {
   };
 }
 
+// Whether the active tree, or the edits of it that a command reads, changed between two states. View
+// settings are left out: the app adjusts some by itself, and commands change them one by one.
+function activeTreeChanged(before, now) {
+  if (before === now) return false;
+  const tabOf = (present) => present.treeTabs.find((tab) => tab.id === present.activeTreeId);
+  return before.activeTreeId !== now.activeTreeId
+    || tabOf(before)?.newick !== tabOf(now)?.newick
+    || ["datasets", "collapsedNodes", "rotatedNodes"].some((field) => !sameValue(before[field], now[field]));
+}
+
+const changedMeanwhile = "Nothing was changed: the user edited or switched trees while this ran. Look at the current state and try again.";
+
 /**
  * @typedef {object} AutomationHost
  * @property {(path: string) => Promise<string>} [readText]
+ * @property {(path: string) => Promise<string>} [readCurrentText] As readText, for a file about to be
+ *   written over (default: readText).
  * @property {(path: string, content: string) => Promise<string>} [writeText] Resolves to the path written.
  */
 
@@ -85,8 +99,11 @@ export function createAutomationSession({ host, store = memoryEditorStore(), ext
     if (name === "undo" || name === "redo") return undoRedo(name, args || {});
     if (name === "run_commands") return runCommands(args?.steps, extra);
     const command = commandFor(name) || fail(`Unknown command "${name}".`);
-    const outcome = await command.run(getState().present, args || {}, context(extra));
+    const start = getState().present;
+    const outcome = await command.run(start, args || {}, context(extra));
     if (command.kind === "read") return outcome.result;
+    // In the app the user keeps working while a slow command (reroot, prune) runs.
+    if (command.kind === "edit" && activeTreeChanged(start, getState().present)) fail(changedMeanwhile);
     const changed = apply(outcome);
     return command.kind === "edit" ? { changed, ...outcome.result } : outcome.result;
   }
@@ -129,6 +146,8 @@ export function createAutomationSession({ host, store = memoryEditorStore(), ext
     }
     let changed = false;
     if (working !== start) {
+      // The steps' result replaces the whole state, so nothing else may have changed.
+      if (getState().present !== start) fail(changedMeanwhile);
       store.dispatch({ type: "set", update: () => working });
       changed = getState().present !== start;
     }

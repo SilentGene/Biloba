@@ -8,7 +8,6 @@ import {
   createMsaRowLookup,
   isNucleotideAlignment,
   msaColumnStats,
-  msaConsensusSequence,
   msaDisplayRow,
   msaLegendEntries,
   msaMetrics,
@@ -67,13 +66,15 @@ test("FASTA errors name the line and the sequence", () => {
   assert.throws(() => parseAlignedFasta("# nothing"), /has no sequences/);
 });
 
+const consensusSequence = (dataset) => msaColumnStats(dataset).map((column) => column.consensus).join("");
+
 test("consensus takes residues shared by at least the threshold", () => {
   const dataset = describeDataset(example);
-  assert.equal(msaConsensusSequence(dataset), "MKV-LAGHK");
+  assert.equal(consensusSequence(dataset), "MKV-LAGHK");
   const strict = { ...dataset, config: { ...dataset.config, consensus: { consensus_threshold: 100 } } };
-  assert.equal(msaConsensusSequence(strict), "M-V-L----");
+  assert.equal(consensusSequence(strict), "M-V-L----");
   const noGaps = { ...dataset, config: { ...dataset.config, consensus: { consensus_threshold: 100, ignore_gaps: true } } };
-  assert.equal(msaConsensusSequence(noGaps), "M-VQL-GH-");
+  assert.equal(consensusSequence(noGaps), "M-VQL-GH-");
   const stats = msaColumnStats(dataset);
   assert.equal(stats[0].fraction, 1);
   assert.equal(Number(stats[3].fraction.toFixed(3)), 0.333);
@@ -82,7 +83,7 @@ test("consensus takes residues shared by at least the threshold", () => {
 test("dotted highlights hide residues that differ from the consensus or the reference", () => {
   const dataset = describeDataset(example);
   const window = { start: 0, end: 9 };
-  const consensus = msaConsensusSequence(dataset);
+  const consensus = consensusSequence(dataset);
   const withHighlight = (highlight, extra = {}) => ({ ...dataset, config: { ...dataset.config, highlight: { highlight, ...extra } } });
   assert.equal(msaDisplayRow(withHighlight("consensus"), "MRV-LS--K", window, { consensus }).text, "M.V-L.--K");
   assert.equal(msaDisplayRow(withHighlight("consensus", { highlight_disagreements: true }), "MRV-LS--K", window, { consensus }).text, ".R.-.S--.");

@@ -19,6 +19,30 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  # The tests of the desktop side (src-tauri/), on the systems that differ in their file handling.
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      # The app is compiled with the page in dist/; the tests do not need its content.
+      - run: mkdir -p dist
+        shell: bash
+      - run: cargo test --lib --locked
+        working-directory: src-tauri
+
   # The documentation in every language, as pages.yml builds it for GitHub Pages. Sphinx warnings
   # are errors (docs/build.py), so a broken reference or a page left out of the table of contents
   # fails here, not only when main is deployed.

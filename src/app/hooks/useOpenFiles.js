@@ -3,6 +3,7 @@ import { findExample } from "../../examples.js";
 import { t } from "../../i18nCore.js";
 import { filePathKey } from "../../io/library.js";
 import { selectedTreeForFile } from "../../treeFiles.js";
+import { errorText } from "../../utils/errorText.js";
 
 let openParamHandled = false;
 
@@ -45,7 +46,7 @@ export function useOpenFiles({
         ext: name.includes(".") ? name.slice(name.lastIndexOf(".")).toLowerCase() : "",
         content
       }]))
-      .catch((error) => showCanvasError(t("Could not open file: {message}", { message: error.message })));
+      .catch((error) => showCanvasError(t("Could not open file: {message}", { message: errorText(error) })));
     // Runs once on start; importPayloads changes every render.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -56,7 +57,7 @@ export function useOpenFiles({
       const files = await window.biloba.openFiles();
       await importPayloads(files);
     } catch (error) {
-      showCanvasError(t("Could not import file: {message}", { message: error.message }));
+      showCanvasError(t("Could not import file: {message}", { message: errorText(error) }));
     }
   }
 
@@ -71,7 +72,7 @@ export function useOpenFiles({
       const files = await window.biloba.openFiles(format);
       await importPayloads(files, format);
     } catch (error) {
-      showCanvasError(t("Could not import file: {message}", { message: error.message }));
+      showCanvasError(t("Could not import file: {message}", { message: errorText(error) }));
     }
   }
 
@@ -83,7 +84,7 @@ export function useOpenFiles({
       if (invalidFile) throw new Error(t("Dataset files must use the .toml extension"));
       await importPayloads(files, "dataset");
     } catch (error) {
-      showCanvasError(t("Could not import dataset: {message}", { message: error.message }));
+      showCanvasError(t("Could not import dataset: {message}", { message: errorText(error) }));
     }
   }
 
@@ -120,7 +121,7 @@ export function useOpenFiles({
       const files = await window.biloba.readFiles([path]);
       await importPayloads(files);
     } catch (error) {
-      showCanvasError(t("Could not open file: {message}", { message: error?.message || String(error) }));
+      showCanvasError(t("Could not open file: {message}", { message: errorText(error) }));
     }
   }
 
@@ -132,7 +133,7 @@ export function useOpenFiles({
       const name = example.fileName;
       await importPayloads([{ path: "", name, ext: name.slice(name.lastIndexOf(".")).toLowerCase(), content }]);
     } catch (error) {
-      showCanvasError(t("Could not open file: {message}", { message: error?.message || String(error) }));
+      showCanvasError(t("Could not open file: {message}", { message: errorText(error) }));
     }
   }
 
@@ -142,7 +143,7 @@ export function useOpenFiles({
 
   async function readBrowserDroppedFiles(files) {
     return Promise.all(files.map(async (file) => ({
-      path: file.path || file.name,
+      path: file.path || await window.biloba?.droppedFilePath?.(file.name) || file.name,
       name: file.name,
       ext: file.name.includes(".") ? file.name.slice(file.name.lastIndexOf(".")).toLowerCase() : "",
       content: await file.text()
@@ -180,7 +181,7 @@ export function useOpenFiles({
       const payloads = await readDroppedFiles(files);
       await importPayloads(payloads);
     } catch (error) {
-      showCanvasError(t("Could not import dropped file: {message}", { message: error.message }));
+      showCanvasError(t("Could not import dropped file: {message}", { message: errorText(error) }));
     }
   }
 

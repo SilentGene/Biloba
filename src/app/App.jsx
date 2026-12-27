@@ -4,6 +4,7 @@ import { Sidebar } from "./layout/Sidebar.jsx";
 import { Workspace } from "./layout/Workspace.jsx";
 import { StatusBar } from "./layout/StatusBar.jsx";
 import { CloseConfirmDialog } from "./dialogs/CloseConfirmDialog.jsx";
+import { LossySaveDialog } from "./dialogs/LossySaveDialog.jsx";
 import { UnmatchedRowsDialog } from "./dialogs/UnmatchedRowsDialog.jsx";
 import { NodeStyleDialogHost } from "./dialogs/NodeStyleDialogHost.jsx";
 import { DatasetSourceDialog } from "./dialogs/DatasetSourceDialog.jsx";
@@ -61,7 +62,7 @@ import { StyleRulesWindow } from "./layout/StyleRulesWindow.jsx";
 export function App() {
   const {
     activeHistory, activeTreeId, collapsedNodes, datasets, dispatchEditor, editorState, legends,
-    notes, redoEditor, replaceEditorState, replaceEditorUpdate, rotatedNodes, selectedDataset,
+    notes, redoEditor, replaceEditorUpdate, rotatedNodes, selectedDataset,
     setDatasets, setLegends, setNotes, setSelectedDataset, setSettings, settings, t, treeTabs,
     undoEditor, updateEditor
   } = useEditorStore();
@@ -116,7 +117,7 @@ export function App() {
     replaceNextTipLabel, replacePopoverVisible, setReplaceCursorId, setReplaceDraft,
     toggleReplacePopover
   } = useReplaceLabels({ openMenu, setOpenMenu, setStatus, tipSearchOptions, tree, updateEditor });
-  const { addTreeTabs, closeTreeTab, showDuplicateTipWarning, showTipLabelSamplingWarning } = useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, treeTabs, updateEditor });
+  const { closeTreeTab, showDuplicateTipWarning, showTipLabelSamplingWarning } = useTreeTabs({ selectedTreeByFileRef, t, treeTabs, updateEditor });
   const { summarizeDatasetMatches } = useDatasetMatching({ tree });
   const {
     datasetDropTarget, deleteDataset, draggedDatasetId, finishDatasetDrag, moveDataset,
@@ -140,12 +141,11 @@ export function App() {
     tree, updateEditor
   });
   const { importPayloads } = useImportFiles({
-    addTreeTabs, datasets,
-    rememberRecentFile, replaceEditorState, setDatasets, setSelectedDataset, setStatus,
-    showDatasetSuccess, showDuplicateTipWarning, showTipLabelSamplingWarning, summarizeDatasetMatches, tree
+    datasets, rememberRecentFile, replaceEditorUpdate, setDatasets, setSelectedDataset, setStatus,
+    showDatasetSuccess, showDuplicateTipWarning, showTipLabelSamplingWarning, tree
   });
-  const { saveNexusProject, saveProject, saveProjectToGitHub, savingTreeIds, withTreeSaving } = useSaveProject({
-    activeTree, canvasViewportStore, currentFileTrees, dispatchEditor, editorState, rememberRecentFile, setStatus
+  const { markFileSaved, saveNexusProject, saveProject, saveProjectToGitHub, savingTreeIds, withTreeSaving } = useSaveProject({
+    activeTree, canvasViewportStore, currentFileTrees, dispatchEditor, editorState, rememberRecentFile, setStatus, showCanvasError
   });
   const {
     gitHubAvailable, gitHubDialog, openFromGitHub, openGitHubDialog, saveToGitHub, setGitHubDialog
@@ -156,13 +156,12 @@ export function App() {
     activeTreeId, fileTabs, importPayloads, openGitHubDialog, selectedTreeByFileRef, setLibraryOpen, setOpenMenu,
     setStatus, showCanvasError, updateEditor
   });
-  const { saveAs, saveCurrentFile } = useSaveFile({
-    activeTree, cladeAnnotations, currentFileTrees, dispatchEditor, editorState, effectiveLabelStyles, newick,
-    rememberRecentFile, rotatedNodeIds, saveNexusProject, saveProject, setOpenMenu, setStatus,
-    showCanvasError, treeStats, withTreeSaving, openGitHubDialog
+  const { answerLossySave, lossySave, saveAs, saveCurrentFile } = useSaveFile({
+    activeTree, canvasViewportStore, currentFileTrees, dispatchEditor, editorState, markFileSaved,
+    openGitHubDialog, saveNexusProject, saveProject, setOpenMenu, setStatus, showCanvasError, withTreeSaving
   });
-  const { exportAs } = useExport({ activeTree, setOpenMenu, setStatus, svgRef });
-  const { closeRequest, confirmCloseWithoutSaving, requestCloseTreeTab, saveThenClose, setCloseRequest } = useCloseConfirmation({
+  const { exportAs } = useExport({ activeTree, setOpenMenu, setStatus, showCanvasError, svgRef });
+  const { closeRequest, confirmCloseWithoutSaving, dirtyFileNames, requestCloseTreeTab, saveThenClose, setCloseRequest } = useCloseConfirmation({
     activeFileId, activeTree, closeTreeTab, fileTabs, saveCurrentFile, saveProject, treeTabs,
     updateEditor
   });
@@ -223,7 +222,7 @@ export function App() {
 
   // Everything the layout and dialog components read from the app.
   const appContext = {
-    aboutOpen, activeFile, activeHistory,
+    aboutOpen, activeFile, activeHistory, answerLossySave, lossySave,
     applyAutoCollapse, collapseDialog, collapseDraft, collapsedNodeIds, collapsePreview, collapseTips, collapseTopological,
     selectCollapseAction, setCollapseDialog, setCollapseDraft, activeTree, activeTreeId, addInferredLegend,
     addManualLegend, addSupportLegend, alignLegends, appVersion, applyBranchDraft, applyColoredStripDraft,
@@ -232,7 +231,7 @@ export function App() {
     addStyleRule, applyStyleRules, closeStyleRules, moveStyleRule,
     openStyleRules, removeStyleRule, styleRules, styleRulesOpen, tree, updateStyleRule,
     cancelTreeTask, canvasAlert, datasetGuideOpen, setDatasetGuideOpen, canvasScaleStore, canvasViewportStore, chooseTipSearchResult, cladeAnnotations: effectiveCladeAnnotations, clearCanvasAlertTimer,
-    closeReplacePopover, closeRequest, confirmCloseWithoutSaving, currentFileName, currentFileTrees,
+    closeReplacePopover, closeRequest, confirmCloseWithoutSaving, dirtyFileNames, currentFileName, currentFileTrees,
     datasetDropTarget, datasetEditor, datasetElementModeById, datasets, deleteDataset, deleteLegend,
     dismissCanvasAlert, displayTree, draggedDatasetId, effectiveLabelStyles, effectiveNodeStyles,
     exportAs, fileTabs, mcp, mcpDialogOpen, renewMcpToken, setMcpDialogOpen, setMcpEnabled, setMcpPort, gitHubAvailable, gitHubDialog, openFromGitHub, saveToGitHub, setGitHubDialog, finishDatasetDrag, handleNodeMenuAction, hasActiveTree, importPayloads,
@@ -281,6 +280,7 @@ export function App() {
         <StatusBar />
       </main>
       <CloseConfirmDialog />
+      <LossySaveDialog />
       <UnmatchedRowsDialog />
       <NodeStyleDialogHost />
       <DatasetSettingsDialog />

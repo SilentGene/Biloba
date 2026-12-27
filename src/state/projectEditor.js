@@ -6,21 +6,27 @@ import { annotationsFromNewick, normalizeCladeAnnotations } from "../cladeAnnota
  * The project for the active file: every tree of it, plus what they share.
  * @param {any} present The editor state.
  * @param {any[]} fileTabs The tabs of the active file, in order.
+ * @param {{ x: number, y: number, scale: number } | null} [viewport] The tree's position on the
+ *   canvas as shown now, for the view settings (else they keep the one they have).
  * @returns {import("../io/projectFile.js").Project}
  */
-export function projectFromEditor(present, fileTabs) {
+export function projectFromEditor(present, fileTabs, viewport = null) {
   const trees = fileTabs.map((tab) => ({
     name: tab.name,
     rooted: tab.rooted === true,
     newick: tab.newick,
     cladeAnnotations: normalizeCladeAnnotations(tab.cladeAnnotations ?? annotationsFromNewick(tab.newick))
   }));
+  const round = (value, digits) => Number(value.toFixed(digits));
+  const position = viewport && {
+    treeX: round(viewport.x, 1), treeY: round(viewport.y, 1), treeZoom: round(viewport.scale, 4)
+  };
   return {
     trees,
     activeTree: Math.max(0, fileTabs.findIndex((tab) => tab.id === present.activeTreeId)),
     collapsedNodes: present.collapsedNodes || [],
     rotatedNodes: present.rotatedNodes || [],
-    settings: present.settings,
+    settings: position ? { ...present.settings, ...position } : present.settings,
     datasets: present.datasets,
     legends: present.legends,
     notes: present.notes

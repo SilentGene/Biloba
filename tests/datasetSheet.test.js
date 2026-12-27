@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { describeDataset } from "../src/datasets/parse.js";
 import { datasetRootOf } from "../src/datasets/toml.js";
-import { missingSheetColumns, sheetCellIssue, sheetColumn, sheetSchemas, sheetTypeOrder } from "../src/datasets/columnSchema.js";
+import { sheetCellIssue, sheetColumn, sheetSchemas, sheetTypeOrder } from "../src/datasets/columnSchema.js";
 import { emptySheet, newDatasetText, sheetDataBody, sheetFromText, sheetToText, sheetsEqual } from "../src/datasets/sheetModel.js";
 import { formatClipboardCells, parseClipboardCells } from "../src/datasets/sheetClipboard.js";
 import {
@@ -196,7 +196,6 @@ test("rows and columns", () => {
   assert.deepEqual(dropped.columns, ["id", "B"]);
   assert.deepEqual(dropped.rows[0].cells, ["T1", "0.5"]);
   assert.match(sheetToText(dropped, heatmap), /id\tB\nT1\t0\.5/);
-  assert.deepEqual(missingSheetColumns("colored_strip", ["id", "strip_label", "color"]).slice(0, 2), ["strip_style", "start_position"]);
 });
 
 test("color by value fills empty cells and keeps each group's color", () => {

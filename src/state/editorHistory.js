@@ -1,4 +1,4 @@
-import { activeFileId, editorFields, reconcileFileEditorState } from "../fileEditorState.js";
+import { activeFileId, editorFields, fileContent, reconcileFileEditorState } from "../fileEditorState.js";
 
 // Snapshots share every part an edit leaves alone, so a long history costs little memory.
 export const historyLimit = 200;
@@ -56,7 +56,7 @@ export function historyForActiveFile(state) {
 // Each open file has its own undo/redo history. Only edits are recorded: switching tabs,
 // selecting, opening and closing files, and automatic adjustments (preserveDirty) are not.
 /**
- * @param {{ isEqual: (a: import("../model/types.js").EditorSnapshot, b: import("../model/types.js").EditorSnapshot) => boolean }} options
+ * @param {{ isEqual: (a: any, b: any) => boolean }} options
  * @returns {(state: import("../model/types.js").EditorHistoryState, action: { type: string, [key: string]: any }) => import("../model/types.js").EditorHistoryState}
  */
 export function createEditorHistoryReducer({ isEqual }) {
@@ -64,11 +64,16 @@ export function createEditorHistoryReducer({ isEqual }) {
     const histories = state.histories || {};
 
     if (action.type === "sync-tree-file") {
+      // savedPresent: the state that was written. An edit made while it was being saved is not in
+      // the file, so the file stays unsaved.
+      const savedTab = action.savedPresent && state.present.treeTabs.find((tab) => tab.id === action.treeId);
+      const editedMeanwhile = Boolean(savedTab)
+        && !isEqual(fileContent(action.savedPresent, fileOf(savedTab)), fileContent(state.present, fileOf(savedTab)));
       const sync = (snapshot, isPresent = false) => ({
         ...snapshot,
         treeTabs: snapshot.treeTabs.map((tab) => (
           tab.id === action.treeId
-            ? { ...tab, ...action.file, ...(action.markSaved ? { isDirty: !isPresent } : {}) }
+            ? { ...tab, ...action.file, ...(action.markSaved ? { isDirty: !isPresent || editedMeanwhile } : {}) }
             : tab
         ))
       });

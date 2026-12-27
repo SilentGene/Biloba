@@ -1,7 +1,7 @@
 import { StreamLanguage } from "@codemirror/language";
 import { Decoration, EditorView, ViewPlugin, WidgetType } from "@codemirror/view";
 import { lintGutter, linter } from "@codemirror/lint";
-import { parse as parseToml } from "smol-toml";
+import { parseToml } from "../utils/parseToml.js";
 import { toml as tomlMode } from "@codemirror/legacy-modes/mode/toml";
 import { t } from "../i18nCore.js";
 

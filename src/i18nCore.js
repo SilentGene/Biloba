@@ -47,10 +47,6 @@ export function setCurrentLanguage(language) {
   activeLanguage = language || sourceLanguage;
 }
 
-export function currentLanguage() {
-  return activeLanguage;
-}
-
 /**
  * @param {string} template
  * @param {Record<string, unknown>} [values]

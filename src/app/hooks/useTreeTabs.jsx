@@ -2,30 +2,9 @@ import { Modal } from "antd";
 import { countNewickLeaves, duplicateTipNames } from "../../io/newick.js";
 import { createDefaultSettings, defaultSettings, tipLabelSamplingInfo } from "../../model/settings.js";
 import { groupTreeFiles, selectedTreeForFile } from "../../treeFiles.js";
-import { openedTreeSettings } from "../../state/openedTreeSettings.js";
 
-// Adding and closing tree tabs, and the warning for very large trees.
-export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, treeTabs, updateEditor }) {
-  function addTreeTabs(tabs) {
-    const fileId = crypto.randomUUID();
-    const nextTabs = tabs.map((tab) => ({ ...tab, fileId, id: crypto.randomUUID(), isDirty: false }));
-    const activeId = nextTabs.at(-1)?.id || null;
-    if (!nextTabs.length) return nextTabs;
-    replaceEditorUpdate((present) => ({
-      ...present,
-      treeTabs: [...present.treeTabs, ...nextTabs],
-      activeTreeId: activeId,
-      settings: openedTreeSettings(nextTabs),
-      datasets: [],
-      selectedDataset: null,
-      collapsedNodes: [],
-      rotatedNodes: [],
-      legends: [],
-      notes: ""
-    }));
-    return nextTabs;
-  }
-
+// Closing tree tabs, and the warnings about opened trees (very large ones, leaves with the same name).
+export function useTreeTabs({ selectedTreeByFileRef, t, treeTabs, updateEditor }) {
   function showTipLabelSamplingWarning(tabs, viewSettings = createDefaultSettings()) {
     if (viewSettings.showLabels === false || viewSettings.sampleTipLabels === false) return;
     const layout = viewSettings.layout || defaultSettings.layout;
@@ -135,5 +114,5 @@ export function useTreeTabs({ replaceEditorUpdate, selectedTreeByFileRef, t, tre
     }, { preserveDirty: true });
   }
 
-  return { addTreeTabs, closeTreeTab, showDuplicateTipWarning, showTipLabelSamplingWarning };
+  return { closeTreeTab, showDuplicateTipWarning, showTipLabelSamplingWarning };
 }

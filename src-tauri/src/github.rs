@@ -11,6 +11,7 @@
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use std::time::Duration;
 
 // The GitHub App Biloba signs in with. Build with BILOBA_GITHUB_CLIENT_ID and
 // BILOBA_GITHUB_APP_SLUG set to use your own app (see docs/development/github-storage.md).
@@ -38,6 +39,10 @@ fn configured() -> Result<(), String> {
 fn client() -> Result<reqwest::Client, String> {
   reqwest::Client::builder()
     .user_agent(USER_AGENT)
+    // Without these a stalled connection would keep the dialog waiting for ever. The second one
+    // counts from the last bytes received, so a slow but working download goes on.
+    .connect_timeout(Duration::from_secs(15))
+    .read_timeout(Duration::from_secs(60))
     .build()
     .map_err(|error| format!("Could not start the network client: {error}"))
 }

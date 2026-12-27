@@ -1,4 +1,5 @@
 import { t } from "../../../i18nCore.js";
+import { errorText } from "../../../utils/errorText.js";
 // Node menu actions, the scale bar menu, dropping datasets on the canvas, and copying.
 export function useCanvasMenus({
   dragDepthRef, menuMeta, onDatasetDrop, onError, onNodeMenuAction, onScaleBarValueChange, onStatus,
@@ -72,7 +73,7 @@ export function useCanvasMenus({
     try {
       await onDatasetDrop?.(files);
     } catch (error) {
-      onError?.(t("Could not import dropped dataset: {message}", { message: error.message }));
+      onError?.(t("Could not import dropped dataset: {message}", { message: errorText(error) }));
     }
   }
 
@@ -82,7 +83,7 @@ export function useCanvasMenus({
       onStatus?.(message);
       return true;
     } catch (error) {
-      onStatus?.(t("Could not copy to clipboard: {message}", { message: error.message }));
+      onStatus?.(t("Could not copy to clipboard: {message}", { message: errorText(error) }));
       return false;
     }
   }

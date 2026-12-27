@@ -38,6 +38,17 @@ test("labels are quoted only when needed", () => {
   assert.equal(parseNewickTree("((A,B)Clade one:1,C);").root.children[0].label, "Clade one");
 });
 
+test("a # in a leaf name is part of it; network and branch marks are kept as written", () => {
+  const leafNames = (text) => parseNewickTree(text).root.children.map((node) => node.label);
+  assert.deepEqual(leafNames("(clone#3,clone#4,A#H1,Human #1);"), ["clone#3", "clone#4", "A", "Human"]);
+  // PAML's branch marks and extended Newick.
+  for (const text of ["((A #1,B)#1,C)n#2;", "((A,B)x#H1:1,(C#H1:2,'d e' #2));", "((A,#LGT2)90,B#R3);"]) {
+    assert.equal(roundTrip(text), text);
+  }
+  const again = parseNewickTree(roundTrip("(clone#3,clone#4);"));
+  assert.deepEqual(again.root.children.map((node) => node.label), ["clone#3", "clone#4"]);
+});
+
 test("attributes from several comments are merged and quoted values kept whole", () => {
   const node = parseNewickTree('((A,B)n1[&prob=1.0,note="a, b]",r={1,2}]:0.5[&length_mean=0.4],C);').root.children[0];
   assert.deepEqual(node.annotation, { prob: "1.0", note: "a, b]", r: ["1", "2"], length_mean: "0.4" });

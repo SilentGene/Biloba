@@ -20,8 +20,6 @@ export const msaColorSchemes = {
 
 export const msaColorSchemeNames = ["auto", "none", ...Object.keys(msaColorSchemes), "custom"];
 
-export const msaHighlightTypes = ["none", "consensus", "reference"];
-
 export const msaGapColor = "#222222";
 
 // Longer alignments show only their first positions until end_position says otherwise: every
@@ -232,10 +230,6 @@ export function msaColumnStats(dataset) {
   }
   statsCache.set(rows, { key, stats });
   return stats;
-}
-
-export function msaConsensusSequence(dataset) {
-  return msaColumnStats(dataset).map((column) => column.consensus).join("");
 }
 
 /** The conservation bar color: green above 95 %, orange above 30 %, red below. */

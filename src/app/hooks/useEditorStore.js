@@ -2,7 +2,6 @@ import { useReducer } from "react";
 import { createDefaultSettings } from "../../model/settings.js";
 import { editorHistoryReducer, resolveStateUpdate } from "../../state/editorState.js";
 import { historyForActiveFile } from "../../state/editorHistory.js";
-import { normalizeLegends } from "../../model/legends.js";
 import { useLanguage } from "../../i18n.jsx";
 
 // The undo-able editor state of every open file, with one setter per field.
@@ -52,21 +51,6 @@ export function useEditorStore() {
     preserveDirty: options.preserveDirty === true
   });
 
-  const replaceEditorState = (getPatch) => replaceEditorUpdate((present) => {
-    const patch = typeof getPatch === "function" ? getPatch(present) : getPatch;
-    return {
-      treeTabs: patch.treeTabs || [],
-      activeTreeId: patch.activeTreeId || patch.treeTabs?.[0]?.id || null,
-      settings: patch.settings || createDefaultSettings(),
-      datasets: patch.datasets || [],
-      selectedDataset: patch.selectedDataset || patch.datasets?.[0]?.id || null,
-      collapsedNodes: patch.collapsedNodes || [],
-      rotatedNodes: patch.rotatedNodes || [],
-      legends: normalizeLegends(patch.legends || []),
-      notes: patch.notes || ""
-    };
-  });
-
   const setDatasets = (update) => dispatchEditor({
     type: "set",
     update: (present) => ({ ...present, datasets: resolveStateUpdate(update, present.datasets) })
@@ -94,7 +78,7 @@ export function useEditorStore() {
 
   return {
     activeHistory, activeTreeId, collapsedNodes, datasets, dispatchEditor, editorState, legends,
-    notes, redoEditor, replaceEditorState, replaceEditorUpdate, rotatedNodes, selectedDataset,
+    notes, redoEditor, replaceEditorUpdate, rotatedNodes, selectedDataset,
     setDatasets, setLegends, setNotes, setSelectedDataset, setSettings, settings, t, treeTabs,
     undoEditor, updateEditor
   };

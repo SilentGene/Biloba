@@ -109,9 +109,52 @@ function splitOutsideQuotes(text, separator) {
   return parts.filter((part) => part.trim());
 }
 
-// A Nexus file's commands: text up to each ";" outside quotes and [comments].
+/**
+ * A Nexus file's text with its trees block replaced (a second one is removed; a file without one gets
+ * it at the end). Every other block, such as an alignment, stays as it is.
+ * @param {string} content
+ * @param {string} treesBlock "begin trees; … end;"
+ * @returns {string}
+ */
+export function replaceNexusTrees(content, treesBlock) {
+  // The header has no ";" of its own: blanked, so that it is not read as part of the first command.
+  const text = content.replace(/^\s*#nexus\b/i, (header) => " ".repeat(header.length));
+  const blocks = [];
+  let start = null;
+  for (const span of nexusCommandSpans(text)) {
+    const command = text.slice(...span);
+    const keyword = /^\s*(\w+)/.exec(withoutComments(command))?.[1]?.toLowerCase();
+    if (/^\s*begin\s+trees\s*$/i.test(withoutComments(command))) {
+      // Comments before the block stay.
+      start = span[0] + /^(?:\s|\[[^\]]*\])*/.exec(command)[0].length;
+    } else if (start !== null && (keyword === "end" || keyword === "endblock")) {
+      blocks.push([start, span[1] + 1]);
+      start = null;
+    }
+  }
+  if (start !== null) blocks.push([start, content.length]);
+  if (!blocks.length) return `${content.trimEnd()}\n\n${treesBlock}\n`;
+  let result = "";
+  let end = 0;
+  blocks.forEach(([from, to], index) => {
+    result += content.slice(end, from) + (index ? "" : treesBlock);
+    end = to;
+  });
+  return result + content.slice(end);
+}
+
 function nexusCommands(text) {
-  const commands = [];
+  return nexusCommandSpans(text).map((span) => text.slice(...span));
+}
+
+/**
+ * Where a Nexus file's commands are: text up to each ";" outside quotes and [comments].
+ * @param {string} text
+ * @returns {[number, number][]}
+ */
+function nexusCommandSpans(text) {
+  /** @type {[number, number][]} */
+  const spans = [];
   let start = 0;
   let quoted = false;
   let commentDepth = 0;
@@ -130,9 +173,9 @@ function nexusCommands(text) {
     } else if (char === "[") {
       commentDepth = 1;
     } else if (char === ";") {
-      commands.push(text.slice(start, index));
+      spans.push([start, index]);
       start = index + 1;
     }
   }
-  return commands;
+  return spans;
 }

@@ -87,6 +87,7 @@ export function useAutomationBridge({ appVersion, dispatchEditor, editorState, s
           if (!file) fail(`Could not read ${path}.`);
           return file.content;
         },
+        readCurrentText: (path) => window.biloba.readCurrentText(path),
         writeText: (path, content) => window.biloba.writeTextFile(path, content)
       },
       context: {

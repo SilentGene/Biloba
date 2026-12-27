@@ -5,7 +5,8 @@
 // one), legends and notes. Nodes are named by tips (io/nodeRefs.js), so the same [edits] fit every
 // tree, however it is numbered.
 
-import { parse as parseToml, stringify as stringifyToml } from "smol-toml";
+import { stringify as stringifyToml } from "smol-toml";
+import { parseToml } from "../utils/parseToml.js";
 import { annotationsFromNewick, newickWithCladeNames } from "../cladeAnnotations.js";
 import { contentWithoutByteOrderMark, datasetLines, splitDatasetRow } from "../datasets/table.js";
 import { datasetEditableText, datasetRowsForEditor } from "../datasets/editing.js";

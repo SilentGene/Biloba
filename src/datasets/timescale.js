@@ -77,15 +77,3 @@ export function timescaleBlocks(datasets = []) {
       })).filter((row) => Number.isFinite(row.start) && Number.isFinite(row.end))
     }));
 }
-
-/**
- * Rows that do not reach into the range of values from `low` to `high` (the axis), so are not drawn.
- * @param {any} dataset
- * @param {number} low
- * @param {number} high
- */
-export function timescaleRowsOutside(dataset, low, high) {
-  const from = Math.min(low, high);
-  const to = Math.max(low, high);
-  return (dataset?.rows || []).filter((row) => Math.max(row.start, row.end) <= from || Math.min(row.start, row.end) >= to);
-}

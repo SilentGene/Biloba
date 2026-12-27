@@ -189,14 +189,6 @@ export function sheetColumn(root, name) {
   return null;
 }
 
-// Optional columns of a style type not yet in the table, for "Add column".
-export function missingSheetColumns(root, names) {
-  const schema = sheetSchemas[root];
-  if (!schema || schema.matrix) return [];
-  const present = new Set(names.map((name) => String(name).trim()));
-  return schema.columns.filter((column) => column.kind !== "id" && !present.has(column.key)).map((column) => column.key);
-}
-
 const hexColor = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
 export function isSheetColor(value) {

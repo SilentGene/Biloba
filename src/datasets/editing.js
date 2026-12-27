@@ -1,4 +1,4 @@
-import { parse as parseTomlText } from "smol-toml";
+import { parseToml as parseTomlText } from "../utils/parseToml.js";
 import { datasetConfigSections, datasetRootByType, describeDataset, isBilobaDataset } from "./parse.js";
 import { tomlTextBlock } from "./toml.js";
 import { alignedFastaText } from "./msa.js";

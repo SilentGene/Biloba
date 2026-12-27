@@ -13,6 +13,21 @@ function pick(snapshot, fields) {
   return Object.fromEntries(fields.map((field) => [field, snapshot[field]]));
 }
 
+/**
+ * What saving one open file writes: its trees and shared edits, whether the file is shown or not.
+ * @param {any} snapshot
+ * @param {string} fileId
+ */
+export function fileContent(snapshot, fileId) {
+  const fields = activeFileId(snapshot) === fileId ? snapshot : snapshot.fileEditorStates?.[fileId] || {};
+  return {
+    ...pick(fields, editorFields.filter((field) => field !== "selectedDataset")),
+    trees: snapshot.treeTabs
+      .filter((tab) => (tab.fileId || tab.id) === fileId)
+      .map((tab) => pick(tab, ["id", "name", "newick", "rooted", "cladeAnnotations"]))
+  };
+}
+
 // Keep the working editor and its per-file snapshots in the same history transaction.
 // With restore: false (undo/redo), the fields given in `next` win over the stored copies.
 export function reconcileFileEditorState(previous, next, { restore = true } = {}) {

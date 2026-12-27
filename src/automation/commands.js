@@ -7,8 +7,8 @@
 //
 // Arguments use snake_case, as the MCP tools (src/automation/tools.js) do.
 
-import { parse as parseToml } from "smol-toml";
-import { annotationsFromNewick, newickWithCladeNames, normalizeCladeAnnotations } from "../cladeAnnotations.js";
+import { parseToml } from "../utils/parseToml.js";
+import { newickWithCladeNames } from "../cladeAnnotations.js";
 import { datasetEditableText, datasetWithEditedText, editableTomlValue } from "../datasets/editing.js";
 import { datasetEffects } from "../datasets/effects.js";
 import { datasetsWithStyleRules, isLabelRulesDataset, isSymbolRulesDataset, rulesFromRows, rulesToRows } from "../datasets/labelRules.js";
@@ -30,16 +30,14 @@ import {
 } from "../datasets/manual.js";
 import { labelPatternOperators, parseLabelPattern, resolveDatasetLabelPattern } from "../datasets/matching.js";
 import { summarizeDatasetMatches } from "../datasets/matchSummary.js";
-import { datasetFileParts, datasetRootByType, datasetTypeColor, describeDataset, isBilobaDataset } from "../datasets/parse.js";
+import { datasetRootByType, isBilobaDataset } from "../datasets/parse.js";
 import { tomlTextBlock } from "../datasets/toml.js";
 import { contentWithoutByteOrderMark } from "../datasets/table.js";
 import { inferImportFormat } from "../io/formats.js";
 import { cachedNewickTree, checkedNewick, convertTreeFileToTabs, duplicateTipNames, inferNewickRooted, pruneNewickAtNodeId, rerootNewickAtNodeId, withoutRootingComment } from "../io/newick.js";
-import { projectToNexus, projectToToml, readProjectNexus, readProjectToml } from "../io/projectFile.js";
-import { treeWithSaveableEdits, writeMultiTreeNexus, writeNewickWithRooting } from "../io/treeWriters.js";
-import { createManualLegend, inferLegendFromDataset, legendShapeOptions, nextLegendPosition, normalizeLegend, normalizeLegends } from "../model/legends.js";
+import { createManualLegend, inferLegendFromDataset, legendShapeOptions, nextLegendPosition, normalizeLegend } from "../model/legends.js";
 import { buildReplacePattern, matchingReplaceTargets, replaceLabelText } from "../model/labelReplace.js";
-import { defaultSettings, fontOptions, labelSourceOptions, layoutOptions, mergeSettings, nodeLabelStyleOptions, symbolShapeOptions } from "../model/settings.js";
+import { defaultSettings, fontOptions, labelSourceOptions, layoutOptions, nodeLabelStyleOptions, symbolShapeOptions } from "../model/settings.js";
 import {
   formatTimeValue,
   intervalMismatch,
@@ -57,9 +55,9 @@ import { icsTimescaleText, icsUnitPattern } from "../datasets/icsTimescale.js";
 import { pruneNewickWithTreemmer } from "../pruning.js";
 import { rerootMethods, rerootNewickByMethod } from "../rerooting.js";
 import { nodeIdsFromRefs, refsWithIdChanges } from "../state/nodeSets.js";
-import { editorTabsFromProject, projectFromEditor } from "../state/projectEditor.js";
 import { styleDraftUpdate } from "../state/styleDraftUpdates.js";
-import { openedTreeSettings } from "../state/openedTreeSettings.js";
+import { activeFileText, projectFileFormats } from "../state/fileText.js";
+import { datasetsFromText, openProject, openTrees } from "../state/openFile.js";
 import { planTreeRebuild } from "../state/treeRebuild.js";
 import { colorToHex } from "../utils/color.js";
 import {
@@ -385,19 +383,8 @@ export function openFileContent(present, file, format = "auto") {
   const named = { name: file.name, ext: "", path: file.path, content: contentWithoutByteOrderMark(String(file.content ?? "")) };
   const kind = inferImportFormat(named, format);
   if (kind === "toml" || kind === "biloba-nexus") {
-    const project = kind === "toml" ? readProjectToml(named.content) : readProjectNexus(named.content);
-    const { activeTreeId, edits, tabs } = editorTabsFromProject(project, named, kind);
-    return navigate((current) => ({
-      ...current,
-      treeTabs: [...current.treeTabs, ...tabs],
-      activeTreeId,
-      settings: mergeSettings(project.settings),
-      datasets: project.datasets,
-      selectedDataset: project.datasets[0]?.id || null,
-      ...edits,
-      legends: normalizeLegends(project.legends || []),
-      notes: project.notes || ""
-    }), { opened: "project", trees: tabs.map((tab) => ({ id: tab.id, name: tab.name })), datasets: project.datasets.length, warnings: project.warnings || [] });
+    const { project, tabs, update } = openProject(named, kind);
+    return navigate(update, { opened: "project", trees: tabs.map((tab) => ({ id: tab.id, name: tab.name })), datasets: project.datasets.length, warnings: project.warnings || [] });
   }
   if (treeFormats.includes(kind)) {
     const tabs = convertTreeFileToTabs(named, kind);
@@ -411,22 +398,9 @@ export function openFileContent(present, file, format = "auto") {
   return fail(`Could not tell what ${file.name} is; give format.`);
 }
 
-function addTreeTabsUpdate(tabs, result) {
-  const fileId = crypto.randomUUID();
-  const nextTabs = tabs.map((tab) => ({ ...tab, fileId, id: crypto.randomUUID(), isDirty: false }));
-  const update = (current) => ({
-    ...current,
-    treeTabs: [...current.treeTabs, ...nextTabs],
-    activeTreeId: nextTabs.at(-1)?.id || null,
-    settings: openedTreeSettings(nextTabs),
-    datasets: [],
-    selectedDataset: null,
-    collapsedNodes: [],
-    rotatedNodes: [],
-    legends: [],
-    notes: ""
-  });
-  return [update, { ...result, trees: nextTabs.map((tab) => ({ id: tab.id, name: tab.name })) }];
+function addTreeTabsUpdate(trees, result) {
+  const { tabs, update } = openTrees(trees);
+  return [update, { ...result, trees: tabs.map((tab) => ({ id: tab.id, name: tab.name })) }];
 }
 
 async function openFile(present, args, ctx) {
@@ -465,22 +439,6 @@ const saveFormats = {
   nexus: { fileFormat: "nexus", extensions: ["nex", "nexus", "nxs", "trees"] }
 };
 
-/** The text of the active file in a save format. */
-export function fileContentForSave(present, as) {
-  const fileTabs = activeFileTabs(present);
-  if (!fileTabs.length) fail("No tree is open.");
-  if (as === "project") return projectToToml(projectFromEditor(present, fileTabs));
-  if (as === "nexus_project") return projectToNexus(projectFromEditor(present, fileTabs));
-  const edited = fileTabs.map((tab) => {
-    const tree = cachedNewickTree(tab.newick);
-    const { labelStyles } = datasetEffects({ datasets: present.datasets, tree, settings: present.settings });
-    const annotations = normalizeCladeAnnotations(tab.cladeAnnotations ?? annotationsFromNewick(tab.newick));
-    return { name: tab.name, phyloTree: treeWithSaveableEdits(tab.newick, labelStyles, nodeIdsFromRefs(tree, present.rotatedNodes), annotations), rooted: tab.rooted === true };
-  });
-  if (as === "nexus") return writeMultiTreeNexus(edited);
-  return `${edited.map(({ phyloTree, rooted }) => writeNewickWithRooting(phyloTree, rooted)).join("\n")}\n`;
-}
-
 async function save(present, args, ctx) {
   const tab = requireActiveTab(present);
   const fromFormat = Object.entries(saveFormats).find(([, spec]) => spec.fileFormat === tab.fileFormat)?.[0];
@@ -490,11 +448,19 @@ async function save(present, args, ctx) {
   const extension = String(path).split(".").pop().toLowerCase();
   if (!saveFormats[as].extensions.includes(extension)) fail(`A ${as} file must end in ${saveFormats[as].extensions.map((item) => `.${item}`).join(", ")}.`);
   if (!ctx.host?.writeText) fail("This server cannot write files.");
-  const content = fileContentForSave(present, as);
+  let original = null;
+  if (as === "nexus" && path === tab.filePath) {
+    try {
+      original = await (ctx.host.readCurrentText ?? ctx.host.readText)(path);
+    } catch {
+      // The file is gone: write it anew.
+    }
+  }
+  const fileTabs = activeFileTabs(present);
+  const content = activeFileText(present, fileTabs, saveFormats[as].fileFormat, { original });
   const saved = await ctx.host.writeText(path, content);
   const fileName = String(saved).split(/[\\/]/).pop();
-  const fileTabs = activeFileTabs(present);
-  const keepsAllEdits = as === "project" || as === "nexus_project";
+  const keepsAllEdits = projectFileFormats.includes(saveFormats[as].fileFormat);
   return {
     result: {
       saved,
@@ -503,7 +469,7 @@ async function save(present, args, ctx) {
       ...(keepsAllEdits ? {} : { note: "Tree files keep the tree, clade names, rotations and new tip labels only; save as project to keep datasets, styles and view settings." })
     },
     actions: keepsAllEdits
-      ? fileTabs.map((item) => ({ type: "sync-tree-file", treeId: item.id, file: { fileName, filePath: saved, fileFormat: saveFormats[as].fileFormat }, markSaved: true }))
+      ? fileTabs.map((item) => ({ type: "sync-tree-file", treeId: item.id, file: { fileName, filePath: saved, fileFormat: saveFormats[as].fileFormat }, markSaved: true, savedPresent: present }))
       : []
   };
 }
@@ -881,17 +847,7 @@ function addDatasetText(present, text, fileName = "Dataset") {
     fail(`The TOML text is not valid: ${error.message}`);
   }
   if (!isBilobaDataset(text)) fail("The text is not a Biloba dataset: it needs [[dataset.<type>]] tables (see the resource biloba://docs/dataset-format).");
-  const datasets = [];
-  for (const [partIndex, part] of datasetFileParts(text).entries()) {
-    const info = describeDataset(part.parseText);
-    const dataset = { id: crypto.randomUUID(), name: fileName, enabled: true, sourceContent: part.source, ...info };
-    dataset.color = dataset.color || datasetTypeColor(dataset.type, present.datasets.length + partIndex);
-    const match = summarizeDatasetMatches(dataset, tree);
-    dataset.matched = match.matched;
-    dataset.skipped = match.unmatched;
-    dataset.unmatchedRows = match.unmatchedRows;
-    datasets.push(dataset);
-  }
+  const datasets = datasetsFromText(text, { name: fileName, tree, count: present.datasets.length }).map(({ dataset }) => dataset);
   const last = datasets.at(-1);
   return setEdit((current) => ({ ...current, datasets: [...current.datasets, ...datasets], selectedDataset: last?.id ?? current.selectedDataset }), {
     added: datasets.map((dataset) => ({

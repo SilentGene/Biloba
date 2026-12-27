@@ -5,7 +5,7 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["dist/**", "docs/_build/**", "docs/.venv/**", "legacy/**", "src-tauri/**", "node_modules/**", ".claude/**"]
+    ignores: ["dist/**", "docs/_build/**", "docs/.venv/**", "legacy/**", "src-tauri/**", "node_modules/**", ".claude/**", "promo/**"]
   },
   js.configs.recommended,
   {

@@ -130,10 +130,6 @@ export function barValueStats(dataset) {
   };
 }
 
-export function barTrackSlotCount(dataset) {
-  return barStyle(dataset) === "faceted" ? Math.max(dataset.columns?.length || 0, 1) : 1;
-}
-
 // Length in pixels of the longest bar (along the value axis): the automatic length, which follows
 // the gap between tracks, times height_factor.
 export function barMaxHeight(dataset, ringGap) {
