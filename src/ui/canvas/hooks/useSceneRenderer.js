@@ -34,6 +34,10 @@ import { createNodeBarDrawing } from "../../../render/scene/nodeBars.js";
 import { createTimeAxisDrawing } from "../../../render/scene/timeAxis.js";
 import { createLabelOffsetter } from "../../../render/scene/labelOffset.js";
 
+// Highlighting a clade of more nodes than this takes a noticeable moment, so it waits until the
+// pointer rests on the node (ms) instead of running for every node the pointer passes.
+const largeClade = 4000;
+const largeCladeDelay = 80;
 const noHover = { highlightedIds: null, highlightedLeafIds: new Set(), hoveredNodeId: null, hoveredTriangleMeta: null };
 const noSearch = new Set();
 const extraLabelGroupSize = 32;
@@ -370,6 +374,7 @@ export function useSceneRenderer({
           hoverLayer.replace(`text:${target.leaf.id}`, () => drawLeafText(target, true, appliedSearch.has(target.leaf.id)));
         });
       }
+      hoverLayer.commit();
       return true;
     }
 
@@ -404,6 +409,7 @@ export function useSceneRenderer({
           groups.push(new scope.Group({ children, insert: false }));
         }
         if (groups.length) searchLayer.insertAt("leafLabelsEnd", () => groups.forEach(addContent));
+        searchLayer.commit();
       }
       applyHover(hover);
       return true;
@@ -453,7 +459,9 @@ export function useSceneRenderer({
     applyHover(latestRef.current);
     takeChangedRegions();
 
-    const painter = createScenePainter({ background, contentGroup, project, scope, viewportGroup });
+    const painter = createScenePainter({
+      background, branchLabels: recorder.pieces.get("branchLabels")?.items, contentGroup, project, scope, viewportGroup
+    });
     painter.paintNow(latestRef.current.viewport);
 
     sceneRef.current = {
@@ -493,7 +501,13 @@ export function useSceneRenderer({
   }, [viewport, hoveredScaleBar, scaleMenu, scaleBarLength, scaleBarValue, showScale]);
 
   useEffect(() => {
-    sceneRef.current?.hoverChanged(latestRef.current);
+    const apply = () => sceneRef.current?.hoverChanged(latestRef.current);
+    if (!(highlightedIds?.size > largeClade)) {
+      apply();
+      return undefined;
+    }
+    const timer = setTimeout(apply, largeCladeDelay);
+    return () => clearTimeout(timer);
   }, [highlightedIds, highlightedLeafIds, hoveredNodeId, hoveredTriangleMeta]);
 
   useEffect(() => {

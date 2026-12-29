@@ -1,5 +1,5 @@
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
-import { knownItemBounds } from "./itemBounds.js";
+import { itemBounds } from "./itemBounds.js";
 // Painting the paper.js scene to the canvas faster than paper's own `view.update()`.
 //
 // Most of a repaint's cost is paper walking every item, not drawing pixels. So:
@@ -11,12 +11,17 @@ import { knownItemBounds } from "./itemBounds.js";
 // Exact paints always happen on the visible canvas: an offscreen canvas antialiases text slightly
 // differently. The bitmap's middle is a copy of the canvas (before legends and the scale bar);
 // its margin, only seen mid-drag, is filled in offscreen while idle.
+//
+// Thousands of rotated branch labels are the slowest thing to draw and hovering never changes them,
+// so on large trees they are drawn into a bitmap of their own, once per view, and copied from there.
 
 const idleDelay = 140;
 const marginDelay = 250;
 const maxStaleWhileMoving = 400;
 // Above this share of the canvas, a hover change repaints the whole canvas instead of regions.
 const largeChange = 0.5;
+// From this many branch labels on, they get their own bitmap.
+const manyBranchLabels = 2000;
 
 function largestFontSize(item) {
   let size = item.className === "PointText" ? item.fontSize || 0 : 0;
@@ -65,9 +70,9 @@ function mergeAreas(areas) {
 const sameViewport = (a, b) => Boolean(a && b && a.x === b.x && a.y === b.y && a.scale === b.scale);
 
 /**
- * @param {{ background: any, contentGroup: any, project: any, scope: any, viewportGroup: any }} options
+ * @param {{ background: any, branchLabels?: any[], contentGroup: any, project: any, scope: any, viewportGroup: any }} options
  */
-export function createScenePainter({ background, contentGroup, project, scope, viewportGroup }) {
+export function createScenePainter({ background, branchLabels = [], contentGroup, project, scope, viewportGroup }) {
   const view = project.view;
   view.autoUpdate = false;
   const ctx = view.getContext();
@@ -86,6 +91,13 @@ export function createScenePainter({ background, contentGroup, project, scope, v
   cache.height = canvas.height + 2 * marginPx;
   const cacheCtx = cache.getContext("2d");
 
+  // Drawn by the processor (`willReadFrequently`): each angle and size of a letter is new to the
+  // graphics card, which takes several times longer.
+  const labelCtx = branchLabels.length >= manyBranchLabels
+    ? Object.assign(document.createElement("canvas"), { width: canvas.width, height: canvas.height }).getContext("2d", { willReadFrequently: true })
+    : null;
+
+  let labelViewport = null;
   let cacheViewport = null;
   let marginReady = false;
   let lastExact = 0;
@@ -95,19 +107,6 @@ export function createScenePainter({ background, contentGroup, project, scope, v
   let pending = { exact: false, regions: [], view: false };
   let currentViewport = null;
 
-  // Items never move once drawn (hovering adds new items instead), so their bounds can be kept.
-  const boundsCache = new WeakMap();
-  function boundsOf(item) {
-    // Branches and circle symbols record their bounds when drawn (itemBounds.js).
-    let bounds = boundsCache.get(item) || knownItemBounds(item);
-    if (!bounds) {
-      const b = item.strokeBounds;
-      bounds = { left: b.left, top: b.top, right: b.right, bottom: b.bottom };
-      boundsCache.set(item, bounds);
-    }
-    return bounds;
-  }
-
   const overlays = () => layer.children.slice(layer.children.indexOf(viewportGroup) + 1);
 
   function contentToView() {
@@ -115,8 +114,9 @@ export function createScenePainter({ background, contentGroup, project, scope, v
   }
 
   // Draw the project into `target` with only the `only` top-level items and, inside the tree, only
-  // the items that may touch `viewRect` (view coordinates).
-  function drawProject(target, { matrix = view.matrix, only, viewRect = null }) {
+  // the items that may touch `viewRect` (view coordinates) and are the `from`-th to before the
+  // `to`-th in the drawing order.
+  function drawProject(target, { from = 0, matrix = view.matrix, only, to = Infinity, viewRect = null }) {
     const hidden = [];
     const hide = (item) => {
       if (item._visible) {
@@ -130,9 +130,9 @@ export function createScenePainter({ background, contentGroup, project, scope, v
       });
       if (viewRect && only.includes(viewportGroup)) {
         const area = expandRect(transformRect(contentToView().inverted(), viewRect), contentPad);
-        for (const item of contentGroup.children) {
-          if (item._visible && !intersects(boundsOf(item), area)) hide(item);
-        }
+        contentGroup.children.forEach((item, index) => {
+          if (item._visible && (index < from || index >= to || !intersects(itemBounds(item), area))) hide(item);
+        });
       }
       project.draw(target, matrix, pixelRatio);
     } finally {
@@ -151,6 +151,29 @@ export function createScenePainter({ background, contentGroup, project, scope, v
     return right > x && bottom > y ? { x, y, w: right - x, h: bottom - y } : null;
   }
 
+  // Draw the tree inside `viewRect`, the branch labels from their bitmap if they have one.
+  function drawTree(area, viewRect) {
+    if (!labelCtx) {
+      drawProject(ctx, { only: [background, viewportGroup], viewRect });
+      return;
+    }
+    const from = branchLabels[0].index;
+    const to = branchLabels[branchLabels.length - 1].index + 1;
+    if (!sameViewport(labelViewport, currentViewport)) {
+      labelCtx.setTransform(1, 0, 0, 1, 0, 0);
+      labelCtx.clearRect(0, 0, canvas.width, canvas.height);
+      labelCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      drawProject(labelCtx, { from, only: [viewportGroup], to, viewRect: { left: 0, top: 0, right: width, bottom: height } });
+      labelViewport = { ...currentViewport };
+    }
+    drawProject(ctx, { only: [background, viewportGroup], to: from, viewRect });
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(labelCtx.canvas, area.x, area.y, area.w, area.h, area.x, area.y, area.w, area.h);
+    ctx.restore();
+    drawProject(ctx, { from: to, only: [viewportGroup], viewRect });
+  }
+
   // Exactly repaint the canvas inside `area` (device pixels), and copy the tree into the bitmap.
   function paintCanvas(area) {
     const viewRect = {
@@ -164,7 +187,7 @@ export function createScenePainter({ background, contentGroup, project, scope, v
     ctx.clip();
     ctx.clearRect(area.x, area.y, area.w, area.h);
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    drawProject(ctx, { only: [background, viewportGroup], viewRect });
+    drawTree(area, viewRect);
     cacheCtx.save();
     cacheCtx.setTransform(1, 0, 0, 1, 0, 0);
     cacheCtx.clearRect(area.x + marginPx, area.y + marginPx, area.w, area.h);
@@ -186,31 +209,36 @@ export function createScenePainter({ background, contentGroup, project, scope, v
     marginTimer = setTimeout(paintWholeMargin, marginDelay);
   }
 
-  const wholeBitmap = { left: -margin, top: -margin, right: width + margin, bottom: height + margin };
+  // Fill the bitmap's margin (offscreen), so a short drag shows the tree instead of background.
+  // Four plain rectangles around the middle: a frame-shaped clip made the graphics card take
+  // seconds on large trees, and most items lie outside all four.
+  function paintMargin() {
+    const middleBottom = marginPx + canvas.height;
+    const middleRight = marginPx + canvas.width;
+    [
+      { x: 0, y: 0, w: cache.width, h: marginPx },
+      { x: 0, y: middleBottom, w: cache.width, h: marginPx },
+      { x: 0, y: marginPx, w: marginPx, h: canvas.height },
+      { x: middleRight, y: marginPx, w: marginPx, h: canvas.height }
+    ].forEach(paintMarginStrip);
+  }
 
-  // Fill the bitmap's margin (offscreen) inside `viewRect`, so a short drag shows the tree instead
-  // of background.
-  function paintMargin(viewRect = wholeBitmap) {
-    const x = Math.max(0, Math.floor((viewRect.left + margin) * pixelRatio));
-    const y = Math.max(0, Math.floor((viewRect.top + margin) * pixelRatio));
-    const right = Math.min(cache.width, Math.ceil((viewRect.right + margin) * pixelRatio));
-    const bottom = Math.min(cache.height, Math.ceil((viewRect.bottom + margin) * pixelRatio));
-    if (right <= x || bottom <= y) return;
+  // `strip` in device pixels of the bitmap.
+  function paintMarginStrip({ x, y, w, h }) {
     cacheCtx.save();
     cacheCtx.setTransform(1, 0, 0, 1, 0, 0);
     cacheCtx.beginPath();
-    cacheCtx.rect(0, 0, cache.width, cache.height);
-    cacheCtx.rect(marginPx, marginPx, canvas.width, canvas.height);
-    cacheCtx.clip("evenodd");
-    cacheCtx.beginPath();
-    cacheCtx.rect(x, y, right - x, bottom - y);
+    cacheCtx.rect(x, y, w, h);
     cacheCtx.clip();
-    cacheCtx.clearRect(x, y, right - x, bottom - y);
+    cacheCtx.clearRect(x, y, w, h);
     cacheCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     drawProject(cacheCtx, {
       matrix: new scope.Matrix(1, 0, 0, 1, marginPx / pixelRatio, marginPx / pixelRatio),
       only: [viewportGroup],
-      viewRect
+      viewRect: {
+        left: (x - marginPx) / pixelRatio, top: (y - marginPx) / pixelRatio,
+        right: (x + w - marginPx) / pixelRatio, bottom: (y + h - marginPx) / pixelRatio
+      }
     });
     cacheCtx.restore();
   }
@@ -320,6 +348,7 @@ export function createScenePainter({ background, contentGroup, project, scope, v
       clearTimeout(marginTimer);
       cache.width = 0;
       cache.height = 0;
+      if (labelCtx) labelCtx.canvas.width = 0;
     }
   };
 }

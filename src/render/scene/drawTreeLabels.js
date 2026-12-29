@@ -21,14 +21,14 @@ export function createLeafLabelDrawing({ drawLine, drawText, leafTextOptions, se
 }
 
 // Draws branch labels (support values or symbols) and leaf labels, recording each leaf label's
-// items with `mark`.
+// items with `mark`, and all branch labels together as "branchLabels".
 export function drawTreeLabels({
   addContent, branchLabelAnchor, branchLabelTextPlacement, drawLeafGuide, drawLeafText, drawText,
   labelStyleForNode, leafLabelTargets, mark, nodeLabelValue, nodeMeta, nodes, scope, settings,
   shouldDrawNodeLabel
 }) {
   if (settings.showBootstrap) {
-    nodes.forEach((drawnNode) => {
+    mark("branchLabels", () => nodes.forEach((drawnNode) => {
       const meta = nodeMeta.get(drawnNode.id);
       const labelStyle = labelStyleForNode(drawnNode.id, "branch");
       if (!shouldDrawNodeLabel(meta) && !labelStyle?.hasTextOverride) return;
@@ -61,7 +61,7 @@ export function drawTreeLabels({
         borderWidth: rule?.borderWidth ?? settings.symbolBorderWidth,
         size: rule?.size ?? settings.symbolSize
       });
-    });
+    }));
   }
 
   if (settings.showLabels) {

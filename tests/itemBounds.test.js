@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import paper from "paper/dist/paper-core.js";
-import { knownItemBounds, rememberCircleBounds, rememberLineBounds } from "../src/render/scene/itemBounds.js";
+import { itemBounds, rememberCircleBounds, rememberLineBounds } from "../src/render/scene/itemBounds.js";
 
 // The painter skips items whose bounds miss the repainted area, so recorded bounds must contain
 // what paper itself computes (they may be larger, never smaller).
@@ -27,7 +27,7 @@ test("recorded line bounds contain paper's stroke bounds", () => {
     if (dash) line.dashArray = dash;
     rememberLineBounds(line, from, to, width);
     const b = line.strokeBounds;
-    assert.ok(contains(knownItemBounds(line), { left: b.left, top: b.top, right: b.right, bottom: b.bottom }), `${from} → ${to}`);
+    assert.ok(contains(itemBounds(line), { left: b.left, top: b.top, right: b.right, bottom: b.bottom }), `${from} → ${to}`);
   }
 });
 
@@ -39,12 +39,15 @@ test("recorded circle bounds equal paper's stroke bounds", () => {
     circle.strokeWidth = border;
     rememberCircleBounds(circle, center, radius, border);
     const b = circle.strokeBounds;
-    const known = knownItemBounds(circle);
+    const known = itemBounds(circle);
     for (const side of ["left", "top", "right", "bottom"]) assert.ok(Math.abs(known[side] - b[side]) < 1e-9, side);
     circle.remove();
   }
 });
 
-test("items drawn without recorded bounds have none", () => {
-  assert.equal(knownItemBounds(new scope.Path({ insert: false })), undefined);
+test("items drawn without recorded bounds are measured once, by paper", () => {
+  const square = new scope.Path.Rectangle({ from: [2, 3], to: [6, 8], strokeColor: "#000000", strokeWidth: 2 });
+  assert.deepEqual(itemBounds(square), { left: 1, top: 2, right: 7, bottom: 9 });
+  assert.equal(itemBounds(square), itemBounds(square));
+  square.remove();
 });

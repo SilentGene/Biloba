@@ -8,9 +8,19 @@
 /** @type {WeakMap<object, Box>} */
 const knownBounds = new WeakMap();
 
-/** @param {object} item @returns {Box | undefined} */
-export function knownItemBounds(item) {
-  return knownBounds.get(item);
+/**
+ * The bounds of any scene item, kept once asked for: items never move once drawn (hovering adds new
+ * items instead).
+ * @param {any} item @returns {Box}
+ */
+export function itemBounds(item) {
+  let bounds = knownBounds.get(item);
+  if (!bounds) {
+    const b = item.strokeBounds;
+    bounds = { left: b.left, top: b.top, right: b.right, bottom: b.bottom };
+    knownBounds.set(item, bounds);
+  }
+  return bounds;
 }
 
 /**

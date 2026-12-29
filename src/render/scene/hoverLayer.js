@@ -5,6 +5,9 @@
 // place in the drawing order. On hover, a piece is drawn again highlighted and inserted right above
 // its original, which is hidden; extra items (the clade shading, the node halo) are inserted at
 // their anchor. The result stacks exactly like a full redraw with the hover state would.
+// New items are gathered and enter the scene together on `commit()`.
+
+import { itemBounds } from "./itemBounds.js";
 
 const sceneStart = Symbol("sceneStart");
 
@@ -32,6 +35,20 @@ export function createSceneRecorder(contentGroup) {
   return { anchor, anchors, mark, pieces };
 }
 
+// Make `children` the group's items in one pass. Paper's own insertAbove() and remove() renumber
+// all later siblings for every single item, which froze the app for half a minute when hovering
+// near the root of a 17,000-tip tree.
+function setChildren(group, children) {
+  const list = group.children;
+  children.forEach((item, index) => {
+    list[index] = item;
+    item._index = index;
+    item._parent = group;
+  });
+  list.length = children.length;
+  group._changed(11); // paper's ChangeFlag.CHILDREN | GEOMETRY | APPEARANCE, as its insertChildren() sends
+}
+
 /**
  * A layer may sit on top of another (`base`): a piece the base layer has replaced is then replaced
  * again from the base layer's version (the search highlight under the hover highlight). Clear the
@@ -50,41 +67,60 @@ export function createHoverLayer({ base, collectContent, contentGroup, recorder 
   let addedRegion = null;
 
   const unite = (region, item) => {
-    const b = item.strokeBounds;
-    if (!b.width && !b.height) return region;
+    const b = itemBounds(item);
+    if (b.left === b.right && b.top === b.bottom) return region;
     return region
       ? { left: Math.min(region.left, b.left), top: Math.min(region.top, b.top), right: Math.max(region.right, b.right), bottom: Math.max(region.bottom, b.bottom) }
       : { left: b.left, top: b.top, right: b.right, bottom: b.bottom };
   };
-  // For each place items were inserted after, the last item inserted there, so that later
-  // insertions at the same place keep the drawing order.
-  const lastInserted = new Map();
+  // The items waiting for commit(), in drawing order, by the item they go right above.
+  const waiting = new Map();
 
   function insertAfter(place, items) {
+    if (!items.length) return;
     const key = place || sceneStart;
-    let previous = lastInserted.get(key) || place;
-    for (const item of items) {
-      if (previous) item.insertAbove(previous);
-      else contentGroup.insertChild(0, item);
-      previous = item;
+    if (!waiting.has(key)) waiting.set(key, []);
+    waiting.get(key).push(...items);
+  }
+
+  // Put the items drawn since the last commit into the scene.
+  function commit() {
+    if (!waiting.size) return;
+    const items = [...waiting.values()].flat();
+    // Some shapes start out in the active layer; from the last on, taking them out is quick.
+    for (let index = items.length - 1; index >= 0; index -= 1) items[index].remove();
+    const children = [...(waiting.get(sceneStart) || [])];
+    contentGroup.children.forEach((child) => {
+      children.push(child);
+      waiting.get(child)?.forEach((item) => children.push(item));
+    });
+    setChildren(contentGroup, children);
+    waiting.clear();
+    items.forEach((item) => {
       added.push(item);
       addedRegion = unite(addedRegion, item);
-    }
-    if (items.length) lastInserted.set(key, previous);
+    });
   }
 
   function clear() {
-    added.forEach((item) => {
-      removedRegion = unite(removedRegion, item);
-      item.remove();
-    });
+    if (added.length) {
+      added.forEach((item) => {
+        removedRegion = unite(removedRegion, item);
+      });
+      const gone = new Set(added);
+      setChildren(contentGroup, contentGroup.children.filter((child) => !gone.has(child)));
+      added.forEach((item) => {
+        item._parent = null;
+        item._index = undefined;
+      });
+    }
     hidden.forEach((item) => {
       item.visible = true;
       addedRegion = unite(addedRegion, item);
     });
     added = [];
     hidden = [];
-    lastInserted.clear();
+    waiting.clear();
     replacements.clear();
   }
 
@@ -122,5 +158,5 @@ export function createHoverLayer({ base, collectContent, contentGroup, recorder 
     return replacements.get(key) || null;
   }
 
-  return { clear, insertAt, replace, replacement, takeChangedRegions };
+  return { clear, commit, insertAt, replace, replacement, takeChangedRegions };
 }
