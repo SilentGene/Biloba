@@ -126,7 +126,7 @@ export function createColoredRangeDrawing({ addContent, createText, cx, cy, draw
     path.fillColor = range.gradient ? fadedRangeFill(scope, fillColor, center, farthest) : fillColor;
     path.strokeColor = strokeWidth > 0 ? strokeColor : null;
     path.strokeWidth = strokeWidth;
-    if (range.roundedCorner !== false) path.smooth({ type: "geometric", factor: 0.18 });
+    if (range.roundedCorner !== false) path.smooth(0.18);
     addContent(path);
     if (range.showLabel !== false) {
       const labelFontSize = clampNumber(range.labelFontSize, 1, 200, defaultColoredRangeLabelFontSize);
@@ -186,7 +186,8 @@ export function createColoredRangeDrawing({ addContent, createText, cx, cy, draw
       text.rotate(90, new scope.Point(0, 0));
       addContent(text);
       const [x, y] = offsetLabelPoint([box.right + gap, centerY], rangeLabelOffset(range));
-      text.translate(new scope.Point(x - text.bounds.left, y - text.bounds.center.y));
+      const { center, left } = text.bounds;
+      text.translate(new scope.Point(x - left, y - center.y));
       return;
     }
     const labelPlacement = coloredRangeLabelOptions(range, offsetLabelPoint([box.right + gap, centerY + fontSize / 3], rangeLabelOffset(range)));

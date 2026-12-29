@@ -1,7 +1,8 @@
 // Which dataset track drew what, so a click on a strip, heatmap cell, bar, binary symbol or
 // alignment can name its dataset. Items are recorded as they are added to the content group and
-// tested against the click point in content coordinates (the painter hides items outside the
-// repainted area, so paper's own hitTest, which skips hidden items, is not used).
+// tested against the click point in content coordinates.
+
+import { CompoundPath, Group, Path } from "../canvas/shapes.js";
 
 /** @param {any} contentGroup */
 export function createDatasetHitIndex(contentGroup) {
@@ -44,16 +45,9 @@ function itemHit(item, point, tolerance) {
   const bounds = item.bounds;
   if (point.x < bounds.left - pad || point.x > bounds.right + pad
     || point.y < bounds.top - pad || point.y > bounds.bottom + pad) return false;
-  const className = item.className;
-  if (className !== "Path" && className !== "CompoundPath") {
-    if (className === "Group") return item.children.some((child) => itemHit(child, point, tolerance));
-    // Text, rasters and other items: their box is close enough.
-    return true;
-  }
-  if (item.fillColor && item.closed !== false && item.contains(point)) return true;
-  if (strokeWidth > 0 || !item.fillColor) {
-    const nearest = item.getNearestPoint(point);
-    if (nearest && nearest.getDistance(point) <= pad) return true;
-  }
-  return false;
+  if (item instanceof Group) return item.children.some((child) => itemHit(child, point, tolerance));
+  // Text: its box is close enough.
+  if (!(item instanceof Path || item instanceof CompoundPath)) return true;
+  if (item.fillColor && item.closed && item.contains(point)) return true;
+  return (strokeWidth > 0 || !item.fillColor) && item.isNearOutline(point, pad);
 }

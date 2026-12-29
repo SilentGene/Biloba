@@ -5,14 +5,15 @@
 // place in the drawing order. On hover, a piece is drawn again highlighted and inserted right above
 // its original, which is hidden; extra items (the clade shading, the node halo) are inserted at
 // their anchor. The result stacks exactly like a full redraw with the hover state would.
-// New items are gathered and enter the scene together on `commit()`.
+// New items are gathered and enter the scene together on `commit()`: one by one, each would move
+// all later items of a large tree along.
 
 import { itemBounds } from "./itemBounds.js";
 
 const sceneStart = Symbol("sceneStart");
 
 /**
- * @param {any} contentGroup The paper.js group holding the tree content.
+ * @param {any} contentGroup The group holding the tree content.
  */
 export function createSceneRecorder(contentGroup) {
   /** @type {Map<string, { before: any, items: any[] }>} */
@@ -33,20 +34,6 @@ export function createSceneRecorder(contentGroup) {
   }
 
   return { anchor, anchors, mark, pieces };
-}
-
-// Make `children` the group's items in one pass. Paper's own insertAbove() and remove() renumber
-// all later siblings for every single item, which froze the app for half a minute when hovering
-// near the root of a 17,000-tip tree.
-function setChildren(group, children) {
-  const list = group.children;
-  children.forEach((item, index) => {
-    list[index] = item;
-    item._index = index;
-    item._parent = group;
-  });
-  list.length = children.length;
-  group._changed(11); // paper's ChangeFlag.CHILDREN | GEOMETRY | APPEARANCE, as its insertChildren() sends
 }
 
 /**
@@ -87,16 +74,15 @@ export function createHoverLayer({ base, collectContent, contentGroup, recorder 
   function commit() {
     if (!waiting.size) return;
     const items = [...waiting.values()].flat();
-    // Some shapes start out in the active layer; from the last on, taking them out is quick.
-    for (let index = items.length - 1; index >= 0; index -= 1) items[index].remove();
     const children = [...(waiting.get(sceneStart) || [])];
     contentGroup.children.forEach((child) => {
       children.push(child);
       waiting.get(child)?.forEach((item) => children.push(item));
     });
-    setChildren(contentGroup, children);
+    contentGroup.children = children;
     waiting.clear();
     items.forEach((item) => {
+      item.parent = contentGroup;
       added.push(item);
       addedRegion = unite(addedRegion, item);
     });
@@ -108,10 +94,9 @@ export function createHoverLayer({ base, collectContent, contentGroup, recorder 
         removedRegion = unite(removedRegion, item);
       });
       const gone = new Set(added);
-      setChildren(contentGroup, contentGroup.children.filter((child) => !gone.has(child)));
+      contentGroup.children = contentGroup.children.filter((child) => !gone.has(child));
       added.forEach((item) => {
-        item._parent = null;
-        item._index = undefined;
+        item.parent = null;
       });
     }
     hidden.forEach((item) => {

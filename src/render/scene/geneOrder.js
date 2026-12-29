@@ -31,7 +31,7 @@ export function createGeneOrderDrawing({
   const widths = new Map();
   function textWidth(text, fontSize) {
     if (!widths.has(text)) {
-      const sample = new scope.PointText({ insert: false });
+      const sample = new scope.PointText();
       sample.fontFamily = settings.labelFont;
       sample.fontSize = 100;
       sample.content = text;
@@ -41,7 +41,7 @@ export function createGeneOrderDrawing({
   }
 
   function drawGene(points, fillColor, style, size) {
-    const gene = new scope.Path({ segments: points, closed: true, insert: false });
+    const gene = new scope.Path({ segments: points, closed: true });
     gene.fillColor = fillColor;
     // A thick border would hide a very small gene.
     const borderWidth = Math.min(style.borderWidth, size * 0.5);

@@ -32,7 +32,7 @@ export function pointTowards(from, to, distance) {
 
 // Segments of a rounded branch: from the start of the curve on the parent's line, a quarter
 // circle around `corner`, then straight on to `end`. `handleIn` / `handleOut` are relative to
-// their point, as paper.js segments take them.
+// their point, as the segments of render/canvas/shapes.js take them.
 export function roundedBranchSegments(curveStart, corner, end, radius) {
   const curveEnd = pointTowards(corner, end, radius);
   const handle = (from) => [(corner[0] - from[0]) * KAPPA, (corner[1] - from[1]) * KAPPA];

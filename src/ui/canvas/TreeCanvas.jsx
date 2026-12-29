@@ -282,7 +282,6 @@ export function TreeCanvas({
             width={viewWidth}
             height={viewHeight}
             className="tree-canvas"
-            data-paper-hidpi="on"
             aria-label={t("Phylogenetic tree visualization")}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}

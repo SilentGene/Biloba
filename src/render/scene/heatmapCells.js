@@ -53,7 +53,7 @@ export function createHeatmapCellDrawing({ addContent, drawRadialProjectedCell, 
       });
       addContent(circle);
     } else if (metrics.shape === "triangle") {
-      const triangle = new scope.Path.RegularPolygon(new scope.Point(centerX, centerY), 3, metrics.radius);
+      const triangle = new scope.Path.Triangle([centerX, centerY], metrics.radius);
       triangle.rotate(-90, new scope.Point(centerX, centerY));
       triangle.fillColor = fillColor;
       triangle.strokeColor = metrics.borderWidth > 0 ? metrics.borderColor : null;

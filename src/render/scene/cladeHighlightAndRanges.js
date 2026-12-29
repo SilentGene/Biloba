@@ -1,4 +1,4 @@
-import paper from "paper/dist/paper-core.js";
+import { Color } from "../canvas/shapes.js";
 import { arrayMax, arrayMin, clampNumber } from "../../utils/numbers.js";
 import { fadedRangeFill } from "./coloredRanges.js";
 import { defaultColoredRangeBorderOpacity, defaultColoredRangeBorderWidth, defaultColoredRangeFillOpacity, defaultColoredRangeLabelFontSize } from "../../datasets/config.js";
@@ -10,7 +10,7 @@ export function drawCladeHighlight({
   radialAnglesForTargets, scope, unscaledRadiusFromPoint
 }) {
   if (labelBounds) {
-    const fillColor = new paper.Color(1, 0.92, 0.82, 0.18);
+    const fillColor = new Color(1, 0.92, 0.82, 0.18);
     if (!isRectangular && !isUnrooted) {
       const targets = leafLabelTargets.filter((target) => highlightedIds?.has(target.leaf.id));
       const angles = radialAnglesForTargets(targets, highlightedIds);
@@ -85,9 +85,9 @@ export function drawColoredRanges({
       const right = rangeScope === "label" ? labelRight : cladeRight;
       const bottom = rangeScope === "label" ? labelBottom : cladeBottom;
       const borderWidth = range.showBorder === false ? 0 : clampNumber(range.borderWidth, 0, 100, defaultColoredRangeBorderWidth);
-      const fillColor = new paper.Color(range.color || "#d79a27");
+      const fillColor = new Color(range.color || "#d79a27");
       fillColor.alpha = clampNumber(range.fillOpacity, 0, 1, defaultColoredRangeFillOpacity);
-      const strokeColor = new paper.Color(range.borderColor || range.color || "#d79a27");
+      const strokeColor = new Color(range.borderColor || range.color || "#d79a27");
       strokeColor.alpha = clampNumber(range.borderOpacity, 0, 1, defaultColoredRangeBorderOpacity);
       const pad = isRectangular ? 6 + rangeIndex * 2 : 8;
       if (isUnrooted && rangeScope !== "clade") return;

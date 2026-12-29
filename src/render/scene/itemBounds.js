@@ -1,6 +1,5 @@
-// Bounds of scene items that are known when they are drawn, so the painter need not ask paper.js
-// for them (computing `strokeBounds` of every item made the first paint of a 50,000-tip tree take
-// seconds). The painter only uses bounds to skip items outside the repainted area, so a box that
+// Bounds of scene items that are known when they are drawn, so the painter need not work
+// out the `strokeBounds` of every item of a large tree. The painter only uses bounds to skip items outside the repainted area, so a box that
 // is a little too large is harmless; one that is too small would leave parts unpainted.
 
 /** @typedef {{ left: number, top: number, right: number, bottom: number }} Box */

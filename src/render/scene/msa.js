@@ -36,7 +36,6 @@ export function createMsaDrawing({ addContent, isRectangular, leafGap, leaves, p
     if (fittedFontSizes.has(key)) return fittedFontSizes.get(key);
     const sample = new scope.PointText({ point: [0, 0], content: "M".repeat(50), fontFamily: msaFontFamily, fontSize });
     const advance = sample.bounds.width / 50;
-    sample.remove();
     const fitted = advance > 0 ? fontSize * (cellWidth / advance) : fontSize;
     fittedFontSizes.set(key, fitted);
     return fitted;

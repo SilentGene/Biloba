@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import paper from "paper/dist/paper-core.js";
+import { Path } from "../src/render/canvas/shapes.js";
 import { itemBounds, rememberCircleBounds, rememberLineBounds } from "../src/render/scene/itemBounds.js";
 
 // The painter skips items whose bounds miss the repainted area, so recorded bounds must contain
-// what paper itself computes (they may be larger, never smaller).
+// what paper.js, which drew the scene before, computes (they may be larger, never smaller).
 const scope = new paper.PaperScope();
 scope.setup(new scope.Size(200, 200));
 
@@ -45,9 +46,10 @@ test("recorded circle bounds equal paper's stroke bounds", () => {
   }
 });
 
-test("items drawn without recorded bounds are measured once, by paper", () => {
-  const square = new scope.Path.Rectangle({ from: [2, 3], to: [6, 8], strokeColor: "#000000", strokeWidth: 2 });
-  assert.deepEqual(itemBounds(square), { left: 1, top: 2, right: 7, bottom: 9 });
+test("items drawn without recorded bounds are measured once", () => {
+  const square = new Path.Rectangle({ from: [2, 3], to: [6, 8], strokeColor: "#000000", strokeWidth: 2 });
+  const { left, top, right, bottom } = itemBounds(square);
+  assert.ok(left <= 1 && top <= 2 && right >= 7 && bottom >= 9);
+  assert.ok(left > 0 && bottom < 10);
   assert.equal(itemBounds(square), itemBounds(square));
-  square.remove();
 });

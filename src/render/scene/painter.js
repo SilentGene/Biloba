@@ -1,12 +1,13 @@
-import { arrayMax, arrayMin } from "../../utils/numbers.js";
+import { paintItems } from "../canvas/paint.js";
+import { Matrix, PointText } from "../canvas/shapes.js";
 import { itemBounds } from "./itemBounds.js";
-// Painting the paper.js scene to the canvas faster than paper's own `view.update()`.
-//
-// Most of a repaint's cost is paper walking every item, not drawing pixels. So:
+
+// Painting the scene to the canvas, as little of it as needed:
 // - Items entirely outside the region being painted are skipped.
 // - When hovering changes a few items, only the region around them is repainted.
 // - While panning or zooming, a bitmap of the tree is moved and scaled instead of repainting. The
-//   exact repaint follows once the view has been still for a moment.
+//   exact repaint follows once the view has been still for a moment; on large trees tile by tile
+//   over several frames, so the app answers meanwhile and a new movement interrupts it.
 //
 // Exact paints always happen on the visible canvas: an offscreen canvas antialiases text slightly
 // differently. The bitmap's middle is a copy of the canvas (before legends and the scale bar);
@@ -20,24 +21,18 @@ const marginDelay = 250;
 const maxStaleWhileMoving = 400;
 // Above this share of the canvas, a hover change repaints the whole canvas instead of regions.
 const largeChange = 0.5;
+// From this many items on, the exact repaint after a movement is done in tiles, so many each way;
+// each frame paints tiles for so long (ms).
+const manyItems = 10000;
+const tilesPerSide = 6;
+const tileTime = 10;
 // From this many branch labels on, they get their own bitmap.
 const manyBranchLabels = 2000;
 
 function largestFontSize(item) {
-  let size = item.className === "PointText" ? item.fontSize || 0 : 0;
+  let size = item instanceof PointText ? item.fontSize || 0 : 0;
   for (const child of item.children || []) size = Math.max(size, largestFontSize(child));
   return size;
-}
-
-/** @param {any} matrix */
-function transformRect(matrix, rect) {
-  const xs = [];
-  const ys = [];
-  for (const [x, y] of [[rect.left, rect.top], [rect.right, rect.top], [rect.left, rect.bottom], [rect.right, rect.bottom]]) {
-    xs.push(matrix.a * x + matrix.c * y + matrix.tx);
-    ys.push(matrix.b * x + matrix.d * y + matrix.ty);
-  }
-  return { left: arrayMin(xs), top: arrayMin(ys), right: arrayMax(xs), bottom: arrayMax(ys) };
 }
 
 function expandRect(rect, by) {
@@ -70,26 +65,26 @@ function mergeAreas(areas) {
 const sameViewport = (a, b) => Boolean(a && b && a.x === b.x && a.y === b.y && a.scale === b.scale);
 
 /**
- * @param {{ background: any, branchLabels?: any[], contentGroup: any, project: any, scope: any, viewportGroup: any }} options
+ * @param {{ background: any, branchLabels?: any[], canvas: HTMLCanvasElement, contentGroup: any, height: number, layer: any, pixelRatio: number, viewportGroup: any, width: number }} options
+ *   width, height: of the canvas, in the units of the scene; pixelRatio: its pixels per unit.
  */
-export function createScenePainter({ background, branchLabels = [], contentGroup, project, scope, viewportGroup }) {
-  const view = project.view;
-  view.autoUpdate = false;
-  const ctx = view.getContext();
-  const canvas = ctx.canvas;
-  const pixelRatio = view.pixelRatio || 1;
-  const width = view.viewSize.width;
-  const height = view.viewSize.height;
-  const layer = background.parent;
+export function createScenePainter({ background, branchLabels = [], canvas, contentGroup, height, layer, pixelRatio, viewportGroup, width }) {
+  const ctx = canvas.getContext("2d");
+  const toPixels = new Matrix(pixelRatio, 0, 0, pixelRatio);
   // How far (content units) an item may draw beyond its bounds: glyphs can overhang the text box.
   const contentPad = 4 + 0.5 * largestFontSize(contentGroup);
   // The bitmap's margin, a whole number of device pixels.
   const margin = Math.round((Math.min(width, height) * 0.25) / 4) * 4;
   const marginPx = Math.round(margin * pixelRatio);
-  const cache = document.createElement("canvas");
-  cache.width = canvas.width + 2 * marginPx;
-  cache.height = canvas.height + 2 * marginPx;
-  const cacheCtx = cache.getContext("2d");
+  const createCache = () => {
+    const bitmap = document.createElement("canvas");
+    bitmap.width = canvas.width + 2 * marginPx;
+    bitmap.height = canvas.height + 2 * marginPx;
+    return bitmap.getContext("2d");
+  };
+  let cacheCtx = createCache();
+  // The one the tiles go to, until all are painted.
+  let nextCacheCtx = null;
 
   // Drawn by the processor (`willReadFrequently`): each angle and size of a letter is new to the
   // graphics card, which takes several times longer.
@@ -101,6 +96,11 @@ export function createScenePainter({ background, branchLabels = [], contentGroup
   let cacheViewport = null;
   let marginReady = false;
   let lastExact = 0;
+  /** @type {{ painted: any[], waiting: any[] } | null} */
+  let tiles = null;
+  // The highlight changed since the bitmap was painted.
+  let cacheOutdated = false;
+  const inTiles = contentGroup.children.length >= manyItems;
   let frame = 0;
   let idleTimer = 0;
   let marginTimer = 0;
@@ -113,34 +113,21 @@ export function createScenePainter({ background, branchLabels = [], contentGroup
     return viewportGroup.matrix.appended(contentGroup.matrix);
   }
 
-  // Draw the project into `target` with only the `only` top-level items and, inside the tree, only
-  // the items that may touch `viewRect` (view coordinates) and are the `from`-th to before the
-  // `to`-th in the drawing order.
-  function drawProject(target, { from = 0, matrix = view.matrix, only, to = Infinity, viewRect = null }) {
-    const hidden = [];
-    const hide = (item) => {
-      if (item._visible) {
-        item._visible = false;
-        hidden.push(item);
-      }
-    };
-    try {
-      layer.children.forEach((item) => {
-        if (!only.includes(item)) hide(item);
-      });
-      if (viewRect && only.includes(viewportGroup)) {
-        const area = expandRect(transformRect(contentToView().inverted(), viewRect), contentPad);
-        contentGroup.children.forEach((item, index) => {
-          if (item._visible && (index < from || index >= to || !intersects(itemBounds(item), area))) hide(item);
-        });
-      }
-      project.draw(target, matrix, pixelRatio);
-    } finally {
-      hidden.forEach((item) => {
-        item._visible = true;
-      });
+  // Draw items of the tree into `target`: those that may touch `viewRect` (view coordinates) and are
+  // the `from`-th to before the `to`-th in the drawing order.
+  function drawContent(target, viewRect, { from = 0, matrix = toPixels, to = contentGroup.children.length } = {}) {
+    const content = contentToView();
+    const area = expandRect(content.inverted().applyToBox(viewRect), contentPad);
+    const items = [];
+    for (let index = from; index < to; index += 1) {
+      const item = contentGroup.children[index];
+      if (item.visible && intersects(itemBounds(item), area)) items.push(item);
     }
+    paintItems(target, items, matrix.appended(content));
   }
+
+  const drawOverlays = () => paintItems(ctx, overlays(), toPixels);
+  const drawBackground = () => paintItems(ctx, [background], toPixels);
 
   // Device-pixel rectangle of the canvas covering `rect` (view coordinates).
   function deviceRect(rect) {
@@ -153,109 +140,144 @@ export function createScenePainter({ background, branchLabels = [], contentGroup
 
   // Draw the tree inside `viewRect`, the branch labels from their bitmap if they have one.
   function drawTree(area, viewRect) {
+    drawBackground();
     if (!labelCtx) {
-      drawProject(ctx, { only: [background, viewportGroup], viewRect });
+      drawContent(ctx, viewRect);
       return;
     }
-    const from = branchLabels[0].index;
-    const to = branchLabels[branchLabels.length - 1].index + 1;
+    // The labels stay in one run: hovering only adds and hides items around them.
+    const from = contentGroup.children.indexOf(branchLabels[0]);
+    const to = contentGroup.children.indexOf(branchLabels[branchLabels.length - 1]) + 1;
     if (!sameViewport(labelViewport, currentViewport)) {
-      labelCtx.setTransform(1, 0, 0, 1, 0, 0);
-      labelCtx.clearRect(0, 0, canvas.width, canvas.height);
-      labelCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      drawProject(labelCtx, { from, only: [viewportGroup], to, viewRect: { left: 0, top: 0, right: width, bottom: height } });
-      labelViewport = { ...currentViewport };
+      labelCtx.save();
+      clipTo(labelCtx, area);
+      drawContent(labelCtx, viewRect, { from, to });
+      labelCtx.restore();
     }
-    drawProject(ctx, { only: [background, viewportGroup], to: from, viewRect });
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    drawContent(ctx, viewRect, { to: from });
     ctx.drawImage(labelCtx.canvas, area.x, area.y, area.w, area.h, area.x, area.y, area.w, area.h);
-    ctx.restore();
-    drawProject(ctx, { from: to, only: [viewportGroup], viewRect });
+    drawContent(ctx, viewRect, { from: to });
+  }
+
+  // Empty `area` (device pixels) and keep to it.
+  function clipTo(target, { x, y, w, h }) {
+    target.beginPath();
+    target.rect(x, y, w, h);
+    target.clip();
+    target.clearRect(x, y, w, h);
   }
 
   // Exactly repaint the canvas inside `area` (device pixels), and copy the tree into the bitmap.
-  function paintCanvas(area) {
+  function paintCanvas(area, copyCtx = cacheCtx) {
     const viewRect = {
       left: area.x / pixelRatio, top: area.y / pixelRatio,
       right: (area.x + area.w) / pixelRatio, bottom: (area.y + area.h) / pixelRatio
     };
     ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.beginPath();
-    ctx.rect(area.x, area.y, area.w, area.h);
-    ctx.clip();
-    ctx.clearRect(area.x, area.y, area.w, area.h);
-    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    clipTo(ctx, area);
     drawTree(area, viewRect);
-    cacheCtx.save();
-    cacheCtx.setTransform(1, 0, 0, 1, 0, 0);
-    cacheCtx.clearRect(area.x + marginPx, area.y + marginPx, area.w, area.h);
-    cacheCtx.drawImage(canvas, area.x, area.y, area.w, area.h, area.x + marginPx, area.y + marginPx, area.w, area.h);
-    cacheCtx.restore();
-    drawProject(ctx, { only: overlays() });
+    copyCtx.clearRect(area.x + marginPx, area.y + marginPx, area.w, area.h);
+    copyCtx.drawImage(canvas, area.x, area.y, area.w, area.h, area.x + marginPx, area.y + marginPx, area.w, area.h);
+    drawOverlays();
     ctx.restore();
   }
 
   function paintExact(viewport) {
     clearTimeout(idleTimer);
     clearTimeout(marginTimer);
-    cacheCtx.setTransform(1, 0, 0, 1, 0, 0);
-    cacheCtx.clearRect(0, 0, cache.width, cache.height);
+    tiles = null;
+    cacheCtx.clearRect(0, 0, cacheCtx.canvas.width, cacheCtx.canvas.height);
     paintCanvas({ x: 0, y: 0, w: canvas.width, h: canvas.height });
+    painted(viewport);
+  }
+
+  // The canvas and the middle of the bitmap show the tree exactly at `viewport`.
+  function painted(viewport) {
     cacheViewport = { ...viewport };
+    labelViewport = cacheViewport;
+    cacheOutdated = false;
     marginReady = false;
     lastExact = performance.now();
-    marginTimer = setTimeout(paintWholeMargin, marginDelay);
+    marginTimer = setTimeout(paintMargin, marginDelay);
+  }
+
+  // Start an exact repaint in tiles, from the middle out, over the moved bitmap on the canvas.
+  function startTiles() {
+    clearTimeout(idleTimer);
+    clearTimeout(marginTimer);
+    labelViewport = null;
+    nextCacheCtx ??= createCache();
+    nextCacheCtx.clearRect(0, 0, nextCacheCtx.canvas.width, nextCacheCtx.canvas.height);
+    const edges = (size) => Array.from({ length: tilesPerSide + 1 }, (_, index) => Math.round((size * index) / tilesPerSide));
+    const xs = edges(canvas.width);
+    const ys = edges(canvas.height);
+    const waiting = ys.slice(1).flatMap((bottom, row) => xs.slice(1).map((right, column) => (
+      { x: xs[column], y: ys[row], w: right - xs[column], h: bottom - ys[row] }
+    )));
+    const fromMiddle = ({ x, y, w, h }) => Math.hypot(x + w / 2 - canvas.width / 2, y + h / 2 - canvas.height / 2);
+    waiting.sort((a, b) => fromMiddle(a) - fromMiddle(b));
+    tiles = { painted: [], waiting };
+  }
+
+  function paintNextTiles() {
+    const start = performance.now();
+    while (tiles.waiting.length && performance.now() - start < tileTime) {
+      const tile = tiles.waiting.shift();
+      paintCanvas(tile, nextCacheCtx);
+      tiles.painted.push(tile);
+    }
+    if (tiles.waiting.length) {
+      request();
+      return;
+    }
+    tiles = null;
+    [cacheCtx, nextCacheCtx] = [nextCacheCtx, cacheCtx];
+    painted(currentViewport);
+  }
+
+  // Paint the tiles again that touch these device-pixel rectangles.
+  function repeatTiles(areas) {
+    const touched = (tile) => areas.some((area) => area.x < tile.x + tile.w && tile.x < area.x + area.w
+      && area.y < tile.y + tile.h && tile.y < area.y + area.h);
+    tiles.waiting.push(...tiles.painted.filter(touched));
+    tiles.painted = tiles.painted.filter((tile) => !touched(tile));
   }
 
   // Fill the bitmap's margin (offscreen), so a short drag shows the tree instead of background.
   // Four plain rectangles around the middle: a frame-shaped clip made the graphics card take
-  // seconds on large trees, and most items lie outside all four.
-  function paintMargin() {
+  // seconds on large trees, and most items lie outside all four. One after another, so that the
+  // app can answer in between.
+  function paintMargin(step = 0) {
+    if (tiles || !sameViewport(currentViewport, cacheViewport)) return;
     const middleBottom = marginPx + canvas.height;
     const middleRight = marginPx + canvas.width;
-    [
-      { x: 0, y: 0, w: cache.width, h: marginPx },
-      { x: 0, y: middleBottom, w: cache.width, h: marginPx },
+    const strips = [
+      { x: 0, y: 0, w: cacheCtx.canvas.width, h: marginPx },
+      { x: 0, y: middleBottom, w: cacheCtx.canvas.width, h: marginPx },
       { x: 0, y: marginPx, w: marginPx, h: canvas.height },
       { x: middleRight, y: marginPx, w: marginPx, h: canvas.height }
-    ].forEach(paintMarginStrip);
+    ];
+    paintMarginStrip(strips[step]);
+    if (step + 1 < strips.length) marginTimer = setTimeout(paintMargin, 0, step + 1);
+    else marginReady = true;
   }
 
   // `strip` in device pixels of the bitmap.
   function paintMarginStrip({ x, y, w, h }) {
     cacheCtx.save();
-    cacheCtx.setTransform(1, 0, 0, 1, 0, 0);
-    cacheCtx.beginPath();
-    cacheCtx.rect(x, y, w, h);
-    cacheCtx.clip();
-    cacheCtx.clearRect(x, y, w, h);
-    cacheCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    drawProject(cacheCtx, {
-      matrix: new scope.Matrix(1, 0, 0, 1, marginPx / pixelRatio, marginPx / pixelRatio),
-      only: [viewportGroup],
-      viewRect: {
-        left: (x - marginPx) / pixelRatio, top: (y - marginPx) / pixelRatio,
-        right: (x + w - marginPx) / pixelRatio, bottom: (y + h - marginPx) / pixelRatio
-      }
-    });
+    clipTo(cacheCtx, { x, y, w, h });
+    drawContent(cacheCtx, {
+      left: (x - marginPx) / pixelRatio, top: (y - marginPx) / pixelRatio,
+      right: (x + w - marginPx) / pixelRatio, bottom: (y + h - marginPx) / pixelRatio
+    }, { matrix: Matrix.translation(marginPx, marginPx).appended(toPixels) });
     cacheCtx.restore();
-  }
-
-  function paintWholeMargin() {
-    if (!sameViewport(currentViewport, cacheViewport)) return;
-    paintMargin();
-    marginReady = true;
   }
 
   // Show the bitmap moved and scaled to `viewport`, with the legends and scale bar on top.
   function presentMoved(viewport) {
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const cache = cacheCtx.canvas;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.restore();
-    drawProject(ctx, { only: [background] });
+    drawBackground();
     const k = viewport.scale / cacheViewport.scale;
     const dx = pixelRatio * (viewport.x - k * cacheViewport.x) - k * marginPx;
     const dy = pixelRatio * (viewport.y - k * cacheViewport.y) - k * marginPx;
@@ -264,7 +286,7 @@ export function createScenePainter({ background, branchLabels = [], contentGroup
     ctx.setTransform(k, 0, 0, k, dx, dy);
     ctx.drawImage(cache, shown, shown, cache.width - 2 * shown, cache.height - 2 * shown, shown, shown, cache.width - 2 * shown, cache.height - 2 * shown);
     ctx.restore();
-    drawProject(ctx, { only: overlays() });
+    drawOverlays();
     const left = dx + k * shown;
     const top = dy + k * shown;
     return left <= 0 && top <= 0 && left + k * (cache.width - 2 * shown) >= canvas.width && top + k * (cache.height - 2 * shown) >= canvas.height;
@@ -275,7 +297,30 @@ export function createScenePainter({ background, branchLabels = [], contentGroup
     const { exact, regions, view: viewChanged } = pending;
     pending = { exact: false, regions: [], view: false };
     const viewport = currentViewport;
-    const atCache = sameViewport(viewport, cacheViewport);
+    const changedAreas = () => {
+      const matrix = contentToView();
+      return regions
+        .map((rect) => deviceRect(expandRect(matrix.applyToBox(expandRect(rect, contentPad)), 2)))
+        .filter(Boolean);
+    };
+    if (tiles && !exact && !viewChanged) {
+      if (regions.length) {
+        repeatTiles(changedAreas());
+        cacheOutdated = true;
+      }
+      paintNextTiles();
+      return;
+    }
+    // Interrupted: the bitmap still shows the tree as it was before the tiles.
+    tiles = null;
+    const atCache = sameViewport(viewport, cacheViewport) && !cacheOutdated;
+    if ((exact || regions.length) && cacheViewport && !atCache && inTiles) {
+      cacheOutdated ||= regions.length > 0;
+      presentMoved(viewport);
+      startTiles();
+      paintNextTiles();
+      return;
+    }
     if (exact || !cacheViewport || (regions.length && !atCache)) {
       paintExact(viewport);
       return;
@@ -283,10 +328,7 @@ export function createScenePainter({ background, branchLabels = [], contentGroup
     if (atCache) {
       // Back where the bitmap was painted (or only the scale bar changed): repaint what changed.
       clearTimeout(idleTimer);
-      const matrix = contentToView();
-      const areas = mergeAreas(regions
-        .map((rect) => deviceRect(expandRect(transformRect(matrix, expandRect(rect, contentPad)), 2)))
-        .filter(Boolean));
+      const areas = mergeAreas(changedAreas());
       const changedArea = areas.reduce((sum, area) => sum + area.w * area.h, 0);
       if (changedArea >= canvas.width * canvas.height * largeChange) {
         // Most of the canvas changed: one whole repaint is cheaper (and needs no clipping).
@@ -297,23 +339,20 @@ export function createScenePainter({ background, branchLabels = [], contentGroup
         // The margin may show the old highlight now; refresh it when idle.
         marginReady = false;
         clearTimeout(marginTimer);
-        marginTimer = setTimeout(paintWholeMargin, marginDelay);
+        marginTimer = setTimeout(paintMargin, marginDelay);
       }
       if (viewChanged) {
         // The scale bar sits in the corner; repaint the canvas from the bitmap's exact middle.
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(cache, marginPx, marginPx, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
-        ctx.restore();
-        drawProject(ctx, { only: overlays() });
+        ctx.drawImage(cacheCtx.canvas, marginPx, marginPx, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+        drawOverlays();
       }
-      areas.forEach(paintCanvas);
+      areas.forEach((area) => paintCanvas(area));
       return;
     }
     const covers = presentMoved(viewport);
     clearTimeout(idleTimer);
-    if (!covers && performance.now() - lastExact > maxStaleWhileMoving) request({ exact: true });
+    if (!covers && !inTiles && performance.now() - lastExact > maxStaleWhileMoving) request({ exact: true });
     else idleTimer = setTimeout(() => request({ exact: true }), idleDelay);
   }
 
@@ -346,8 +385,8 @@ export function createScenePainter({ background, branchLabels = [], contentGroup
       cancelAnimationFrame(frame);
       clearTimeout(idleTimer);
       clearTimeout(marginTimer);
-      cache.width = 0;
-      cache.height = 0;
+      cacheCtx.canvas.width = 0;
+      if (nextCacheCtx) nextCacheCtx.canvas.width = 0;
       if (labelCtx) labelCtx.canvas.width = 0;
     }
   };

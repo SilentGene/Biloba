@@ -1,9 +1,10 @@
-import paper from "paper/dist/paper-core.js";
+import { Color } from "../canvas/shapes.js";
 
 // The triangle drawn for a collapsed clade.
+// `texts` collects the drawn descriptions with their nodes, for right-clicks on them.
 export function createCollapsedMarkerDrawing({
   addContent, cladeAnnotations, collapsedDescriptionGeometry, collapsedMarkerPoints, drawText,
-  nodeMeta, onNodeMenuAction, scope, settings
+  scope, settings, texts
 }) {
   // The triangle itself; the hover pass draws it again with `hovered` set.
   function drawCollapsedTriangle(node, hovered = false) {
@@ -14,8 +15,8 @@ export function createCollapsedMarkerDrawing({
     marker.closed = true;
     const annotation = cladeAnnotations.find((item) => item.nodeId === node.id);
     marker.fillColor = hovered
-      ? new paper.Color(0.82, 0.48, 0.17, 0.34)
-      : (annotation?.triangleFillColor || new paper.Color(0.45, 0.45, 0.45, 0.22));
+      ? new Color(0.82, 0.48, 0.17, 0.34)
+      : (annotation?.triangleFillColor || new Color(0.45, 0.45, 0.45, 0.22));
     const borderWidth = annotation?.triangleBorderWidth ?? Math.max(settings.branchWidth, 1);
     marker.strokeColor = hovered ? "#d07b2c" : (annotation?.triangleBorderColor || settings.branchColor);
     marker.strokeWidth = hovered ? Math.max(borderWidth + 0.8, 1.6) : borderWidth;
@@ -36,12 +37,7 @@ export function createCollapsedMarkerDrawing({
         fontStyle: annotation.italic ? "italic" : "normal",
         justification, rotation
       });
-      text.onMouseDown = (event) => {
-        if (event.event?.button === 2) {
-          event.event.preventDefault();
-          onNodeMenuAction?.("clade-text", nodeMeta.get(node.id)?.node);
-        }
-      };
+      texts.push({ nodeId: node.id, text });
     }
   }
 

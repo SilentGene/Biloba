@@ -35,14 +35,13 @@ export function createBranchAndNodeDrawing({
     }
     const start = new scope.Point(link.x1, link.y1);
     const child = new scope.Point(link.x2, link.y2);
-    // Not inserted until addContent places it (see primitives.js).
     let path;
     if (link.hasArc) {
-      path = new scope.Path({ insert: false });
+      path = new scope.Path();
       (link.arcPoints || [[link.x1, link.y1]]).forEach((point) => path.add(new scope.Point(point)));
       path.add(child);
     } else {
-      path = new scope.Path({ segments: [start, child], insert: false });
+      path = new scope.Path({ segments: [start, child] });
     }
     path.strokeColor = selected ? "#d92d20" : highlighted ? "#d07b2c" : branchColor;
     path.strokeWidth = selected ? branchWidth + 2 : highlighted ? branchWidth + 1.2 : branchWidth;
@@ -57,7 +56,7 @@ export function createBranchAndNodeDrawing({
   // The curve lies inside the box between where it starts and the branch end.
   function drawRoundedLink(link, { strokeColor, strokeWidth, opacity, dashArray }) {
     const { curveStart, radius } = link.corner;
-    const path = new scope.Path({ insert: false });
+    const path = new scope.Path();
     roundedBranchSegments(curveStart, [link.x1, link.y1], [link.x2, link.y2], radius).forEach(({ point, handleIn, handleOut }) => {
       path.add(new scope.Segment(new scope.Point(point), new scope.Point(handleIn), new scope.Point(handleOut)));
     });

@@ -1,4 +1,4 @@
-import paper from "paper/dist/paper-core.js";
+import { Color } from "../canvas/shapes.js";
 import {
   barDatasetTrackWidth,
   binaryDatasetTrackWidth,
@@ -94,13 +94,13 @@ export function createTrackDrawing({
     const halo = new scope.Path.Circle({
       center: [node.x, node.y],
       radius: radius + 3,
-      fillColor: new paper.Color(0.96, 0.48, 0.1, 0.16)
+      fillColor: new Color(0.96, 0.48, 0.1, 0.16)
     });
     addContent(halo);
     addContent(new scope.Path.Circle({
       center: [node.x, node.y],
       radius,
-      fillColor: new paper.Color(1, 0.96, 0.84, 0.94),
+      fillColor: new Color(1, 0.96, 0.84, 0.94),
       strokeColor: "#d07b2c",
       strokeWidth: Math.max(1.6, settings.branchWidth + 0.8)
     }));

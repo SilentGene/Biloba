@@ -26,7 +26,7 @@ export function createNodeBarDrawing({ addContent, scope, settings }) {
           [[to[0] - nx, to[1] - ny], [to[0] + nx, to[1] + ny]]
         ];
         segments.forEach(([start, end]) => {
-          const line = new scope.Path({ segments: [start, end], insert: false });
+          const line = new scope.Path({ segments: [start, end] });
           line.strokeColor = settings.nodeBarBorderColor || settings.nodeBarColor;
           line.strokeWidth = lineWidth;
           line.strokeCap = "butt";
@@ -40,8 +40,7 @@ export function createNodeBarDrawing({ addContent, scope, settings }) {
         segments: [
           [from[0] + nx, from[1] + ny], [to[0] + nx, to[1] + ny],
           [to[0] - nx, to[1] - ny], [from[0] - nx, from[1] - ny]
-        ],
-        insert: false
+        ]
       });
       bar.closed = true;
       bar.fillColor = fillColor;

@@ -25,7 +25,7 @@ export function createTimeAxisDrawing({ addContent, drawLine, drawText, markData
   }
 
   function addPath(points, closed, style) {
-    const path = new scope.Path({ segments: points, insert: false });
+    const path = new scope.Path({ segments: points });
     path.closed = closed;
     Object.assign(path, style);
     return addContent(path);

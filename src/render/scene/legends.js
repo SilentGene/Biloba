@@ -17,7 +17,7 @@ export function createLegendDrawing({ createLine, createText, legendGroup, legen
     if (entry.shape === "circle") {
       symbol = new scope.Path.Circle({ center, radius });
     } else if (entry.shape === "triangle") {
-      symbol = new scope.Path.RegularPolygon({ center, sides: 3, radius: radius * 1.14 });
+      symbol = new scope.Path.Triangle(center, radius * 1.14);
     } else if (entry.shape === "diamond") {
       symbol = new scope.Path.Rectangle({ center, size: [legend.symbolSize * 0.78, legend.symbolSize * 0.78] });
       symbol.rotate(45);

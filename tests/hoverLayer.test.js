@@ -1,17 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import paper from "paper/dist/paper-core.js";
+import { Group, Path } from "../src/render/canvas/shapes.js";
 import { createHoverLayer, createSceneRecorder } from "../src/render/scene/hoverLayer.js";
 
-const scope = new paper.PaperScope();
-
 function setup() {
-  scope.setup(new scope.Size(100, 100));
-  const group = new scope.Group();
+  const group = new Group();
   let sink = null;
   const add = (name, x = 0) => {
-    // Like the symbols, these shapes start out in the active layer.
-    const item = new scope.Path.Rectangle({ point: [x, 0], size: [1, 1], data: { name } });
+    const item = new Path.Rectangle({ point: [x, 0], size: [1, 1], data: { name } });
     if (sink) sink.push(item);
     else group.addChild(item);
     return item;
@@ -129,17 +125,15 @@ test("a layer on top of another replaces the base layer's version and restores i
   assert.deepEqual(visible(), ["t1", "t2"]);
 });
 
-test("paper.js still finds its way around the group after a highlight comes and goes", () => {
+test("the group and its items know each other after a highlight comes and goes", () => {
   const { add, group, layer, recorder, visible } = setup();
-  const activeLayer = scope.project.activeLayer;
   const names = ["a", "b", "c"];
   names.forEach((name) => recorder.mark(name, () => add(name)));
-  const consistent = () => group.children.every((item, index) => item.index === index && item.parent === group);
+  const consistent = () => group.children.every((item) => item.parent === group);
 
   names.forEach((name) => layer.replace(name, () => add(name.toUpperCase())));
   layer.commit();
   assert.ok(consistent());
-  assert.deepEqual(activeLayer.children, [group]);
   const highlighted = group.children[1];
 
   layer.clear();
@@ -154,15 +148,18 @@ test("the group is rewritten once per highlight, not once per item", () => {
   const keys = Array.from({ length: 100 }, (_, index) => `link:${index}`);
   keys.forEach((key) => recorder.mark(key, () => add(key)));
   let changes = 0;
-  const changed = group._changed;
-  group._changed = function count(...args) {
-    changes += 1;
-    return changed.apply(this, args);
-  };
+  let children = group.children;
+  Object.defineProperty(group, "children", {
+    get: () => children,
+    set(value) {
+      changes += 1;
+      children = value;
+    }
+  });
   keys.forEach((key) => layer.replace(key, () => add(key)));
   layer.commit();
   layer.clear();
-  // One by one, each item renumbers all later ones: half a minute on a large tree.
+  // One by one, each item moves all later ones: half a minute on a large tree.
   assert.equal(changes, 2);
   assert.equal(group.children.length, keys.length);
 });

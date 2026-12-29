@@ -84,7 +84,6 @@ export function createHeatmapLabelDrawing({
     const extra = Number.isFinite(options.rotation) ? options.rotation : 0;
     const probe = createText(column, [0, 0], { fontSize: options.fontSize, fontFamily: settings.labelFont, fontWeight: "bold", justification: "center" });
     const { width, height } = probe.bounds;
-    probe.remove();
     const radians = extra * (Math.PI / 180);
     const cos = Math.abs(Math.cos(radians));
     const sin = Math.abs(Math.sin(radians));

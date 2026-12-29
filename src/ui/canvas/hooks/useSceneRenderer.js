@@ -1,6 +1,7 @@
-import paper from "paper/dist/paper-core.js";
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { arrayMax } from "../../../utils/numbers.js";
+import * as scope from "../../../render/canvas/shapes.js";
+import { sceneSvg } from "../../../render/canvas/svg.js";
 import { createBarDrawing } from "../../../render/scene/bars.js";
 import { createBarLabelDrawing } from "../../../render/scene/barLabels.js";
 import { createBinaryDrawing } from "../../../render/scene/binary.js";
@@ -26,8 +27,6 @@ import { drawCladeHighlight, drawColoredRanges } from "../../../render/scene/cla
 import { createLeafLabelDrawing, drawTreeLabels } from "../../../render/scene/drawTreeLabels.js";
 import { createHoverLayer, createSceneRecorder } from "../../../render/scene/hoverLayer.js";
 import { drawScaleBar } from "../../../render/scene/scaleBar.js";
-import { withRememberedGroupStyles } from "../../../render/scene/exportStyles.js";
-import { exportTextLines, withFontStyles } from "../../../render/scene/exportText.js";
 import { drawNotes } from "../../../render/scene/notes.js";
 import { createScenePainter } from "../../../render/scene/painter.js";
 import { createNodeBarDrawing } from "../../../render/scene/nodeBars.js";
@@ -42,7 +41,7 @@ const noHover = { highlightedIds: null, highlightedLeafIds: new Set(), hoveredNo
 const noSearch = new Set();
 const extraLabelGroupSize = 32;
 
-// Draws the tree scene with paper.js. The scene is rebuilt only when what it shows changes; panning
+// Draws the tree scene. The scene is rebuilt only when what it shows changes; panning
 // and zooming only move it, and hovering swaps a few items in place (see render/scene/hoverLayer.js).
 // Leaves matching the leaf search (`searchLeafIds`) are highlighted the same way, in a layer below
 // the hover highlight.
@@ -81,19 +80,19 @@ export function useSceneRenderer({
 
     if (!Number.isFinite(viewWidth) || !Number.isFinite(viewHeight) || viewWidth <= 0 || viewHeight <= 0) return;
 
-    const scope = new paper.PaperScope();
+    const canvas = canvasRef.current;
 
-    canvasRef.current.width = viewWidth;
+    const pixelRatio = window.devicePixelRatio || 1;
 
-    canvasRef.current.height = viewHeight;
+    // Also clears it.
+    canvas.width = viewWidth * pixelRatio;
 
-    scope.setup(canvasRef.current);
+    canvas.height = viewHeight * pixelRatio;
 
-    scope.view.viewSize = new scope.Size(viewWidth, viewHeight);
+    // While the window is being resized, the drawing keeps its size until it is drawn again.
+    canvas.style.width = `${viewWidth}px`;
 
-    const project = scope.project;
-
-    project.clear();
+    canvas.style.height = `${viewHeight}px`;
 
     const background = new scope.Path.Rectangle({
       point: [0, 0],
@@ -101,11 +100,14 @@ export function useSceneRenderer({
       fillColor: settings.background
     });
 
-    const viewportGroup = new scope.Group();
-
-    viewportGroup.applyMatrix = false;
-
     const contentGroup = new scope.Group();
+
+    const viewportGroup = new scope.Group([contentGroup]);
+
+    const legendGroup = new scope.Group();
+
+    // Everything on the canvas, from back to front.
+    const layer = new scope.Group([background, viewportGroup, legendGroup]);
 
     const {
       addContent, collectContent, createLine, createText, drawLine, drawText, leafTextOptions,
@@ -131,11 +133,11 @@ export function useSceneRenderer({
       drawUnrootedCladeRange
     } = createColoredRangeDrawing({ addContent, createText, cx, cy, drawText, isRectangular, links, offsetLabelPoint, radialTrackPoint, scope });
 
+    const collapsedTexts = [];
+
     const { drawCollapsedMarker, drawCollapsedTriangle } = createCollapsedMarkerDrawing({
       addContent, cladeAnnotations, collapsedDescriptionGeometry, collapsedMarkerPoints, drawText,
-      nodeMeta, scope, settings,
-      // The handler can change without the scene being rebuilt, so always call the latest one.
-      onNodeMenuAction: (...args) => latestRef.current.onNodeMenuAction?.(...args)
+      scope, settings, texts: collapsedTexts
     });
 
     const { drawRadialHeatmapCell, drawRectangularHeatmapCell } = createHeatmapCellDrawing({
@@ -241,21 +243,13 @@ export function useSceneRenderer({
       drawLine, drawText, leafTextOptions, selectedTipIds, settings
     });
 
-    contentGroup.applyMatrix = false;
-
-    viewportGroup.addChild(contentGroup);
-
     const { drawNodeBars } = createNodeBarDrawing({ addContent, scope, settings });
 
     const { drawTimeAxis, drawTimeGrid, drawTimescaleBands } = createTimeAxisDrawing({
       addContent, drawLine, drawText, markDataset: datasetHits.mark, pointAt: radialPointAtRadius, scope, settings
     });
 
-    const legendGroup = new scope.Group();
-
     const { drawLegends } = createLegendDrawing({ createLine, createText, legendGroup, legends, scope });
-
-    legendGroup.applyMatrix = false;
 
     // The time grid and timescales placed behind the tree go behind everything.
     drawTimescaleBands(timeAxis, true);
@@ -294,9 +288,9 @@ export function useSceneRenderer({
     // Over the tree like the legends, in the canvas's bottom-left corner.
     const notesItem = settings.showNotes ? drawNotes({ createText, notes, viewHeight }) : null;
 
-    if (contentRotation) {
-      contentGroup.rotate(contentRotation, new scope.Point(cx, cy));
-    }
+    if (notesItem) layer.addChild(notesItem);
+
+    if (contentRotation) contentGroup.matrix = scope.Matrix.rotation(contentRotation, [cx, cy]);
 
     const searchLayer = createHoverLayer({ collectContent, contentGroup, recorder });
     const hoverLayer = createHoverLayer({ base: searchLayer, collectContent, contentGroup, recorder });
@@ -314,12 +308,12 @@ export function useSceneRenderer({
       const key = [view.x, view.y, view.scale, visible, highlighted, length, value].join(",");
       if (key === appliedView) return false;
       appliedView = key;
-      scope.activate();
       viewportGroup.matrix = new scope.Matrix(view.scale, 0, 0, view.scale, view.x, view.y);
       scaleBarItems.forEach((item) => item.remove());
       scaleBarItems = visible
         ? drawScaleBar({ branchWidth: settings.branchWidth, createLine, createText, highlighted, length, scale: view.scale, value })
         : [];
+      scaleBarItems.forEach((item) => layer.addChild(item));
       return true;
     }
 
@@ -336,7 +330,6 @@ export function useSceneRenderer({
         && previous.hoveredTriangleMeta === state.hoveredTriangleMeta) return false;
       appliedHover = state;
       if (!isHovering(previous) && !isHovering(state)) return false;
-      scope.activate();
       hoverLayer.clear();
       const { highlightedIds, highlightedLeafIds, hoveredNodeId } = state;
       const triangleId = state.hoveredTriangleMeta?.node.id;
@@ -385,7 +378,6 @@ export function useSceneRenderer({
       const matches = state.searchLeafIds || noSearch;
       if (matches === appliedSearch) return false;
       const hadMatches = appliedSearch.size > 0;
-      scope.activate();
       const hover = appliedHover;
       applyHover(noHover);
       appliedSearch = matches;
@@ -406,7 +398,7 @@ export function useSceneRenderer({
             if (settings.alignTips) drawLeafGuide(target);
             drawLeafText(target, false, true);
           }));
-          groups.push(new scope.Group({ children, insert: false }));
+          groups.push(new scope.Group(children));
         }
         if (groups.length) searchLayer.insertAt("leafLabelsEnd", () => groups.forEach(addContent));
         searchLayer.commit();
@@ -416,11 +408,6 @@ export function useSceneRenderer({
     }
 
     const takeChangedRegions = () => [...searchLayer.takeChangedRegions(), ...hoverLayer.takeChangedRegions()];
-
-    function svgWithBackground(svg, bounds) {
-      const background = `<rect x="${bounds.minX}" y="${bounds.minY}" width="${bounds.width}" height="${bounds.height}" fill="${settings.background || "#ffffff"}"/>`;
-      return svg.replace(/(<svg\b[^>]*>)/, `$1${background}`);
-    }
 
     // The export area also takes in the notes, drawn at the canvas's bottom-left corner.
     function withNotesBounds(bounds) {
@@ -442,16 +429,12 @@ export function useSceneRenderer({
       const hover = appliedHover;
       applySearch({ searchLeafIds: noSearch });
       applyHover(noHover);
-      const svg = withRememberedGroupStyles(project, scope.Group, () => project.exportSVG({
-        asString: true,
-        bounds: [bounds.minX, bounds.minY, bounds.width, bounds.height],
-        onExport: exportTextLines
-      }));
+      const svg = sceneSvg(layer, bounds, settings.background || "#ffffff");
       applySearch({ searchLeafIds: search });
       applyHover(hover);
       // The highlights are back as they were, so the canvas needs no repaint.
       takeChangedRegions();
-      return svgWithBackground(withFontStyles(svg), bounds);
+      return svg;
     }
 
     applyView(latestRef.current);
@@ -460,9 +443,21 @@ export function useSceneRenderer({
     takeChangedRegions();
 
     const painter = createScenePainter({
-      background, branchLabels: recorder.pieces.get("branchLabels")?.items, contentGroup, project, scope, viewportGroup
+      background, branchLabels: recorder.pieces.get("branchLabels")?.items, canvas, contentGroup, height: viewHeight, layer, pixelRatio, viewportGroup, width: viewWidth
     });
     painter.paintNow(latestRef.current.viewport);
+
+    // A right-click on the text beside a collapsed clade opens the dialog for its triangle and text.
+    function onMouseDown(event) {
+      if (event.button !== 2) return;
+      const box = canvas.getBoundingClientRect();
+      const point = contentGroup.globalToLocal([event.clientX - box.left, event.clientY - box.top]);
+      const hit = collapsedTexts.findLast(({ text }) => text.contains(point));
+      if (!hit) return;
+      event.preventDefault();
+      latestRef.current.onNodeMenuAction?.("clade-text", nodeMeta.get(hit.nodeId)?.node);
+    }
+    canvas.addEventListener("mousedown", onMouseDown);
 
     sceneRef.current = {
       viewChanged(state) {
@@ -491,8 +486,8 @@ export function useSceneRenderer({
     return () => {
       if (refEl?.current?.exportSvg) refEl.current = null;
       sceneRef.current = null;
+      canvas.removeEventListener("mousedown", onMouseDown);
       painter.dispose();
-      scope.remove();
     };
   }, [links, nodes, leaves, positions, datasets, settings, coloredRanges, branchStyles, labelStyles, nodeStyles, cladeAnnotations, legends, notes, selectedTipId, isRectangular, isUnrooted, isRooted, outer, rowsBottom, rowsTop, rectDatasetStartX, rectLabelX, rectAlignedLabelX, labelRadius, visibleLabelEvery, zoom, selectedTipIds, viewWidth, viewHeight, viewSizeMeasured, rectWidth, radialOuter, maxDistance, nodeMeta, unrootedScale, contentRotation, tree, showScale, datasetTrackBaseRadius, leafGap, radialDirection, radialLayoutScale, rectLeft, timeAxis, nodeBars]);
 
