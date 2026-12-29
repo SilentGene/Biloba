@@ -5,9 +5,10 @@ import { itemBounds } from "./itemBounds.js";
 // Painting the scene to the canvas, as little of it as needed:
 // - Items entirely outside the region being painted are skipped.
 // - When hovering changes a few items, only the region around them is repainted.
-// - While panning or zooming, a bitmap of the tree is moved and scaled instead of repainting. The
-//   exact repaint follows once the view has been still for a moment; on large trees tile by tile
-//   over several frames, so the app answers meanwhile and a new movement interrupts it.
+// - While panning or zooming, trees that repaint fast enough are repainted for every frame. For the
+//   others a bitmap of the tree is moved and scaled instead. Their exact repaint follows once the
+//   view has been still for a moment; on large trees tile by tile over several frames, so the app
+//   answers meanwhile and a new movement interrupts it.
 //
 // Exact paints always happen on the visible canvas: an offscreen canvas antialiases text slightly
 // differently. The bitmap's middle is a copy of the canvas (before legends and the scale bar);
@@ -21,11 +22,11 @@ const marginDelay = 250;
 const maxStaleWhileMoving = 400;
 // Above this share of the canvas, a hover change repaints the whole canvas instead of regions.
 const largeChange = 0.5;
-// From this many items on, the exact repaint after a movement is done in tiles, so many each way;
-// each frame paints tiles for so long (ms).
+// From this many items on, the exact repaint after a movement is done in tiles, so many each way.
 const manyItems = 10000;
 const tilesPerSide = 6;
-const tileTime = 10;
+// How long painting may take in a frame (ms) while the app should answer.
+const framePaintTime = 10;
 // From this many branch labels on, they get their own bitmap.
 const manyBranchLabels = 2000;
 
@@ -96,6 +97,10 @@ export function createScenePainter({ background, branchLabels = [], canvas, cont
   let cacheViewport = null;
   let marginReady = false;
   let lastExact = 0;
+  // How long the last whole repaints took (ms). A new scale needs new glyphs, so turned text makes
+  // zooming many times slower than panning.
+  let panCost = Infinity;
+  let zoomCost = 0;
   /** @type {{ painted: any[], waiting: any[] } | null} */
   let tiles = null;
   // The highlight changed since the bitmap was painted.
@@ -186,8 +191,14 @@ export function createScenePainter({ background, branchLabels = [], canvas, cont
     clearTimeout(idleTimer);
     clearTimeout(marginTimer);
     tiles = null;
+    const zoomed = viewport.scale !== cacheViewport?.scale;
+    const start = performance.now();
     cacheCtx.clearRect(0, 0, cacheCtx.canvas.width, cacheCtx.canvas.height);
     paintCanvas({ x: 0, y: 0, w: canvas.width, h: canvas.height });
+    const cost = performance.now() - start;
+    // Slowly forgotten: back at a scale whose glyphs are still there, a repaint is misleadingly fast.
+    if (zoomed) zoomCost = Math.max(cost, zoomCost / 2);
+    panCost = zoomed ? Math.min(panCost, cost) : cost;
     painted(viewport);
   }
 
@@ -221,7 +232,7 @@ export function createScenePainter({ background, branchLabels = [], canvas, cont
 
   function paintNextTiles() {
     const start = performance.now();
-    while (tiles.waiting.length && performance.now() - start < tileTime) {
+    while (tiles.waiting.length && performance.now() - start < framePaintTime) {
       const tile = tiles.waiting.shift();
       paintCanvas(tile, nextCacheCtx);
       tiles.painted.push(tile);
@@ -348,6 +359,11 @@ export function createScenePainter({ background, branchLabels = [], canvas, cont
         drawOverlays();
       }
       areas.forEach((area) => paintCanvas(area));
+      return;
+    }
+    const cost = viewport.scale === cacheViewport.scale ? panCost : zoomCost;
+    if (!inTiles && cost <= framePaintTime) {
+      paintExact(viewport);
       return;
     }
     const covers = presentMoved(viewport);
