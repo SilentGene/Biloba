@@ -22,24 +22,13 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { viewSettingsSchema } from "../src/automation/commands.js";
 import { datasetDocDir, datasetDocPages, timeTreesPage } from "../src/automation/datasetDocPages.js";
-import { imageCommands } from "../src/automation/imageCommands.js";
 import { standaloneInstructions, toolError, toolResult } from "../src/automation/mcpProtocol.js";
-import { createAutomationSession } from "../src/automation/session.js";
 import { AutomationError } from "../src/automation/targets.js";
 import { automationTools, imageTools } from "../src/automation/tools.js";
-import { createRenderer, RendererError } from "./renderer.js";
-import { replaceFile } from "./replaceFile.js";
+import { createStandaloneSession } from "./standaloneSession.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const packageInfo = JSON.parse(await fs.readFile(path.join(root, "package.json"), "utf8"));
-
-// As TEXT_EXTENSIONS in src-tauri/src/lib.rs.
-const writableExtensions = new Set([
-  "nwk", "newick", "tree", "trees", "treefile", "tre", "txt", "nex", "nexus", "nxs", "xml", "phyloxml",
-  "nexml", "json", "toml", "svg", "csv", "tsv"
-]);
-// As BINARY_EXTENSIONS there.
-const binaryExtensions = new Set(["png", "jpg", "jpeg", "pdf"]);
 
 function absolute(filePath) {
   const text = String(filePath || "");
@@ -47,60 +36,7 @@ function absolute(filePath) {
   return path.normalize(text);
 }
 
-const host = {
-  async readText(filePath) {
-    const target = absolute(filePath);
-    try {
-      return await fs.readFile(target, "utf8");
-    } catch (error) {
-      throw new AutomationError(`Could not read ${target}: ${error.message}`);
-    }
-  },
-  async writeText(filePath, content) {
-    const target = absolute(filePath);
-    const extension = path.extname(target).slice(1).toLowerCase();
-    if (!writableExtensions.has(extension)) throw new AutomationError(`Biloba does not write .${extension} files.`);
-    try {
-      await replaceFile(target, content);
-    } catch (error) {
-      throw new AutomationError(`Could not write ${target}: ${error.message}`);
-    }
-    return target;
-  }
-};
-
-const renderer = createRenderer({ root });
-
-async function renderImage(present, options) {
-  try {
-    return await renderer.image(present, options);
-  } catch (error) {
-    if (error instanceof RendererError) throw new AutomationError(error.message);
-    throw error;
-  }
-}
-
-// An export path must be absolute and end in an extension the app writes for that format.
-function checkImageTarget(filePath, format) {
-  const target = absolute(filePath);
-  const extension = path.extname(target).slice(1).toLowerCase();
-  const allowed = format === "svg" ? writableExtensions : binaryExtensions;
-  if (!allowed.has(extension)) throw new AutomationError(`Biloba does not write ${format} images to .${extension} files.`);
-  return target;
-}
-
-async function writeImage(filePath, image) {
-  const target = checkImageTarget(filePath, image.format);
-  if (image.encoding === "utf8") return host.writeText(target, image.data);
-  try {
-    await replaceFile(target, Buffer.from(image.data, "base64"));
-  } catch (error) {
-    throw new AutomationError(`Could not write ${target}: ${error.message}`);
-  }
-  return target;
-}
-
-const session = createAutomationSession({ host, extraCommands: imageCommands({ renderImage, writeImage, checkTarget: checkImageTarget }) });
+const { session, renderer } = createStandaloneSession({ root, toPath: absolute });
 const tools = [...automationTools, ...imageTools];
 
 // Resources: the format guides and examples, so a client can read them when it needs them.

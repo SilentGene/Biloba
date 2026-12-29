@@ -26,6 +26,7 @@ formats/project
 :caption: Advanced usage
 
 development/mcp
+development/cli
 development/github-storage
 ```
 

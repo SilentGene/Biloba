@@ -171,8 +171,9 @@ Things to ask the assistant once Biloba is connected:
 | `src/app/hooks/useAutomationBridge.js` | The live connection's page side; also the render mode the standalone server uses |
 | `src/app/dialogs/McpDialog.jsx` | The AI connection dialog |
 | `src-tauri/src/mcp.rs` | The HTTP endpoint: address, `Host`/`Origin` and token checks; hands messages to the page |
-| `mcp/server.js` | The standalone server (MCP SDK, stdio): file access, resources |
-| `mcp/renderer.js` | Drawing for the standalone server: serves the app page with Vite and opens it in a headless browser |
+| `mcp/server.js` | The standalone server (MCP SDK, stdio): resources, progress |
+| `mcp/standaloneSession.js` | A session without the app: file access and images, for the standalone server and the [command line](cli.md) |
+| `mcp/renderer.js`, `mcp/pageServer.js` | Drawing without the app: the app page is served on this computer and opened in a headless browser |
 
 The commands work on the editor state the app uses, with the same reducers and helpers as the app's own hooks, so the assistant's edits follow the same rules as the user's: datasets are matched live, nodes are saved by leaf names, and the undo history is the app's.
 

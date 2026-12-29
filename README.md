@@ -309,6 +309,7 @@ The tools, the ways to name nodes and the security rules are described in [Conne
 - [Dataset files](https://silentgene.github.io/Biloba/docs/formats/dataset/index.html): every dataset type, column and setting.
 - [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html): what a project keeps and how it is written.
 - [Connecting AI assistants (MCP)](https://silentgene.github.io/Biloba/docs/development/mcp.html): the live connection, the standalone server and all tools.
+- [Command line and HPC](https://silentgene.github.io/Biloba/docs/development/cli.html): drawing trees from scripts and on clusters, without the app window.
 - [Storing projects in GitHub](https://silentgene.github.io/Biloba/docs/development/github-storage.html): signing in and saving to your own repository.
 
 ## 🌐 Web version
@@ -341,6 +342,7 @@ npm install
 | `npm run build:pages` | Build the website: the home page in `dist/`, the web version in `dist/app/` |
 | `npm run tauri:build` | Build installable desktop packages |
 | `npm run mcp` | Start the standalone MCP server (stdio) for AI assistants |
+| `node cli/biloba.js --help` | Draw trees from the command line |
 
 ## 📜 License
 

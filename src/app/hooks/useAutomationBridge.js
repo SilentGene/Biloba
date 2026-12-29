@@ -105,10 +105,15 @@ export function useAutomationBridge({ appVersion, dispatchEditor, editorState, s
   // Render mode (see the top): draw a state handed over by the standalone server.
   useEffect(() => {
     if (!renderMode) return undefined;
+    let svg = null;
     window.bilobaRender = {
+      // present: null exports the drawing of the call before in another format.
       async image(present, { format = "png", width = null } = {}) {
-        dispatchEditor({ type: "replace", state: { present, histories: {} } });
-        return exportImageData(await drawnSvg(helpersRef.current.svgRef), format, { width });
+        if (present) {
+          dispatchEditor({ type: "replace", state: { present, histories: {} } });
+          svg = await drawnSvg(helpersRef.current.svgRef);
+        }
+        return exportImageData(svg, format, { width });
       }
     };
     return () => {

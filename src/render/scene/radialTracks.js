@@ -102,8 +102,11 @@ export function createRadialTrackGeometry({
     return ((angle % full) + full) % full;
   }
 
+  // The same for the whole scene, and asked for by every cell: worked out once.
+  let leafGap = null;
   function radialLeafAngularGap() {
-    return leafAngularGap(leaves.map((leaf) => positions.get(leaf.id)?.angle), settings.radialArc);
+    leafGap ??= leafAngularGap(leaves.map((leaf) => positions.get(leaf.id)?.angle), settings.radialArc);
+    return leafGap;
   }
 
   function drawRadialRing(radius, options = {}) {

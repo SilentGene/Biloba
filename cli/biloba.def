@@ -1,0 +1,41 @@
+# Biloba's command line as an Apptainer (Singularity) image, for computers without a browser such as
+# HPC clusters. In the Biloba folder:
+#
+#   apptainer build biloba.sif cli/biloba.def
+#   apptainer run biloba.sif render tree.nwk -o tree.pdf
+#
+# Guide: docs/development/cli.md.
+
+Bootstrap: docker
+From: node:24-bookworm-slim
+
+%files
+    package.json /opt/biloba/
+    package-lock.json /opt/biloba/
+    vite.config.js /opt/biloba/
+    index.html /opt/biloba/
+    public /opt/biloba/
+    src /opt/biloba/
+    mcp /opt/biloba/
+    cli /opt/biloba/
+    examples /opt/biloba/
+    docs/formats /opt/biloba/docs/
+
+%post
+    # Liberation Sans is as wide as Arial, the labels' default font, so text takes the same room.
+    apt-get update
+    apt-get install -y --no-install-recommends chromium fonts-liberation fonts-noto-cjk
+    rm -rf /var/lib/apt/lists/*
+    cd /opt/biloba
+    npm ci
+    npm run build
+    # Without Vite the built page is used (mcp/pageServer.js).
+    npm prune --omit=dev
+    npm cache clean --force
+
+%environment
+    # Job schedulers set TMPDIR to a folder that is not there inside the container.
+    export TMPDIR=/tmp
+
+%runscript
+    exec node /opt/biloba/cli/biloba.js "$@"

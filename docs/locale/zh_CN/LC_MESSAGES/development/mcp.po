@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 17:25+1000\n"
+"POT-Creation-Date: 2026-12-29 11:43+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -734,20 +734,30 @@ msgid "`mcp/server.js`"
 msgstr ""
 
 #: ../../development/mcp.md:174
-msgid "The standalone server (MCP SDK, stdio): file access, resources"
-msgstr "独立服务（MCP SDK，stdio）：文件访问、资源"
+msgid "The standalone server (MCP SDK, stdio): resources, progress"
+msgstr "独立服务（MCP SDK，stdio）：资源、进度"
 
 #: ../../development/mcp.md:174
-msgid "`mcp/renderer.js`"
+msgid "`mcp/standaloneSession.js`"
 msgstr ""
 
 #: ../../development/mcp.md:175
 msgid ""
-"Drawing for the standalone server: serves the app page with Vite and "
-"opens it in a headless browser"
-msgstr "独立服务的绘图：用 Vite 提供 app 页面，并在无头浏览器中打开"
+"A session without the app: file access and images, for the standalone "
+"server and the [command line](cli.md)"
+msgstr "不依赖应用的会话：文件访问和图片，供独立服务和[命令行](cli.md)使用"
 
-#: ../../development/mcp.md:177
+#: ../../development/mcp.md:175
+msgid "`mcp/renderer.js`, `mcp/pageServer.js`"
+msgstr ""
+
+#: ../../development/mcp.md:176
+msgid ""
+"Drawing without the app: the app page is served on this computer and "
+"opened in a headless browser"
+msgstr "不依赖应用的绘图：在本机提供应用页面，并在无头浏览器中打开"
+
+#: ../../development/mcp.md:178
 msgid ""
 "The commands work on the editor state the app uses, with the same "
 "reducers and helpers as the app's own hooks, so the assistant's edits "
@@ -757,7 +767,7 @@ msgstr ""
 "命令作用于 app 使用的编辑状态，使用与 app 自己的 hook 相同的 reducer "
 "和辅助函数，所以助手的编辑与用户的编辑遵循同样的规则：数据集实时匹配，节点按末端名称保存，撤销历史就是 app 的撤销历史。"
 
-#: ../../development/mcp.md:179
+#: ../../development/mcp.md:180
 msgid ""
 "To add a tool: add a command to `commands.js` (kind `read`, `file` or "
 "`edit`), its definition to `tools.js`, and a test to "
@@ -770,7 +780,4 @@ msgstr ""
 "中添加定义，在 `tests/automation.test.js` "
 "中添加测试；两个服务都会自动包含它。`tests/mcpProtocol.test.js` "
 "测试协议，`tests/imageCommands.test.js` 测试图片工具。用真实浏览器画图的测试只在要求时运行："
-
-#~ msgid "Export the drawing as SVG, PNG, JPG or PDF"
-#~ msgstr "把绘图导出为 SVG、PNG、JPG 或 PDF"
 

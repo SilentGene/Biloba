@@ -303,6 +303,7 @@ Biloba 把自己的操作提供给 AI 助手（Claude Code、Claude Desktop 和�
 - [数据集文件](https://silentgene.github.io/Biloba/docs/zh_CN/formats/dataset/index.html)：每种数据集类型、每一列和每个设置。
 - [项目文件](https://silentgene.github.io/Biloba/docs/zh_CN/formats/project.html)：项目保存了什么，以及它是怎么写的。
 - [连接 AI 助手（MCP）](https://silentgene.github.io/Biloba/docs/zh_CN/development/mcp.html)：实时连接、独立服务和所有工具。
+- [命令行与 HPC](https://silentgene.github.io/Biloba/docs/zh_CN/development/cli.html)：不打开应用窗口，在脚本和集群上画树。
 - [在 GitHub 中存储项目](https://silentgene.github.io/Biloba/docs/zh_CN/development/github-storage.html)：登录并保存到你自己的仓库。
 
 ## 🌐 网页版
@@ -335,6 +336,7 @@ npm install
 | `npm run build:pages` | 构建网站：主页在 `dist/`，网页版在 `dist/app/` |
 | `npm run tauri:build` | 构建可安装的桌面安装包 |
 | `npm run mcp` | 启动供 AI 助手使用的独立 MCP 服务（stdio） |
+| `node cli/biloba.js --help` | 用命令行画树 |
 
 ## 📜 许可证
 

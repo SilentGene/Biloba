@@ -1,18 +1,20 @@
-// Drawing for the standalone MCP server (screenshot, export_image): the app page itself, served by
-// Vite from this source folder and opened with ?render in a headless Edge or Chrome that is
-// already installed, draws the session's state (useAutomationBridge, render mode). So these
-// images are drawn by exactly the code the app uses. The browser is driven over the Chrome
+// Drawing for the standalone MCP server and the command line (screenshot, export_image): the app
+// page itself (./pageServer.js), opened with ?render in a headless Edge or Chrome that is already
+// installed, draws the session's state (useAutomationBridge, render mode). So these images are
+// drawn by exactly the code the app uses. The browser is driven over the Chrome
 // DevTools Protocol with Node's own WebSocket; it starts on the first image and stops after a
 // few idle minutes.
 //
 // Which browser: BILOBA_BROWSER (a path to a Chromium-based browser) or the first of Edge,
-// Chrome, Chromium found in the usual places.
+// Chrome, Chromium found in the usual places. BILOBA_NO_SANDBOX=1 starts it without its own
+// sandbox, which some containers do not allow; it opens nothing but the app page.
 
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { servePage } from "./pageServer.js";
 
 const viewport = { width: 1400, height: 900 };
 const idleMs = 5 * 60 * 1000;
@@ -54,7 +56,7 @@ export function browserCandidates(env = process.env, platform = process.platform
 function findBrowser() {
   const found = browserCandidates().find((candidate) => existsSync(candidate));
   if (!found) {
-    throw new RendererError("screenshot and export_image need Microsoft Edge, Google Chrome or Chromium on this computer (or BILOBA_BROWSER set to one).");
+    throw new RendererError("Drawing images needs Microsoft Edge, Google Chrome or Chromium on this computer (or BILOBA_BROWSER set to one).");
   }
   return found;
 }
@@ -84,6 +86,7 @@ function launchBrowser(executable, userDataDir) {
     "--hide-scrollbars",
     "--mute-audio",
     "--lang=en-US",
+    ...(process.env.BILOBA_NO_SANDBOX === "1" ? ["--no-sandbox"] : []),
     `--window-size=${viewport.width},${viewport.height}`,
     "about:blank"
   ], { stdio: ["ignore", "ignore", "pipe", "pipe", "pipe"], windowsHide: true });
@@ -171,8 +174,8 @@ async function removeStaleProfiles() {
 }
 
 /**
- * @param {{ root: string, log?: (text: string) => void }} options root: the Biloba source folder
- *   (with its node_modules: Vite serves the page from it). log: diagnostics (stderr; never stdout,
+ * @param {{ root: string, log?: (text: string) => void }} options root: the Biloba folder
+ *   (./pageServer.js serves the page from it). log: diagnostics (stderr; never stdout,
  *   which carries MCP).
  */
 export function createRenderer({ root, log = (text) => console.error(`[biloba render] ${text}`) }) {
@@ -180,24 +183,15 @@ export function createRenderer({ root, log = (text) => console.error(`[biloba re
   let idleTimer = null;
   let queue = Promise.resolve();
   let activeChild = null;
+  // The state the page shows, as JSON: another format of the same drawing needs no new drawing.
+  let drawn = null;
 
   async function start() {
     const executable = findBrowser();
-    const { createServer } = await import("vite").catch(() => {
-      throw new RendererError("screenshot and export_image need Vite, which comes with the Biloba sources (npm install in the Biloba folder).");
-    });
-    const vite = await createServer({
-      root,
-      configFile: path.join(root, "vite.config.js"),
-      logLevel: "silent",
-      clearScreen: false,
-      server: { host: "127.0.0.1", port: 0, strictPort: false, hmr: false, watch: null }
-    });
-    const parts = { vite, child: null, devtools: null, userDataDir: null };
+    const page = await servePage(root);
+    if (!page) throw new RendererError("Drawing images needs Biloba's page: run npm install, or npm run build, in the Biloba folder.");
+    const parts = { page, child: null, devtools: null, userDataDir: null };
     try {
-      await vite.listen();
-      const address = vite.httpServer.address();
-      const pageUrl = `http://127.0.0.1:${address.port}/?render`;
       await removeStaleProfiles();
       parts.userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), "biloba-render-"));
       const launched = launchBrowser(executable, parts.userDataDir);
@@ -213,7 +207,7 @@ export function createRenderer({ root, log = (text) => console.error(`[biloba re
       await send("Emulation.setDeviceMetricsOverride", { ...viewport, deviceScaleFactor: 1, mobile: false });
       // Keep drawing at full speed although nobody looks at the page.
       await send("Emulation.setFocusEmulationEnabled", { enabled: true }).catch(() => {});
-      await send("Page.navigate", { url: pageUrl });
+      await send("Page.navigate", { url: `${page.url}?render` });
       const evaluate = async (expression) => {
         const reply = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
         if (reply.exceptionDetails) {
@@ -243,7 +237,7 @@ export function createRenderer({ root, log = (text) => console.error(`[biloba re
       parts.child.kill();
       await withTimeout(exited, 5000, "").catch(() => {});
     }
-    await parts.vite?.close().catch(() => {});
+    await parts.page?.close().catch(() => {});
     if (parts.userDataDir) await fs.rm(parts.userDataDir, { recursive: true, force: true, maxRetries: 5 }).catch(() => {});
   }
 
@@ -271,6 +265,7 @@ export function createRenderer({ root, log = (text) => console.error(`[biloba re
   function image(present, options) {
     const job = queue.then(async () => {
       if (!running) {
+        drawn = null;
         running = start();
         running.catch(() => {
           running = null;
@@ -278,7 +273,12 @@ export function createRenderer({ root, log = (text) => console.error(`[biloba re
       }
       const page = await running;
       try {
-        return await page.evaluate(`window.bilobaRender.image(${JSON.stringify(present)}, ${JSON.stringify(options)})`);
+        const state = JSON.stringify(present);
+        const known = state === drawn;
+        drawn = null;
+        const result = await page.evaluate(`window.bilobaRender.image(${known ? null : state}, ${JSON.stringify(options)})`);
+        drawn = state;
+        return result;
       } finally {
         keepAlive();
       }
