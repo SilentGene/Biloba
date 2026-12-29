@@ -1,7 +1,8 @@
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../../datasets/config.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
-import { geneScaleExtent } from "../../../datasets/geneOrder.js";
+import { geneRowMetrics, geneScaleExtent, geneStyle } from "../../../datasets/geneOrder.js";
 import { msaExtraExtent } from "../../../datasets/msa.js";
+import { binarySymbolMetrics, trackNameLift } from "../../../datasets/tracks.js";
 import { barAxisFontSize, barAxisPosition } from "../../../datasets/barAxis.js";
 
 // The area the drawing covers, including labels and dataset tracks.
@@ -29,7 +30,7 @@ export function useContentBounds({
       const textWidth = longest * fontSize * 0.62;
       const textHeight = fontSize * 1.25;
       const verticalExtent = textWidth * Math.abs(Math.sin(radians)) + textHeight * Math.abs(Math.cos(radians));
-      return Math.max(max, verticalExtent + shift + 12);
+      return Math.max(max, verticalExtent + shift + 12 + (position === "bottom" ? trackNameLift(leafGap, settings) : 0));
     }, 0);
   }
 
@@ -57,6 +58,23 @@ export function useContentBounds({
     return datasets.reduce((max, dataset) => (
       dataset.type === "GENE_ORDER" ? Math.max(max, geneScaleExtent(dataset, leafGap)) : max
     ), 0);
+  }
+
+  // Named tracks: their names move away from the tips where the rows are high.
+  function nameLift() {
+    return datasets.some(({ type }) => ["BAR", "BINARY", "COLORED_STRIP", "HEATMAP"].includes(type)) ? trackNameLift(leafGap, settings) : 0;
+  }
+
+  // How far the first and the last tip's own rows reach past them: far when a few tips share the
+  // height.
+  function rowReach() {
+    return datasets.reduce((max, dataset) => {
+      if (["BAR", "COLORED_STRIP", "HEATMAP"].includes(dataset.type)) return Math.max(max, leafGap / 2);
+      if (dataset.type === "BINARY") return Math.max(max, binarySymbolMetrics(dataset, leafGap).radius);
+      if (dataset.type !== "GENE_ORDER") return max;
+      const { geneHeight, geneShift } = geneRowMetrics(geneStyle(dataset), leafGap);
+      return Math.max(max, geneHeight / 2 - geneShift);
+    }, 0);
   }
 
   function collapsedDescriptionGeometry(node) {
@@ -163,9 +181,15 @@ export function useContentBounds({
     if (isRectangular) {
       addBox(
         rectLeft - 12,
-        rowsTop - 52 - Math.max(heatmapColnameBoundsPadding("top"), msaBoundsPadding("top"), barAxisBoundsPadding("top")),
+        rowsTop - Math.max(
+          rowReach(),
+          52 + Math.max(nameLift() + Math.max(heatmapColnameBoundsPadding("top"), barAxisBoundsPadding("top")), msaBoundsPadding("top"))
+        ),
         rectDatasetStartX + datasetTrackSpan + 64,
-        rowsBottom + 24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"), barAxisBoundsPadding("bottom"), geneScaleBoundsPadding())
+        rowsBottom + Math.max(
+          rowReach(),
+          24 + Math.max(heatmapColnameBoundsPadding("bottom"), msaBoundsPadding("bottom"), barAxisBoundsPadding("bottom"), geneScaleBoundsPadding())
+        )
       );
     } else if (isUnrooted) {
       nodes.forEach((node) => addBox(node.x - 16, node.y - 16, node.x + 16, node.y + 16));

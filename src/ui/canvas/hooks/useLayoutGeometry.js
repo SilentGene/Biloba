@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { assignPolar, assignUnrooted } from "../../../layout/radial.js";
 import { assignRectangular } from "../../../slantedLayout.js";
-import { datasetTrackPixelSpan } from "../../../datasets/tracks.js";
+import { datasetTrackPixelSpan, usualRowGap } from "../../../datasets/tracks.js";
 import { expandCollapsedGeometryTree } from "../../../model/tree.js";
 import { arrayMax } from "../../../utils/numbers.js";
 import { timeAxisShown } from "../../../model/timeAxis.js";
@@ -66,7 +66,7 @@ export function useLayoutGeometry({ datasets, settings, tree, zoom }) {
 
   const rectWidth = 430 * zoom;
 
-  const rectangularLeafGap = Math.max(settings.labelSize + 6, 18);
+  const rectangularLeafGap = usualRowGap(settings.labelSize);
 
   const rectSlotCount = rectangular.slotCount || rectangular.leaves.length || 1;
 

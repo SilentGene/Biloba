@@ -4,7 +4,8 @@ import {
   heatmapCellTrackWidth,
   heatmapDatasetTrackWidth,
   heatmapDisplayValue,
-  heatmapRowSpacing
+  heatmapRowSpacing,
+  trackNameLift
 } from "../../datasets/tracks.js";
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../datasets/config.js";
 import { arrayMax, arrayMin } from "../../utils/numbers.js";
@@ -60,8 +61,8 @@ export function createHeatmapDrawing({
     if (isRectangular) {
       const x = rectDatasetStartX + centerOffset;
       const boundaryY = position === "bottom"
-        ? rowsBottom + distance
-        : rowsTop - distance;
+        ? rowsBottom + distance + trackNameLift(leafGap, settings)
+        : rowsTop - distance - trackNameLift(leafGap, settings);
       drawAlignedHeatmapColumnName(column, x, boundaryY, position, {
         fillColor,
         fontSize,

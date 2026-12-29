@@ -91,6 +91,19 @@ export function coloredStripTrackWidth(dataset) {
   return rowWidths.length ? arrayMax(rowWidths) : coloredStripConfigTrackWidth(dataset.config || {});
 }
 
+/** The height of a tip's row in the rectangular layout, unless few tips share the height of the canvas. */
+export function usualRowGap(labelSize) {
+  return Math.max(labelSize + 6, 18);
+}
+
+/**
+ * How much further from the tips the names of tracks and their columns are written: 0 for rows of
+ * the usual height, up to half a row for the higher rows of few tips, which would cover the names.
+ */
+export function trackNameLift(leafGap, { labelSize }) {
+  return Math.min(leafGap / 2, Math.max(0, leafGap - usualRowGap(labelSize)));
+}
+
 export function binarySymbolMetrics(dataset, leafGap) {
   const symbolConfig = dataset.config?.symbol || {};
   const sizeFactor = Math.max(0.05, heatmapConfigNumber(symbolConfig, "size_factor", 1));

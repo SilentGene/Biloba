@@ -1,10 +1,10 @@
-import { formatHeatmapValue, readableTextColor } from "../../datasets/tracks.js";
+import { formatHeatmapValue, readableTextColor, trackNameLift } from "../../datasets/tracks.js";
 import { heatmapConfigBoolean, heatmapConfigNumber, heatmapConfigValue } from "../../datasets/config.js";
 import { labelOffsetFromConfig } from "./labelOffset.js";
 
 // Bar chart value and column labels.
 export function createBarLabelDrawing({
-  drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular, offsetLabelPoint,
+  drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular, leafGap, offsetLabelPoint,
   radialHeatmapBoundaryAngle, radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX,
   rowsTop, settings
 }) {
@@ -52,7 +52,7 @@ export function createBarLabelDrawing({
   // rectangular layout, in the circle's opening past the first tip in circular ones, kept clear of
   // the track. `rotation`: degrees clockwise from upright along the column
   // (rectangular) or from along the ring (circular). `markHalfWidth` as in
-  // drawRadialHeatmapColumnName. `clearance`: pixels more to keep above the tips in the rectangular
+  // drawRadialHeatmapColumnName. `clearance`: pixels more to keep at least above the tips in the rectangular
   // layout (a bar chart's value axis drawn there); `radialSide`: "bottom" writes it past the last
   // tip instead in circular layouts (where the first tip's side has that axis). `offset` ({ x, y },
   // see labelOffset.js) moves it from there.
@@ -60,7 +60,7 @@ export function createBarLabelDrawing({
     const centerOffset = trackOffset + trackWidth / 2;
     if (isRectangular) {
       const x = rectDatasetStartX + centerOffset;
-      drawAlignedHeatmapColumnName(text, x, rowsTop - 8 - clearance, "top", { fillColor, fontSize, offset, rotation });
+      drawAlignedHeatmapColumnName(text, x, rowsTop - 8 - Math.max(clearance, trackNameLift(leafGap, settings)), "top", { fillColor, fontSize, offset, rotation });
       return;
     }
     const radius = radialTrackRadiusAtOffset(centerOffset, 0);

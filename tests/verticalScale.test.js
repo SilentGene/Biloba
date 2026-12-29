@@ -50,6 +50,14 @@ function scaled(layoutScaleY, options = {}) {
   };
 }
 
+function contentBounds(dataset, rowGap, { rowsBottom, rowsTop }, settings) {
+  return createContentBounds({
+    cladeAnnotations: [], collapsedMarkerPoints: () => null, datasetTrackSpan: 100, datasets: [dataset],
+    isRectangular: true, leafGap: rowGap, leafLabelTargets: [], links: [], nodes: [], rectDatasetStartX: 700,
+    rectLeft: 62, rectangularAncestorBranch: () => null, rotateBoardPoint: (point) => point, rowsBottom, rowsTop, settings
+  }).getContentBounds();
+}
+
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-6, `${actual} is not ${expected}`);
 
 for (const scale of [0.7, 1, 1.35]) {
@@ -102,13 +110,7 @@ for (const scale of [0.7, 1, 1.35]) {
   test(`vertical scale ${scale}: the content bounds hold titles and scale bar`, () => {
     const { first, last, mapping, settings } = scaled(scale);
     const dataset = { type: "GENE_ORDER", rows: [], config: {} };
-    const { getContentBounds } = createContentBounds({
-      cladeAnnotations: [], collapsedMarkerPoints: () => null, datasetTrackSpan: 100, datasets: [dataset],
-      isRectangular: true, leafGap, leafLabelTargets: [], links: [], nodes: [], rectDatasetStartX: 700, rectLeft: 62,
-      rectangularAncestorBranch: () => null, rotateBoardPoint: (point) => point,
-      rowsBottom: mapping.rowsBottom, rowsTop: mapping.rowsTop, settings
-    });
-    const { minY, maxY } = getContentBounds();
+    const { minY, maxY } = contentBounds(dataset, leafGap, mapping, settings);
     near(minY, first - 52);
     near(maxY, last + 24 + geneScaleExtent(dataset, leafGap));
   });
@@ -117,4 +119,52 @@ for (const scale of [0.7, 1, 1.35]) {
 test("other layouts keep the unscaled rows", () => {
   const { mapping } = scaled(1.35, { isRectangular: false, isUnrooted: true });
   assert.deepEqual([mapping.rowsTop, mapping.rowsBottom], [rectTop, rectTop + rectHeight]);
+});
+
+test("few tips: the names of tracks and columns are written past the high first and last rows", () => {
+  // Pixels between a name and the rows it stands beside.
+  const clearances = (gap, labelSize = 12) => {
+    const { first, last, names, scene } = scaled(1);
+    const drawing = { ...scene, leafGap: gap, settings: { ...scene.settings, labelSize } };
+    createBarLabelDrawing(drawing).drawTrackTitle("title", 0, 20, {});
+    const { drawHeatmapDataset } = createHeatmapDrawing(drawing);
+    for (const position of ["top", "bottom"]) {
+      drawHeatmapDataset({ columns: ["a"], rows: [], config: { colname: { colname_position: position } } }, 0);
+    }
+    return names.map(({ side, y }) => (side === "top" ? first - y : y - last) - gap / 2);
+  };
+  // 5 and 12 tips: the usual 8 px; 25 tips: less, but not covered; from 34 tips on as ever.
+  assert.deepEqual(clearances(147.5), [8, 8, 8]);
+  assert.deepEqual(clearances(53.5), [8, 8, 8]);
+  assert.deepEqual(clearances(24.5), [2.25, 2.25, 2.25]);
+  assert.deepEqual(clearances(18), [-1, -1, -1]);
+  // Rows as high as large tip labels need them leave the names where they were.
+  assert.deepEqual(clearances(36, 30), [-10, -10, -10]);
+});
+
+test("few tips: the content bounds hold the whole first row of every track, and its name", () => {
+  const { mapping, settings } = scaled(1);
+  const above = (type, gap, config = {}) => (
+    mapping.rowsTop - contentBounds({ type, rows: [], columns: ["a"], config }, gap, mapping, settings).minY
+  );
+  for (const type of ["COLORED_STRIP", "BAR", "BINARY"]) {
+    near(above(type, 147.5), 73.75 + 52);
+    near(above(type, 18), 52);
+  }
+  near(above("HEATMAP", 147.5) - above("HEATMAP", 18), 73.75);
+  near(above("BINARY", 147.5, { symbol: { size_factor: 2 } }), 147.5);
+  near(above("LEAF_LABEL", 147.5), 52);
+});
+
+test("few tips: the content bounds hold the whole last row of every track", () => {
+  const { mapping, settings } = scaled(1);
+  const below = (type, gap, config = {}) => (
+    contentBounds({ type, rows: [], columns: ["a"], config }, gap, mapping, settings).maxY - mapping.rowsBottom
+  );
+  // Five tips are 147.5 px apart.
+  for (const type of ["HEATMAP", "COLORED_STRIP", "BAR", "BINARY"]) near(below(type, 147.5), 73.75);
+  near(below("BINARY", 147.5, { symbol: { size_factor: 2 } }), 147.5);
+  // Aligned sequences keep low rows, and rows of many tips fit in the usual margin.
+  near(below("MSA", 147.5, { consensus: { show_consensus: false, show_conservation: false } }), 24);
+  near(below("HEATMAP", 18), 24);
 });

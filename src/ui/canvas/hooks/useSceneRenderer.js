@@ -174,8 +174,8 @@ export function useSceneRenderer({
     });
 
     const { drawBarColumnLabel, drawBarValueLabel, drawTrackTitle } = createBarLabelDrawing({
-      drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular, offsetLabelPoint,
-      radialHeatmapBoundaryAngle, radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX,
+      drawAlignedHeatmapColumnName, drawRadialHeatmapColumnName, drawText, isRectangular, leafGap,
+      offsetLabelPoint, radialHeatmapBoundaryAngle, radialTrackPoint, radialTrackRadiusAtOffset, rectDatasetStartX,
       rowsTop, settings
     });
 
