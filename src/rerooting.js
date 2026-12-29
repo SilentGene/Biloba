@@ -94,7 +94,7 @@ function findMidpointRoot(graph) {
 
 // The tree as arrays (index per node) for the per-branch searches: each node's parent, branch
 // length and children, and the tips in depth-first order so that the tips below any node are one
-// slice [leafStart, leafEnd) of `leafOrder`.
+// slice [leafStart, leafEnd) of `leafOrder`; the nodes below it are preorder[nodeStart + 1 .. nodeEnd).
 function indexTree(graph) {
   const nodes = graph.nodes;
   const index = new Map(nodes.map((node, i) => [node.id, i]));
@@ -113,44 +113,25 @@ function indexTree(graph) {
   const leafOrder = [];
   const leafStart = new Int32Array(count);
   const leafEnd = new Int32Array(count);
+  const nodeStart = new Int32Array(count);
+  const nodeEnd = new Int32Array(count);
   const preorder = [];
   const stack = [[root, false]];
   while (stack.length) {
     const [node, done] = stack.pop();
     if (done) {
       leafEnd[node] = leafOrder.length;
+      nodeEnd[node] = preorder.length;
       continue;
     }
+    nodeStart[node] = preorder.length;
     preorder.push(node);
     leafStart[node] = leafOrder.length;
     stack.push([node, true]);
     if (!children[node].length) leafOrder.push(node);
     for (let i = children[node].length - 1; i >= 0; i -= 1) stack.push([children[node][i], false]);
   }
-  return { index, count, parent, length, children, root, leafOrder: Int32Array.from(leafOrder), leafStart, leafEnd, preorder };
-}
-
-// Distances from `from` to every node, along the tree (into `out`).
-function distancesFromIndex(tree, from, out) {
-  out.fill(-1);
-  out[from] = 0;
-  const stack = [from];
-  while (stack.length) {
-    const node = stack.pop();
-    const base = out[node];
-    const up = tree.parent[node];
-    if (up >= 0 && out[up] < 0) {
-      out[up] = base + tree.length[node];
-      stack.push(up);
-    }
-    for (const child of tree.children[node]) {
-      if (out[child] < 0) {
-        out[child] = base + tree.length[child];
-        stack.push(child);
-      }
-    }
-  }
-  return out;
+  return { index, count, parent, length, children, root, leafOrder: Int32Array.from(leafOrder), leafStart, leafEnd, preorder, nodeStart, nodeEnd };
 }
 
 function findMinvarRoot(graph, onProgress) {
@@ -244,51 +225,60 @@ function findMinvarRoot(graph, onProgress) {
 //   inside[c], built from the children up;
 // - pairs with both tips not below c: the same for every root on c's side: outside[c], built
 //   from the root down.
-// So each tip pair is visited a few times in all, instead of once per branch.
+//
+// Each tip pair is visited once, at the node p where its two tips meet. With D = d(i, j), h the
+// distance from p down to a node on the way to i, and a = d(p, i) - d(p, j), the deviation measured
+// at that node is (a - 2h) / D. Its square is a quadratic in h, so each tip only keeps the sums of
+// 1 / D^2, a / D^2 and a^2 / D^2 over its pairs at p; added up from the tips to p they give the
+// sums of every branch below p.
 function findMadRoot(graph, onProgress) {
   const tree = indexTree(graph);
-  const { children, leafOrder, leafStart, leafEnd, count } = tree;
-  const leaves = leafOrder.length;
-  const distP = new Float64Array(count);
+  const { children, parent, preorder, nodeStart, nodeEnd, leafOrder, leafStart, leafEnd, count } = tree;
   const inside = new Float64Array(count);
   const outside = new Float64Array(count);
   // Per node c: its tips paired with tips outside its parent; per parent: its children's tips
   // paired with each other (all measured from the parent).
   const toOutside = new Float64Array(count);
   const betweenChildren = new Map();
-  const cross = new Map();
+  const s0 = new Float64Array(count);
+  const s1 = new Float64Array(count);
+  const s2 = new Float64Array(count);
+  // For the current p: distance from p, and the three sums, per node and (in leaf order) per tip.
+  const down = new Float64Array(count);
+  const nodeSums = [0, 1, 2].map(() => new Float64Array(count));
+  const tipDown = new Float64Array(leafOrder.length);
+  const tipSums = [0, 1, 2].map(() => new Float64Array(leafOrder.length));
+  const [w0, w1, w2] = nodeSums;
+  const allPairs = leafOrder.length * (leafOrder.length - 1) / 2;
   let pairCount = 0;
+  let pairsVisited = 0;
 
-  const squaredDeviation = (a, b) => {
-    const d = a + b;
-    if (d <= EPSILON) return -1;
-    const deviation = (a - b) / d;
-    return deviation * deviation;
-  };
-
-  const internal = tree.preorder.filter((node) => children[node].length);
-  const postorder = [...internal].reverse();
-  for (const [step, p] of postorder.entries()) {
-    onProgress?.(step / postorder.length);
-    distancesFromIndex(tree, p, distP);
+  const internal = preorder.filter((node) => children[node].length);
+  for (let step = internal.length - 1; step >= 0; step -= 1) {
+    const p = internal[step];
     const kids = children[p];
-    const pStart = leafStart[p];
-    const pEnd = leafEnd[p];
+    down[p] = 0;
+    for (let at = nodeStart[p] + 1; at < nodeEnd[p]; at += 1) {
+      const node = preorder[at];
+      down[node] = down[parent[node]] + tree.length[node];
+      if (!children[node].length) tipDown[leafStart[node]] = down[node];
+    }
+    for (const sums of tipSums) sums.fill(0, leafStart[p], leafEnd[p]);
+
     let within = 0;
     const between = [];
     for (let a = 0; a < kids.length; a += 1) {
       within += inside[kids[a]];
       for (let b = a + 1; b < kids.length; b += 1) {
+        const start = leafStart[kids[b]];
+        const end = leafEnd[kids[b]];
         let sum = 0;
         for (let i = leafStart[kids[a]]; i < leafEnd[kids[a]]; i += 1) {
-          const di = distP[leafOrder[i]];
-          for (let j = leafStart[kids[b]]; j < leafEnd[kids[b]]; j += 1) {
-            const value = squaredDeviation(di, distP[leafOrder[j]]);
-            if (value >= 0) {
-              sum += value;
-              pairCount += 1;
-            }
-          }
+          onProgress?.(pairsVisited / allPairs);
+          const result = addTipPairs(tipDown, tipSums, i, start, end);
+          sum += result.sum;
+          pairCount += result.count;
+          pairsVisited += end - start;
         }
         between.push({ a: kids[a], b: kids[b], sum });
         within += sum;
@@ -297,39 +287,22 @@ function findMadRoot(graph, onProgress) {
     inside[p] = within;
     betweenChildren.set(p, between);
 
-    for (const c of kids) {
-      const cStart = leafStart[c];
-      const cEnd = leafEnd[c];
-      const length = tree.length[c];
-      let outsideSum = 0;
-      let s0 = 0;
-      let s1 = 0;
-      let s2 = 0;
-      for (let i = cStart; i < cEnd; i += 1) {
-        const di = distP[leafOrder[i]];
-        for (let j = 0; j < leaves; j += 1) {
-          if (j === cStart) {
-            j = cEnd - 1;
-            continue;
-          }
-          const dj = distP[leafOrder[j]];
-          const d = di + dj;
-          if (d <= EPSILON) continue;
-          // Across the branch (p, c).
-          const weight = 1 / (d * d);
-          const u = di - dj - 2 * length;
-          s0 += weight;
-          s1 += weight * u;
-          s2 += weight * u * u;
-          // Between c's tips and tips outside p (measured from p).
-          if (j < pStart || j >= pEnd) {
-            const deviation = (di - dj) / d;
-            outsideSum += deviation * deviation;
-          }
-        }
+    for (let at = nodeEnd[p] - 1; at > nodeStart[p]; at -= 1) {
+      const node = preorder[at];
+      for (let k = 0; k < 3; k += 1) {
+        let sum = 0;
+        if (!children[node].length) sum = tipSums[k][leafStart[node]];
+        else for (const child of children[node]) sum += nodeSums[k][child];
+        nodeSums[k][node] = sum;
       }
-      toOutside[c] = outsideSum;
-      cross.set(c, { s0, s1, s2 });
+      const h = down[node];
+      s0[node] += w0[node];
+      s1[node] += w1[node] - 2 * h * w0[node];
+      s2[node] += w2[node] - 4 * h * w1[node] + 4 * h * h * w0[node];
+      if (parent[node] !== p) {
+        const up = down[parent[node]];
+        toOutside[node] += w2[node] - 4 * up * w1[node] + 4 * up * up * w0[node];
+      }
     }
   }
 
@@ -348,9 +321,8 @@ function findMadRoot(graph, onProgress) {
   for (const edge of graph.edges) {
     if (edge.length <= EPSILON) continue;
     const c = tree.index.get(edge.childId);
-    const { s0, s1, s2 } = cross.get(c);
-    const x = clamp(4 * s0 > EPSILON ? -s1 / (2 * s0) : edge.length / 2, 0, edge.length);
-    const total = inside[c] + outside[c] + s2 + 4 * x * s1 + 4 * x * x * s0;
+    const x = clamp(4 * s0[c] > EPSILON ? -s1[c] / (2 * s0[c]) : edge.length / 2, 0, edge.length);
+    const total = inside[c] + outside[c] + s2[c] + 4 * x * s1[c] + 4 * x * x * s0[c];
     const score = Math.sqrt(Math.max(0, total) / pairCount);
     if (!best || score < best.score) best = { edge, x, score };
   }
@@ -363,6 +335,35 @@ function findMadRoot(graph, onProgress) {
     method: "mad",
     pairCount
   };
+}
+
+// Adds the pairs of tip i with the tips [start, end) to the sums of both tips.
+function addTipPairs(down, [w0, w1, w2], i, start, end) {
+  const di = down[i];
+  let i0 = 0;
+  let i1 = 0;
+  let i2 = 0;
+  let count = 0;
+  for (let j = start; j < end; j += 1) {
+    const dj = down[j];
+    const d = di + dj;
+    if (d <= EPSILON) continue;
+    const difference = di - dj;
+    const weight = 1 / (d * d);
+    const weighted = weight * difference;
+    const squared = weighted * difference;
+    i0 += weight;
+    i1 += weighted;
+    i2 += squared;
+    w0[j] += weight;
+    w1[j] -= weighted;
+    w2[j] += squared;
+    count += 1;
+  }
+  w0[i] += i0;
+  w1[i] += i1;
+  w2[i] += i2;
+  return { sum: i2, count };
 }
 
 function farthestLeafFrom(graph, startId) {

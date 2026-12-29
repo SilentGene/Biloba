@@ -40,88 +40,136 @@ export function pruneNewickWithTreemmer(source, options = {}) {
 
   const onProgress = options.onProgress;
   const random = randomSource(options.seed);
-  while (shouldKeepPruning(tree, requestedTips, targetRelativeTreeLength, originalTreeLength)) {
-    if (onProgress) {
-      onProgress(requestedTips !== null
-        ? (originalTips - tree.leafList.length) / (originalTips - requestedTips)
-        : (1 - totalTreeLength(tree) / originalTreeLength) / (1 - targetRelativeTreeLength));
-    }
-    const pair = findClosestTreemmerPair(tree.leafList);
+  const pairs = closestPairs(tree);
+  let remainingTips = originalTips;
+  let treeLength = originalTreeLength;
+  const done = () => remainingTips <= MIN_TIPS || (requestedTips !== null
+    ? remainingTips <= requestedTips
+    : treeLength / originalTreeLength <= targetRelativeTreeLength);
+  while (!done()) {
+    onProgress?.(requestedTips !== null
+      ? (originalTips - remainingTips) / (originalTips - requestedTips)
+      : (1 - treeLength / originalTreeLength) / (1 - targetRelativeTreeLength));
+    const pair = pairs.takeClosest();
     if (!pair) throw new Error(msg("Treemmer could not find a neighboring leaf pair"));
-    pruneLeaf(tree, pickLeafToPrune(pair, random));
-    tree.clearCaches();
+    const leaf = pickLeafToPrune(pair, random);
+    const parent = leaf.parent;
+    const sibling = parent.children.find((child) => child !== leaf);
+    treeLength -= pruneLeaf(tree, leaf);
+    remainingTips -= 1;
+    pairs.updateAfterPruning(parent, sibling);
   }
 
+  tree.clearCaches();
   tree.reassignNodeIDs();
   return resultForTree(tree, originalTips, originalTreeLength);
 }
 
-// Port of Treemmer v0.3 find_N: compare tips only with nearby leaf neighbors.
-function findClosestTreemmerPair(leaves) {
-  let closest = null;
-  for (const leaf of leaves) {
-    const pairs = findTreemmerNeighborPairs(leaf);
-    for (const pair of pairs) {
-      if (!closest || pair.distance < closest.distance - DISTANCE_EPSILON) closest = pair;
+// The closest pair of neighboring tips, kept up to date while tips are dropped. Every node with tips
+// among its children has one candidate pair, its closest; the candidates are in a binary heap.
+// A dropped tip changes the candidates of a few nodes around it only, so nothing else is searched
+// again; replaced candidates stay in the heap and are skipped when they come up.
+function closestPairs(tree) {
+  // Equal distances go by the order of the tips, so that a seed always gives the same tree.
+  const order = new Map(tree.leafList.map((leaf, index) => [leaf, index]));
+  const heap = [];
+  const current = new Map();
+
+  const comesBefore = (x, y) => x.distance < y.distance
+    || (x.distance === y.distance && order.get(x.a) < order.get(y.a));
+  const update = (node) => {
+    const pair = closestPairAt(node, order);
+    current.set(node, pair);
+    if (pair) heapPush(heap, { a: pair.a, distance: pair.distance, node, pair }, comesBefore);
+  };
+  for (const node of tree.nodeList) if (!node.isLeaf()) update(node);
+
+  return {
+    takeClosest() {
+      while (heap.length) {
+        const entry = heapPop(heap, comesBefore);
+        if (current.get(entry.node) === entry.pair) return entry.pair;
+      }
+      return null;
+    },
+    // `parent` lost a tip; `sibling`, another child of it, may have moved up in its place.
+    updateAfterPruning(parent, sibling) {
+      current.delete(parent);
+      const top = sibling.parent ?? sibling;
+      for (const node of new Set([top.parent, top, ...top.children, ...sibling.children])) {
+        if (node && !node.isLeaf()) update(node);
+      }
+    }
+  };
+}
+
+// As Treemmer v0.3 find_N, tips are compared only with nearby tips: the other tips below the same
+// node; for a node's only tip, the only tip one level down, else the only tip one level up.
+function closestPairAt(node, order) {
+  let first = null;
+  let second = null;
+  for (const child of node.children) {
+    if (!child.isLeaf()) continue;
+    if (!first || branchLength(child) < branchLength(first)) {
+      second = first;
+      first = child;
+    } else if (!second || branchLength(child) < branchLength(second)) {
+      second = child;
     }
   }
-  return closest;
+  if (!first) return null;
+  if (second) {
+    const [a, b] = order.get(first) < order.get(second) ? [first, second] : [second, first];
+    return { a, b, distance: branchLength(a) + branchLength(b) };
+  }
+  if (node.isRoot()) return null;
+
+  const oneDown = [];
+  for (const child of node.children) {
+    for (const grandchild of child.children) if (grandchild.isLeaf()) oneDown.push(grandchild);
+  }
+  if (oneDown.length === 1) return pairAcross(first, oneDown[0]);
+
+  if (node.parent.isRoot()) return null;
+  const oneUp = node.parent.children.filter((child) => child.isLeaf());
+  return oneUp.length === 1 ? pairAcross(oneUp[0], first, first) : null;
 }
 
-function findTreemmerNeighborPairs(leaf) {
-  const parent = leaf.parent;
-  if (!parent) return [];
-
-  const pairs = [];
-  const parentHasLeafNeighbor = parent.children.some((child) => child !== leaf && child.isLeaf());
-  for (const child of parent.children) {
-    if (child === leaf || !child.isLeaf()) continue;
-    pairs.push(pairForLeaves(leaf, child));
-  }
-  if (pairs.length || parent.isRoot()) return pairs;
-
-  const secondDegreeLeafNeighbors = [];
-  for (const child of parent.children) {
-    if (child === leaf || child.isLeaf()) continue;
-    for (const grandchild of child.children) {
-      if (grandchild.isLeaf()) secondDegreeLeafNeighbors.push(grandchild);
-    }
-  }
-  if (!parentHasLeafNeighbor && secondDegreeLeafNeighbors.length === 1) {
-    pairs.push(pairForLeaves(leaf, secondDegreeLeafNeighbors[0]));
-  }
-  if (pairs.length) return pairs;
-
-  const grandparent = parent.parent;
-  if (!grandparent || grandparent.isRoot()) return pairs;
-  const upstairsLeafNeighbors = grandparent.children.filter((child) => child.isLeaf());
-  if (upstairsLeafNeighbors.length === 1) pairs.push(pairForLeaves(leaf, upstairsLeafNeighbors[0]));
-  return pairs;
+// A tip and one a level further down. Summed the same way from either side, so both see one distance.
+function pairAcross(upper, lower, a = upper) {
+  return {
+    a,
+    b: a === upper ? lower : upper,
+    distance: branchLength(upper) + (branchLength(lower) + branchLength(lower.parent))
+  };
 }
 
-function pairForLeaves(a, b) {
-  return { a, b, distance: leafDistance(a, b) };
+function heapPush(heap, entry, comesBefore) {
+  let index = heap.length;
+  while (index > 0) {
+    const up = (index - 1) >> 1;
+    if (!comesBefore(entry, heap[up])) break;
+    heap[index] = heap[up];
+    index = up;
+  }
+  heap[index] = entry;
 }
 
-function leafDistance(a, b) {
-  const ancestorDistances = new Map();
-  let cursor = a;
-  let distance = 0;
-  while (cursor) {
-    ancestorDistances.set(cursor, distance);
-    distance += branchLength(cursor);
-    cursor = cursor.parent;
+function heapPop(heap, comesBefore) {
+  const top = heap[0];
+  const entry = heap.pop();
+  if (!heap.length) return top;
+  let index = 0;
+  for (;;) {
+    let child = 2 * index + 1;
+    if (child >= heap.length) break;
+    if (child + 1 < heap.length && comesBefore(heap[child + 1], heap[child])) child += 1;
+    if (!comesBefore(heap[child], entry)) break;
+    heap[index] = heap[child];
+    index = child;
   }
-
-  cursor = b;
-  distance = 0;
-  while (cursor) {
-    const aDistance = ancestorDistances.get(cursor);
-    if (aDistance !== undefined) return aDistance + distance;
-    distance += branchLength(cursor);
-    cursor = cursor.parent;
-  }
-  return Number.POSITIVE_INFINITY;
+  heap[index] = entry;
+  return top;
 }
 
 // Treemmer's default leaves_pair mode randomly drops one tip in the closest pair.
@@ -144,6 +192,7 @@ function randomSource(seed) {
   };
 }
 
+// Returns the branch length this takes out of the tree.
 function pruneLeaf(tree, leaf) {
   const parent = leaf.parent;
   if (!parent) throw new Error(msg("Cannot prune the root"));
@@ -158,7 +207,7 @@ function pruneLeaf(tree, leaf) {
       onlyChild.branchLength = undefined;
       onlyChild.parent = undefined;
       tree.root = onlyChild;
-      return;
+      return branchLength(leaf) + inheritedLength;
     }
 
     const grandparent = cursor.parent;
@@ -170,16 +219,11 @@ function pruneLeaf(tree, leaf) {
     cursor.parent = undefined;
     cursor = grandparent;
   }
+  return branchLength(leaf);
 }
 
 function branchLength(node) {
   return Number.isFinite(node.branchLength) ? Math.max(0, node.branchLength) : 0;
-}
-
-function shouldKeepPruning(tree, targetTips, targetRelativeTreeLength, originalTreeLength) {
-  if (tree.leafList.length <= MIN_TIPS) return false;
-  if (targetTips !== null) return tree.leafList.length > targetTips;
-  return totalTreeLength(tree) / originalTreeLength > targetRelativeTreeLength;
 }
 
 function totalTreeLength(tree) {
