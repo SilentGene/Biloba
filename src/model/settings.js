@@ -140,7 +140,7 @@ export const defaultSettings = {
   showNotes: false,
   scaleBarValue: null,
   showLabels: true,
-  // Above tipLabelSamplingThreshold tips, show only every n-th tip label (see tipLabelSamplingInfo).
+  // Circular and unrooted, above tipLabelSamplingThreshold tips: show only every n-th tip label (see tipLabelSamplingInfo).
   sampleTipLabels: true,
   showBootstrap: true,
   nodeLabelSource: "bootstrap",
@@ -234,18 +234,14 @@ export const layoutOptions = [
   { id: "unrooted", label: msg("Unrooted"), hint: msg("Free topology"), iconSrc: "./layout-icons/Unrooted.svg" }
 ];
 
-export const tipLabelSamplingThreshold = 1000;
+const tipLabelSamplingThreshold = 5000;
+const maxSampledTipLabels = 96;
 
-export const maxVisibleTipLabelsByLayout = {
-  rectangular: 70,
-  radial: 96,
-  unrooted: 96
-};
-
+// Null where every label is drawn. The rectangular layout draws only the rows in view, so it needs
+// no sampling; around a circle all labels are in view, at as many angles.
 export function tipLabelSamplingInfo(leafCount, layout = "rectangular") {
-  if (!Number.isFinite(leafCount) || leafCount <= tipLabelSamplingThreshold) return null;
-  const maxVisibleLabels = maxVisibleTipLabelsByLayout[layout] || maxVisibleTipLabelsByLayout.radial;
-  const every = Math.ceil(leafCount / maxVisibleLabels);
+  if (layout === "rectangular" || !Number.isFinite(leafCount) || leafCount <= tipLabelSamplingThreshold) return null;
+  const every = Math.ceil(leafCount / maxSampledTipLabels);
   return {
     leafCount,
     every,

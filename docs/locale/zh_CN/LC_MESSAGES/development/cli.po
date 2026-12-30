@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.7.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 11:46+1000\n"
+"POT-Creation-Date: 2026-12-30 13:41+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -71,7 +71,7 @@ msgstr "选项"
 msgid "What it does"
 msgstr "作用"
 
-#: ../../development/cli.md:18
+#: ../../development/cli.md:20
 msgid "`-o FILE`"
 msgstr "`-o FILE`"
 
@@ -84,7 +84,7 @@ msgstr ""
 "写出一个文件，内容由扩展名决定：`.svg`、`.png`、`.jpg` 或 `.pdf`（图）、`.toml`（项目）、`.nwk` 或 "
 "`.nex`（树）。可以重复使用。已有的同名文件会被替换。"
 
-#: ../../development/cli.md:20
+#: ../../development/cli.md:21
 msgid "`--width PX`"
 msgstr "`--width PX`"
 
@@ -92,7 +92,7 @@ msgstr "`--width PX`"
 msgid "The width of PNG and JPG images, 200 to 4000 pixels. Default 3000."
 msgstr "PNG 和 JPG 图片的宽度，200 到 4000 像素，默认 3000。"
 
-#: ../../development/cli.md:21
+#: ../../development/cli.md:22
 msgid "`--reroot HOW`"
 msgstr "`--reroot HOW`"
 
@@ -104,7 +104,7 @@ msgstr ""
 "重定根：`midpoint`、`minvar`、`mad`，或者指定节点：一个末端名称，或用 `\"末端 1|末端 2\"` "
 "表示两个末端所在的分支。"
 
-#: ../../development/cli.md:22
+#: ../../development/cli.md:23
 msgid "`--set KEY=VALUE`"
 msgstr "`--set KEY=VALUE`"
 
@@ -114,7 +114,7 @@ msgid ""
 "files](../formats/project.md) lists them all."
 msgstr "修改一项视图设置，例如 `layout=radial`。全部设置见[项目文件](../formats/project.md)。"
 
-#: ../../development/cli.md:23
+#: ../../development/cli.md:24
 msgid "`--dataset FILE`"
 msgstr "`--dataset FILE`"
 
@@ -124,7 +124,7 @@ msgid ""
 "files](../formats/dataset/index.md)."
 msgstr "添加一个数据集文件（`.toml`），见[数据集文件](../formats/dataset/index.md)。"
 
-#: ../../development/cli.md:24
+#: ../../development/cli.md:25
 msgid "`--heatmap FILE`, `--bar FILE`, …"
 msgstr "`--heatmap FILE`, `--bar FILE`, …"
 
@@ -132,7 +132,7 @@ msgstr "`--heatmap FILE`, `--bar FILE`, …"
 msgid "Adds a plain table as a dataset, see below."
 msgstr "把普通表格作为数据集添加，见下文。"
 
-#: ../../development/cli.md:25
+#: ../../development/cli.md:26
 msgid "`--steps FILE`"
 msgstr "`--steps FILE`"
 
@@ -245,7 +245,8 @@ msgstr "在 PDF 文件中，中文、日文和韩文字符会变成 `?`；名称
 
 #: ../../development/cli.md:86
 msgid ""
-"Above 1,000 leaves only every n-th leaf label is drawn, as in the app. "
-"`--set sample_tip_labels=false` draws all of them."
-msgstr "和应用一样，末端超过 1,000 个时，每隔若干个才画一个末端标签。`--set sample_tip_labels=false` 会画出全部标签。"
+"In the circular and unrooted layouts, above 5,000 leaves only every n-th "
+"leaf label is drawn, as in the app. `--set sample_tip_labels=false` draws"
+" all of them."
+msgstr "和应用一样，环形和无根布局下末端超过 5,000 个时，每隔若干个才画一个末端标签。`--set sample_tip_labels=false` 会画出全部标签。"
 

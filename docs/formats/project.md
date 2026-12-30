@@ -151,7 +151,7 @@ The settings of the right-hand panel and where the tree was shown. Only settings
 | `use_branch_lengths` | false draws every branch the same length. Default true. |
 | `show_labels`, `label_font`, `label_size`, `label_color`, `label_shift` | Leaf labels: shown or not, font, size, color and shift in pixels. Default true, Arial, 12, #000000, 0. |
 | `align_tips`, `guide_color`, `guide_width` | Align the leaf labels, and the color and width of the dashed guide lines to them. Default true, #5b5b5b, 0.5. |
-| `sample_tip_labels` | Above 1,000 leaves only every n-th leaf label is drawn; false draws every label. Default true. |
+| `sample_tip_labels` | In the circular and unrooted layouts, above 5,000 leaves only every n-th leaf label is drawn; false draws every label. Default true. The rectangular layout always draws every label. |
 | `branch_color`, `branch_width` | Branch line color and width. Default #000000, 1. |
 | `leaf_sorting` | sorted, reverse-sorted or not-sorted. Default sorted. |
 | `ring_gap` | Gap between dataset tracks, in pixels. Default 13. |

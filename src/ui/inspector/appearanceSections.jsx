@@ -28,8 +28,7 @@ import {
   nodeLabelStyleOptions,
   symbolPresetsForRange,
   symbolRulesForRange,
-  tipLabelSamplingInfo,
-  tipLabelSamplingThreshold
+  tipLabelSamplingInfo
 } from "../../model/settings.js";
 import { radialVariantOf, radialVariants } from "../../layout/radial.js";
 import { nodeLabelSourceHasRange } from "../../model/tree.js";
@@ -141,24 +140,23 @@ export function LayoutControls({ settings, update }) {
   );
 }
 
-// Only every n-th tip label is drawn on big trees unless sampling is turned off. The numbers
+// Only every n-th tip label is drawn on big circular and unrooted trees unless sampling is turned off. The numbers
 // beside the checkbox say how many labels are drawn out of how many tips.
 function SampleLabelsRow({ settings, tipCount, update }) {
   const { t } = useLanguage();
-  const applies = Number.isFinite(tipCount) && tipCount > tipLabelSamplingThreshold;
-  const sampling = applies ? tipLabelSamplingInfo(tipCount, settings.layout) : null;
+  const sampling = tipLabelSamplingInfo(tipCount, settings.layout);
   const shown = sampling && settings.sampleTipLabels !== false ? sampling.visibleCount : tipCount;
   return (
-    <Tooltip title={t("Trees with more than 1,000 leaves show only some leaf labels, to keep drawing fast. Turn off to show every label.")}>
+    <Tooltip title={t("In the circular and unrooted layouts, trees with more than 5,000 leaves show only some leaf labels, to keep drawing fast. Turn off to show every label.")}>
       <div className="sample-labels-row">
         <Checkbox
           checked={settings.sampleTipLabels !== false}
-          disabled={!applies || !settings.showLabels}
+          disabled={!sampling || !settings.showLabels}
           onChange={(event) => update({ sampleTipLabels: event.target.checked })}
         >
           {t("Sample labels")}
         </Checkbox>
-        {applies && <span className="sample-labels-count">{shown.toLocaleString()} / {tipCount.toLocaleString()}</span>}
+        {sampling && <span className="sample-labels-count">{shown.toLocaleString()} / {tipCount.toLocaleString()}</span>}
       </div>
     </Tooltip>
   );

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 20:19+1000\n"
+"POT-Creation-Date: 2026-12-30 13:41+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -60,8 +60,7 @@ msgid ""
 " writes a tree file, which cannot hold these edits, Biloba lists what "
 "would be lost and offers to save a project instead."
 msgstr ""
-"选择 另存为 → TOML，把所有内容保存为 Biloba 项目。之后 "
-"保存（Ctrl+S）会写回同一个文件。用 保存 或 另存为 → NWK "
+"选择 另存为 → TOML，把所有内容保存为 Biloba 项目。之后 保存（Ctrl+S）会写回同一个文件。用 保存 或 另存为 → NWK "
 "写入无法保存这些编辑的树文件之前，Biloba 会列出将丢失的内容，并可改为保存项目。"
 
 #: ../../formats/project.md:11
@@ -447,9 +446,10 @@ msgstr "`sample_tip_labels`"
 
 #: ../../formats/project.md:154
 msgid ""
-"Above 1,000 leaves only every n-th leaf label is drawn; false draws every"
-" label. Default true."
-msgstr "超过 1,000 个末端时只画每第 n 个末端标签；false 时画出所有标签。默认 true。"
+"In the circular and unrooted layouts, above 5,000 leaves only every n-th "
+"leaf label is drawn; false draws every label. Default true. The "
+"rectangular layout always draws every label."
+msgstr "环形和无根布局下，超过 5,000 个末端时只画每第 n 个末端标签；false 时画出所有标签。默认 true。矩形布局总是画出所有标签。"
 
 #: ../../formats/project.md:155
 msgid "`branch_color`, `branch_width`"

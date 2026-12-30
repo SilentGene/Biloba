@@ -83,4 +83,4 @@ BILOBA_NO_SANDBOX=1 apptainer run biloba.sif render tree.nwk -o tree.pdf
 ## Limits
 
 - In PDF files, Chinese, Japanese and Korean characters become `?`; use SVG or PNG for such names. The desktop app writes them to PDF.
-- Above 1,000 leaves only every n-th leaf label is drawn, as in the app. `--set sample_tip_labels=false` draws all of them.
+- In the circular and unrooted layouts, above 5,000 leaves only every n-th leaf label is drawn, as in the app. `--set sample_tip_labels=false` draws all of them.
