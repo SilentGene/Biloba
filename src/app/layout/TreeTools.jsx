@@ -3,7 +3,7 @@ import { IconButton } from "../../ui/toolbar/controls.jsx";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { useAppContext } from "../AppContext.js";
 import { useLanguage } from "../../i18n.jsx";
-import { parseZoomText } from "../../utils/zoomText.js";
+import { parseZoomText, zoomText } from "../../utils/zoomText.js";
 import { ToolbarTool } from "./ToolbarTool.jsx";
 
 // The zoom percentage, which can be typed over: Enter or leaving the field applies it, Escape
@@ -34,7 +34,7 @@ function ZoomInput({ store, disabled, onZoomBy }) {
       inputMode="decimal"
       aria-label={t("Zoom level")}
       title={t("Zoom level")}
-      value={draft ?? `${Math.round(scale * 100)}%`}
+      value={draft ?? zoomText(scale)}
       disabled={disabled}
       onFocus={(event) => event.currentTarget.select()}
       onChange={(event) => setDraft(event.target.value)}

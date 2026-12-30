@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { anchoredViewport, returnedViewport } from "../src/model/viewAnchor.js";
+import { anchoredViewport, returnedViewport, smallestScale } from "../src/model/viewAnchor.js";
 
 const center = [400, 300];
 const viewport = { scale: 1.5, x: -80, y: -900 };
@@ -51,4 +51,9 @@ test("a tab never shown, or left in another layout, has no view to return to", (
   const now = { fitKey: "n-1|radial", frame: radial, width: 800, height: 600 };
   assert.equal(returnedViewport(undefined, now), null);
   assert.equal(returnedViewport({ fitKey: "n-1|rectangular", frame: rectangular, viewport, width: 800, height: 600 }, now), null);
+});
+
+test("a large tree can be zoomed out until all of it is in view, others to 12%", () => {
+  assert.equal(smallestScale({ width: 900, height: 1500 }, 800, 600), 0.12);
+  assert.equal(smallestScale({ width: 900, height: 300000 }, 800, 600), 0.002);
 });

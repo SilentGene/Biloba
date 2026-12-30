@@ -48,3 +48,8 @@ export function returnedViewport(left, { fitKey, frame, width, height }) {
   const centred = { scale, x: x + (width - left.width) / 2, y: y + (height - left.height) / 2 };
   return anchoredViewport(centred, left.frame, frame, [width / 2, height / 2]);
 }
+
+// How far the view can be zoomed out: to 12%, or until the whole tree fits into width × height.
+export function smallestScale(bounds, width, height) {
+  return Math.min(0.12, Math.max(0.0001, Math.min(width / bounds.width, height / bounds.height)));
+}

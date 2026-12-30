@@ -1,17 +1,20 @@
 import { useEffect, useRef } from "react";
 import { legendDimensions } from "../../../model/legends.js";
-import { anchoredViewport, returnedViewport, sameFrame } from "../../../model/viewAnchor.js";
+import { anchoredViewport, returnedViewport, sameFrame, smallestScale } from "../../../model/viewAnchor.js";
 import { arrayMax, arrayMin } from "../../../utils/numbers.js";
 
 // Where each tree tab (by its random id) was last shown, for coming back to it. Kept outside the
 // component, which is taken down while a tab whose tree cannot be read is shown; it lasts until the app is closed.
 const leftViews = new Map();
+// Empty canvas (pixels) left around a fitted tree.
+const fitMargin = 42;
 
 // The tree position saved in a project's settings, or null.
 function savedViewport(settings) {
   const { treeX: x, treeY: y, treeZoom: scale } = settings;
   if (![x, y, scale].every((value) => typeof value === "number" && Number.isFinite(value))) return null;
-  return { scale: Math.max(0.12, Math.min(8, scale)), x, y };
+  // Large trees can be zoomed out further than others; here the tree is not laid out yet.
+  return { scale: Math.max(0.0001, Math.min(8, scale)), x, y };
 }
 
 // Fitting, zooming and focusing the view, and converting screen to drawing coordinates.
@@ -49,7 +52,7 @@ export function useViewportFitting({
   }
 
   function fitViewport(bounds = getContentBounds()) {
-    const margin = 42;
+    const margin = fitMargin;
     if (!isRectangular && !isUnrooted) {
       const datasetRadius = datasetTrackBaseRadius + datasetTrackSpan + 12;
       const fitRadius = Math.max(1, datasetRadius * radialLayoutScale + 50);
@@ -189,7 +192,10 @@ export function useViewportFitting({
 
   function zoomViewport(multiplier, center = [viewWidth / 2, viewHeight / 2]) {
     setViewport((value) => {
-      const scale = Math.max(0.12, Math.min(8, value.scale * multiplier));
+      const wanted = value.scale * multiplier;
+      // Measuring the tree takes a while on large ones: only where the limit matters.
+      const smallest = wanted < 0.12 ? smallestScale(getContentBounds(), viewWidth - 2 * fitMargin, viewHeight - 2 * fitMargin) : 0;
+      const scale = Math.max(smallest, Math.min(8, wanted));
       const worldX = (center[0] - value.x) / value.scale;
       const worldY = (center[1] - value.y) / value.scale;
       return {

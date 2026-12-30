@@ -19,7 +19,7 @@ export function projectFromEditor(present, fileTabs, viewport = null) {
   }));
   const round = (value, digits) => Number(value.toFixed(digits));
   const position = viewport && {
-    treeX: round(viewport.x, 1), treeY: round(viewport.y, 1), treeZoom: round(viewport.scale, 4)
+    treeX: round(viewport.x, 1), treeY: round(viewport.y, 1), treeZoom: round(viewport.scale, 6)
   };
   return {
     trees,
