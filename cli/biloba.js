@@ -10,6 +10,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { defaultCanvas } from "../mcp/renderer.js";
 import { createStandaloneSession } from "../mcp/standaloneSession.js";
 import { editableTomlValue } from "../src/datasets/editing.js";
 import { datasetRootByType, msaTomlRoot } from "../src/datasets/parse.js";
@@ -30,6 +31,8 @@ Draws a tree file (Newick, Nexus, PhyloXML, NeXML) or a Biloba project (.toml).
   -o, --output FILE   What to write, by its extension: svg, png, jpg, pdf (the drawing),
                       toml (a project to open in the app), nwk or nex (the tree). Repeatable.
   --width PX          Width of png and jpg images, 200 to 4000 (default 3000)
+  --canvas WxH        Size of the canvas the tree is fitted to, in pixels (default ${defaultCanvas.width}x${defaultCanvas.height}).
+                      Larger if legends or notes cover the tree, smaller if they look too small
 
 Edits, made in the order given, each repeatable:
   --reroot HOW        ${rerootMethods.map(({ id }) => id).join(", ")}, or a node: a tip name or "tip 1|tip 2"
@@ -51,6 +54,7 @@ const many = { type: "string", multiple: true };
 const options = {
   output: { ...many, short: "o" },
   width: { type: "string" },
+  canvas: { type: "string" },
   help: { type: "boolean", short: "h" },
   version: { type: "boolean" },
   reroot: many,
@@ -104,6 +108,14 @@ async function editCommands(option, value) {
   return steps;
 }
 
+function canvasSize(text) {
+  const [width, height] = (/^(\d+)x(\d+)$/i.exec(text) || []).slice(1).map(Number);
+  if (![width, height].every((side) => side >= 200 && side <= 5000)) {
+    throw new Error(`--canvas needs WIDTHxHEIGHT, each 200 to 5000 pixels, such as 1400x1000 (got "${text}").`);
+  }
+  return { width, height };
+}
+
 function outputCommand(file, width) {
   if (imageFormatOfPath(file)) return { command: "export_image", args: { path: file, width } };
   const as = treeFormats[path.extname(file).slice(1).toLowerCase()];
@@ -130,7 +142,9 @@ async function main() {
   if (!values.output) throw new Error("Say what to write with -o, such as -o tree.pdf.");
   const outputs = values.output.map((file) => outputCommand(file, values.width));
 
-  const { session, renderer } = createStandaloneSession({ root, toPath: (file) => path.resolve(file) });
+  const canvas = values.canvas === undefined ? undefined : canvasSize(values.canvas);
+
+  const { session, renderer } = createStandaloneSession({ root, toPath: (file) => path.resolve(file), canvas });
   const run = async ({ command, args }) => {
     const result = await session.run(command, args);
     for (const text of warnings(result)) console.error(`Warning: ${text}`);
@@ -139,7 +153,7 @@ async function main() {
   try {
     await run({ command: "open_file", args: { path: path.resolve(input) } });
     for (const token of tokens) {
-      if (token.kind !== "option" || ["output", "width"].includes(token.name)) continue;
+      if (token.kind !== "option" || ["output", "width", "canvas"].includes(token.name)) continue;
       for (const step of await editCommands(token.name, token.value)) await run(step);
     }
     for (const output of outputs) {

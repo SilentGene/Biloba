@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Biloba 0.7.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 17:20+1000\n"
+"POT-Creation-Date: 2026-12-31 17:43+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -93,10 +93,20 @@ msgid "The width of PNG and JPG images, 200 to 4000 pixels. Default 3000."
 msgstr "PNG 和 JPG 图片的宽度，200 到 4000 像素，默认 3000。"
 
 #: ../../development/cli.md:22
+msgid "`--canvas WIDTHxHEIGHT`"
+msgstr "`--canvas 宽x高`"
+
+#: ../../development/cli.md:22
+msgid ""
+"The size of the canvas the tree is fitted to, 200 to 5000 pixels each "
+"way. Default 1400x1000. See [Canvas size](#canvas-size)."
+msgstr "画布的大小，树按它缩放，宽和高各为 200 到 5000 像素，默认 1400x1000。见[画布大小](#canvas-size)。"
+
+#: ../../development/cli.md:23
 msgid "`--reroot HOW`"
 msgstr "`--reroot HOW`"
 
-#: ../../development/cli.md:22
+#: ../../development/cli.md:23
 msgid ""
 "Reroots the tree: `midpoint`, `minvar`, `mad`, or at a node: a leaf name,"
 " or `\"leaf 1|leaf 2\"` for the clade of two leaves."
@@ -104,53 +114,53 @@ msgstr ""
 "重定根：`midpoint`、`minvar`、`mad`，或者指定节点：一个末端名称，或用 `\"末端 1|末端 2\"` "
 "表示两个末端所在的分支。"
 
-#: ../../development/cli.md:23
+#: ../../development/cli.md:24
 msgid "`--clade NODE`"
 msgstr "`--clade NODE`"
 
-#: ../../development/cli.md:23
+#: ../../development/cli.md:24
 msgid ""
 "Goes on with one clade of the tree only, with the datasets and styles: "
 "`\"leaf 1|leaf 2\"` for the clade of two leaves, or a clade name."
 msgstr "之后只处理树中的一个分支，保留数据集和样式：用 `\"末端 1|末端 2\"` 表示两个末端所在的分支，或写进化枝名称。"
 
-#: ../../development/cli.md:24
+#: ../../development/cli.md:25
 msgid "`--set KEY=VALUE`"
 msgstr "`--set KEY=VALUE`"
 
-#: ../../development/cli.md:24
+#: ../../development/cli.md:25
 msgid ""
 "Changes a view setting, such as `layout=radial`. [Project "
 "files](../formats/project.md) lists them all."
 msgstr "修改一项视图设置，例如 `layout=radial`。全部设置见[项目文件](../formats/project.md)。"
 
-#: ../../development/cli.md:25
+#: ../../development/cli.md:26
 msgid "`--dataset FILE`"
 msgstr "`--dataset FILE`"
 
-#: ../../development/cli.md:25
+#: ../../development/cli.md:26
 msgid ""
 "Adds a dataset file (`.toml`), see [Dataset "
 "files](../formats/dataset/index.md)."
 msgstr "添加一个数据集文件（`.toml`），见[数据集文件](../formats/dataset/index.md)。"
 
-#: ../../development/cli.md:26
+#: ../../development/cli.md:27
 msgid "`--heatmap FILE`, `--bar FILE`, …"
 msgstr "`--heatmap FILE`, `--bar FILE`, …"
 
-#: ../../development/cli.md:26
+#: ../../development/cli.md:27
 msgid "Adds a plain table as a dataset, see below."
 msgstr "把普通表格作为数据集添加，见下文。"
 
-#: ../../development/cli.md:27
+#: ../../development/cli.md:28
 msgid "`--steps FILE`"
 msgstr "`--steps FILE`"
 
-#: ../../development/cli.md:27
+#: ../../development/cli.md:28
 msgid "Makes any other edits, see below."
 msgstr "执行其他任何编辑，见下文。"
 
-#: ../../development/cli.md:29
+#: ../../development/cli.md:30
 msgid ""
 "The edits are made in the order they are given. The paths of the written "
 "files are printed; warnings, such as table rows that match no leaf, go to"
@@ -158,17 +168,48 @@ msgid ""
 "code 1."
 msgstr "编辑按给出的顺序执行。程序会打印写出的文件路径；警告（例如表格中有的行没有匹配到末端）写到标准错误。出错时，程序以退出码 1 结束。"
 
-#: ../../development/cli.md:31
+#: ../../development/cli.md:32
+msgid "Canvas size"
+msgstr "画布大小"
+
+#: ../../development/cli.md:34
+msgid ""
+"Legends and notes keep their place on the canvas, in pixels, whatever the"
+" size of the tree. The canvas is what the app's window shows between the "
+"side panels. When a project was arranged in a window of another size, "
+"legends or notes can end up on the tree or far away from it. Try another "
+"size then:"
+msgstr "图例和备注按像素固定在画布上，位置不随树的大小变化。画布就是应用窗口里两侧面板之间的区域。如果排版项目时窗口的大小不同，图例或备注可能会压到树上，或者离树很远。这时可以换一个尺寸试试："
+
+#: ../../development/cli.md:40
+msgid ""
+"Legends or notes cover the tree: make the canvas larger, above all wider "
+"when the legends stand beside the tree."
+msgstr "图例或备注压住了树：把画布调大；图例在树的旁边时，主要是加宽。"
+
+#: ../../development/cli.md:41
+msgid ""
+"Legends and notes look too small, or the notes are far below the tree: "
+"make it smaller."
+msgstr "图例和备注显得太小，或者备注离树太远：把画布调小。"
+
+#: ../../development/cli.md:43
+msgid ""
+"The canvas size does not change how many pixels wide a PNG or JPG image "
+"is; `--width` does."
+msgstr "画布大小不影响 PNG 和 JPG 图片的像素宽度，那由 `--width` 决定。"
+
+#: ../../development/cli.md:45
 msgid "Tables as datasets"
 msgstr "用表格作为数据集"
 
-#: ../../development/cli.md:33
+#: ../../development/cli.md:47
 msgid ""
 "A table can be added without writing a dataset file: name the dataset "
 "type as the option."
 msgstr "不写数据集文件也可以添加表格：把数据集类型作为选项名即可。"
 
-#: ../../development/cli.md:39
+#: ../../development/cli.md:53
 msgid ""
 "The first row holds the column names, one of them `id` with the leaf "
 "names. The other columns are those of the dataset type, for example "
@@ -183,18 +224,18 @@ msgstr ""
 "`--leaf_label`、`--node`、`--branch`、`--colored_range`、`--colored_strip`、`--heatmap`、`--bar`、`--binary`、`--gene_order`、`--timescale`，以及用于已比对"
 " FASTA 文件的 `--MSA`。"
 
-#: ../../development/cli.md:41
+#: ../../development/cli.md:55
 msgid ""
 "The dataset gets the default settings of its type. To change them, use a "
 "dataset file, or save a project (`-o tree.toml`), adjust it in the app, "
 "and draw that project."
 msgstr "这样添加的数据集使用该类型的默认设置。要修改设置，可以改用数据集文件，或者先保存项目（`-o tree.toml`），在应用里调整后再画这个项目。"
 
-#: ../../development/cli.md:43
+#: ../../development/cli.md:57
 msgid "Other edits"
 msgstr "其他编辑"
 
-#: ../../development/cli.md:45
+#: ../../development/cli.md:59
 msgid ""
 "`--steps` takes a JSON file with a list of edits: the tools of the [AI "
 "connection](mcp.md), with the same names and arguments. File paths are "
@@ -203,11 +244,11 @@ msgstr ""
 "`--steps` 接收一个 JSON 文件，里面是一组编辑，即 [AI "
 "连接](mcp.md)中的工具，名称和参数都相同。文件路径相对于启动程序时所在的目录。"
 
-#: ../../development/cli.md:54
+#: ../../development/cli.md:68
 msgid "On an HPC cluster"
 msgstr "在 HPC 集群上使用"
 
-#: ../../development/cli.md:56
+#: ../../development/cli.md:70
 msgid ""
 "Clusters rarely have a browser, so Biloba comes with the recipe for an "
 "[Apptainer](https://apptainer.org) (formerly Singularity) image that "
@@ -217,21 +258,21 @@ msgstr ""
 "集群上很少装有浏览器，所以 Biloba 附带了一个 [Apptainer](https://apptainer.org)（以前叫 "
 "Singularity）镜像的定义文件，镜像里有程序本身、Chromium 和字体。使用它不需要管理员权限，也不需要显示器。"
 
-#: ../../development/cli.md:58
+#: ../../development/cli.md:72
 msgid "Build it once, on a computer with internet access, usually a login node:"
 msgstr "镜像只需构建一次，要在能上网的机器上进行，通常是登录节点："
 
-#: ../../development/cli.md:66
+#: ../../development/cli.md:80
 msgid "The image file `biloba.sif` can then be copied anywhere and used in jobs:"
 msgstr "之后可以把镜像文件 `biloba.sif` 复制到任何地方，在作业中使用："
 
-#: ../../development/cli.md:72
+#: ../../development/cli.md:86
 msgid ""
 "Apptainer shows the container your home folder and the folder you are in."
 " Files elsewhere have to be made available with `--bind`:"
 msgstr "容器里默认能看到你的主目录和当前目录。其他位置的文件需要用 `--bind` 挂载："
 
-#: ../../development/cli.md:78
+#: ../../development/cli.md:92
 msgid ""
 "If the error says `No usable sandbox`, the cluster does not let Chromium "
 "set up its own isolation inside a container. `BILOBA_NO_SANDBOX=1` "
@@ -243,17 +284,17 @@ msgstr ""
 "在容器内建立自己的隔离环境。`BILOBA_NO_SANDBOX=1` 会关闭这层隔离。浏览器只会打开 Biloba "
 "自己的页面，但如果树文件或表格来自你不信任的人，绘制时就没有这层保护了："
 
-#: ../../development/cli.md:84
+#: ../../development/cli.md:98
 msgid "Limits"
 msgstr "限制"
 
-#: ../../development/cli.md:86
+#: ../../development/cli.md:100
 msgid ""
 "In PDF files, Chinese, Japanese and Korean characters become `?`; use SVG"
 " or PNG for such names. The desktop app writes them to PDF."
 msgstr "在 PDF 文件中，中文、日文和韩文字符会变成 `?`；名称里有这些字符时请用 SVG 或 PNG。桌面应用导出的 PDF 没有这个问题。"
 
-#: ../../development/cli.md:87
+#: ../../development/cli.md:101
 msgid ""
 "In the circular and unrooted layouts, above 5,000 leaves only every n-th "
 "leaf label is drawn, as in the app. `--set sample_tip_labels=false` draws"
@@ -261,4 +302,10 @@ msgid ""
 msgstr ""
 "和应用一样，环形和无根布局下末端超过 5,000 个时，每隔若干个才画一个末端标签。`--set sample_tip_labels=false`"
 " 会画出全部标签。"
+
+#~ msgid ""
+#~ "The canvas size does not change "
+#~ "the number of pixels of a PNG "
+#~ "or JPG image; `--width` does."
+#~ msgstr ""
 

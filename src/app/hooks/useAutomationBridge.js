@@ -105,6 +105,8 @@ export function useAutomationBridge({ appVersion, dispatchEditor, editorState, s
   // Render mode (see the top): draw a state handed over by the standalone server.
   useEffect(() => {
     if (!renderMode) return undefined;
+    // The canvas fills the browser window, whose size the renderer chooses (styles.css).
+    document.documentElement.classList.add("render-mode");
     let svg = null;
     window.bilobaRender = {
       // present: null exports the drawing of the call before in another format.

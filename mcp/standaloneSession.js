@@ -19,12 +19,12 @@ const writableExtensions = new Set([
 const binaryExtensions = new Set(["png", "jpg", "jpeg", "pdf"]);
 
 /**
- * @param {{ root: string, toPath: (filePath: string) => string, log?: (text: string) => void }} options
+ * @param {{ root: string, toPath: (filePath: string) => string, canvas?: { width: number, height: number }, log?: (text: string) => void }} options
  *   root: the Biloba folder. toPath: the full path of a path a command was given; throws if it is
- *   not accepted. log: the renderer's diagnostics.
+ *   not accepted. canvas, log: the renderer's (./renderer.js).
  */
-export function createStandaloneSession({ root, toPath, log }) {
-  const renderer = createRenderer({ root, log });
+export function createStandaloneSession({ root, toPath, canvas, log }) {
+  const renderer = createRenderer({ root, canvas, log });
 
   async function write(target, data) {
     try {

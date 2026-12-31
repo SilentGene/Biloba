@@ -78,7 +78,9 @@ test("mistakes end with a message and exit code 1, and nothing is written", asyn
       [["render", "tree.nwk", "--set", "layot=radial", "-o", "a.nwk"], /layot/],
       [["render", "tree.nwk", "--set", "layout", "-o", "a.nwk"], /KEY=VALUE/],
       [["render", "tree.nwk", "--heatmap", "steps.json", "-o", "a.nwk"], /id column/],
-      [["render", "tree.nwk", "--colour", "red", "-o", "a.nwk"], /--colour/]
+      [["render", "tree.nwk", "--colour", "red", "-o", "a.nwk"], /--colour/],
+      [["render", "tree.nwk", "--canvas", "1400", "-o", "a.nwk"], /WIDTHxHEIGHT/],
+      [["render", "tree.nwk", "--canvas", "1400x90000", "-o", "a.nwk"], /200 to 5000/]
     ];
     const results = await Promise.all(mistakes.map(([args]) => biloba(...args)));
     for (const [index, { code, stdout, stderr }] of results.entries()) {
@@ -121,5 +123,29 @@ test("render draws every image format", { skip: !renderTest && "set BILOBA_RENDE
     assert.equal(png.readUInt32BE(16), 400);
     assert.equal((await fs.readFile(path.join(folder, "a.jpg"))).readUInt16BE(0), 0xffd8);
     assert.match(await read("a.pdf"), /^%PDF-/);
+  });
+});
+
+test("--canvas sets the size of the canvas legends and notes are placed on", { skip: !renderTest && "set BILOBA_RENDER_TEST=1", timeout: 180000 }, async () => {
+  const steps = [
+    { command: "add_legend", args: { title: "Key", x: 1100, y: 40, entries: [{ label: "one", color: "#ff0000" }] } },
+    { command: "set_notes", args: { text: "Below", show: true } }
+  ];
+  await inFolder({ ...files, "legend.json": JSON.stringify(steps) }, async ({ biloba, read }) => {
+    const place = async (text, name) => {
+      const svg = await read(name);
+      const [, x, y] = new RegExp(`<text x="([^"]+)" y="([^"]+)"[^>]*>(?:<tspan[^>]*>)?${text}<`).exec(svg) || assert.fail(svg.slice(-1500));
+      return [Number(x), Number(y)];
+    };
+    const draw = async (name, ...args) => {
+      const done = await biloba("render", "tree.nwk", "--steps", "legend.json", ...args, "-o", name);
+      assert.equal(done.code, 0, done.stderr);
+    };
+    await Promise.all([draw("default.svg"), draw("small.svg", "--canvas", "800x600")]);
+    // The default canvas has room for the legend where it was put; on the small one it is moved in.
+    assert.equal((await place("Key", "default.svg"))[0], 1112);
+    assert.equal((await place("Key", "small.svg"))[0], 772);
+    // The notes stand at the bottom of the canvas.
+    assert.equal(Math.round((await place("Below", "default.svg"))[1] - (await place("Below", "small.svg"))[1]), 400);
   });
 });

@@ -1572,6 +1572,13 @@ textarea {
   overflow: hidden;
 }
 
+/* Drawing for the command line and the standalone server (useAutomationBridge). */
+.render-mode .canvas-wrap {
+  position: fixed;
+  inset: 0;
+  border: 0;
+}
+
 .canvas-wrap > .tree-canvas {
   display: block;
   width: 100%;

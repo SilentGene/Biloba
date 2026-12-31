@@ -16,7 +16,9 @@ import os from "node:os";
 import path from "node:path";
 import { servePage } from "./pageServer.js";
 
-const viewport = { width: 1400, height: 900 };
+// The canvas the tree is fitted to; legends and notes have pixel positions on it. About as large as
+// in a maximized window, so that they lie beside the tree as in the app.
+export const defaultCanvas = { width: 1400, height: 1000 };
 const idleMs = 5 * 60 * 1000;
 const startTimeoutMs = 120 * 1000;
 
@@ -73,7 +75,7 @@ function withTimeout(promise, ms, message) {
 
 // Starts the browser with DevTools on a pipe (its fds 3 and 4) rather than a port: nothing else
 // can connect, and the browser quits by itself when the pipe closes, however this process ends.
-function launchBrowser(executable, userDataDir) {
+function launchBrowser(executable, userDataDir, canvas) {
   const child = spawn(executable, [
     "--headless=new",
     "--remote-debugging-pipe",
@@ -87,7 +89,7 @@ function launchBrowser(executable, userDataDir) {
     "--mute-audio",
     "--lang=en-US",
     ...(process.env.BILOBA_NO_SANDBOX === "1" ? ["--no-sandbox"] : []),
-    `--window-size=${viewport.width},${viewport.height}`,
+    `--window-size=${canvas.width},${canvas.height}`,
     "about:blank"
   ], { stdio: ["ignore", "ignore", "pipe", "pipe", "pipe"], windowsHide: true });
   let output = "";
@@ -174,11 +176,11 @@ async function removeStaleProfiles() {
 }
 
 /**
- * @param {{ root: string, log?: (text: string) => void }} options root: the Biloba folder
- *   (./pageServer.js serves the page from it). log: diagnostics (stderr; never stdout,
- *   which carries MCP).
+ * @param {{ root: string, canvas?: { width: number, height: number }, log?: (text: string) => void }} options
+ *   root: the Biloba folder (./pageServer.js serves the page from it). canvas: its size in pixels.
+ *   log: diagnostics (stderr; never stdout, which carries MCP).
  */
-export function createRenderer({ root, log = (text) => console.error(`[biloba render] ${text}`) }) {
+export function createRenderer({ root, canvas = defaultCanvas, log = (text) => console.error(`[biloba render] ${text}`) }) {
   let running = null;
   let idleTimer = null;
   let queue = Promise.resolve();
@@ -194,7 +196,7 @@ export function createRenderer({ root, log = (text) => console.error(`[biloba re
     try {
       await removeStaleProfiles();
       parts.userDataDir = await fs.mkdtemp(path.join(os.tmpdir(), "biloba-render-"));
-      const launched = launchBrowser(executable, parts.userDataDir);
+      const launched = launchBrowser(executable, parts.userDataDir, canvas);
       parts.child = launched.child;
       activeChild = launched.child;
       parts.devtools = connectDevTools(launched.child, log);
@@ -204,7 +206,7 @@ export function createRenderer({ root, log = (text) => console.error(`[biloba re
       const send = (method, params) => parts.devtools.send(method, params, sessionId);
       await send("Runtime.enable");
       await send("Page.enable");
-      await send("Emulation.setDeviceMetricsOverride", { ...viewport, deviceScaleFactor: 1, mobile: false });
+      await send("Emulation.setDeviceMetricsOverride", { width: canvas.width, height: canvas.height, deviceScaleFactor: 1, mobile: false });
       // Keep drawing at full speed although nobody looks at the page.
       await send("Emulation.setFocusEmulationEnabled", { enabled: true }).catch(() => {});
       await send("Page.navigate", { url: `${page.url}?render` });

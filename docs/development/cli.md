@@ -19,6 +19,7 @@ The input is a tree file (Newick, Nexus, PhyloXML, NeXML) or a Biloba project (`
 |---|---|
 | `-o FILE` | Writes a file, by its extension: `.svg`, `.png`, `.jpg` or `.pdf` (the drawing), `.toml` (a project), `.nwk` or `.nex` (the tree). Can be given several times. An existing file is replaced. |
 | `--width PX` | The width of PNG and JPG images, 200 to 4000 pixels. Default 3000. |
+| `--canvas WIDTHxHEIGHT` | The size of the canvas the tree is fitted to, 200 to 5000 pixels each way. Default 1400x1000. See [Canvas size](#canvas-size). |
 | `--reroot HOW` | Reroots the tree: `midpoint`, `minvar`, `mad`, or at a node: a leaf name, or `"leaf 1\|leaf 2"` for the clade of two leaves. |
 | `--clade NODE` | Goes on with one clade of the tree only, with the datasets and styles: `"leaf 1\|leaf 2"` for the clade of two leaves, or a clade name. |
 | `--set KEY=VALUE` | Changes a view setting, such as `layout=radial`. [Project files](../formats/project.md) lists them all. |
@@ -27,6 +28,19 @@ The input is a tree file (Newick, Nexus, PhyloXML, NeXML) or a Biloba project (`
 | `--steps FILE` | Makes any other edits, see below. |
 
 The edits are made in the order they are given. The paths of the written files are printed; warnings, such as table rows that match no leaf, go to the error output. When something is wrong, the program ends with exit code 1.
+
+## Canvas size
+
+Legends and notes keep their place on the canvas, in pixels, whatever the size of the tree. The canvas is what the app's window shows between the side panels. When a project was arranged in a window of another size, legends or notes can end up on the tree or far away from it. Try another size then:
+
+```bash
+biloba render project.toml --canvas 1800x1200 -o tree.pdf
+```
+
+- Legends or notes cover the tree: make the canvas larger, above all wider when the legends stand beside the tree.
+- Legends and notes look too small, or the notes are far below the tree: make it smaller.
+
+The canvas size does not change how many pixels wide a PNG or JPG image is; `--width` does.
 
 ## Tables as datasets
 
