@@ -265,6 +265,20 @@ export function rerootNewickAtNodeId(source, normalizedNodeId) {
   return writeNewickTree(phyloTree);
 }
 
+/**
+ * The clade below a node as a tree of its own, without the branch leading to it.
+ * @param {string} source
+ * @param {string} normalizedNodeId
+ */
+export function cladeNewickAtNodeId(source, normalizedNodeId) {
+  const phyloTree = readNewick(source.trim());
+  const targetNode = phyloTree.getNode(Number(normalizedNodeId.replace(/^n-/, "")));
+  if (!targetNode) throw new Error(t("Node not found"));
+  targetNode.branchLength = undefined;
+  phyloTree.root = targetNode;
+  return writeNewickTree(phyloTree);
+}
+
 export function pruneNewickAtNodeId(source, normalizedNodeId) {
   const nodeId = Number(String(normalizedNodeId).replace(/^n-/, ""));
   if (!Number.isFinite(nodeId)) throw new Error(t("Invalid node id"));

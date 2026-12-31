@@ -59,6 +59,15 @@ test("render applies the edits in order and writes projects and trees without a 
   });
 });
 
+test("--clade goes on with one clade of the tree", async () => {
+  await inFolder(files, async ({ biloba, read }) => {
+    const done = await biloba("render", "tree.nwk", "--clade", "C|E", "--set", "label_size=14", "-o", "clade.toml", "-o", "clade.nwk");
+    assert.equal(done.code, 0, done.stderr);
+    assert.equal((await read("clade.nwk")).trim(), "(C:1,(D:1,E:1)80:0.5)70;");
+    assert.match(await read("clade.toml"), /label_size = 14/);
+  });
+});
+
 test("mistakes end with a message and exit code 1, and nothing is written", async () => {
   await inFolder(files, async ({ biloba, folder }) => {
     const mistakes = [

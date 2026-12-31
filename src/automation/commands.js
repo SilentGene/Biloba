@@ -57,6 +57,7 @@ import { rerootMethods, rerootNewickByMethod } from "../rerooting.js";
 import { nodeIdsFromRefs, refsWithIdChanges } from "../state/nodeSets.js";
 import { styleDraftUpdate } from "../state/styleDraftUpdates.js";
 import { activeFileText, projectFileFormats } from "../state/fileText.js";
+import { openClade } from "../state/openClade.js";
 import { datasetsFromText, openProject, openTrees } from "../state/openFile.js";
 import { planTreeRebuild } from "../state/treeRebuild.js";
 import { colorToHex } from "../utils/color.js";
@@ -425,6 +426,14 @@ function newTree(present, args) {
     newick: withoutRootingComment(newick),
     rooted: inferNewickRooted(newick)
   }], { created: name }));
+}
+
+function openCladeCommand(present, args) {
+  const context = timedTreeContext(present, requireActiveTab(present));
+  const node = resolveOne(context, args.node);
+  if (countLeaves(node) < 2) fail("A clade opened as a tree needs at least 2 tips.");
+  const { activeTreeId, name, update } = openClade(present, node.id);
+  return navigate(update, { opened: "clade", clade: describeNode(context, node), trees: [{ id: activeTreeId, name }] });
 }
 
 function selectTree(present, args) {
@@ -1211,6 +1220,7 @@ export const commands = {
   get_view_settings: { kind: "read", run: getViewSettings },
   open_file: { kind: "file", run: openFile },
   new_tree: { kind: "file", run: newTree },
+  open_clade: { kind: "file", run: openCladeCommand },
   select_tree: { kind: "file", run: selectTree },
   save: { kind: "file", run: save },
   reroot: { kind: "edit", run: reroot },

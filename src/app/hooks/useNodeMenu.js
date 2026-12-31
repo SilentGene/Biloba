@@ -1,11 +1,12 @@
 import { defaultColoredRangeBorderOpacity, defaultColoredRangeBorderWidth, defaultColoredRangeFillOpacity, defaultColoredRangeLabelFontSize } from "../../datasets/config.js";
 import { defaultColoredRangeLabel, leafLabelDraftForTip } from "../../datasets/manual.js";
 import { pruneNewickAtNodeId, rerootNewickAtNodeId } from "../../io/newick.js";
+import { openClade } from "../../state/openClade.js";
 import { t } from "../../i18nCore.js";
 
 // What each item of the node menu on the canvas does.
 export function useNodeMenu({
-  addNodeToColoredRange, cladeAnnotations, coloredStripDraftMemoryRef, effectiveLabelStyles = [], newick, setCollapsedNodeIds,
+  addNodeToColoredRange, cladeAnnotations, coloredStripDraftMemoryRef, effectiveLabelStyles = [], newick, present, replaceEditorUpdate, setCollapsedNodeIds,
   setRotatedNodeIds, setStatus, setStyleDialog, settings, treeSource, updateActiveTreeNewick
 }) {
   async function handleNodeMenuAction(action, node) {
@@ -21,6 +22,12 @@ export function useNodeMenu({
         triangleBorderWidth: Math.max(settings.branchWidth, 1),
         draft: cladeAnnotations.find((item) => item.nodeId === node.id)
         || { text: "", color: "#333333", fontSize: 14, bold: false, italic: false, offsetX: 12, offsetY: 0 } });
+      return;
+    }
+    if (action === "open-clade") {
+      const { name, update } = openClade(present, node.id);
+      replaceEditorUpdate(update);
+      setStatus(t("Opened clade {name} in a new tab", { name }));
       return;
     }
     if (action === "collapse") {

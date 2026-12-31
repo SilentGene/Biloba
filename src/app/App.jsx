@@ -117,7 +117,7 @@ export function App() {
     replaceNextTipLabel, replacePopoverVisible, setReplaceCursorId, setReplaceDraft,
     toggleReplacePopover
   } = useReplaceLabels({ openMenu, setOpenMenu, setStatus, tipSearchOptions, tree, updateEditor });
-  const { closeTreeTab, showDuplicateTipWarning, showTipLabelSamplingWarning } = useTreeTabs({ selectedTreeByFileRef, t, treeTabs, updateEditor });
+  const { closeTreeTab, modalHolder, showDuplicateTipWarning, showTipLabelSamplingWarning } = useTreeTabs({ selectedTreeByFileRef, t, treeTabs, updateEditor });
   const { summarizeDatasetMatches } = useDatasetMatching({ tree });
   const {
     datasetDropTarget, deleteDataset, draggedDatasetId, finishDatasetDrag, moveDataset,
@@ -188,7 +188,8 @@ export function App() {
     setStatus, setStyleDialog, settings, styleDialog, tree, updateEditor
   });
   const { handleNodeMenuAction } = useNodeMenu({
-    addNodeToColoredRange, cladeAnnotations: effectiveCladeAnnotations, coloredStripDraftMemoryRef, effectiveLabelStyles, newick, setCollapsedNodeIds,
+    addNodeToColoredRange, cladeAnnotations: effectiveCladeAnnotations, coloredStripDraftMemoryRef, effectiveLabelStyles, newick,
+    present: editorState.present, replaceEditorUpdate, setCollapsedNodeIds,
     setRotatedNodeIds, setStatus, setStyleDialog, settings, treeSource, updateActiveTreeNewick
   });
   useShortcuts({
@@ -267,6 +268,7 @@ export function App() {
   return (
     <AppContext.Provider value={appContext}>
       <main className="app" onDragOver={onDragOver} onDrop={onDrop}>
+        {modalHolder}
         <Toolbar />
 
         <StyleRulesWindow />

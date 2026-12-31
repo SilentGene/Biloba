@@ -5,6 +5,9 @@ import { groupTreeFiles, selectedTreeForFile } from "../../treeFiles.js";
 
 // Closing tree tabs, and the warnings about opened trees (very large ones, leaves with the same name).
 export function useTreeTabs({ selectedTreeByFileRef, t, treeTabs, updateEditor }) {
+  // Unlike the static Modal.confirm, it has the app's theme.
+  const [modal, modalHolder] = Modal.useModal();
+
   function showTipLabelSamplingWarning(tabs, viewSettings = createDefaultSettings()) {
     if (viewSettings.showLabels === false || viewSettings.sampleTipLabels === false) return;
     const layout = viewSettings.layout || defaultSettings.layout;
@@ -16,37 +19,33 @@ export function useTreeTabs({ selectedTreeByFileRef, t, treeTabs, updateEditor }
       .filter((tab) => tab.sampling);
     if (!sampledTrees.length) return;
 
-    const content = sampledTrees.length === 1
-      ? t(
-          "This tree contains {total} leaf labels. Biloba is showing about {shown} labels in the current layout to keep rendering responsive. You can try showing all labels, but rendering may be slower. All leaves and branches are still present.",
-          {
-            total: sampledTrees[0].sampling.leafCount.toLocaleString(),
-            shown: sampledTrees[0].sampling.visibleCount.toLocaleString()
-          }
-        )
-      : (
-          <div>
-            <p>{t("Some loaded trees contain many leaf labels. Biloba is sampling labels to keep rendering responsive. You can try showing all labels, but rendering may be slower. All leaves and branches are still present.")}</p>
-            <ul>
-              {sampledTrees.map((tab, index) => (
-                <li key={`${tab.name}-${index}`}>
-                  {tab.name}: {t("{count} leaves", { count: tab.sampling.leafCount.toLocaleString() })}, {t("about {value} labels shown", { value: tab.sampling.visibleCount.toLocaleString() })}
-                </li>
-              ))}
-            </ul>
-          </div>
-        );
-
-    Modal.confirm({
-      title: t("Leaf labels are being sampled"),
+    modal.confirm({
+      title: t("Only some leaf labels are shown"),
+      width: 400,
+      centered: true,
       content: (
-        <>
-          {content}
-          <p>{t("You can switch this at any time with Sample labels under Leaf Text.")}</p>
-        </>
+        <div className="label-sampling-content">
+          {sampledTrees.length === 1
+            ? t("This tree has {total} leaf labels; only {shown} of them are shown now.", {
+                shown: sampledTrees[0].sampling.visibleCount.toLocaleString(),
+                total: sampledTrees[0].sampling.leafCount.toLocaleString()
+              })
+            : (
+              <ul>
+                {sampledTrees.map((tab, index) => (
+                  <li key={`${tab.name}-${index}`}>
+                    <span title={tab.name}>{tab.name}</span>
+                    <span>{tab.sampling.visibleCount.toLocaleString()} / {tab.sampling.leafCount.toLocaleString()}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          <small>{t("Showing all may slow down drawing.")}</small>
+          <small>{t("You can change this later in the {panel} panel on the right.", { panel: t("Leaf Label") })}</small>
+        </div>
       ),
-      okText: t("Show all leaf labels"),
-      cancelText: t("Keep sampled labels"),
+      okText: t("Show all"),
+      cancelText: t("Keep sampled"),
       // The opened file is the active one now; its view settings remember the choice.
       onOk: () => updateEditor((present) => ({
         ...present,
@@ -114,5 +113,5 @@ export function useTreeTabs({ selectedTreeByFileRef, t, treeTabs, updateEditor }
     }, { preserveDirty: true });
   }
 
-  return { closeTreeTab, showDuplicateTipWarning, showTipLabelSamplingWarning };
+  return { closeTreeTab, modalHolder, showDuplicateTipWarning, showTipLabelSamplingWarning };
 }

@@ -95,6 +95,11 @@ export const automationTools = [
     inputSchema: object({ newick: { type: "string" }, name: { type: "string" } }, ["newick"])
   },
   {
+    name: "open_clade",
+    description: "Open the clade below a node of the active tree as a new file, which becomes active (not saved yet; use save with a path). It gets a copy of the file's view settings, datasets, styles and legends; the original file stays open and unchanged (go back to it with select_tree).",
+    inputSchema: object({ node }, ["node"])
+  },
+  {
     name: "select_tree",
     description: "Make another open tree the active one (all edits apply to the active tree and its file).",
     inputSchema: object({ tree: { ...tree, description: "The tree's id, name or position." } }, ["tree"])

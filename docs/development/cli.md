@@ -20,6 +20,7 @@ The input is a tree file (Newick, Nexus, PhyloXML, NeXML) or a Biloba project (`
 | `-o FILE` | Writes a file, by its extension: `.svg`, `.png`, `.jpg` or `.pdf` (the drawing), `.toml` (a project), `.nwk` or `.nex` (the tree). Can be given several times. An existing file is replaced. |
 | `--width PX` | The width of PNG and JPG images, 200 to 4000 pixels. Default 3000. |
 | `--reroot HOW` | Reroots the tree: `midpoint`, `minvar`, `mad`, or at a node: a leaf name, or `"leaf 1\|leaf 2"` for the clade of two leaves. |
+| `--clade NODE` | Goes on with one clade of the tree only, with the datasets and styles: `"leaf 1\|leaf 2"` for the clade of two leaves, or a clade name. |
 | `--set KEY=VALUE` | Changes a view setting, such as `layout=radial`. [Project files](../formats/project.md) lists them all. |
 | `--dataset FILE` | Adds a dataset file (`.toml`), see [Dataset files](../formats/dataset/index.md). |
 | `--heatmap FILE`, `--bar FILE`, … | Adds a plain table as a dataset, see below. |

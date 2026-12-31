@@ -33,6 +33,7 @@ Draws a tree file (Newick, Nexus, PhyloXML, NeXML) or a Biloba project (.toml).
 
 Edits, made in the order given, each repeatable:
   --reroot HOW        ${rerootMethods.map(({ id }) => id).join(", ")}, or a node: a tip name or "tip 1|tip 2"
+  --clade NODE        Goes on with the clade of a node only: "tip 1|tip 2" or a clade name
   --set KEY=VALUE     A view setting, e.g. layout=radial, label_size=10, show_bootstrap=false
   --dataset FILE      A dataset file (.toml)
   --<type> FILE       A table (.csv, or separated by tabs or spaces) with an id column, as a dataset:
@@ -53,6 +54,7 @@ const options = {
   help: { type: "boolean", short: "h" },
   version: { type: "boolean" },
   reroot: many,
+  clade: many,
   set: many,
   dataset: many,
   steps: many,
@@ -86,6 +88,7 @@ function settingValue(text) {
 /** The commands ({ command, args }) of one option. */
 async function editCommands(option, value) {
   if (option === "reroot") return [{ command: "reroot", args: rerootMethods.some(({ id }) => id === value) ? { method: value } : { at: value } }];
+  if (option === "clade") return [{ command: "open_clade", args: { node: value } }];
   if (option === "dataset") return [{ command: "add_dataset", args: { path: value } }];
   if (datasetTypes.includes(option)) return [{ command: "add_dataset", args: { toml: await datasetText(option, value) } }];
   if (option === "set") {

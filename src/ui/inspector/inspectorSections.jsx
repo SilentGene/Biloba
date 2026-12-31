@@ -25,7 +25,7 @@ export function buildInspectorSections({
     { key: "layout", label: t("Layout"), iconSrc: sectionIcons.layout, onReset: resetLayout, content: <LayoutControls settings={settings} update={update} /> },
     {
       key: "tips",
-      label: t("Leaf Text"),
+      label: t("Leaf Label"),
       iconSrc: sectionIcons.tips,
       onReset: resetTipLabels,
       checked: settings.showLabels,

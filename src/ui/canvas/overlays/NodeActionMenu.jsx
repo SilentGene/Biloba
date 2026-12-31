@@ -1,5 +1,6 @@
 import {
   Copy,
+  ExternalLink,
   GitBranch,
   GitFork,
   Palette,
@@ -70,6 +71,9 @@ export function NodeActionMenu() {
                 t("Copied {count} leaf labels", { count: menuMeta.leafCount })
               )}
             />
+            {leafLabelsInClade(menuMeta.node.collapsedSnapshot || menuMeta.node).length > 1 && (
+              <NodeMenuButton icon={ExternalLink} label={t("Open clade in new tab")} onClick={() => chooseNodeMenuAction("open-clade")} />
+            )}
             <NodeMenuButton imageSrc="./tool-icons/icon-edit_collapse_triangle.svg" label={t("Edit collapse triangle")} onClick={() => chooseNodeMenuAction("clade-text")} />
             </>
           )}
@@ -122,14 +126,14 @@ export function NodeActionMenu() {
       )}
       {!menuMeta.node.children.length && !menuMeta.node.collapsed ? (
         <>
-          <NodeMenuButton imageSrc="./tool-icons/icon-leaf-label.svg" label={t("Leaf Label")} onClick={() => chooseNodeMenuAction({ type: "label-style", scope: "node", kind: "tip" })} />
+          <NodeMenuButton imageSrc="./tool-icons/icon-title-leaf_text.svg" label={t("Leaf Label")} onClick={() => chooseNodeMenuAction({ type: "label-style", scope: "node", kind: "tip" })} />
           {nodeMenu.source !== "leaf-label" && (
             <NodeMenuButton imageSrc="./tool-icons/icon-node.svg" label={t("Nodes")} onClick={() => chooseNodeMenuAction({ type: "node-style", scope: "node" })} />
           )}
         </>
       ) : (
         <>
-          <NodeMenuButton imageSrc="./tool-icons/icon-leaf-label.svg" label={t("Leaf labels")} onClick={() => chooseNodeMenuAction({ type: "label-style", scope: "clade", kind: "tip" })} />
+          <NodeMenuButton imageSrc="./tool-icons/icon-title-leaf_text.svg" label={t("Leaf labels")} onClick={() => chooseNodeMenuAction({ type: "label-style", scope: "clade", kind: "tip" })} />
           <div className={`node-menu-submenu ${activeNodeSubmenu === "nodes" ? "active" : ""}`} data-node-submenu="nodes">
             <NodeMenuButton imageSrc="./tool-icons/icon-node.svg" label={t("Nodes")} hasSubmenu onClick={() => setActiveNodeSubmenu((value) => value === "nodes" ? null : "nodes")} />
             <div className="node-menu-popout">

@@ -151,6 +151,22 @@ test("rerooting asks before rewriting dataset rows that name nodes by id", async
   assert.equal(session.present.datasets[0].rows[0].id, nodeIdByTips(after, ["D", "E"]));
 });
 
+test("open_clade opens a clade as a new file with the datasets and leaves the original", async () => {
+  const session = createAutomationSession();
+  await session.run("new_tree", { newick: "((A:1,B:1)90:1,(C:1,(D:1,E:1)80:1)70:1);", name: "Whole" });
+  await session.run("style_nodes", { targets: ["D"], label: { color: "red" } });
+  const original = session.present;
+  const opened = await session.run("open_clade", { node: "C|E" });
+  assert.equal(opened.clade.tips, 3);
+  assert.equal(opened.trees[0].id, session.present.activeTreeId);
+  assert.deepEqual((await session.run("get_tree", { format: "tips" })).items.sort(), ["C", "D", "E"]);
+  assert.equal((await session.run("get_session")).datasets[0].unmatched_rows, 0);
+  await session.run("select_tree", { tree: "Whole" });
+  assert.equal(session.present.treeTabs[0], original.treeTabs[0]);
+  assert.equal(session.present.datasets, original.datasets);
+  await assert.rejects(session.run("open_clade", { node: "A" }), /at least 2 tips/);
+});
+
 test("prune removes a clade or reduces with Treemmer", async () => {
   const { session } = await withTree();
   const removed = await session.run("prune", { at: "D|E" });
