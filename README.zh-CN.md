@@ -338,6 +338,10 @@ npm install
 | `npm run mcp` | 启动供 AI 助手使用的独立 MCP 服务（stdio） |
 | `node cli/biloba.js --help` | 用命令行画树 |
 
+## 🍃 为什么叫“Biloba”？
+
+Biloba（读作 /baɪˈloʊbə/，近似“百-楼-巴”）这个名字来自银杏的学名 *Ginkgo biloba*。银杏起源于中国，是地球上最古老的树种之一：它的谱系最早可追溯至数亿年前，被称为“活化石”。用一棵家族历史如此悠久的古树来命名一个绘制生命之树的工具，再合适不过。
+
 ## 📜 许可证
 
 GNU Affero General Public License v3.0，见 [`LICENSE`](LICENSE)。

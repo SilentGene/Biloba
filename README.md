@@ -344,6 +344,10 @@ npm install
 | `npm run mcp` | Start the standalone MCP server (stdio) for AI assistants |
 | `node cli/biloba.js --help` | Draw trees from the command line |
 
+## 🍃 Why "Biloba"?
+
+The name Biloba (/baɪˈloʊbə/, "bye-LOH-buh") comes from *Ginkgo biloba*, the scientific name of the ginkgo tree. The ginkgo originated in China and is one of the oldest tree species on Earth: its lineage can be traced back hundreds of millions of years, and it is often called a "living fossil". An old tree with a long family history seemed a fitting name for a tool that draws trees of life.
+
 ## 📜 License
 
 GNU Affero General Public License v3.0, see [`LICENSE`](LICENSE).
