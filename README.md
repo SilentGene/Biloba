@@ -8,9 +8,7 @@
   <a href="README.md"><b>English</b></a> ·
   <a href="README.zh-CN.md">中文</a> ·
   <a href="https://silentgene.github.io/Biloba/">Home page</a> ·
-  <a href="https://silentgene.github.io/Biloba/docs/">Documentation</a> ·
-  <a href="https://silentgene.github.io/Biloba/app/">Web version</a> ·
-  <a href="https://github.com/SilentGene/Biloba/issues">Feedback</a>
+  <a href="https://silentgene.github.io/Biloba/docs/">Documentation</a>
 </p>
 
 <p align="center">
@@ -18,14 +16,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SilentGene/Biloba/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/SilentGene/Biloba/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://silentgene.github.io/Biloba/docs/"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-2f6f9f"></a>
   <a href="#-features"><img alt="Platforms: Windows, macOS, Linux, Web" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Web-4c7a34"></a>
   <a href="#-ai-assistants-mcp"><img alt="MCP server built in" src="https://img.shields.io/badge/MCP-built--in-6b4fbb"></a>
-  <a href="https://silentgene.github.io/Biloba/app/"><img alt="Try it in your browser" src="https://img.shields.io/badge/try%20it-in%20your%20browser-336633"></a>
+  <a href="https://silentgene.github.io/Biloba/docs/development/cli.html"><img alt="Command line supported" src="https://img.shields.io/badge/CLI-supported-c2571a"></a>
   <a href="https://tauri.app"><img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white"></a>
   <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black"></a>
-  <img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-5fa04e?logo=nodedotjs&logoColor=white">
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
 </p>
 
@@ -99,14 +95,14 @@ Click a tree to open it in the web version, with every dataset, legend and setti
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="docs/_static/screenshots/time-tree.jpg"><img src="docs/_static/screenshots/time-tree.jpg" alt="More room for the tree" width="400"></a><br>
-      <b>More room for the tree</b><br>
-      <sub>Fold both side panels away; several files stay open in tabs.</sub>
-    </td>
-    <td align="center" valign="top" width="50%">
       <a href="docs/_static/screenshots/start-page.jpg"><img src="docs/_static/screenshots/start-page.jpg" alt="Start page" width="400"></a><br>
       <b>Start page</b><br>
       <sub>Import a tree, open a project, or go on with a recent file.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="docs/_static/screenshots/time-tree.jpg"><img src="docs/_static/screenshots/time-tree.jpg" alt="More room for the tree" width="400"></a><br>
+      <b>More room for the tree</b><br>
+      <sub>Fold both side panels away; several files stay open in tabs.</sub>
     </td>
   </tr>
   <tr>
@@ -141,14 +137,12 @@ Click a tree to open it in the web version, with every dataset, legend and setti
 - **Layouts**: rectangular, circular and unrooted.
 - **Tree editing**: collapse, rotate, prune (Treemmer) and reroot (by hand, or midpoint, MinVAR or MAD), with full undo.
 - **Node styling**: label, symbol and branch styles for single nodes or whole clades, clade names, and style rules by leaf name pattern.
-- **Time trees**: dated trees from BEAST, MCMCTree and others are recognised; node ages and age intervals as labels, node bars for the uncertainty, a time axis with grid, and the geological time scale (ICS) in one click (see [Time trees](https://silentgene.github.io/Biloba/docs/formats/dataset/time-trees.html)).
 - **Datasets**: many types, from label styles to heatmaps and sequence alignments (see [Supported datasets](#-supported-datasets)). They follow the tree through rerooting and pruning.
-- **Legends and scale bar**: written by hand or inferred from a dataset, placed anywhere on the canvas.
 - **Large trees**: trees with tens of thousands of leaves; rerooting and pruning run in the background with progress and cancel.
-- **Export**: SVG, PNG, JPG and PDF.
 - **Projects**: everything in one readable `.toml` file (or Nexus with the project embedded), with nodes saved by leaf names.
 - **GitHub storage**: sign in once, then open and save files in your own repositories; Ctrl+S commits (desktop app).
 - **AI assistants (MCP)**: dozens of tools for Claude, Codex, Gemini and other MCP clients, live in the running app or as a standalone server (see [below](#-ai-assistants-mcp)).
+- **Command line (CLI)**: draw, annotate and export trees from scripts or on HPC clusters, without opening the app window (see [Command line and HPC](https://silentgene.github.io/Biloba/docs/development/cli.html)).
 - **Desktop and web**: Windows, macOS and Linux desktop app built with Tauri, plus a web version on GitHub Pages; both do all the work on your own computer.
 - **Languages**: English, Chinese (simplified and traditional), Japanese, Korean, Spanish, French and German.
 
@@ -305,7 +299,6 @@ The tools, the ways to name nodes and the security rules are described in [Conne
 
 **[Read the documentation](https://silentgene.github.io/Biloba/docs/)**. It covers:
 
-- [Time trees](https://silentgene.github.io/Biloba/docs/formats/dataset/time-trees.html): node ages, node bars, the time axis and the geological time scale.
 - [Dataset files](https://silentgene.github.io/Biloba/docs/formats/dataset/index.html): every dataset type, column and setting.
 - [Project files](https://silentgene.github.io/Biloba/docs/formats/project.html): what a project keeps and how it is written.
 - [Connecting AI assistants (MCP)](https://silentgene.github.io/Biloba/docs/development/mcp.html): the live connection, the standalone server and all tools.
@@ -321,28 +314,6 @@ The same app runs in a plain browser at **[silentgene.github.io/Biloba/app](http
 - Everything still runs locally in the browser: trees and datasets are not uploaded anywhere.
 
 The workflow `.github/workflows/pages.yml` builds the [website](https://silentgene.github.io/Biloba/) (`site/`), the web version (in `app/`) and the documentation (in `docs/`) and deploys them to GitHub Pages on every push to `main`; `npm run build:pages` builds the first two locally. To turn it on in a fork, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
-
-## 🛠️ Development
-
-You need Node.js 24 and, for the desktop app, the [Tauri prerequisites](https://tauri.app/start/prerequisites/) (Rust toolchain).
-
-```bash
-npm install
-```
-
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the desktop app with hot reload |
-| `npm run dev:vite` | Run only the web front end in a browser (files open through the browser) |
-| `npm test` | Run the unit tests (`node --test`) |
-| `npm run lint` | Run ESLint |
-| `npm run typecheck` | Check the JSDoc types in `model/`, `io/` and `state/` |
-| `npm run check` | Lint, type check, test and build in one go |
-| `npm run build` | Build the front end into `dist/` |
-| `npm run build:pages` | Build the website: the home page in `dist/`, the web version in `dist/app/` |
-| `npm run tauri:build` | Build installable desktop packages |
-| `npm run mcp` | Start the standalone MCP server (stdio) for AI assistants |
-| `node cli/biloba.js --help` | Draw trees from the command line |
 
 ## 🍃 Why "Biloba"?
 
