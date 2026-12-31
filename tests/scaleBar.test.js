@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { scaleBarForZoom, scaleBarMaxPixels } from "../src/model/scaleBar.js";
+import { drawScaleBar } from "../src/render/scene/scaleBar.js";
 
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} ≈ ${expected}`);
 
@@ -52,4 +53,12 @@ test("a value set by the user is kept and the bar follows the zoom", () => {
 test("a tree without a drawable width draws no bar", () => {
   assert.deepEqual(scaleBarForZoom({ pixelsPerUnit: Infinity, zoom: 1 }), { value: 1, length: 0 });
   assert.deepEqual(scaleBarForZoom({ pixelsPerUnit: 0, zoom: 1, value: 2 }), { value: 2, length: 0 });
+});
+
+test("the bar is as thick as the branches, but at least one pixel", () => {
+  const widths = (scale) => drawScaleBar({
+    branchWidth: 2, createLine: (from, to, style) => style.strokeWidth, createText: () => null, length: 100, scale, value: 1
+  }).slice(0, 3);
+  assert.deepEqual(widths(1.5), [3, 3, 3]);
+  assert.deepEqual(widths(0.0025), [1, 1, 1]);
 });
